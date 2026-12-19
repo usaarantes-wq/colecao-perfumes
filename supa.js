@@ -95,7 +95,7 @@ function makeCol(){const docs=new Map(),subs=[];let first=true,busy=null;
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!first)sync()});
   setInterval(()=>{if(document.visibilityState==='visible')sync()},5*60*1000);
   const put=async(id,data)=>{const had=docs.has(id);const {error}=await sb.from('docs').upsert({user_id:uid,id,data},{onConflict:'user_id,id'});if(error)throw error;docs.set(id,data);await signIds(fotoIds([data]));emit([{type:had?'modified':'added',id,data}])};
-  return {onSnapshot(fn,er){subs.push([fn,er]);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
+  return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
     doc(id){id=String(id);return {id,
       set:d=>put(id,JSON.parse(JSON.stringify(d))),
       async update(p){const o=docs.get(id);if(!o)throw {code:'not-found'};return put(id,Object.assign({},o,JSON.parse(JSON.stringify(p))))},
@@ -129,6 +129,8 @@ window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const 
   if(x1<0)return blob;const pad=Math.round(Math.max(x1-x0,y1-y0)*0.04),cw=x1-x0+1+pad*2,chh=y1-y0+1+pad*2;
   const o=document.createElement('canvas');o.width=cw;o.height=chh;o.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,pad,pad,x1-x0+1,y1-y0+1);
   return await new Promise(r=>o.toBlob(r,'image/png'))};
+window.radarAgora=async()=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:'{}'});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));if(COL&&COL._sync)await COL._sync();return j};
 let COL=null;
 window.claude={use:async n=>{await ready;
   if(n==='db')return {collection:()=>COL||(COL=makeCol())};
