@@ -933,7 +933,7 @@ nav a{position:relative}
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js"></script>
+<script src="supa.js?v=e1957d0e"></script>
 </head>
 <body>
 <header>
@@ -1667,7 +1667,18 @@ function foto2(p){return fnBox(p)+foto2b(p)}
 function foto2b(p){const lab=(p.formato==='Amostra'||/decant|amostra/i.test(p.formato||''))?'do meu decant':'minha';
   if(p.foto2Asset)return `<div class="dk"><img src="${blobSrc(p.foto2Asset)}" alt="Minha foto" data-f2="zoom"><div class="dkt"><b>Minha foto</b><span>${lab==='minha'?'Tirada por mim':'Meu decant'}</span>${!readOnly&&assets?`<div class="dkb"><button data-f2="add" data-id="${esc(p.id)}">Trocar</button><button data-f2="del" data-id="${esc(p.id)}">Tirar</button></div>`:''}</div></div>`;
   return !readOnly&&assets?`<button class="dkadd" data-f2="add" data-id="${esc(p.id)}">📷 Adicionar ${lab==='minha'?'minha foto':'foto '+lab}</button>`:''}
-const FNAUTO=new Set();
+const FNAUTO=new Set();let autoBusy=false,autoN=0;
+async function autoFoto1(p){const L=await buscarFotos([p.marca,p.nome,p.concentracao].filter(Boolean).join(' '));let first=null;
+  for(const f of L.slice(0,5)){try{const raw=await baixarFoto(f.url),cut=await recortarFundo(raw);if(cut!==raw)return cut;if(!first)first=raw}catch(e){}}
+  return first}
+async function autoFotos(){if(autoBusy||readOnly||!col||!assets||!window.buscarFotos)return;autoBusy=true;
+  try{const fila=[...items.values()].filter(p=>!p.fotoAsset&&!p.foto&&!p.fotoAuto&&p.nome);let ok=0;
+    for(const p0 of fila){if(autoN>=25)break;autoN++;const p=items.get(p0.id);if(!p||p.fotoAsset)continue;
+      try{const b=await autoFoto1(p);if(b){const r=await assets.upload(b);const n={...items.get(p.id),fotoAsset:r.id,fotoFull:false,fotoAuto:1};if(await save(n))ok++}
+        else await save({...items.get(p.id),fotoAuto:'sem'})}
+      catch(x){const m='Foto automática ('+p.nome+'): '+(x&&x.message||'erro');try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}if(/login|chave|busca|5\d\d|indispon/i.test(m)){toast(m);break}}}
+    if(ok)toast('📸 '+ok+' foto'+(ok>1?'s':'')+' colocada'+(ok>1?'s':'')+' automaticamente. Troque na ficha se quiser.')}
+  finally{autoBusy=false}}
 function fnBox(p){if(readOnly||!assets||!window.buscarFotos)return '';const tem=!!(p.fotoAsset||p.foto);
   if(!tem&&!FNAUTO.has(p.id)){FNAUTO.add(p.id);setTimeout(()=>fnGo(p.id),60)}
   return `<div class="fnb" data-fnb="${esc(p.id)}"><button class="dkadd" type="button" data-fn="${esc(p.id)}">🔎 ${tem?'Trocar pela foto da internet':'Buscar foto do frasco na internet'}</button><div class="fgrid" hidden></div></div>`}
@@ -2125,7 +2136,7 @@ route();
       if(!s.metadata.fromCache){clearTimeout(timer);note('')}
       loaded=true;render();
       if(!s.metadata.fromCache&&!migrating&&[...items.values()].some(x=>(x.dadosV||0)<3&&x.chave))migrate();
-      if(!s.metadata.fromCache){migGen();migRat()}
+      if(!s.metadata.fromCache){migGen();migRat();setTimeout(autoFotos,1500)}
     },err=>{clearTimeout(timer);loaded=true;note('Não consegui abrir seus dados agora ('+(err&&err.code||'erro')+'). Tente recarregar mais tarde.');render()});
   }catch(e){await preview('Modo só leitura: não consegui conectar à sua conta.')}
 })();
