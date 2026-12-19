@@ -61,8 +61,11 @@ function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋<
 
 async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
   try{const {data}=await sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle();if(data){PERFIL.nome=data.nome||'';PERFIL.cidade=data.cidade||''}}catch(e){}
+  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;try{const {data:pl}=await sb.from('planos').select('*').eq('user_id',uid).maybeSingle();if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}}catch(e){}
   if(!PERFIL.nome)await showPerfil();
   close();readyRes(uid)}
+window.adminUsuarios=async()=>{const {data,error}=await sb.rpc('admin_usuarios');if(error)throw error;return data||[]};
+window.adminDarPlano=async(alvo,novo,dias)=>{const {error}=await sb.rpc('admin_dar_plano',{alvo,novo,dias:dias==null?null:dias});if(error)throw error};
 window.sairConta=async()=>{try{await sb.auth.signOut()}catch(e){}location.replace(location.pathname)};
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
