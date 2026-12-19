@@ -1221,7 +1221,7 @@ function wishBlock(id){const w=WISH.get('w_'+id);if(!w)return '';
   <div class="sec2">Preço médio</div><p class="dex">Não tenho uma base de preços confiável, então não invento média. Veja o preço de hoje aqui:</p><div class="wln">${wLinks(w)}</div>
   <p class="dex">Na lista desde ${esc(String(w.criado||'').slice(0,10).split('-').reverse().join('/'))}</p></div>`}
 
-const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com','So Avant Garde'],['fragflex.com','FragFlex'],['ediscountperfumes.com','eDiscount Perfumes'],['jomashop.com','Jomashop'],['twistedlily.com','Twisted Lily'],['ministryofscent.com','Ministry of Scent'],['osswaldnyc.com','Osswald NYC'],['indigoperfumery.com','Indigo Perfumery'],['aedes.com','Aedes de Venustas']];
+const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com','So Avant Garde'],['fragflex.com','FragFlex'],['ediscountperfumes.com','eDiscount Perfumes'],['jomashop.com','Jomashop'],['twistedlily.com','Twisted Lily'],['ministryofscent.com','Ministry of Scent'],['osswaldnyc.com','Osswald NYC'],['indigoperfumery.com','Indigo Perfumery'],['aedes.com','Aedes de Venustas'],['scentrabbit.com','ScentRabbit']];
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[]);
   const lk=d=>L.find(l=>(l.loja||hostOf(l.url))===d);
@@ -1767,8 +1767,8 @@ function hnBox(){
 let PROMO=null;
 function promoCard(){const P=PROMO,L=P&&Array.isArray(P.lojas)?P.lojas.filter(l=>l&&l.ativo):[];
   let h=`<section class="dbc" id="dbPromo"><div class="dbh"><b>🏷️ Promoções das lojas</b></div>`;
-  if(!P)return h+`<p class="m">Vou conferir as promoções oficiais das 7 lojas nas próximas rodadas (7h e 19h).</p></section>`;
-  if(!L.length)return h+`<p class="m">Nenhuma promoção oficial anunciada nas 7 lojas${P.checado?' (conferido '+esc(hhmm(P.checado))+')':''}.</p></section>`;
+  if(!P)return h+`<p class="m">Vou conferir as promoções oficiais das lojas de confiança nas próximas rodadas (7h e 19h).</p></section>`;
+  if(!L.length)return h+`<p class="m">Nenhuma promoção oficial anunciada nas lojas de confiança${P.checado?' (conferido '+esc(hhmm(P.checado))+')':''}.</p></section>`;
   return h+L.map(l=>`<div class="prw"><div class="prt"><b>${esc(l.nome||MNAME(l.loja))}${l.novo?' <i class="prn">NOVA</i>':''}</b><span>${esc(l.txt||'')}</span>${l.codigo?`<span>Código: <code>${esc(l.codigo)}</code></span>`:''}${l.ate?`<small>até ${esc(String(l.ate).slice(0,10).split('-').reverse().slice(0,2).join('/'))}</small>`:''}</div>${l.pct?`<b class="prp">${esc(String(l.pct))}%</b>`:''}</div>${/^https:\/\//.test(l.url||'')?`<div class="rdb"><a class="best" href="${esc(l.url)}" target="_blank" rel="noopener">🛍️ Ir à promoção da ${esc(l.nome||MNAME(l.loja))} ↗</a></div>`:''}`).join('')+`<p class="fine">Só promoções publicadas no site da própria loja${P.checado?' · conferido '+esc(hhmm(P.checado)):''}.</p></section>`}
 const ESTC={inv:'#6f93d8',pri:'#e68fb5',ver:'#f0b22e',out:'#c9773c'};
 function dbRow(p,val,sub){return `<button type="button" class="dbr" data-det="${esc(p.id)}">${photo(p)}<span class="dbt"><b>${esc(p.nome)}</b><small>${esc(p.marca||'')}${sub?' · '+sub:''}</small></span><span class="dbv">${val}</span></button>`}
@@ -2038,7 +2038,7 @@ function form(id,pre){WKEY='';
   openSheet(`<div class="ph-head"><h2>${id?'Editar perfume':'Novo perfume'}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   <form id="pf">
   ${id?'':`<div class="modo" id="modoBox"><button type="button" class="on" data-modo="tenho">✓ Tenho (coleção)</button><button type="button" data-modo="quero">♡ Quero + radar</button></div>
-  <div id="queroBox" class="qbox" hidden><label>Preço alvo (US$, opcional)<input id="qAlvo" type="number" inputmode="decimal" placeholder="ex.: 190"></label><p>Vai para a lista de desejos com o radar ligado: confiro 7 lojas às 7h e às 19h e aviso por e-mail quando o preço cair, voltar ao estoque ou chegar no alvo. Preencha o tamanho (ml) para comparar o frasco certo.</p></div>`}
+  <div id="queroBox" class="qbox" hidden><label>Preço alvo (US$, opcional)<input id="qAlvo" type="number" inputmode="decimal" placeholder="ex.: 190"></label><p>Vai para a lista de desejos com o radar ligado: confiro as lojas de confiança às 7h e às 19h e aviso por e-mail quando o preço cair, voltar ao estoque ou chegar no alvo. Preencha o tamanho (ml) para comparar o frasco certo.</p></div>`}
   ${field(F[0],p)}${field(F[1],p)}
   <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero.</p><button type="button" data-a="ai" id="aiBtn">Preencher com Claude</button></div>
   ${F.slice(2).map(f=>field(f,p)).join('')}
@@ -2102,7 +2102,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qsave]');if(!b)return;const f=$('#pf');if(!f)return;
   const qb=$('#modoBox [data-modo=quero]');if(qb&&f.dataset.modo!=='quero')qb.click();f.requestSubmit()});
 async function radarUm(k){if(!window.radarAgora)return;try{const j=await radarAgora();const x=(j.perfumes||[]).find(y=>y.id===k);
-  toast(x?(x.melhor?'Radar: melhor preço '+x.melhor:'Radar: ainda não achei nas 7 lojas; confiro de novo às 7h e 19h'):'Radar conferido');if(view==='desejos'||view==='inicio')render()}catch(e){toast('Radar: '+(e&&e.message||'erro'))}}
+  toast(x?(x.melhor?'Radar: melhor preço '+x.melhor:'Radar: ainda não achei nas lojas de confiança; confiro de novo às 7h e 19h'):'Radar conferido');if(view==='desejos'||view==='inicio')render()}catch(e){toast('Radar: '+(e&&e.message||'erro'))}}
 async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');return}
   const lid=p.ledId||-(Math.abs([...norm(p.marca+'|'+p.nome)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%1e9||1);
   const k='w_'+lid,old=WISH.get(k)||{};
