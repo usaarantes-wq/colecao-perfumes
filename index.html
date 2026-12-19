@@ -929,6 +929,8 @@ nav a{position:relative}
 #pasteP.cut{background:var(--stone,#efe9df);border-radius:14px;padding:8px;max-height:220px;object-fit:contain}
 .fnb{margin:0 0 10px}.fnb .fgrid{margin-top:8px}
 .rdgo{margin-left:auto;margin-right:8px;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink)}
+.modo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(127,127,127,.12);padding:4px;border-radius:12px}.modo button{border:0;border-radius:9px;padding:10px 6px;font-weight:600;background:transparent;color:var(--ink)}.modo button.on{background:var(--ink);color:#fff}.qbox{grid-column:1/-1;border:1px solid var(--line2);border-radius:12px;padding:10px 12px}.qbox p{font-size:12.5px;margin:6px 0 0;opacity:.75}
+.sairb{margin-left:6px;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -938,7 +940,7 @@ nav a{position:relative}
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="hi">Minha coleção</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button></div>
+  <div class="top"><h1 id="hi">Minha coleção</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><button type="button" data-sair class="sairb" title="Sair da conta">Sair</button></div>
   <input type="file" id="cam" accept="image/*" capture="environment" hidden>
   <div class="stats" id="stats">Carregando sua coleção…</div>
   <div class="cbar" id="cbar"></div>
@@ -1147,8 +1149,8 @@ async function wishToggle(id){
   let p=DSC&&DSC.P[id],d=null;try{d=(await ledShard(id))[id]}catch(e){}
   if(!p&&LED){const r=LED.I.find(x=>x[0]===id);if(r)p=[r[1],-1,r[3]||'',d?d[12]:'',d?d[13]:0,d?d[14]:0,LED.B[r[2]]]}
   if(!p){toast('Não achei esse perfume na base.');return}
-  const w={tipo:'desejo',lid:id,nome:p[0],marca:p[6]||DSC.B[p[1]]||'',ano:p[2]||'',genero:p[3]||'',rating:p[4]||null,votos:p[5]||0,prio:'m',preco:'',ml:'',obs:'',criado:new Date().toISOString(),fonte:'Fragrantica (base Kaggle set/2026)'};
-  WISH.set(k,w);try{await col.doc(k).set(w);toast('♥ Na lista de desejos')}catch(e){WISH.delete(k);toast('Não salvou: '+(e&&e.message||'erro'));return}
+  const w={tipo:'desejo',lid:id,nome:p[0],marca:p[6]||DSC.B[p[1]]||'',ano:p[2]||'',genero:p[3]||'',rating:p[4]||null,votos:p[5]||0,prio:'m',preco:'',ml:'',obs:'',criado:new Date().toISOString(),fonte:'Base de perfumes (Kaggle)',mon:{ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:''}};
+  WISH.set(k,w);try{await col.doc(k).set(w);toast('♥ Na lista de desejos · radar ligado');radarUm(k)}catch(e){WISH.delete(k);toast('Não salvou: '+(e&&e.message||'erro'));return}
   dscSheet(id);if(view==='descobrir')render()}
 async function wishOpen(id,nm,mb){{const w=WISH.get('w_'+id);if(w&&w.mon&&w.mon.novo&&col){w.mon.novo=false;col.doc('w_'+id).set(w).catch(()=>{})}}if(!DSC)try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}
   if(!DSC.P[id]){const w=WISH.get('w_'+id);await dscSheet(id,nm||(w&&w.nome),mb||(w&&w.marca))}else await dscSheet(id)}
@@ -1164,7 +1166,7 @@ async function dscSheet(id,fn,fb){
   if(!DSC.P[id]&&fn){let d=null;try{d=(await ledShard(id))[id]}catch(e){}let bi=DSC.B.indexOf(fb);if(bi<0){DSC.B.push(fb||'');bi=DSC.B.length-1}DSC.P[id]=[fn,bi,'',d?d[12]:'',d?d[13]:0,d?d[14]:0]}
   const p=DSC.P[id];if(!p)return;const gx=GX[p[3]];
   openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div><h2>${esc(p[0])}</h2><div class="bl2"><span>${esc(DSC.B[p[1]])}</span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
-  ${WISH.has('w_'+id)?wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Lista de desejos'}</button><button class="pri" type="button" data-dadd="${id}">＋ ${WISH.has('w_'+id)?'Comprei · ':''}Adicionar à coleção</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
+  ${WISH.has('w_'+id)?wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Quero + radar'}</button><button class="pri" type="button" data-dadd="${id}">＋ ${WISH.has('w_'+id)?'Comprei · ':''}Adicionar à coleção</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
   let d;try{d=(await ledShard(id))[id]}catch(e){}
   const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<p class="m">Notas indisponíveis.</p>';return}
   const N=i=>DSC.N[i],tiers=[['Saída',d[2]],['Coração',d[3]],['Fundo',d[4]]];
@@ -1763,7 +1765,7 @@ function detail(id){
 const F=[['nome','Perfume','text','w'],['marca','Marca / casa','text'],['concentracao','Concentração','list'],['formato','Formato','sel',['Frasco','Amostra','Decant']],
 ['ml','Tamanho (ml)','number'],['restante','Quanto resta (%)','number'],['familia','Família','sel',FAMS],['familiaOriginal','Família (descrição)','text'],['clima','Clima indicado','sel',Object.keys(CLIMA),CLIMA],
 ['genero','Gênero','sel',['u','m','f'],GEN],['principais','Notas destaque','text','w'],['topo','Topo','textarea','w'],['coracao','Coração','textarea','w'],['fundo','Fundo','textarea','w'],
-['duracao','Duração (ex.: 8-10h)','text'],['projecao','Projeção (ex.: Moderada)','text'],['perfumista','Perfumista','text'],['ano','Ano','text'],['minhaNota','Minha nota (0–10)','number'],['rating','Nota (0–5)','number'],['votos','Votos','number'],['ratingFonte','Fonte do rating','text'],['ratingData','Data da consulta','date'],['pareceCom','Parece com (ex.: lembra Aventus, mais doce)','textarea','w'],['obs','Minhas notas pessoais','textarea','w']];
+['duracao','Duração (ex.: 8-10h)','text'],['projecao','Projeção (ex.: Moderada)','text'],['perfumista','Perfumista','text'],['ano','Ano','text'],['minhaNota','Minha nota (0–10)','number'],['rating','Nota (0–5)','number'],['votos','Votos','number'],['pareceCom','Parece com (ex.: lembra Aventus, mais doce)','textarea','w'],['obs','Minhas notas pessoais','textarea','w']];
 function field([k,l,t,o,lab],p){
   const v=p[k]??'',w=(t==='textarea'||o==='w')?'w':'';
   let inp;
@@ -1810,9 +1812,9 @@ async function ledPick(id){
     if(se){const [w,sp,su,au]=se;set('clima',su>=45?'mq':(su+sp)>=65?'q':w>=50?'mf':w>=40?'f':'a');editing.estacoes={inv:w,pri:sp,ver:su,out:au,dia:dia,fonte:'Fragrantica',votos:lv}}
     if(la!=null&&lv>=10){set('duracao',la<1.5?'Muito fraca':la<2.5?'Fraca':la<3.5?'Moderada':la<4.5?'Longa':'Eterna');Object.assign(editing,{duracaoNota:la,duracaoEscala:5,duracaoVotos:lv,duracaoFonte:'Fragrantica',duracaoEstimada:false})}
     if(sa!=null&&sv>=10){set('projecao',sa<1.5?'Íntima':sa<2.5?'Moderada':sa<3.5?'Forte':'Enorme');Object.assign(editing,{projecaoNota:sa,projecaoEscala:4,projecaoVotos:sv,projecaoFonte:'Fragrantica',projecaoEstimada:false})}
-    if(ra&&rv>=10){set('rating',ra);set('votos',rv);set('ratingFonte','Fragrantica (base Kaggle set/2026)')}
+    if(ra&&rv>=10){set('rating',ra);set('votos',rv);set('ratingFonte','Base de perfumes (Kaggle)')}
   }
-  if(d&&d[15])editing.cls={ac:d[1].map((x,i)=>[LED.A[x],d[15][i]||0]).filter(x=>x[1]>0).slice(0,8),g:d[16]||[],s:d[18]||[],dn:d[19]||[],v:d[17]||0,fonte:'Fragrantica (base Kaggle set/2026)'};
+  if(d&&d[15])editing.cls={ac:d[1].map((x,i)=>[LED.A[x],d[15][i]||0]).filter(x=>x[1]>0).slice(0,8),g:d[16]||[],s:d[18]||[],dn:d[19]||[],v:d[17]||0,fonte:'Base de perfumes (Kaggle)'};
   editing.ledId=id;
   if(box){box.innerHTML=`<p>✓ Preenchido pela base de perfumes${d?'':' (só nome, marca e ano)'}. Confira e digite o tamanho em ml.</p>`;setTimeout(()=>box.classList.remove('on'),4000)}
   const ml=el.ml;if(ml&&!ml.value){ml.closest('label').classList.add('need');ml.focus()}
@@ -1823,6 +1825,8 @@ function form(id,pre){
   editing=p;
   openSheet(`<div class="ph-head"><h2>${id?'Editar perfume':'Novo perfume'}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   <form id="pf">
+  ${id?'':`<div class="modo" id="modoBox"><button type="button" class="on" data-modo="tenho">✓ Tenho (coleção)</button><button type="button" data-modo="quero">♡ Quero + radar</button></div>
+  <div id="queroBox" class="qbox" hidden><label>Preço alvo (US$, opcional)<input id="qAlvo" type="number" inputmode="decimal" placeholder="ex.: 190"></label><p>Vai para a lista de desejos com o radar ligado: confiro 7 lojas às 7h e às 19h e aviso por e-mail quando o preço cair, voltar ao estoque ou chegar no alvo. Preencha o tamanho (ml) para comparar o frasco certo.</p></div>`}
   ${field(F[0],p)}${field(F[1],p)}
   <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero.</p><button type="button" data-a="ai" id="aiBtn">Preencher com Claude</button></div>
   ${F.slice(2).map(f=>field(f,p)).join('')}
@@ -1867,6 +1871,7 @@ async function submitForm(e){
   try{await submitForm2()}finally{salvando=false;if(sb&&sb.isConnected){sb.disabled=false;sb.textContent='Salvar'}}}
 async function submitForm2(){const p=readForm();
   if(!p.nome||!p.marca){toast('Preencha perfume e marca.');return}
+  if($('#pf')&&$('#pf').dataset.modo==='quero')return salvarDesejo(p);
   {const e=+p.ratingEscala||5;if(p.rating!=null&&(p.rating<0||p.rating>e)){toast('A nota deve ficar entre 0 e '+e+'.');return}}
   if(p.minhaNota!=null&&p.minhaNota!==''&&(p.minhaNota<0||p.minhaNota>10)){toast('Minha nota vai de 0 a 10.');return}
   if(!p.id){const nn=norm(p.nome+'|'+p.marca),dup=[...items.values()].find(x=>x.situacao!=='Vendido'&&norm((x.nome||'')+'|'+(x.marca||''))===nn);
@@ -1877,6 +1882,24 @@ async function submitForm2(){const p=readForm();
   if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){const m='Foto não enviada: '+(err&&(err.message||err.error)||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}}
   const id=p.id;if(await save(p)){detail(id);toast('Salvo');if(p.ledId&&WISH.has('w_'+p.ledId)&&col){const wk='w_'+p.ledId;WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;const f=$('#pf');if(!f)return;
+  f.dataset.modo=b.dataset.modo;f.querySelectorAll('#modoBox [data-modo]').forEach(x=>x.classList.toggle('on',x===b));
+  const q=b.dataset.modo==='quero';$('#queroBox').hidden=!q;const sb=f.querySelector('button[type=submit]');if(sb)sb.textContent=q?'♡ Salvar nos desejos':'Salvar';
+  ['restante','situacao','minhaNota'].forEach(k=>{const el=f.elements[k];const l=el&&el.closest('label');if(l)l.style.display=q?'none':''})});
+async function radarUm(k){if(!window.radarAgora)return;try{const j=await radarAgora();const x=(j.perfumes||[]).find(y=>y.id===k);
+  toast(x?(x.melhor?'Radar: melhor preço '+x.melhor:'Radar: ainda não achei nas 7 lojas; confiro de novo às 7h e 19h'):'Radar conferido');if(view==='desejos'||view==='inicio')render()}catch(e){toast('Radar: '+(e&&e.message||'erro'))}}
+async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');return}
+  const lid=p.ledId||-(Math.abs([...norm(p.marca+'|'+p.nome)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%1e9||1);
+  const k='w_'+lid,old=WISH.get(k)||{};
+  if(WISH.has(k)&&!confirm('"'+p.nome+'" já está na lista de desejos. Atualizar e ligar o radar?'))return;
+  try{const alvo=(($('#qAlvo')||{}).value||'').trim();
+    const w={...old,tipo:'desejo',lid,nome:p.nome,marca:p.marca,ano:p.ano||old.ano||'',genero:p.genero||old.genero||'',rating:p.rating!=null?p.rating:(old.rating||null),votos:p.votos||old.votos||0,prio:old.prio||'m',preco:old.preco||'',ml:p.ml||old.ml||'',obs:old.obs||'',criado:old.criado||new Date().toISOString(),fonte:'Base de perfumes',
+      mon:{...(old.mon||{}),ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:alvo||((old.mon||{}).alvo)||''}};
+    const f=$('#foto')&&$('#foto').files[0];const blob=f?await shrink(f):pendingPhoto;
+    if(blob&&assets){try{const r=await assets.upload(blob);w.fotoAsset=r.id;w.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(_){}}
+    WISH.set(k,w);await col.doc(k).set(w);
+    closeSheet();location.hash='#desejos';toast('♥ Na lista de desejos · radar ligado. Conferindo as lojas…');radarUm(k)}
+  catch(e){toast('Não salvou: '+(e&&e.message||'erro'))}}
 async function aiFill(){
   const fd=new FormData($('#pf')),nome=fd.get('nome'),marca=fd.get('marca');
   if(!nome||!marca){$('#aiMsg').textContent='Preencha perfume e marca primeiro.';return}
