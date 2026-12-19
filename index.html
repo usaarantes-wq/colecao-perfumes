@@ -923,6 +923,7 @@ nav a{position:relative}
 .plgo{min-height:48px;border:0;border-radius:14px;background:#6c4ce0;color:#fff;font-weight:700;font-size:16px}.plgo:disabled{opacity:.55}
 .plq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:12px;border:1px solid #e6e6ee;border-radius:14px}.plq div{display:flex;flex-direction:column;gap:2px}.plq small{color:#6b6b72;font-size:13px}.plq .btnl{margin:0;width:auto;white-space:nowrap;flex:none}
 .hesg{display:block;color:#8e8e96;font-size:12px;margin-top:2px}.hesg::before{content:'Mais barato, mas sem estoque: ';}
+.lgq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:12px;border:1px solid #e6e6ee;border-radius:14px;font-weight:600}.lgq select{font-size:16px;padding:6px 8px;border-radius:10px;border:1px solid #d4d4dc;background:#fff}
 .mnd{padding:10px 0;font-size:13px;color:#6b6b72;border-bottom:1px solid #eee}.mnd b{color:#1c1c1e;font-weight:600}
 .mnx b{color:#6b6b72!important}.mvb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
 .mvolta{border:1px solid #d4d4dc!important;background:#f1f1f5!important;color:#3a3a40;border-radius:10px!important;width:auto!important;height:auto!important;min-height:36px;padding:6px 12px;font-weight:600;font-size:13px}
@@ -1061,7 +1062,174 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 <script src="supabase.js"></script>
 <script src="supa.js?v=919e4d87"></script>
 </head>
-<body>
+<body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
+// Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
+(function(){
+const LS=(()=>{try{return localStorage.getItem('mc_lang')}catch(e){return null}})();
+const NAV=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
+const L=window.LANG=['en','es','pt'].includes(LS)?LS:(['es','pt'].includes(NAV)?NAV:'en');
+document.documentElement.lang=L==='pt'?'pt-BR':L;
+window.setLang=v=>{try{localStorage.setItem('mc_lang',v)}catch(e){}location.reload()};
+if(L==='pt'){window.tr=s=>s;return}
+const I=L==='en'?0:1;
+// [português, inglês, espanhol]
+const D=[
+// navegação e topo
+['Início','Home','Inicio'],['Hoje','Today','Hoy'],['Coleção','Collection','Colección'],['Desejos','Wishlist','Deseos'],['Descobrir','Discover','Descubrir'],['À venda','For sale','En venta'],['Mais','More','Más'],
+['+ Perfume','+ Perfume','+ Perfume'],['Sair','Sign out','Salir'],['Por foto','By photo','Por foto'],['‹ Início','‹ Home','‹ Inicio'],
+// início
+['frascos','bottles','frascos'],['amostras','samples','muestras'],['casas','houses','casas'],['na coleção','in collection','en la colección'],['desejos','wishes','deseos'],['à venda','for sale','en venta'],
+['Para usar hoje','To wear today','Para usar hoy'],['Dia','Day','Día'],['Noite','Night','Noche'],['Radar de preços','Price radar','Radar de precios'],['novidade','new','novedad'],['Mostrar mais','Show more','Mostrar más'],
+['Desfazer','Undo','Deshacer'],['＋ Adicionar perfume','＋ Add perfume','＋ Añadir perfume'],['Sua coleção','Your collection','Tu colección'],['Lista de desejos','Wishlist','Lista de deseos'],
+// coleção e filtros
+['⚙︎ Filtros','⚙︎ Filters','⚙︎ Filtros'],['Frascos e amostras','Bottles and samples','Frascos y muestras'],['Frasco','Bottle','Frasco'],['Amostra','Sample','Muestra'],['Decant','Decant','Decant'],
+['Todo clima','Any weather','Todo clima'],['☀️ Muito quente','☀️ Very hot','☀️ Muy caluroso'],['🌤️ Quente','🌤️ Warm','🌤️ Cálido'],['🍂 Ameno','🍂 Mild','🍂 Templado'],['❄️ Frio','❄️ Cold','❄️ Frío'],['🧊 Muito frio','🧊 Very cold','🧊 Muy frío'],
+['Clima a conferir','Weather to check','Clima por revisar'],['Toda família','Any family','Toda familia'],['🔎 Nota 1…','🔎 Note 1…','🔎 Nota 1…'],['+ Nota 2…','+ Note 2…','+ Nota 2…'],
+['Todo gênero','Any gender','Todo género'],['Masculino','Masculine','Masculino'],['Feminino','Feminine','Femenino'],['Unissex','Unisex','Unisex'],
+['A–Z perfume','A–Z perfume','A–Z perfume'],['A–Z marca','A–Z brand','A–Z marca'],['Maior nota','Highest rating','Mayor nota'],['Maior nota minha','My highest rating','Mi mayor nota'],['Recentes','Recent','Recientes'],['Menos usados','Least worn','Menos usados'],['Menos restante','Least left','Menos restante'],
+['✕ Limpar filtros','✕ Clear filters','✕ Limpiar filtros'],['▦ Grade','▦ Grid','▦ Cuadrícula'],['Buscar nome, marca ou nota','Search name, brand or note','Buscar nombre, marca o nota'],['Buscar','Search','Buscar'],
+['Formato','Type','Formato'],['Clima','Weather','Clima'],['Família','Family','Familia'],['Marca','Brand','Marca'],['Nota 1','Note 1','Nota 1'],['Nota 2','Note 2','Nota 2'],['Gênero','Gender','Género'],['Ordem','Sort','Orden'],
+['Mudar visual da lista','Change list view','Cambiar vista'],['Nome','Name','Nombre'],['Minha nota','My rating','Mi nota'],['Restante','Left','Restante'],['NOME','NAME','NOMBRE'],
+['Nada encontrado com esses filtros.','Nothing found with these filters.','No se encontró nada con esos filtros.'],
+// hoje
+['😎 Casual','😎 Casual','😎 Casual'],['💼 Trabalho','💼 Work','💼 Trabajo'],['⛪ Igreja','⛪ Church','⛪ Iglesia'],['💘 Encontro','💘 Date','💘 Cita'],['🎉 Festa / noite','🎉 Party / night','🎉 Fiesta / noche'],['🏋️ Academia','🏋️ Gym','🏋️ Gimnasio'],
+['🔎 Com uma nota…','🔎 With a note…','🔎 Con una nota…'],['☀️ Para o dia','☀️ For the day','☀️ Para el día'],['🆕 Nunca usado','🆕 Never worn','🆕 Nunca usado'],['✓ Usar hoje','✓ Wear today','✓ Usar hoy'],['📅 Diário de uso','📅 Wear diary','📅 Diario de uso'],
+['Toque num dia para ver, adicionar ou tirar o que usou.','Tap a day to see, add or remove what you wore.','Toca un día para ver, añadir o quitar lo que usaste.'],
+['Ocasião','Occasion','Ocasión'],['Nota','Rating','Nota'],['Ver ficha','View details','Ver ficha'],['Outra sugestão','Another suggestion','Otra sugerencia'],['Mês anterior','Previous month','Mes anterior'],['Próximo mês','Next month','Mes siguiente'],
+// desejos e radar
+['Minha lista de desejos','My wishlist','Mi lista de deseos'],['Média','Medium','Media'],['Alta','High','Alta'],['Baixa','Low','Baja'],['🔔 Radar de preços','🔔 Price radar','🔔 Radar de precios'],['↻ Conferir','↻ Check','↻ Revisar'],
+['🟢 em estoque','🟢 in stock','🟢 en stock'],['em estoque','in stock','en stock'],['esgotado','sold out','agotado'],['Olfactory Factory','Olfactory Factory','Olfactory Factory'],
+['⚠ Outras lojas (não verificadas)','⚠ Other stores (not verified)','⚠ Otras tiendas (no verificadas)'],
+['Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.','Not on our trusted list. Check the store before buying.','No están en nuestra lista de confianza. Revisa la tienda antes de comprar.'],
+['🔎 Buscar perfume para a lista (140 mil na base)','🔎 Search a perfume for the list (140k in database)','🔎 Buscar perfume para la lista (140 mil en la base)'],
+['O radar achou preço','The radar found a price','El radar encontró precio'],['Histórico de preço','Price history','Historial de precios'],['Menor preço com estoque (30 dias):','Lowest in-stock price (30 days):','Menor precio con stock (30 días):'],
+['Menor preço com estoque:','Lowest in-stock price:','Menor precio con stock:'],['📈 Histórico de preço (30 dias)','📈 Price history (30 days)','📈 Historial de precios (30 días)'],['preço sem mudança','no price change','precio sin cambios'],
+['✓ Comprei → mover para a Coleção','✓ Bought it → move to Collection','✓ Lo compré → pasar a la Colección'],['Na minha lista de desejos','On my wishlist','En mi lista de deseos'],['Prioridade','Priority','Prioridad'],
+['Preço que vi (US$)','Price I saw (US$)','Precio que vi (US$)'],['Tamanho (ml)','Size (ml)','Tamaño (ml)'],['Minhas anotações','My notes','Mis notas'],['Salvar','Save','Guardar'],
+['🔔 Monitorar preço e estoque','🔔 Track price and stock','🔔 Seguir precio y stock'],['Monitoramento ligado','Tracking on','Seguimiento activado'],
+['Lojas de confiança (procuro o perfume em todas)','Trusted stores (I search all of them)','Tiendas de confianza (busco en todas)'],['🛒 Comprar na loja ↗','🛒 Buy at store ↗','🛒 Comprar en la tienda ↗'],
+['✓ Vou avisar quando voltar','✓ I’ll tell you when it’s back','✓ Te aviso cuando vuelva'],['🔔 Avisar quando voltar','🔔 Notify me when back','🔔 Avisarme cuando vuelva'],['ver na loja ↗','see at store ↗','ver en la tienda ↗'],['conferir na loja ↗','check at store ↗','revisar en la tienda ↗'],
+['Não vende hoje:','Not selling it today:','No lo venden hoy:'],['Me avise quando','Notify me when','Avísame cuando'],['Voltar ao estoque','Back in stock','Vuelva a haber stock'],['Baixar de preço','Price drops','Baje de precio'],['Chegar a (US$)','Reaches (US$)','Llegue a (US$)'],
+['Salvar monitoramento','Save tracking','Guardar seguimiento'],['🔄 Conferir agora','🔄 Check now','🔄 Revisar ahora'],['Mais barato, mas sem estoque:','Cheaper, but out of stock:','Más barato, pero sin stock:'],
+['Preço médio','Average price','Precio medio'],['Não tenho uma base de preços confiável, então não invento média. Veja o preço de hoje aqui:','I don’t have a reliable price database, so I don’t make up an average. See today’s price here:','No tengo una base de precios confiable, así que no invento un promedio. Mira el precio de hoy aquí:'],
+['eBay vendidos ↗','eBay sold ↗','eBay vendidos ↗'],['Na lista desde','On the list since','En la lista desde'],['♥ Na lista de desejos','♥ On wishlist','♥ En la lista de deseos'],['Ver mais detalhes ↗','More details ↗','Más detalles ↗'],['Fechar','Close','Cerrar'],
+['Onde vi, quem indicou, decant ou frasco…','Where I saw it, who recommended it, decant or bottle…','Dónde lo vi, quién lo recomendó, decant o frasco…'],['ex.: 180','e.g. 180','ej.: 180'],['ex.: 100','e.g. 100','ej.: 100'],['ex.: 90','e.g. 90','ej.: 90'],
+['♡ Salvar na lista de desejos + radar','♡ Save to wishlist + radar','♡ Guardar en deseos + radar'],
+// ficha
+['Base de perfumes','Perfume database','Base de perfumes'],['Como cheira','How it smells','Cómo huele'],['Saída','Top','Salida'],['· primeiros minutos','· first minutes','· primeros minutos'],['Coração','Heart','Corazón'],['· depois de 20 a 60 min','· after 20 to 60 min','· después de 20 a 60 min'],
+['Fundo','Base','Fondo'],['· o que fica na pele','· what stays on skin','· lo que queda en la piel'],['🔎 Outra foto','🔎 Another photo','🔎 Otra foto'],['📷 Minha foto','📷 My photo','📷 Mi foto'],['Notas não cadastradas.','No notes on file.','Notas no registradas.'],
+['Desempenho','Performance','Rendimiento'],['Some rápido','Fades fast','Desaparece rápido'],['Dura o dia todo','Lasts all day','Dura todo el día'],['Perto da pele','Close to skin','Cerca de la piel'],['Deixa rastro','Leaves a trail','Deja estela'],['sem dado','no data','sin datos'],['edite para dar nota','edit to rate','edita para calificar'],
+['Parece com','Similar to','Se parece a'],['Sem comparação cadastrada. Anote em Editar › Parece com.','No comparison on file. Add it in Edit › Similar to.','Sin comparación. Anótala en Editar › Se parece a.'],['Ver mais parecidos ↗','More similar ↗','Más parecidos ↗'],
+['Pesquisar preço e ficha','Look up price and details','Buscar precio y ficha'],['Nota e votos','Rating and votes','Nota y votos'],['Mercari à venda','Mercari for sale','Mercari en venta'],['eBay vendidos','eBay sold','eBay vendidos'],
+['Vender / anunciar','Sell / list','Vender / anunciar'],['Editar','Edit','Editar'],['Retirar da coleção','Remove from collection','Quitar de la colección'],['Excluir','Delete','Eliminar'],
+// mais / conta
+['Retirados','Retired','Retirados'],['Perfumes que saíram da coleção (vendidos, acabados, trocados). O histórico fica guardado.','Perfumes that left the collection (sold, finished, traded). History is kept.','Perfumes que salieron de la colección (vendidos, terminados, cambiados). El historial se guarda.'],
+['Instalar no celular','Install on your phone','Instalar en el celular'],['iPhone (Safari): botão Compartilhar → “Adicionar à Tela de Início”. Android (Chrome): menu ⋮ → “Adicionar à tela inicial”. Depois é só abrir pelo ícone; você continua conectado.','iPhone (Safari): Share button → “Add to Home Screen”. Android (Chrome): menu ⋮ → “Add to Home screen”. Then open it from the icon; you stay signed in.','iPhone (Safari): botón Compartir → “Agregar a inicio”. Android (Chrome): menú ⋮ → “Agregar a la pantalla principal”. Luego ábrelo desde el ícono; sigues conectado.'],
+['Backup','Backup','Copia de seguridad'],['Copia toda a coleção em CSV (cole no Excel) ou JSON.','Copies the whole collection as CSV (paste into Excel) or JSON.','Copia toda la colección en CSV (pega en Excel) o JSON.'],['Copiar CSV','Copy CSV','Copiar CSV'],['Copiar JSON','Copy JSON','Copiar JSON'],
+['Conta','Account','Cuenta'],['Entrou como','Signed in as','Conectado como'],['Ver planos','See plans','Ver planes'],['Sair da conta','Sign out','Cerrar sesión'],['Termos e privacidade','Terms and privacy','Términos y privacidad'],
+['Regras de uso, como tratamos seus dados e política de reembolso. Não temos afiliação com marcas nem lojas; preços do radar podem estar atrasados: confira sempre no site da loja.','Terms of use, how we handle your data and refund policy. We are not affiliated with brands or stores; radar prices may be delayed: always check on the store’s site.','Reglas de uso, cómo tratamos tus datos y política de reembolso. No tenemos afiliación con marcas ni tiendas; los precios del radar pueden estar desactualizados: revisa siempre en la tienda.'],
+['Termos de Uso','Terms of Use','Términos de uso'],['Privacidade','Privacy','Privacidad'],['Reembolso','Refunds','Reembolsos'],['Política de Privacidade','Privacy Policy','Política de privacidad'],
+['Para apagar sua conta e todos os dados, escreva para o contato indicado na Política de Privacidade.','To delete your account and all data, write to the contact listed in the Privacy Policy.','Para borrar tu cuenta y todos los datos, escribe al contacto indicado en la Política de privacidad.'],
+['Sobre','About','Acerca de'],['Sua coleção fica salva na sua conta e só você vê. “Preencher com Claude” usa o conhecimento do Claude: confira notas e avaliações antes de usar.','Your collection is saved to your account and only you see it. “Fill with Claude” uses Claude’s knowledge: check notes and ratings before relying on them.','Tu colección se guarda en tu cuenta y solo tú la ves. “Completar con Claude” usa el conocimiento de Claude: revisa notas y valoraciones antes de usarlas.'],
+['Avaliações, votos, acordes e estações:','Ratings, votes, accords and seasons:','Valoraciones, votos, acordes y estaciones:'],[', licença',', license',', licencia'],[', uso não comercial.',', non-commercial use.',', uso no comercial.'],
+['⚙️ Admin: usuários e planos','⚙️ Admin: users and plans','⚙️ Admin: usuarios y planes'],['🌐 Idioma','🌐 Language','🌐 Idioma'],
+// planos
+['Grátis','Free','Gratis'],['Plano Grátis','Free plan','Plan Gratis'],['Plano Plus','Plus plan','Plan Plus'],['Plano Pro','Pro plan','Plan Pro'],['Radar em até 2 perfumes','Radar on up to 2 perfumes','Radar en hasta 2 perfumes'],['Radar em até 5 perfumes','Radar on up to 5 perfumes','Radar en hasta 5 perfumes'],['Radar ilimitado','Unlimited radar','Radar ilimitado'],
+['seu plano','your plan','tu plan'],['Assinar · em breve','Subscribe · coming soon','Suscribirse · pronto'],['O Pro se paga com o primeiro perfume que o radar achar mais barato.','Pro pays for itself with the first perfume the radar finds cheaper.','El Pro se paga solo con el primer perfume que el radar encuentre más barato.'],
+['Você chegou ao limite do radar','You’ve reached the radar limit','Llegaste al límite del radar'],['Planos do radar','Radar plans','Planes del radar'],['$3,99/mês','$3.99/mo','$3,99/mes'],['$8,99/mês','$8.99/mo','$8,99/mes'],
+['Admin · usuários','Admin · users','Admin · usuarios'],['Carregando…','Loading…','Cargando…'],['Tirar','Remove','Quitar'],['Pro 2 dias','Pro 2 days','Pro 2 días'],['Pro 10 dias','Pro 10 days','Pro 10 días'],['Pro 30 dias','Pro 30 days','Pro 30 días'],['Pro Sempre','Pro forever','Pro siempre'],
+// descobrir (rótulos)
+['Notas','Notes','Notas'],['Parecidos','Similar','Parecidos'],['Ranking','Ranking','Ranking'],['Notas populares','Popular notes','Notas populares'],['Categorias','Categories','Categorías'],['Buscar nota (ex.: oud, figo, café)','Search a note (e.g. oud, fig, coffee)','Buscar nota (ej.: oud, higo, café)'],
+// à venda
+['Nenhum perfume à venda agora. Abra a ficha de um perfume e toque em “Vender / anunciar”.','No perfumes for sale now. Open a perfume and tap “Sell / list”.','Ningún perfume en venta ahora. Abre un perfume y toca “Vender / anunciar”.'],
+// login (supa.js)
+['Minha coleção de perfumes','My perfume collection','Mi colección de perfumes'],['Entre com seu e-mail. Mandamos um código para você entrar, sem senha.','Sign in with your email. We send you a code, no password needed.','Entra con tu correo. Te enviamos un código, sin contraseña.'],
+['Seu e-mail','Your email','Tu correo'],['Enviar código de acesso','Send access code','Enviar código de acceso'],['Ao entrar, você concorda com os','By signing in you agree to the','Al entrar aceptas los'],['Confira seu e-mail','Check your email','Revisa tu correo'],['Mandamos para','We sent to','Enviamos a'],
+['um código de 6 dígitos. Digite aqui, ou toque no link do e-mail neste mesmo aparelho. Olhe também o spam.','a 6-digit code. Type it here, or tap the link in the email on this device. Check spam too.','un código de 6 dígitos. Escríbelo aquí o toca el enlace del correo en este mismo dispositivo. Revisa también el spam.'],
+['Código','Code','Código'],['Entrar','Sign in','Entrar'],['Usar outro e-mail ou pedir de novo','Use another email or request again','Usar otro correo o pedir de nuevo'],['Bem-vindo! 👋','Welcome! 👋','¡Bienvenido! 👋'],['Só duas coisas para personalizar o app.','Just two things to personalize the app.','Solo dos cosas para personalizar la app.'],
+['Como você quer ser chamado?','What should we call you?','¿Cómo quieres que te llamemos?'],['Sua cidade (para o clima e a sugestão do dia)','Your city (for weather and the daily pick)','Tu ciudad (para el clima y la sugerencia del día)'],['Começar','Start','Empezar'],
+['Código errado ou vencido. Confira ou peça outro.','Wrong or expired code. Check it or request another.','Código incorrecto o vencido. Revísalo o pide otro.'],['Código errado ou vencido.','Wrong or expired code.','Código incorrecto o vencido.'],['Esse e-mail não parece certo.','That email doesn’t look right.','Ese correo no parece correcto.'],
+['O link expirou ou já foi usado. Peça um novo.','The link expired or was already used. Request a new one.','El enlace venció o ya se usó. Pide uno nuevo.'],['Sem conexão com o servidor. Confira sua internet.','Can’t reach the server. Check your internet.','Sin conexión con el servidor. Revisa tu internet.'],
+// carregamento e clima
+['Minha coleção','My collection','Mi colección'],['Carregando sua coleção…','Loading your collection…','Cargando tu colección…'],['Carregando a base de perfumes… (só na 1ª vez)','Loading the perfume database… (first time only)','Cargando la base de perfumes… (solo la 1ª vez)'],
+['ameno, às vezes frio','mild, sometimes cold','templado, a veces frío'],['muito quente e úmido','very hot and humid','muy caluroso y húmedo'],['quente e agradável','warm and pleasant','cálido y agradable'],['quente','hot','caluroso'],
+['clima indisponível','weather unavailable','clima no disponible'],['usando a época do ano','using the time of year','usando la época del año'],
+['Adicione um perfume aos Desejos para o radar procurar o melhor preço.','Add a perfume to your Wishlist and the radar will look for the best price.','Añade un perfume a Deseos y el radar buscará el mejor precio.'],
+// avisos comuns
+['Monitoramento desligado','Tracking off','Seguimiento desactivado'],['Plano tirado','Plan removed','Plan quitado'],['🔔 Te aviso por e-mail quando voltar ao estoque','🔔 I’ll email you when it’s back in stock','🔔 Te aviso por correo cuando vuelva a haber stock'],['Aviso de estoque desligado','Stock alert off','Aviso de stock desactivado'],
+['Entre para salvar.','Sign in to save.','Entra para guardar.'],['♥ Na lista de desejos · radar ligado','♥ On wishlist · radar on','♥ En deseos · radar activado'],['♥ Na lista de desejos · radar ligado. Conferindo as lojas…','♥ On wishlist · radar on. Checking stores…','♥ En deseos · radar activado. Revisando tiendas…'],
+['Radar conferido','Radar checked','Radar revisado'],['Não achei esse perfume na base.','I couldn’t find that perfume in the database.','No encontré ese perfume en la base.'],
+];
+const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DEN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DES=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],MENL=['January','February','March','April','May','June','July','August','September','October','November','December'],MESL_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const E=(en,es)=>I===0?en:es;
+// textos com números/nomes: [regex, função]
+const R=[
+[/^(Bom dia|Boa tarde|Boa noite)(,.*)?$/,(m,a,b)=>({'Bom dia':E('Good morning','Buenos días'),'Boa tarde':E('Good afternoon','Buenas tardes'),'Boa noite':E('Good evening','Buenas noches')}[a])+(b||'')],
+[/^(Dom|Seg|Ter|Qua|Qui|Sex|Sáb), (\d+) (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(.*)$/,(m,d,n,mm,r)=>{const i=DIA.indexOf(d),k=MES.indexOf(mm);return (I===0?DEN[i]+', '+MEN[k]+' '+n:DES[i]+', '+n+' '+MES_ES[k])+r.split(' · ').map((x,j)=>j?tr(x):x).join(' · ')}],
+[/^(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) (\d{4})$/,(m,a,y)=>{const k=MESL.indexOf(a);return (I===0?MENL[k]:MESL_ES[k])+' '+y}],
+[/^Dia (\d+)$/,(m,n)=>E('Day ','Día ')+n],
+[/^(\d+) perfumes?$/,(m,n)=>n+(+n===1?' perfume':' perfumes')],
+[/^(\d+) fragrâncias?$/,(m,n)=>n+E(+n===1?' fragrance':' fragrances',+n===1?' fragancia':' fragancias')],
+[/^([\d.]+) votos$/,(m,n)=>n.replace(/\./g,I===0?',':'.')+E(' votes',' votos')],
+[/^\(([\d.]+) votos\)$/,(m,n)=>'('+n.replace(/\./g,I===0?',':'.')+E(' votes)',' votos)')],
+[/^Longa · ([\d.]+) votos$/,(m,n)=>E('Long','Larga')+' · '+n+E(' votes',' votos')],
+[/^Mostrar mais \((.*)\)$/,(m,n)=>E('Show more (','Mostrar más (')+n+')'],
+[/^Todas as marcas \((\d+)\)$/,(m,n)=>E('All brands (','Todas las marcas (')+n+')'],
+[/^Clima a conferir (.*)$/,(m,n)=>E('Weather to check ','Clima por revisar ')+n],
+[/^Ver retirados \((\d+)\)$/,(m,n)=>E('See retired (','Ver retirados (')+n+')'],
+[/^(\d+) perfumes? monitorados?$/,(m,n)=>n+E(+n===1?' perfume tracked':' perfumes tracked',+n===1?' perfume en seguimiento':' perfumes en seguimiento')],
+[/^Conferido (hoje|[\d/]+) às (\d+:\d+) · achei em (\d+) de (\d+) lojas?$/,(m,d,h,a,b)=>E('Checked ','Revisado ')+(d==='hoje'?E('today','hoy'):d)+E(' at ',' a las ')+h+E(' · found in ',' · encontrado en ')+a+E(' of ',' de ')+b+E(' stores',' tiendas')],
+[/^achei em (\d+) de (\d+) lojas?$/,(m,a,b)=>E('found in ','encontrado en ')+a+E(' of ',' de ')+b+E(' stores',' tiendas')],
+[/^(hoje|[\d/]+) às (\d+:\d+)$/,(m,d,h)=>(d==='hoje'?E('today','hoy'):d)+E(' at ',' a las ')+h],
+[/^✓ achado (\$[\d.,]+)$/,(m,p)=>E('✓ found ','✓ encontrado ')+p],
+[/^🛒 Comprar na (.+) ↗$/,(m,s)=>E('🛒 Buy at ','🛒 Comprar en ')+s+' ↗'],
+[/^· (.+), (\d+\/\d+)$/,(m,s,d)=>'· '+s+', '+d],
+[/^na (.+), (\d+\/\d+)$/,(m,s,d)=>E('at ','en ')+s+', '+d],
+[/^(\d+) mudanças$/,(m,n)=>n+E(' changes',' cambios')],
+[/^(.+) · esgotado$/,(m,s)=>s+' · '+E('sold out','agotado')],
+[/^(\$[\d.,]+) · 🟢 em estoque · (.+)$/,(m,p,d)=>p+' · 🟢 '+E('in stock','en stock')+' · '+d],
+[/^(\$[\d.,]+) · 🔴 esgotado · (.+)$/,(m,p,d)=>p+' · 🔴 '+E('sold out','agotado')+' · '+d],
+[/^🔴 esgotado · (.+)$/,(m,d)=>'🔴 '+E('sold out','agotado')+' · '+d],
+[/^achei a página, mas não li o preço · (.+)$/,(m,d)=>E('found the page, couldn’t read the price · ','encontré la página, no leí el precio · ')+d],
+[/^Confiro 2 vezes por dia, às 7h e às 19h, e aviso por e-mail\. (.*)$/,(m,r)=>E('I check twice a day, at 7am and 7pm, and email you. ','Reviso 2 veces al día, a las 7 y a las 19, y aviso por correo. ')+r.replace('Última conferência:',E('Last check:','Última revisión:')).replace('Ainda não conferido.',E('Not checked yet.','Aún sin revisar.'))],
+[/^🔔 Caiu de (\$[\d.,]+) para (\$[\d.,]+) na (.+)$/,(m,a,b,s)=>E('🔔 Dropped from '+a+' to '+b+' at '+s,'🔔 Bajó de '+a+' a '+b+' en '+s)],
+[/^🔔 Voltou ao estoque na (.+) por (\$[\d.,]+)$/,(m,s,p)=>E('🔔 Back in stock at '+s+' for '+p,'🔔 Volvió a haber stock en '+s+' por '+p)],
+[/^usando (\d+)( de (\d+)| · ilimitado)$/,(m,n,x,t)=>E('using ','usando ')+n+(t?E(' of ',' de ')+t:E(' · unlimited',' · ilimitado'))],
+[/^Administrador · (.*)$/,(m,r)=>E('Administrator · ','Administrador · ')+tr(r)],
+[/^Seu plano (\S+) cobre (\d+) perfumes\. O perfume ficou salvo na lista, sem radar\.$/,(m,p,n)=>E('Your '+tr(p)+' plan covers '+n+' perfumes. The perfume was saved to the list, without radar.','Tu plan '+tr(p)+' cubre '+n+' perfumes. El perfume quedó en la lista, sin radar.')],
+[/^Você usa o radar em (\d+) perfumes?\.$/,(m,n)=>E('You use the radar on '+n+' perfume'+(+n===1?'':'s')+'.','Usas el radar en '+n+' perfume'+(+n===1?'':'s')+'.')],
+[/^(\d+) usuários?\. O prazo acaba sozinho e a pessoa volta ao Grátis\.$/,(m,n)=>E(n+' users. Time limits end on their own and the person goes back to Free.',n+' usuarios. El plazo termina solo y la persona vuelve a Gratis.')],
+[/^Radar: melhor preço (.+)$/,(m,s)=>E('Radar: best price ','Radar: mejor precio ')+s],
+[/^Não salvou: (.+)$/,(m,s)=>E('Not saved: ','No se guardó: ')+s],
+[/^Pro dado: (.+)$/,(m,s)=>'Pro: '+tr(s)],
+[/^(\d+) dias$/,(m,n)=>n+E(' days',' días')],
+[/^🌡️ clima indisponível, usando a época do ano(.*)$/,(m,r)=>E('🌡️ weather unavailable, using the time of year','🌡️ clima no disponible, usando la época del año')+r],
+[/^Sugestão pela época do ano em (.+?) \(votos de estação e dia\/noite\), ocasião, projeção, rating e quanto tempo você não usa\.(.*)$/,(m,c,r)=>E('Suggested by season in '+c+' (season and day/night votes), occasion, projection, rating and how long since you wore it.','Sugerido por la época del año en '+c+' (votos de estación y día/noche), ocasión, proyección, nota y cuánto hace que no lo usas.')+(r?' '+E('Also uses the current temperature.','También usa la temperatura actual.'):'')],
+[/^📸 (\d+) fotos? colocadas? automaticamente\. Troque na ficha se quiser\.$/,(m,n)=>'📸 '+n+E(' photo'+(+n>1?'s':'')+' added automatically. Change it in the details if you want.',' foto'+(+n>1?'s':'')+' puesta'+(+n>1?'s':'')+' automáticamente. Cámbiala en la ficha si quieres.')],
+[/^Mandamos para$/,()=>E('We sent to','Enviamos a')],
+];
+const miss=window.__i18nMiss=new Set();
+function tr(s){if(!s)return s;const t=s.trim();if(!t)return s;let o=M.get(t);
+  if(o===undefined){for(const [re,f] of R){const m=t.match(re);if(m){o=f(...m);break}}}
+  if(o===undefined){if(/[ãõçáéíóúâêôà]/i.test(t)&&miss.size<500)miss.add(t);return s}
+  return s.replace(t,o)}
+window.tr=tr;
+const ATTR=['placeholder','title','aria-label'];
+function walk(root){if(root.nodeType===3){const pe=root.parentElement;if(pe&&(pe.tagName==='SCRIPT'||pe.tagName==='STYLE'))return;const v=root.nodeValue,n=tr(v);if(n!==v)root.nodeValue=n;return}
+  if(root.nodeType!==1||root.tagName==='SCRIPT'||root.tagName==='STYLE')return;
+  for(const a of ATTR){const v=root.getAttribute&&root.getAttribute(a);if(v){const n=tr(v);if(n!==v)root.setAttribute(a,n)}}
+  if((root.tagName==='INPUT'||root.tagName==='BUTTON')&&/^(button|submit)$/.test(root.type)&&root.value){const n=tr(root.value);if(n!==root.value)root.value=n}
+  for(let c=root.firstChild;c;c=c.nextSibling)walk(c)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')walk(m.target);else m.addedNodes.forEach(walk)}})
+  .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+if(document.body)walk(document.body);document.addEventListener('DOMContentLoaded',()=>walk(document.body));
+const oc=window.confirm.bind(window),oa=window.alert.bind(window),op=window.prompt.bind(window);
+window.confirm=s=>oc(tr(String(s)));window.alert=s=>oa(tr(String(s)));window.prompt=(s,d)=>op(tr(String(s)),d);
+})();
+</script>
 <header>
   <div class="top"><h1 id="hi">Minha coleção</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><button type="button" data-sair class="sairb" title="Sair da conta">Sair</button></div>
   <input type="file" id="cam" accept="image/*" capture="environment" hidden>
@@ -2258,7 +2426,7 @@ function renderTools(){
   <section><h2>Instalar no celular</h2><p>iPhone (Safari): botão Compartilhar → “Adicionar à Tela de Início”. Android (Chrome): menu ⋮ → “Adicionar à tela inicial”. Depois é só abrir pelo ícone; você continua conectado.</p></section>
   <section><h2>Backup</h2><p>Copia toda a coleção em CSV (cole no Excel) ou JSON.</p><div class="acts"><button data-a="csv">Copiar CSV</button><button data-a="json">Copiar JSON</button></div><p id="bk"></p></section>
   
-  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>Plano ${PLANOS[planoAtual()][0]}</b><small>${PERFIL.admin?'Administrador · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><button type="button" class="btnl" data-planos>Ver planos</button></div>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
+  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>Plano ${PLANOS[planoAtual()][0]}</b><small>${PERFIL.admin?'Administrador · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><button type="button" class="btnl" data-planos>Ver planos</button></div><label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
   <section><h2>Termos e privacidade</h2><p>Regras de uso, como tratamos seus dados e política de reembolso. Não temos afiliação com marcas nem lojas; preços do radar podem estar atrasados: confira sempre no site da loja.</p><div class="acts"><a class="btnl" href="terms.html" target="_blank" rel="noopener">Termos de Uso</a><a class="btnl" href="privacy.html" target="_blank" rel="noopener">Privacidade</a><a class="btnl" href="refund.html" target="_blank" rel="noopener">Reembolso</a></div><p class="fine">Para apagar sua conta e todos os dados, escreva para o contato indicado na Política de Privacidade.</p></section>
   <section><h2>Sobre</h2><p>Sua coleção fica salva na sua conta e só você vê. “Preencher com Claude” usa o conhecimento do Claude: confira notas e avaliações antes de usar.</p><p class="fine">Avaliações, votos, acordes e estações: <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener">Le Decanteur / Kaggle</a>, licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, uso não comercial.</p></section></div>`;
 }
