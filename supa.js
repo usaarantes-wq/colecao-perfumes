@@ -13,15 +13,16 @@ window.PERFIL={nome:'',cidade:'',email:''};
 let readyRes;const ready=new Promise(r=>readyRes=r);let uid=null,started=false;
 
 // ---------- telas de entrada ----------
-const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(165deg,#1c1f50 0%,#161842 55%,#22164a 100%);color:#f4f5ff;font:15px/1.5 Figtree,system-ui,sans-serif}
-#lg .bx{width:100%;max-width:380px;background:#262b66;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 22px;box-shadow:0 10px 40px rgba(5,6,25,.45)}
-#lg h1{font:700 24px/1.15 Outfit,system-ui,sans-serif;margin:0 0 6px}#lg p{color:#b3b8e0;margin:0 0 16px}
-#lg label{display:block;font-size:13px;color:#b3b8e0;margin:12px 0 5px}
-#lg input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#1c2052;color:#fff;font-size:16px}
-#lg button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#ff6b8b;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-#lg button.sec{background:transparent;color:#f4f5ff;border:1px solid rgba(255,255,255,.2);font-weight:500;font-size:14px;margin-top:10px}
+const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#17392c 0%,#0F2A20 55%,#0b2019 100%);color:#F7F1E6;font:15px/1.5 Figtree,system-ui,sans-serif}
+#lg .bx{width:100%;max-width:380px;background:#143327;border:1px solid rgba(247,241,230,.12);border-radius:20px;padding:26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#lg h1{font:700 24px/1.15 Outfit,system-ui,sans-serif;margin:0 0 6px}#lg p{color:#C5CFC8;margin:0 0 16px}
+#lg label{display:block;font-size:13px;color:#C5CFC8;margin:12px 0 5px}
+#lg input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(247,241,230,.2);background:#0F2A20;color:#F7F1E6;font-size:16px}
+#lg button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#F7F1E6;color:#0F2A20;font-weight:700;font-size:16px;cursor:pointer}
+#lg button.sec{background:transparent;color:#F7F1E6;border:1px solid rgba(247,241,230,.25);font-weight:500;font-size:14px;margin-top:10px}
 #lg form{display:block;margin:0;padding:0;grid-template-columns:none}#lg label,#lg input,#lg button{display:block;width:100%;max-width:none;flex:none;grid-column:auto}
-#lg .lgl{font-size:12.5px;color:#b3b8e0;margin:14px 0 0;text-align:center}#lg .lgl a{color:#ff9db3}
+#lg .lgl{font-size:12.5px;color:#C5CFC8;margin:14px 0 0;text-align:center}#lg .lgl a{color:#E3C98F}
+#lg .brand{display:block;width:150px;height:auto;margin:0 auto 14px}#lg .brand+p{text-align:center}
 #lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
 function box(html){let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
 function close(){const o=document.getElementById('lg');if(o)o.remove()}
@@ -35,7 +36,7 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
   if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
   if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';return m}
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
-  const o=box(`<h1>Scentavie</h1><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
+  const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156"><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
   <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
