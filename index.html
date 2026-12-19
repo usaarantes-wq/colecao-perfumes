@@ -983,6 +983,23 @@ nav a{position:relative}
 .dnote{margin:8px 2px 0;font-size:13px;color:var(--mut)}.dnote b{color:var(--ink)}
 .dempty{display:block;padding:14px;border-radius:16px;border:1.5px dashed var(--line2);text-decoration:none;color:var(--mut);font-size:14px}
 nav{gap:0!important;padding-left:2px!important;padding-right:2px!important}nav a{font-size:10.5px!important;padding:9px 0!important;letter-spacing:-.2px}
+.dash{position:relative;isolation:isolate}
+.dash::before{content:"";position:absolute;inset:-18px -16px auto;height:300px;z-index:-1;border-radius:0 0 40px 40px;background:var(--dbg)}
+.dash.pa{--dbg:radial-gradient(120% 90% at 0% 0%,rgba(255,138,61,.22),transparent 60%),radial-gradient(100% 90% at 100% 10%,rgba(156,39,176,.20),transparent 60%);--d1:linear-gradient(150deg,#ffb347 0%,#ff6a3d 55%,#e6336f 100%);--d1i:#fff;--d2:linear-gradient(150deg,#6a1b9a 0%,#3b0f6b 55%,#1a0838 100%);--d2i:#fff;--acc2:#e6336f;--s1:linear-gradient(140deg,#7b2ff7,#b14cff);--s2:linear-gradient(140deg,#ff7a18,#ffb347);--s3:linear-gradient(140deg,#e6336f,#ff6f91);--s4:linear-gradient(140deg,#0fb58a,#38d9a9);--chip:rgba(255,255,255,.22)}
+.dash.pb{--dbg:radial-gradient(120% 90% at 0% 0%,rgba(232,169,43,.24),transparent 60%),radial-gradient(100% 90% at 100% 10%,rgba(11,110,90,.22),transparent 60%);--d1:linear-gradient(150deg,#ffd36e 0%,#f0a020 50%,#c9661a 100%);--d1i:#2b1500;--d2:linear-gradient(150deg,#0e7c66 0%,#08493f 55%,#032622 100%);--d2i:#fff;--acc2:#0e7c66;--s1:linear-gradient(140deg,#0e7c66,#1fb08f);--s2:linear-gradient(140deg,#c9661a,#f0a020);--s3:linear-gradient(140deg,#b0306a,#e0559a);--s4:linear-gradient(140deg,#28417a,#4a6fd1);--chip:rgba(255,255,255,.28)}
+.dash .dtile.dia{background:var(--d1);color:var(--d1i)}
+.dash .dtile.noite{background:var(--d2);color:var(--d2i)}
+.dash .dtl{background:var(--chip)}
+.dash .dtile{box-shadow:0 14px 28px -14px rgba(40,10,60,.55)}
+.dash .dimg{background:#fff}.dash .noite .dimg{background:#fff}
+.dash .dhd h3 svg{color:var(--acc2)}.dash .dhd a{color:var(--acc2)}
+.dash .dpr b{color:var(--acc2)}
+.dash .drow{border-color:transparent;box-shadow:0 6px 16px -10px rgba(40,10,60,.35)}
+.dash .dthumb{background:var(--d2);color:#fff}
+.dash .dst{border:0;color:#fff;box-shadow:0 10px 20px -12px rgba(40,10,60,.55)}
+.dash .dst.c1{background:var(--s1)}.dash .dst.c2{background:var(--s2)}.dash .dst.c3{background:var(--s3)}.dash .dst.c4{background:var(--s4)}
+.dash .dst svg{color:#fff!important;background:rgba(255,255,255,.2)!important}
+.dash .dst span{color:rgba(255,255,255,.9)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1634,6 +1651,7 @@ function promoCard(){const P=PROMO,L=P&&Array.isArray(P.lojas)?P.lojas.filter(l=
   return h+L.map(l=>`<div class="prw"><div class="prt"><b>${esc(l.nome||MNAME(l.loja))}${l.novo?' <i class="prn">NOVA</i>':''}</b><span>${esc(l.txt||'')}</span>${l.codigo?`<span>Código: <code>${esc(l.codigo)}</code></span>`:''}${l.ate?`<small>até ${esc(String(l.ate).slice(0,10).split('-').reverse().slice(0,2).join('/'))}</small>`:''}</div>${l.pct?`<b class="prp">${esc(String(l.pct))}%</b>`:''}</div>${/^https:\/\//.test(l.url||'')?`<div class="rdb"><a class="best" href="${esc(l.url)}" target="_blank" rel="noopener">🛍️ Ir à promoção da ${esc(l.nome||MNAME(l.loja))} ↗</a></div>`:''}`).join('')+`<p class="fine">Só promoções publicadas no site da própria loja${P.checado?' · conferido '+esc(hhmm(P.checado)):''}.</p></section>`}
 const ESTC={inv:'#6f93d8',pri:'#e68fb5',ver:'#f0b22e',out:'#c9773c'};
 function dbRow(p,val,sub){return `<button type="button" class="dbr" data-det="${esc(p.id)}">${photo(p)}<span class="dbt"><b>${esc(p.nome)}</b><small>${esc(p.marca||'')}${sub?' · '+sub:''}</small></span><span class="dbv">${val}</span></button>`}
+const DPAL=(()=>{try{return localStorage.getItem('mc_pal')||'a'}catch(e){return 'a'}})();
 function renderInicio(){
   const h=new Date().getHours(),per=h>=17?'noite':'dia';
   let pk=[];try{const R=ranking(per)||[];if(R.length)pk=[R[(skip[per+'0']||0)%R.length]]}catch(e){}
@@ -1664,7 +1682,7 @@ function renderInicio(){
   let pd=null,pn=null;try{const a=ranking('dia')||[];pd=a.length?a[(skip.dia0||0)%a.length].p:null}catch(e){}try{const a=ranking('noite')||[];pn=a.length?a[(skip.noite0||0)%a.length].p:null}catch(e){}
   const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b>${esc(p.nome)}</b><small>${esc(p.marca)}</small>`:'<small>Sem sugestão</small>'}</a>`};
   const wx=WX&&WX.c!=null?`<span class="dwx">${WX.c}°<small>${esc(WX.desc||'')}</small></span>`:'';
-  let H=`<div class="db dash">`;
+  let H=`<div class="db dash p${DPAL}">`;
   H+=`<section class="dsec" style="--i:0"><div class="dhd"><h3>Para usar hoje</h3>${wx}</div><div class="dtiles">${tile(pd,'dia')}${tile(pn,'noite')}</div></section>`;
   {const ach=R.filter(r=>r.best).sort((a,b)=>(b.novo-a.novo));
    const row=r=>{const w=r.w,b=r.best,hs=(w.mon.hist||[]).map(h=>h.p).filter(v=>v>0),prev=hs.length>1?hs[hs.length-2]:null,dl=prev&&+b.preco<prev?prev-(+b.preco):0,alvo=w.mon.alvo&&+b.preco<=+w.mon.alvo,src=w.fotoAsset?blobSrc(w.fotoAsset):'';
