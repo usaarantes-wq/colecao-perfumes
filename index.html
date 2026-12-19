@@ -1811,15 +1811,20 @@ async function shrink(file){
   const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
 }
+let salvando=false;
 async function submitForm(e){
-  e.preventDefault();const p=readForm();
+  e.preventDefault();if(salvando)return;const sb=$('#pf button.pri');salvando=true;if(sb){sb.disabled=true;sb.textContent='Salvando…'}
+  try{await submitForm2()}finally{salvando=false;if(sb&&sb.isConnected){sb.disabled=false;sb.textContent='Salvar'}}}
+async function submitForm2(){const p=readForm();
   if(!p.nome||!p.marca){toast('Preencha perfume e marca.');return}
   {const e=+p.ratingEscala||5;if(p.rating!=null&&(p.rating<0||p.rating>e)){toast('A nota deve ficar entre 0 e '+e+'.');return}}
   if(p.minhaNota!=null&&p.minhaNota!==''&&(p.minhaNota<0||p.minhaNota>10)){toast('Minha nota vai de 0 a 10.');return}
+  if(!p.id){const nn=norm(p.nome+'|'+p.marca),dup=[...items.values()].find(x=>x.situacao!=='Vendido'&&norm((x.nome||'')+'|'+(x.marca||''))===nn);
+    if(dup&&!confirm('Você já tem "'+dup.nome+'" de '+dup.marca+' na coleção. Salvar outro igual?'))return}
   if(!p.id){let b=slug(p.marca+' '+p.nome),k=b,i=2;while(items.has(k))k=b+'-'+i++;p.id=k;p.chave=p.nome+'|'+p.marca;p.criado=new Date().toISOString()}
   const f=$('#foto')&&$('#foto').files[0];
   const blob=f?await shrink(f):pendingPhoto;
-  if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){toast('Foto não enviada: '+(err&&err.message||'erro'))}}
+  if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){const m='Foto não enviada: '+(err&&(err.message||err.error)||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}}
   const id=p.id;if(await save(p)){detail(id);toast('Salvo');if(p.ledId&&WISH.has('w_'+p.ledId)&&col){const wk='w_'+p.ledId;WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
 }
 async function aiFill(){
@@ -1965,7 +1970,7 @@ function renderTools(){
   <section><h2>Instalar no celular</h2><p>iPhone (Safari): botão Compartilhar → “Adicionar à Tela de Início”. Android (Chrome): menu ⋮ → “Adicionar à tela inicial”. Depois é só abrir pelo ícone; você continua conectado.</p></section>
   <section><h2>Backup</h2><p>Copia toda a coleção em CSV (cole no Excel) ou JSON.</p><div class="acts"><button data-a="csv">Copiar CSV</button><button data-a="json">Copiar JSON</button></div><p id="bk"></p></section>
   ${readOnly?'':`<section><h2>Importar catálogo v86</h2><p>Traz as 543 fichas do catálogo antigo, com fotos. Perfumes que já existem aqui não são substituídos.</p><div class="acts"><button data-a="import">Importar o que falta</button></div></section>`}
-  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><button type="button" class="btnl" data-sair>Sair da conta</button></section>
+  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p>${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
   <section><h2>Sobre</h2><p>Sua coleção fica salva na sua conta e só você vê. “Preencher com Claude” usa o conhecimento do Claude: confira notas e avaliações antes de usar.</p><p class="fine">Avaliações, votos, acordes e estações: <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener">Le Decanteur / Kaggle</a>, licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, uso não comercial.</p></section></div>`;
 }
 function exportData(kind){
