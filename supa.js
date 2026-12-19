@@ -1,0 +1,100 @@
+/* Ponte Supabase: dá ao app a mesma interface window.claude.use(...) que ele usava no Claude.
+   Login por link no e-mail, dados na tabela docs (só o dono vê), fotos no bucket privado "fotos". */
+(function(){
+const SB_URL='https://wofgxkayyqykogxnzapq.supabase.co',SB_KEY='sb_publishable_JSTrOXKkF8jSqMTH6HAX6g_nC20xTBY';
+// Lê o retorno do link do e-mail ANTES de o app mexer no endereço (#...)
+const H=new URLSearchParams(location.hash.slice(1));
+const back={at:H.get('access_token'),rt:H.get('refresh_token'),err:H.get('error_description')};
+if(back.at||back.err)history.replaceState(null,'',location.pathname+location.search);
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+window.SB=sb;
+const BLOB=new Map();window.blobSrc=id=>BLOB.get(id)||'';
+window.PERFIL={nome:'',cidade:'',email:''};
+let readyRes;const ready=new Promise(r=>readyRes=r);let uid=null,started=false;
+
+// ---------- telas de entrada ----------
+const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(165deg,#1c1f50 0%,#161842 55%,#22164a 100%);color:#f4f5ff;font:15px/1.5 Figtree,system-ui,sans-serif}
+#lg .bx{width:100%;max-width:380px;background:#262b66;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 22px;box-shadow:0 10px 40px rgba(5,6,25,.45)}
+#lg h1{font:700 24px/1.15 Outfit,system-ui,sans-serif;margin:0 0 6px}#lg p{color:#b3b8e0;margin:0 0 16px}
+#lg label{display:block;font-size:13px;color:#b3b8e0;margin:12px 0 5px}
+#lg input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#1c2052;color:#fff;font-size:16px}
+#lg button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#ff6b8b;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#lg button.sec{background:transparent;border:1px solid rgba(255,255,255,.2);font-weight:500;font-size:14px;margin-top:10px}
+#lg form{display:block;margin:0;padding:0;grid-template-columns:none}#lg label,#lg input,#lg button{display:block;width:100%;max-width:none;flex:none;grid-column:auto}
+#lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
+function box(html){let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
+function close(){const o=document.getElementById('lg');if(o)o.remove()}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
+  if(/rate limit|too many|security purposes/i.test(m))return 'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.';
+  if(/invalid.*email|email.*invalid/i.test(m))return 'Esse e-mail não parece certo.';
+  if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
+  if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';return m}
+function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
+  const o=box(`<h1>Minha coleção de perfumes</h1><p>Entre com seu e-mail. Mandamos um link para você entrar, sem senha.</p>
+  <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
+  <button type="submit">Enviar link de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form>`);
+  o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
+    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+    if(error){b.disabled=false;b.textContent='Enviar link de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
+    localStorage.setItem('mc_email',em);
+    const o2=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos um link para <b>${esc(em)}</b>. Toque nele neste mesmo aparelho para entrar. Pode demorar 1 ou 2 minutos; olhe também o spam.</p><button class="sec" id="lgB" type="button">Usar outro e-mail</button>`);
+    o2.querySelector('#lgB').onclick=()=>showLogin()}}
+function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋</h1><p>Só duas coisas para personalizar o app.</p>
+  <form id="pfF"><label for="pfN">Como você quer ser chamado?</label><input id="pfN" required maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}">
+  <label for="pfC">Sua cidade (para o clima e a sugestão do dia)</label><input id="pfC" maxlength="60" autocomplete="address-level2" value="${esc(PERFIL.cidade)}" placeholder="ex.: Orlando">
+  <button type="submit">Começar</button><div class="er" id="pfR"></div></form>`);
+  o.querySelector('#pfF').onsubmit=async e=>{e.preventDefault();const nome=o.querySelector('#pfN').value.trim(),cidade=o.querySelector('#pfC').value.trim();
+    const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error){o.querySelector('#pfR').textContent=errPt(error);return}
+    PERFIL.nome=nome;PERFIL.cidade=cidade;res()}})}
+
+async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
+  try{const {data}=await sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle();if(data){PERFIL.nome=data.nome||'';PERFIL.cidade=data.cidade||''}}catch(e){}
+  if(!PERFIL.nome)await showPerfil();
+  close();readyRes(uid)}
+window.sairConta=async()=>{try{await sb.auth.signOut()}catch(e){}location.replace(location.pathname)};
+window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
+
+async function boot(){
+  if(back.err){showLogin(errPt(back.err));return}
+  if(back.at&&back.rt){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
+  const {data:{session}}=await sb.auth.getSession();if(session)return entrou(session);showLogin()}
+sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+
+// ---------- fotos ----------
+const DAY=86400;
+async function signIds(ids){ids=[...new Set(ids.filter(i=>i&&!BLOB.has(i)))];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);
+  const {data,error}=await sb.storage.from('fotos').createSignedUrls(part.map(x=>uid+'/'+x),7*DAY);if(error){console.warn(error);continue}
+  (data||[]).forEach((r,j)=>{if(r&&r.signedUrl)BLOB.set(part[j],r.signedUrl)})}}
+const fotoIds=list=>list.flatMap(d=>d?[d.fotoAsset,d.foto2Asset]:[]);
+const assets={async upload(blob){const ext=/png/.test(blob.type)?'png':/webp/.test(blob.type)?'webp':'jpg';const name=crypto.randomUUID()+'.'+ext;
+  const {error}=await sb.storage.from('fotos').upload(uid+'/'+name,blob,{contentType:blob.type||'image/jpeg',upsert:false});if(error)throw new Error(errPt(error));
+  await signIds([name]);return {id:name}}};
+
+// ---------- banco (mesma forma do db do Claude) ----------
+function makeCol(){const docs=new Map(),subs=[];let first=true,busy=null;
+  const emit=ch=>{const s={empty:docs.size===0,size:docs.size,metadata:{fromCache:false,hasPendingWrites:false},docChanges:()=>ch.map(c=>({type:c.type,doc:{id:c.id,exists:c.type!=='removed',data:()=>c.data}}))};subs.forEach(([f])=>{try{f(s)}catch(e){console.error(e)}})};
+  async function fetchAll(){const out=new Map();for(let f=0;;f+=1000){const {data,error}=await sb.from('docs').select('id,data').order('id').range(f,f+999);if(error)throw error;data.forEach(r=>out.set(r.id,r.data));if(data.length<1000)break}return out}
+  async function sync(){if(busy)return busy;busy=(async()=>{try{const all=await fetchAll();await signIds(fotoIds([...all.values()]));const ch=[];
+    all.forEach((d,id)=>{const o=docs.get(id);if(!o)ch.push({type:'added',id,data:d});else if(JSON.stringify(o)!==JSON.stringify(d))ch.push({type:'modified',id,data:d})});
+    docs.forEach((d,id)=>{if(!all.has(id))ch.push({type:'removed',id})});
+    ch.forEach(c=>c.type==='removed'?docs.delete(c.id):docs.set(c.id,c.data));if(ch.length||first)emit(ch);first=false}
+    catch(e){subs.forEach(([,er])=>er&&er({code:e.code||e.message||'erro'}))}finally{busy=null}})();return busy}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!first)sync()});
+  setInterval(()=>{if(document.visibilityState==='visible')sync()},5*60*1000);
+  const put=async(id,data)=>{const had=docs.has(id);const {error}=await sb.from('docs').upsert({user_id:uid,id,data},{onConflict:'user_id,id'});if(error)throw error;docs.set(id,data);await signIds(fotoIds([data]));emit([{type:had?'modified':'added',id,data}])};
+  return {onSnapshot(fn,er){subs.push([fn,er]);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
+    doc(id){id=String(id);return {id,
+      set:d=>put(id,JSON.parse(JSON.stringify(d))),
+      async update(p){const o=docs.get(id);if(!o)throw {code:'not-found'};return put(id,Object.assign({},o,JSON.parse(JSON.stringify(p))))},
+      async get(){const o=docs.get(id);return {id,exists:!!o,data:()=>o}},
+      async delete(){const {error}=await sb.from('docs').delete().eq('id',id);if(error)throw error;if(docs.delete(id))emit([{type:'removed',id}])}}}}}
+let COL=null;
+window.claude={use:async n=>{await ready;
+  if(n==='db')return {collection:()=>COL||(COL=makeCol())};
+  if(n==='user')return {id:async()=>uid,email:async()=>PERFIL.email};
+  if(n==='assets')return assets;
+  throw new Error('indisponível')}};
+})();
