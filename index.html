@@ -922,6 +922,7 @@ nav a{position:relative}
 .plr.pro{border-color:#6c4ce0;background:#f5f2ff}.plr.cur{border-color:#12a26b}.plr em{position:absolute;top:-9px;left:12px;background:#12a26b;color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:8px}
 .plgo{min-height:48px;border:0;border-radius:14px;background:#6c4ce0;color:#fff;font-weight:700;font-size:16px}.plgo:disabled{opacity:.55}
 .plq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:12px;border:1px solid #e6e6ee;border-radius:14px}.plq div{display:flex;flex-direction:column;gap:2px}.plq small{color:#6b6b72;font-size:13px}.plq .btnl{margin:0;width:auto;white-space:nowrap;flex:none}
+.hesg{display:block;color:#8e8e96;font-size:12px;margin-top:2px}.hesg::before{content:'Mais barato, mas sem estoque: ';}
 .mnd{padding:10px 0;font-size:13px;color:#6b6b72;border-bottom:1px solid #eee}.mnd b{color:#1c1c1e;font-weight:600}
 .mnx b{color:#6b6b72!important}.mvb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
 .mvolta{border:1px solid #d4d4dc!important;background:#f1f1f5!important;color:#3a3a40;border-radius:10px!important;width:auto!important;height:auto!important;min-height:36px;padding:6px 12px;font-weight:600;font-size:13px}
@@ -1285,10 +1286,12 @@ document.addEventListener('click',async e=>{
 
 // ===== Meu Radar (18/12) =====
 const MNAME=d=>(MSTO.find(x=>x[0]===d)||[0,d])[1];
-function radarData(){return [...WISH.values()].filter(w=>w.mon&&w.mon.ativo).map(w=>{const L=(w.mon.links||[]),ok=L.filter(l=>l.url&&l.preco&&l.estoque!==false).sort((a,b)=>+a.preco-+b.preco);
+function radarData(){return [...WISH.values()].filter(w=>w.mon&&w.mon.ativo).map(w=>{const L=(w.mon.links||[]),ok=L.filter(l=>l.url&&l.preco&&l.estoque===true).sort((a,b)=>+a.preco-+b.preco);
   return {w,best:ok[0]||null,achou:L.filter(l=>l.url).length,total:(w.mon.lojas||[]).length,al:(w.mon.alertas||[])[0]||null,novo:!!w.mon.novo,chk:w.mon.checado||''}}).sort((a,b)=>(b.novo-a.novo)||(b.best?1:0)-(a.best?1:0))}
 function hhmm(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return String(iso).slice(0,16).replace('T',' ');const t=new Date();const sd=d.toDateString()===t.toDateString();return (sd?'hoje':d.getDate()+'/'+(d.getMonth()+1))+' às '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-function histPts(w){const m=w.mon||{};let H=(m.hist||[]).filter(h=>h&&h.t&&h.p!=null&&!isNaN(+h.p)).map(h=>({t:new Date(h.t),p:+h.p,l:h.l||''})).filter(h=>!isNaN(h.t));
+function histEsg(w){return ((w.mon||{}).links||[]).filter(l=>l.estoque===false&&+l.preco>0).sort((a,b)=>+a.preco-+b.preco)}
+function esgNota(w,lo){const E=histEsg(w).filter(l=>!lo||+l.preco<lo.p);return E.length?`<small class="hesg">${E.map(l=>esc(MNAME(l.loja))+' '+usd(+l.preco)+' · esgotado').join(' · ')}</small>`:''}
+function histPts(w){const m=w.mon||{},ES=new Set(histEsg(w).map(l=>l.loja));let H=(m.hist||[]).filter(h=>h&&h.t&&h.p!=null&&!isNaN(+h.p)&&!ES.has(h.l)).map(h=>({t:new Date(h.t),p:+h.p,l:h.l||''})).filter(h=>!isNaN(h.t));
   H.sort((a,b)=>a.t-b.t);H=H.filter((h,i)=>!i||h.p!==H[i-1].p||h.l!==H[i-1].l);
   const lim=Date.now()-30*864e5,old=H.filter(h=>+h.t<lim).pop();H=H.filter(h=>+h.t>=lim);if(old)H.unshift({...old,t:new Date(lim)});return H}
 function histMin(H){let b=null;H.forEach(h=>{if(!b||h.p<b.p)b=h});return b}
@@ -1299,11 +1302,11 @@ function spark(H,W,Hh,big){if(!H.length)return '';const ps=H.map(h=>h.p),mn=Math
   if(!big)return `<svg class="spk" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="Histórico de preço">${H.length>1?`<polyline points="${pts}" fill="none" stroke="#6c4ce0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`:''}<circle cx="${X(lo).toFixed(1)}" cy="${Y(lo).toFixed(1)}" r="3" fill="#1a9b5a"/></svg>`;
   const pc=(v,t)=>(v/t*100).toFixed(2)+'%';
   return `<div class="spb"><div class="spy"><span>${usd(mx)}</span><span>${mx!==mn?usd(mn):''}</span></div><div class="spa"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Histórico de preço">${H.length>1?`<polyline points="${pts}" fill="none" stroke="#6c4ce0" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg>${H.map(h=>`<i style="left:${pc(X(h),W)};top:${pc(Y(h),Hh)}"${h===lo?' class="lo"':''}></i>`).join('')}</div></div>`}
-function histLine(w){const H=histPts(w);if(!H.length)return '';const lo=histMin(H);
-  return `<div class="rdhs">${spark(H,92,26)}<span>Menor preço em 30 dias: <b>${usd(lo.p)}</b> · ${esc(MNAME(lo.l))}, ${dm(lo.t)}${H.length<2?' <small>(sem mudança)</small>':''}</span></div>`}
+function histLine(w){const H=histPts(w);if(!H.length){const n=esgNota(w,null);return n?`<div class="rdhs"><span>${n}</span></div>`:''}const lo=histMin(H);
+  return `<div class="rdhs">${spark(H,92,26)}<span>Menor preço com estoque (30 dias): <b>${usd(lo.p)}</b> · ${esc(MNAME(lo.l))}, ${dm(lo.t)}${esgNota(w,lo)}</span></div>`}
 function histBlock(w){const H=histPts(w);if(!H.length)return '<p class="dex">O histórico de preço começa na próxima conferência (7h e 19h).</p>';const lo=histMin(H),last=H.slice(-6).reverse();
   return `<div class="hsb"><div class="hsh"><b>📈 Histórico de preço (30 dias)</b><span>${H.length<2?'preço sem mudança':H.length+' mudanças'}</span></div>${spark(H,300,90,1)}
-  <div class="hsm">Menor preço: <b>${usd(lo.p)}</b> na ${esc(MNAME(lo.l))}, ${dm(lo.t)}</div>
+  <div class="hsm">Menor preço com estoque: <b>${usd(lo.p)}</b> na ${esc(MNAME(lo.l))}, ${dm(lo.t)}${esgNota(w,lo)}</div>
   <div class="hsl">${last.map(h=>`<div><span>${esc(hhmm(h.t.toISOString()))}</span><span>${esc(MNAME(h.l))}</span><b>${usd(h.p)}</b></div>`).join('')}</div></div>`}
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo);
   return `<button type="button" class="rdr${r.novo?' nv':''}" data-wopen="${w.lid}"><div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}</small>
