@@ -910,6 +910,11 @@ nav a{position:relative}
 .dbback{display:inline-block;font-size:14px;color:var(--acc,#6c4ce0);text-decoration:none;margin:0 0 8px;font-weight:500}
 #rdDot{right:calc(50% - 20px)!important}
 .rdb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.rdb a{flex:1 1 auto;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:12px;border:1.5px solid #6c4ce0;color:#6c4ce0;font-weight:600;font-size:14px;text-decoration:none}.rdb a.best{background:#6c4ce0;color:#fff}
+.mnd{padding:10px 0;font-size:13px;color:#6b6b72;border-bottom:1px solid #eee}.mnd b{color:#1c1c1e;font-weight:600}
+.mnx b{color:#6b6b72!important}.mvb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.mvolta{border:1px solid #d4d4dc!important;background:#f1f1f5!important;color:#3a3a40;border-radius:10px!important;width:auto!important;height:auto!important;min-height:36px;padding:6px 12px;font-weight:600;font-size:13px}
+.mvolta.on{background:#e8f6ee!important;border-color:#12a26b!important;color:#0e7a50}
+.mver{font-size:12.5px;color:#6c4ce0;text-decoration:underline}
 .mbuy{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:10px;background:#6c4ce0;color:#fff!important;font-weight:600;font-size:13px;text-decoration:none}
 .dbq{font-size:12px;color:var(--mut)}
 .prw{display:flex;gap:10px;align-items:center;border-top:1px solid #f0eef4;padding:9px 0 2px;margin-top:6px}.prw:first-of-type{border-top:0}
@@ -1207,14 +1212,23 @@ const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[]);
   const lk=d=>L.find(l=>(l.loja||hostOf(l.url))===d);
-  const row=([d,n])=>{const l=lk(d);return `<label class="mnl"><input type="checkbox" class="mLj" value="${d}" ${sel.has(d)?'checked':''}><div><b>${n}</b><small>${l&&l.visto?`${l.preco?usd(+l.preco):'sem preço'} · ${l.estoque===false?'🔴 esgotado':l.estoque?'🟢 em estoque':'estoque ?'} · ${esc(String(l.visto).slice(0,10).split('-').reverse().join('/'))}${l.obs?' · '+esc(l.obs):''}`:sel.has(d)?'vou procurar na próxima conferência':''}</small>${l&&l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener" class="mbuy">🛒 Comprar na loja ↗</a>`:''}</div></label>`};
+  const dt=l=>esc(String(l.visto).slice(0,10).split('-').reverse().join('/'));
+  const hid=d=>`<input type="checkbox" class="mLj" value="${d}" ${sel.has(d)?'checked':''} hidden>`;
+  const nada=[],avOn=m.estoque!==false;
+  const row=([d,n])=>{const l=lk(d);
+    if(lojaSem(l)){nada.push(n);return hid(d)}
+    const url=l.url&&/^https:\/\//.test(l.url)?esc(l.url):'';
+    if(l.estoque===false)return `<div class="mnl mnx">${hid(d)}<div><b>${n}</b><small>${l.preco?usd(+l.preco)+' · ':''}🔴 esgotado · ${dt(l)}</small>
+      <div class="mvb"><button type="button" class="mvolta${avOn?' on':''}" data-mvolta="${id}">${avOn?'✓ Vou avisar quando voltar':'🔔 Avisar quando voltar'}</button>${url?`<a href="${url}" target="_blank" rel="noopener" class="mver">ver na loja ↗</a>`:''}</div></div></div>`;
+    if(l.preco&&l.estoque!==false)return `<div class="mnl">${hid(d)}<div><b>${n}</b><small>${usd(+l.preco)} · 🟢 em estoque · ${dt(l)}${l.obs?' · '+esc(l.obs):''}</small>${url?`<a href="${url}" target="_blank" rel="noopener" class="mbuy">🛒 Comprar na loja ↗</a>`:''}</div></div>`;
+    return `<div class="mnl">${hid(d)}<div><b>${n}</b><small>achei a página, mas não li o preço · ${dt(l)}</small>${url?`<a href="${url}" target="_blank" rel="noopener" class="mver">conferir na loja ↗</a>`:''}</div></div>`};
   const al=(m.alertas||[]).slice(0,5);
   return `<div class="sec2">🔔 Monitorar preço e estoque</div>
   <div class="mnb"><label class="wrw"><span>Monitoramento ligado</span><input type="checkbox" id="mAt" ${m.ativo!==false?'checked':''}></label>
   ${al.length?`<div class="mal">${al.map(a=>`<div>🔔 ${esc(a.txt)} <small>${esc(String(a.data||'').slice(0,10).split('-').reverse().join('/'))}</small></div>`).join('')}</div>`:''}
   ${histBlock(w)}
   <div class="sec3">Lojas de confiança (procuro o perfume em todas)</div>
-  <div class="mls">${MSTO.map(row).join('')}</div>${rdOut(w)}
+  <div class="mls">${(()=>{const h=MSTO.map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdOut(w)}
   <div class="sec3">Me avise quando</div>
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
@@ -1223,6 +1237,11 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   <p class="dex">Confiro 2 vezes por dia, às 7h e às 19h, e aviso por e-mail. ${m.checado?'Última conferência: '+esc(String(m.checado).slice(0,16).replace('T',' ')):'Ainda não conferido.'}</p></div>`}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='mAt')e.target.dataset.touched='1'});
 async function wput(k,w){const d=JSON.parse(JSON.stringify(w));try{await col.doc(k).set(d)}catch(e){await new Promise(r=>setTimeout(r,1500));await col.doc(k).set(d)}}
+function lojaSem(l){return !l||!l.visto||(!l.preco&&l.estoque!==false&&(!l.url||/não encontrado/.test(l.obs||'')))}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mvolta]');if(!b)return;const k='w_'+b.dataset.mvolta,w=WISH.get(k);if(!w||!col)return;
+  const m=w.mon||(w.mon={links:[]});const on=m.estoque===false;m.estoque=on;if(on)m.ativo=true;const es=$('#mEs');if(es)es.checked=on;
+  document.querySelectorAll('[data-mvolta]').forEach(x=>{x.classList.toggle('on',on);x.textContent=on?'✓ Vou avisar quando voltar':'🔔 Avisar quando voltar'});
+  try{await wput(k,w);toast(on?'🔔 Te aviso por e-mail quando voltar ao estoque':'Aviso de estoque desligado')}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}});
 function monRead(w){const m=w.mon||(w.mon={links:[]});m.ativo=!!($('#mAt')&&$('#mAt').checked);m.estoque=!!($('#mEs')&&$('#mEs').checked);m.queda=!!($('#mQd')&&$('#mQd').checked);m.alvo=(($('#mAl')||{}).value||'').trim();m.links=m.links||[];m.lojas=[...document.querySelectorAll('.mLj:checked')].map(x=>x.value);return m}
 document.addEventListener('click',async e=>{
   const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=WISH.get(k);if(!w||!col)return;monRead(w);if(w.mon.lojas.length&&!$('#mAt').dataset.touched)w.mon.ativo=true;try{await wput(k,w);toast(w.mon.ativo?(w.mon.lojas.length?'🔔 Monitorando em '+w.mon.lojas.length+' loja'+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
@@ -1234,7 +1253,8 @@ function radarData(){return [...WISH.values()].filter(w=>w.mon&&w.mon.ativo).map
   return {w,best:ok[0]||null,achou:L.filter(l=>l.url).length,total:(w.mon.lojas||[]).length,al:(w.mon.alertas||[])[0]||null,novo:!!w.mon.novo,chk:w.mon.checado||''}}).sort((a,b)=>(b.novo-a.novo)||(b.best?1:0)-(a.best?1:0))}
 function hhmm(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return String(iso).slice(0,16).replace('T',' ');const t=new Date();const sd=d.toDateString()===t.toDateString();return (sd?'hoje':d.getDate()+'/'+(d.getMonth()+1))+' às '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function histPts(w){const m=w.mon||{};let H=(m.hist||[]).filter(h=>h&&h.t&&h.p!=null&&!isNaN(+h.p)).map(h=>({t:new Date(h.t),p:+h.p,l:h.l||''})).filter(h=>!isNaN(h.t));
-  const lim=Date.now()-30*864e5;H=H.filter(h=>+h.t>=lim).sort((a,b)=>a.t-b.t);return H}
+  H.sort((a,b)=>a.t-b.t);H=H.filter((h,i)=>!i||h.p!==H[i-1].p||h.l!==H[i-1].l);
+  const lim=Date.now()-30*864e5,old=H.filter(h=>+h.t<lim).pop();H=H.filter(h=>+h.t>=lim);if(old)H.unshift({...old,t:new Date(lim)});return H}
 function histMin(H){let b=null;H.forEach(h=>{if(!b||h.p<b.p)b=h});return b}
 function dm(d){return d.getDate()+'/'+(d.getMonth()+1)}
 function spark(H,W,Hh,big){if(!H.length)return '';const ps=H.map(h=>h.p),mn=Math.min(...ps),mx=Math.max(...ps),pad=4,t0=+H[0].t,t1=+H[H.length-1].t;
@@ -1244,9 +1264,9 @@ function spark(H,W,Hh,big){if(!H.length)return '';const ps=H.map(h=>h.p),mn=Math
   const pc=(v,t)=>(v/t*100).toFixed(2)+'%';
   return `<div class="spb"><div class="spy"><span>${usd(mx)}</span><span>${mx!==mn?usd(mn):''}</span></div><div class="spa"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Histórico de preço">${H.length>1?`<polyline points="${pts}" fill="none" stroke="#6c4ce0" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg>${H.map(h=>`<i style="left:${pc(X(h),W)};top:${pc(Y(h),Hh)}"${h===lo?' class="lo"':''}></i>`).join('')}</div></div>`}
 function histLine(w){const H=histPts(w);if(!H.length)return '';const lo=histMin(H);
-  return `<div class="rdhs">${spark(H,92,26)}<span>Menor preço em 30 dias: <b>${usd(lo.p)}</b> · ${esc(MNAME(lo.l))}, ${dm(lo.t)}${H.length<2?' <small>(1ª conferência)</small>':''}</span></div>`}
+  return `<div class="rdhs">${spark(H,92,26)}<span>Menor preço em 30 dias: <b>${usd(lo.p)}</b> · ${esc(MNAME(lo.l))}, ${dm(lo.t)}${H.length<2?' <small>(sem mudança)</small>':''}</span></div>`}
 function histBlock(w){const H=histPts(w);if(!H.length)return '<p class="dex">O histórico de preço começa na próxima conferência (7h e 19h).</p>';const lo=histMin(H),last=H.slice(-6).reverse();
-  return `<div class="hsb"><div class="hsh"><b>📈 Histórico de preço (30 dias)</b><span>${H.length} conferência${H.length>1?'s':''}</span></div>${spark(H,300,90,1)}
+  return `<div class="hsb"><div class="hsh"><b>📈 Histórico de preço (30 dias)</b><span>${H.length<2?'preço sem mudança':H.length+' mudanças'}</span></div>${spark(H,300,90,1)}
   <div class="hsm">Menor preço: <b>${usd(lo.p)}</b> na ${esc(MNAME(lo.l))}, ${dm(lo.t)}</div>
   <div class="hsl">${last.map(h=>`<div><span>${esc(hhmm(h.t.toISOString()))}</span><span>${esc(MNAME(h.l))}</span><b>${usd(h.p)}</b></div>`).join('')}</div></div>`}
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo);
@@ -1256,7 +1276,7 @@ function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+
   <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdBuy(w,b)}${rdOut(w)}`}).join('')}
 function rdOut(w){const O=((w.mon||{}).outras||[]).filter(o=>o&&o.url&&/^https:\/\//.test(o.url));if(!O.length)return '';
   return `<div class="rdo"><div class="rdoh">⚠ Outras lojas (não verificadas)</div><p>Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.loja)} · ${usd(+o.preco)} ↗</a>`).join('')}</div>`}
-function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
+function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)&&l.estoque!==false&&!lojaSem(l)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
   return `<div class="rdb">${L.map(l=>`<a class="${l===b?'best':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l===b?'🛒 Comprar na '+esc(MNAME(l.loja)):esc(MNAME(l.loja))+(l.preco?' · '+usd(+l.preco):(l.estoque===false?'':' · preço não lido, confira'))}${l.estoque===false?' (sem estoque)':''} ↗</a>`).join('')}</div>`}
 function radarCard(){const R=radarData();if(!R.length)return '';
   return `<div class="rdc"><div class="rdh"><b>🔔 Radar de preços</b><button type="button" data-radar class="rdgo">↻ Conferir</button><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div>${radarRows(R)}</div>`}
