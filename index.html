@@ -928,12 +928,13 @@ nav a{position:relative}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px;grid-column:1/-1}.fgrid button{background:#fff;border:2px solid transparent;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px}.fgrid button.on{border-color:var(--acc)}.fgrid img{width:100%;height:84px;object-fit:contain}.fgrid small{font-size:10px;color:#666;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fgm{grid-column:1/-1;font-size:13px;color:var(--mut);margin:2px 0}
 #pasteP.cut{background:var(--stone,#efe9df);border-radius:14px;padding:8px;max-height:220px;object-fit:contain}
 .fnb{margin:0 0 10px}.fnb .fgrid{margin-top:8px}
+.rdgo{margin-left:auto;margin-right:8px;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=e1957d0e"></script>
+<script src="supa.js?v=072db268"></script>
 </head>
 <body>
 <header>
@@ -1087,7 +1088,7 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
   <label class="wrw"><span>Chegar a (US$)</span><input type="number" inputmode="decimal" id="mAl" value="${esc(m.alvo||'')}" placeholder="ex.: 90"></label>
-  <button type="button" class="wsv" data-msave="${id}">Salvar monitoramento</button>
+  <button type="button" class="wsv" data-msave="${id}">Salvar monitoramento</button><button type="button" class="wsv" data-radar style="margin-top:8px;background:transparent;border:1px solid var(--line2);color:var(--ink)">🔄 Conferir agora</button>
   <p class="dex">Confiro 2 vezes por dia, às 7h e às 19h, e aviso por e-mail. ${m.checado?'Última conferência: '+esc(String(m.checado).slice(0,16).replace('T',' ')):'Ainda não conferido.'}</p></div>`}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='mAt')e.target.dataset.touched='1'});
 async function wput(k,w){const d=JSON.parse(JSON.stringify(w));try{await col.doc(k).set(d)}catch(e){await new Promise(r=>setTimeout(r,1500));await col.doc(k).set(d)}}
@@ -1125,7 +1126,7 @@ function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
   return `<div class="rdb">${L.map(l=>`<a class="${l===b?'best':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l===b?'🛒 Comprar na '+esc(MNAME(l.loja)):esc(MNAME(l.loja))+(l.preco?' · '+usd(+l.preco):'')}${l.estoque===false?' (sem estoque)':''} ↗</a>`).join('')}</div>`}
 function radarCard(){const R=radarData();if(!R.length)return '';
-  return `<div class="rdc"><div class="rdh"><b>🔔 Radar de preços</b><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div>${radarRows(R)}</div>`}
+  return `<div class="rdc"><div class="rdh"><b>🔔 Radar de preços</b><button type="button" data-radar class="rdgo">🔄 Conferir agora</button><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div>${radarRows(R)}</div>`}
 function radarDot(){const nv=[...WISH.values()].some(w=>w.mon&&w.mon.novo),d=$('#rdDot'),w=$('#wDot'),n=$('#n4');if(d)d.hidden=!nv;if(w)w.hidden=!nv;if(n)n.textContent=WISH.size?WISH.size+' ♡':'♡'}
 function wishPage(){
   const L=[...WISH.entries()].map(([k,w])=>({k,w})).sort((a,b)=>'amb'.indexOf(a.w.prio||'m')-'amb'.indexOf(b.w.prio||'m')||(b.w.rating||0)-(a.w.rating||0));
@@ -1412,7 +1413,21 @@ const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto
 const wxN=x=>(x===null||x===undefined||x===''||typeof x==='boolean')?NaN:+String(x).replace(/[^\d.\-]/g,'');
 const wxOk=w=>w&&isFinite(w.c)&&!(w.c===0&&!w.max&&!w.min)&&!(w.max!=null&&w.min!=null&&(w.c<w.min-2||w.c>w.max+2));
 let TEMP=null,WX=null,wxBusy=false,wxFail=false,wxErr='';try{const j=JSON.parse(localStorage.getItem('mc_wx')||'null');if(j&&j.v===5&&wxOk(j)&&Date.now()-j.ts<1.5*36e5){WX=j;TEMP=j.c}else localStorage.removeItem('mc_wx')}catch(e){}
-async function autoTemp(force,tries){tries=tries||0;
+const WMO=c=>c===0?'céu limpo':c<=2?'parcial nublado':c===3?'nublado':c<=48?'neblina':c<=57?'garoa':c<=67?'chuva':c<=77?'neve':c<=82?'pancadas':c<=99?'tempestade':'';
+async function autoTempOM(force){if(wxBusy)return;if(!force&&WX&&Date.now()-WX.ts<1.5*36e5)return;
+  const cid=String((window.PERFIL&&PERFIL.cidade)||'').trim();if(!cid){wxErr='cidade não informada';wxFail=!WX;render();return}
+  wxBusy=true;wxFail=false;
+  try{let g=null;try{g=JSON.parse(localStorage.getItem('mc_geo')||'null')}catch(_){}
+    if(!g||g.q!==cid){const r=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name='+encodeURIComponent(cid.split(',')[0].trim()))).json();const x=r.results&&r.results[0];if(!x)throw new Error('cidade não encontrada');g={q:cid,lat:x.latitude,lon:x.longitude};localStorage.setItem('mc_geo',JSON.stringify(g))}
+    const d=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2`)).json();
+    if(!d.current)throw new Error('previsão indisponível');
+    const hi=(d.hourly.time||[]).findIndex(t=>/T21:00$/.test(t));
+    const w={ts:Date.now(),v:5,c:Math.round(d.current.temperature_2m),max:Math.round(d.daily.temperature_2m_max[0]),min:Math.round(d.daily.temperature_2m_min[0]),desc:WMO(d.current.weather_code),chuva:d.daily.precipitation_probability_max[0],fonte:'open-meteo.com'};
+    if(hi>=0)w.noite={c:Math.round(d.hourly.temperature_2m[hi]),desc:WMO(d.hourly.weather_code[hi]),chuva:d.hourly.precipitation_probability[hi]};
+    WX=w;TEMP=w.c;wxErr='';try{localStorage.setItem('mc_wx',JSON.stringify(w))}catch(_){}skip={dia:0,noite:0}}
+  catch(e){wxErr=String(e&&e.message||e).slice(0,60);if(!WX){wxFail=true;TEMP=null}}
+  wxBusy=false;render()}
+async function autoTemp(force,tries){if(!tries)return autoTempOM(force);tries=tries||0;
   if(!sample||(wxBusy&&!tries))return;if(!force&&WX&&Date.now()-WX.ts<1.5*36e5)return;
   try{const L=await sample.limits();if(!L||!L.webSearch){wxErr='busca na web indisponível';wxFail=!WX;if(view==='hoje')render();return}}catch(e){return}
   wxBusy=true;wxFail=false;if(view==='hoje')render();
@@ -1667,6 +1682,12 @@ function foto2(p){return fnBox(p)+foto2b(p)}
 function foto2b(p){const lab=(p.formato==='Amostra'||/decant|amostra/i.test(p.formato||''))?'do meu decant':'minha';
   if(p.foto2Asset)return `<div class="dk"><img src="${blobSrc(p.foto2Asset)}" alt="Minha foto" data-f2="zoom"><div class="dkt"><b>Minha foto</b><span>${lab==='minha'?'Tirada por mim':'Meu decant'}</span>${!readOnly&&assets?`<div class="dkb"><button data-f2="add" data-id="${esc(p.id)}">Trocar</button><button data-f2="del" data-id="${esc(p.id)}">Tirar</button></div>`:''}</div></div>`;
   return !readOnly&&assets?`<button class="dkadd" data-f2="add" data-id="${esc(p.id)}">📷 Adicionar ${lab==='minha'?'minha foto':'foto '+lab}</button>`:''}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-radar]');if(!b||!window.radarAgora)return;e.preventDefault();e.stopPropagation();
+  b.disabled=true;const t0=b.textContent;b.textContent='Conferindo as lojas…';toast('Conferindo as lojas (até 1 minuto)…');
+  try{const j=await radarAgora();const P=j.perfumes||[];const al=P.reduce((a,x)=>a+(x.alertas||0),0),ach=P.filter(x=>x.melhor).length;
+    toast(P.length?`Conferido: ${ach} de ${P.length} com preço nas lojas${al?' · '+al+' alerta'+(al>1?'s':''):''}`:'Nenhum perfume com monitoramento ligado.');if(view==='desejos'||view==='inicio')render()}
+  catch(x){const m='Radar: '+(x&&x.message||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}
+  b.disabled=false;b.textContent=t0},true);
 const FNAUTO=new Set();let autoBusy=false,autoN=0;
 async function autoFoto1(p){const L=await buscarFotos([p.marca,p.nome,p.concentracao].filter(Boolean).join(' '));let first=null;
   for(const f of L.slice(0,5)){try{const raw=await baixarFoto(f.url),cut=await recortarFundo(raw);if(cut!==raw)return cut;if(!first)first=raw}catch(e){}}
@@ -2129,7 +2150,7 @@ route();
     const user=await W.use('user');uid=user&&await user.id();
     if(!db||!uid){await preview('Modo só leitura: entre no claude.ai para salvar sua coleção. Mostrando o catálogo v86.');return}
     col=db.collection('data/users/'+uid);
-    if(sample){try{const L=await sample.limits();if(L&&L.images)$('#snap').hidden=false}catch(e){}autoTemp()}
+    if(sample){try{const L=await sample.limits();if(L&&L.images)$('#snap').hidden=false}catch(e){}}autoTemp()
     col.onSnapshot(s=>{
       if(!loaded&&s.empty&&s.metadata.fromCache)return;
       s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed'){items.delete(id);WISH.delete(id);if(id==='promo_lojas')PROMO=null}else{const d=ch.doc.data();if(d&&d.tipo==='desejo')WISH.set(id,d);else if(d&&d.tipo==='promo'){PROMO=d}else items.set(id,d)}});
