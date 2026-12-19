@@ -932,6 +932,8 @@ nav a{position:relative}
 .modo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(127,127,127,.12);padding:4px;border-radius:12px}.modo button{border:0;border-radius:9px;padding:10px 6px;font-weight:600;background:transparent;color:var(--ink)}.modo button.on{background:var(--ink);color:#fff}.qbox{grid-column:1/-1;border:1px solid var(--line2);border-radius:12px;padding:10px 12px}.qbox p{font-size:12.5px;margin:6px 0 0;opacity:.75}
 .sairb{margin-left:6px;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);white-space:nowrap}
 .qsave{grid-column:1/-1;width:100%;margin:6px 0 2px;padding:13px;border-radius:14px;border:1.5px solid #c2185b;background:#fff0f5;color:#ad1457;font-weight:700;font-size:15px}
+#modoBox{display:none!important}.comprei{background:#2e7d32!important;border-color:#2e7d32!important;color:#fff!important;font-weight:700}
+.cbtop{display:block;width:100%;margin:10px 0 4px;padding:13px;border-radius:14px;font-size:15px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1167,7 +1169,7 @@ async function dscSheet(id,fn,fb){
   if(!DSC.P[id]&&fn){let d=null;try{d=(await ledShard(id))[id]}catch(e){}let bi=DSC.B.indexOf(fb);if(bi<0){DSC.B.push(fb||'');bi=DSC.B.length-1}DSC.P[id]=[fn,bi,'',d?d[12]:'',d?d[13]:0,d?d[14]:0]}
   const p=DSC.P[id];if(!p)return;const gx=GX[p[3]];
   openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div><h2>${esc(p[0])}</h2><div class="bl2"><span>${esc(DSC.B[p[1]])}</span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
-  ${WISH.has('w_'+id)?wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Quero + radar'}</button><button class="pri" type="button" data-dadd="${id}">＋ ${WISH.has('w_'+id)?'Comprei · ':''}Adicionar à coleção</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
+  ${WISH.has('w_'+id)?`<button class="pri comprei cbtop" type="button" data-dadd="${id}">✓ Comprei → mover para a Coleção</button>`+wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Quero + radar'}</button><button class="pri${WISH.has('w_'+id)?' comprei':''}" type="button" data-dadd="${id}">${WISH.has('w_'+id)?'✓ Comprei → mover para a Coleção':'＋ Adicionar à coleção'}</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
   let d;try{d=(await ledShard(id))[id]}catch(e){}
   const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<p class="m">Notas indisponíveis.</p>';return}
   const N=i=>DSC.N[i],tiers=[['Saída',d[2]],['Coração',d[3]],['Fundo',d[4]]];
@@ -1820,7 +1822,8 @@ async function ledPick(id){
   if(box){box.innerHTML=`<p>✓ Preenchido pela base de perfumes${d?'':' (só nome, marca e ano)'}. Confira e digite o tamanho em ml.</p>`;setTimeout(()=>box.classList.remove('on'),4000)}
   const ml=el.ml;if(ml&&!ml.value){ml.closest('label').classList.add('need');ml.focus()}
 }
-function form(id,pre){
+let WKEY='';
+function form(id,pre){WKEY='';
   if(!pre)pendingPhoto=null;
   const p=id?{...items.get(id)}:{situacao:'Ativo',formato:'Frasco',clima:'pendente',genero:'u',familia:'A classificar',...(pre||{})};
   editing=p;
@@ -1882,7 +1885,7 @@ async function submitForm2(){const p=readForm();
   const f=$('#foto')&&$('#foto').files[0];
   const blob=f?await shrink(f):pendingPhoto;
   if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){const m='Foto não enviada: '+(err&&(err.message||err.error)||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}}
-  const id=p.id;if(await save(p)){detail(id);toast('Salvo');if(p.ledId&&WISH.has('w_'+p.ledId)&&col){const wk='w_'+p.ledId;WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
+  const id=p.id;if(await save(p)){detail(id);toast('Salvo');const wk=WKEY||(p.ledId?'w_'+p.ledId:'');WKEY='';if(wk&&WISH.has(wk)&&col){WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;const f=$('#pf');if(!f)return;
   f.dataset.modo=b.dataset.modo;f.querySelectorAll('#modoBox [data-modo]').forEach(x=>x.classList.toggle('on',x===b));
@@ -2098,7 +2101,8 @@ document.addEventListener('click',async e=>{
   const dso=e.target.closest('[data-dso]');if(dso){dsc.so=dso.dataset.dso;render();return}
   const sm=e.target.closest('[data-sm]');if(sm){dscSheet(+sm.dataset.sm,sm.dataset.smn,sm.dataset.smb);return}
   const dpp=e.target.closest('[data-dp]');if(dpp){dscSheet(+dpp.dataset.dp);return}
-  const dad=e.target.closest('[data-dadd]');if(dad){const id=+dad.dataset.dadd;closeSheet();try{await ledLoad()}catch(x){toast('Não consegui abrir a base agora.');return}form();ledPick(id);return}
+  const dad=e.target.closest('[data-dadd]');if(dad){const id=+dad.dataset.dadd;closeSheet();try{await ledLoad()}catch(x){toast('Não consegui abrir a base agora.');return}const W=WISH.get('w_'+id);if(id>0){form();ledPick(id)}else form(null,{nome:(W&&W.nome)||'',marca:(W&&W.marca)||'',ml:(W&&W.ml)||''});
+    {const tb=$('#modoBox [data-modo=tenho]');if(tb)tb.click()}if(W)WKEY='w_'+id;return}
   const ct=e.target.closest('[data-ct]');if(ct){clsTab=ct.dataset.ct;const p=items.get(ct.dataset.cid),bx=$('#clsWrap');if(p&&bx)bx.outerHTML=classif(p);return}
   const od=e.target.closest('[data-ord]');if(od){$('#fOrd').value=od.dataset.ord;shown=60;render();return}
   const tc=e.target.closest('[data-tit]');if(tc){titSet(tc.dataset.tit);document.querySelectorAll('[data-tit]').forEach(x=>x.classList.toggle('on',x===tc));return}
