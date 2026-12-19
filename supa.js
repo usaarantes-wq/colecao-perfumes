@@ -21,6 +21,7 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#ff6b8b;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
 #lg button.sec{background:transparent;color:#f4f5ff;border:1px solid rgba(255,255,255,.2);font-weight:500;font-size:14px;margin-top:10px}
 #lg form{display:block;margin:0;padding:0;grid-template-columns:none}#lg label,#lg input,#lg button{display:block;width:100%;max-width:none;flex:none;grid-column:auto}
+#lg .lgl{font-size:12.5px;color:#b3b8e0;margin:14px 0 0;text-align:center}#lg .lgl a{color:#ff9db3}
 #lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
 function box(html){let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
 function close(){const o=document.getElementById('lg');if(o)o.remove()}
@@ -36,7 +37,7 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
   const o=box(`<h1>Minha coleção de perfumes</h1><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
-  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form>`);
+  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
     if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
