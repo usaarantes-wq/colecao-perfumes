@@ -1031,6 +1031,11 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .wrk{display:flex;flex-direction:column;align-items:center;gap:4px}
 .wfd{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#12a26b;color:#fff;font-size:11px;font-weight:800;line-height:1}
 .wfp{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#12a26b;color:#fff;font-size:11.5px;font-weight:700}
+.mLj{display:none}
+.rdo{margin:6px 0 12px;padding:10px 12px;border-radius:14px;background:#fff8ec;border:1px dashed #e0b25a}
+.rdoh{font-size:13px;font-weight:700;color:#9a6a12}
+.rdo p{margin:2px 0 8px;font-size:12px;color:#8a7a60}
+.rdo a{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #ead7b4;color:#6b5a3d;font-size:12.5px;text-decoration:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1208,8 +1213,8 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   <div class="mnb"><label class="wrw"><span>Monitoramento ligado</span><input type="checkbox" id="mAt" ${m.ativo!==false?'checked':''}></label>
   ${al.length?`<div class="mal">${al.map(a=>`<div>🔔 ${esc(a.txt)} <small>${esc(String(a.data||'').slice(0,10).split('-').reverse().join('/'))}</small></div>`).join('')}</div>`:''}
   ${histBlock(w)}
-  <div class="sec3">Lojas de confiança (eu procuro o perfume em cada uma)</div>
-  <div class="mls">${MSTO.map(row).join('')}</div>
+  <div class="sec3">Lojas de confiança (procuro o perfume em todas)</div>
+  <div class="mls">${MSTO.map(row).join('')}</div>${rdOut(w)}
   <div class="sec3">Me avise quando</div>
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
@@ -1248,7 +1253,9 @@ function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+
   return `<button type="button" class="rdr${r.novo?' nv':''}" data-wopen="${w.lid}"><div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}</small>
   ${r.al?`<span class="rda">🔔 ${esc(r.al.txt)}${r.al.data?` <small>(${esc(String(r.al.data).slice(0,10).split('-').reverse().slice(0,2).join('/'))})</small>`:''}</span>`:''}
   <small>${r.chk?'Conferido '+esc(hhmm(r.chk))+' · ':''}achei em ${r.achou} de ${r.total} loja${r.total>1?'s':''}</small></div>
-  <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdBuy(w,b)}`}).join('')}
+  <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdBuy(w,b)}${rdOut(w)}`}).join('')}
+function rdOut(w){const O=((w.mon||{}).outras||[]).filter(o=>o&&o.url&&/^https:\/\//.test(o.url));if(!O.length)return '';
+  return `<div class="rdo"><div class="rdoh">⚠ Outras lojas (não verificadas)</div><p>Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.loja)} · ${usd(+o.preco)} ↗</a>`).join('')}</div>`}
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
   return `<div class="rdb">${L.map(l=>`<a class="${l===b?'best':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l===b?'🛒 Comprar na '+esc(MNAME(l.loja)):esc(MNAME(l.loja))+(l.preco?' · '+usd(+l.preco):(l.estoque===false?'':' · preço não lido, confira'))}${l.estoque===false?' (sem estoque)':''} ↗</a>`).join('')}</div>`}
 function radarCard(){const R=radarData();if(!R.length)return '';
