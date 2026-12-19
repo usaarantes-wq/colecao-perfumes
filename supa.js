@@ -35,7 +35,7 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
   if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
   if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';return m}
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
-  const o=box(`<h1>Minha coleção de perfumes</h1><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
+  const o=box(`<h1>Scentavie</h1><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
   <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
