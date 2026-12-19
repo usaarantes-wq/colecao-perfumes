@@ -910,6 +910,18 @@ nav a{position:relative}
 .dbback{display:inline-block;font-size:14px;color:var(--acc,#6c4ce0);text-decoration:none;margin:0 0 8px;font-weight:500}
 #rdDot{right:calc(50% - 20px)!important}
 .rdb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.rdb a{flex:1 1 auto;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:12px;border:1.5px solid #6c4ce0;color:#6c4ce0;font-weight:600;font-size:14px;text-decoration:none}.rdb a.best{background:#6c4ce0;color:#fff}
+.plb.adm{max-height:88vh;overflow:auto}.adr{border:1px solid #e6e6ee;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.adt{display:flex;flex-direction:column;gap:3px;min-width:0}.adt b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adt small{color:#6b6b72;font-size:12.5px}
+.adp{font-weight:700;color:#6b6b72}.adp.pro{color:#6c4ce0}.adp.plus{color:#0e7a50}
+.adb{display:flex;flex-wrap:wrap;gap:6px}.adb button{min-height:36px;padding:6px 10px;border-radius:10px;border:1.5px solid #6c4ce0;background:#fff;color:#6c4ce0;font-weight:600;font-size:13px}.adb button.tir{border-color:#d4d4dc;color:#3a3a40;background:#f1f1f5}.adb button:disabled{opacity:.5}
+#plx{position:fixed;inset:0;z-index:9999;background:rgba(20,16,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.plb{position:relative;background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.plb h3{margin:0;font-size:19px;padding-right:36px}.plc{position:absolute;top:14px;right:14px;border:0;background:#f1f1f5;border-radius:50%;width:32px;height:32px;font-size:15px}
+.plr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid #e6e6ee;border-radius:14px;padding:12px 14px}
+.plr div{display:flex;flex-direction:column;gap:2px}.plr small{color:#6b6b72;font-size:13px}.plr span{font-weight:700;font-size:15px;white-space:nowrap}
+.plr.pro{border-color:#6c4ce0;background:#f5f2ff}.plr.cur{border-color:#12a26b}.plr em{position:absolute;top:-9px;left:12px;background:#12a26b;color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:8px}
+.plgo{min-height:48px;border:0;border-radius:14px;background:#6c4ce0;color:#fff;font-weight:700;font-size:16px}.plgo:disabled{opacity:.55}
+.plq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:12px;border:1px solid #e6e6ee;border-radius:14px}.plq div{display:flex;flex-direction:column;gap:2px}.plq small{color:#6b6b72;font-size:13px}.plq .btnl{margin:0;width:auto;white-space:nowrap;flex:none}
 .mnd{padding:10px 0;font-size:13px;color:#6b6b72;border-bottom:1px solid #eee}.mnd b{color:#1c1c1e;font-weight:600}
 .mnx b{color:#6b6b72!important}.mvb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
 .mvolta{border:1px solid #d4d4dc!important;background:#f1f1f5!important;color:#3a3a40;border-radius:10px!important;width:auto!important;height:auto!important;min-height:36px;padding:6px 12px;font-weight:600;font-size:13px}
@@ -1046,7 +1058,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=350190c9"></script>
+<script src="supa.js?v=919e4d87"></script>
 </head>
 <body>
 <header>
@@ -1239,12 +1251,36 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='mAt')e.target
 async function wput(k,w){const d=JSON.parse(JSON.stringify(w));try{await col.doc(k).set(d)}catch(e){await new Promise(r=>setTimeout(r,1500));await col.doc(k).set(d)}}
 function lojaSem(l){return !l||!l.visto||(!l.preco&&l.estoque!==false&&(!l.url||/não encontrado/.test(l.obs||'')))}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mvolta]');if(!b)return;const k='w_'+b.dataset.mvolta,w=WISH.get(k);if(!w||!col)return;
-  const m=w.mon||(w.mon={links:[]});const on=m.estoque===false;m.estoque=on;if(on)m.ativo=true;const es=$('#mEs');if(es)es.checked=on;
+  const m=w.mon||(w.mon={links:[]});const on=m.estoque===false;m.estoque=on;if(on&&!m.ativo){m.ativo=true;if(!radarGate(k,w,false)){m.estoque=false;planoAviso();return}}const es=$('#mEs');if(es)es.checked=on;
   document.querySelectorAll('[data-mvolta]').forEach(x=>{x.classList.toggle('on',on);x.textContent=on?'✓ Vou avisar quando voltar':'🔔 Avisar quando voltar'});
   try{await wput(k,w);toast(on?'🔔 Te aviso por e-mail quando voltar ao estoque':'Aviso de estoque desligado')}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}});
+const PLANOS={gratis:['Grátis',2,'$0','Radar em até 2 perfumes'],plus:['Plus',5,'$3,99/mês','Radar em até 5 perfumes'],pro:['Pro',100,'$8,99/mês','Radar ilimitado']};
+function planoAtual(){return PERFIL.admin?'pro':(PLANOS[PERFIL.plano]?PERFIL.plano:'gratis')}
+function radarLim(){return PERFIL.admin?100:PLANOS[planoAtual()][1]}
+function radarUsados(k){return [...WISH.entries()].filter(([kk,x])=>kk!==k&&x&&x.mon&&x.mon.ativo).length}
+function radarGate(k,w,was){const m=w.mon;if(!m||!m.ativo||was)return true;if(radarUsados(k)>=radarLim()){m.ativo=false;return false}m.ligado=new Date().toISOString();return true}
+function planoAviso(bateu=true){const cur=planoAtual(),u=radarUsados('');let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
+  o.innerHTML=`<div class="plb" role="dialog" aria-modal="true"><button type="button" class="plc" aria-label="Fechar">✕</button>
+  <h3>${bateu?'Você chegou ao limite do radar':'Planos do radar'}</h3><p class="dex">${bateu?`Seu plano ${PLANOS[cur][0]} cobre ${PLANOS[cur][1]} perfumes. O perfume ficou salvo na lista, sem radar.`:`Você usa o radar em ${u} perfume${u!==1?'s':''}.`}</p>
+  ${Object.entries(PLANOS).map(([id,p])=>`<div class="plr${id===cur?' cur':''}${id==='pro'?' pro':''}"><div><b>${p[0]}</b><small>${p[3]}</small></div><span>${p[2]}</span>${id===cur?'<em>seu plano</em>':''}</div>`).join('')}
+  ${cur!=='pro'?'<button type="button" class="plgo" disabled>Assinar · em breve</button><p class="dex" style="text-align:center">O Pro se paga com o primeiro perfume que o radar achar mais barato.</p>':''}</div>`;
+  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc'))o.remove()})}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-planos]'))planoAviso(false)});
+const dmy=s=>{const d=new Date(s);return isNaN(d)?'':d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)};
+async function adminPainel(){let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
+  o.innerHTML='<div class="plb adm" role="dialog" aria-modal="true"><button type="button" class="plc" aria-label="Fechar">✕</button><h3>Admin · usuários</h3><div id="admL"><p class="dex">Carregando…</p></div></div>';
+  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc'))o.remove()});await adminLista()}
+async function adminLista(){const box=document.getElementById('admL');if(!box)return;let U=[];
+  try{U=await window.adminUsuarios()}catch(e){box.innerHTML='<p class="dex">Não consegui abrir: '+esc(e&&e.message||'erro')+'</p>';return}
+  box.innerHTML=`<p class="dex">${U.length} usuário${U.length!==1?'s':''}. O prazo acaba sozinho e a pessoa volta ao Grátis.</p>`+U.map(u=>{const venc=u.ate&&new Date(u.ate)<new Date(),pl=venc?'gratis':u.plano,P=PLANOS[pl]||PLANOS.gratis;
+    return `<div class="adr"><div class="adt"><b>${esc(u.email||'(sem e-mail)')}</b><small><span class="adp ${pl}">${u.admin?'Admin · ':''}${P[0]}</span>${pl!=='gratis'?(u.ate?' até '+dmy(u.ate):' para sempre'):''}${venc?' · venceu '+dmy(u.ate):''} · radar ${u.radar||0}${u.ultimo?' · entrou '+dmy(u.ultimo):''}</small></div>
+    ${u.admin?'':`<div class="adb">${[[2,'2 dias'],[10,'10 dias'],[30,'30 dias'],[null,'Sempre']].map(([d,t])=>`<button type="button" data-adm="${u.user_id}" data-pl="pro" data-dias="${d==null?'':d}">Pro ${t}</button>`).join('')}${pl!=='gratis'?`<button type="button" class="tir" data-adm="${u.user_id}" data-pl="gratis" data-dias="">Tirar</button>`:''}</div>`}</div>`}).join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-adm]');if(b){b.disabled=true;
+  try{await window.adminDarPlano(b.dataset.adm,b.dataset.pl,b.dataset.dias?+b.dataset.dias:null);toast(b.dataset.pl==='gratis'?'Plano tirado':'Pro dado: '+b.textContent.replace('Pro ',''));await adminLista()}catch(x){b.disabled=false;toast('Não salvou: '+(x&&x.message||'erro'))}return}
+  if(e.target.closest&&e.target.closest('[data-admin]'))adminPainel()});
 function monRead(w){const m=w.mon||(w.mon={links:[]});m.ativo=!!($('#mAt')&&$('#mAt').checked);m.estoque=!!($('#mEs')&&$('#mEs').checked);m.queda=!!($('#mQd')&&$('#mQd').checked);m.alvo=(($('#mAl')||{}).value||'').trim();m.links=m.links||[];m.lojas=[...document.querySelectorAll('.mLj:checked')].map(x=>x.value);return m}
 document.addEventListener('click',async e=>{
-  const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=WISH.get(k);if(!w||!col)return;monRead(w);if(w.mon.lojas.length&&!$('#mAt').dataset.touched)w.mon.ativo=true;try{await wput(k,w);toast(w.mon.ativo?(w.mon.lojas.length?'🔔 Monitorando em '+w.mon.lojas.length+' loja'+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
+  const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=WISH.get(k);if(!w||!col)return;const was=!!(w.mon&&w.mon.ativo);monRead(w);if(w.mon.lojas.length&&!$('#mAt').dataset.touched)w.mon.ativo=true;const bloq=!radarGate(k,w,was);if(bloq&&$('#mAt'))$('#mAt').checked=false;try{await wput(k,w);if(bloq){planoAviso();return}toast(w.mon.ativo?(w.mon.lojas.length?'🔔 Monitorando em '+w.mon.lojas.length+' loja'+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
 
 // ===== Meu Radar (18/12) =====
@@ -1301,7 +1337,7 @@ async function wishToggle(id){
   if(!p&&LED){const r=LED.I.find(x=>x[0]===id);if(r)p=[r[1],-1,r[3]||'',d?d[12]:'',d?d[13]:0,d?d[14]:0,LED.B[r[2]]]}
   if(!p){toast('Não achei esse perfume na base.');return}
   const w={tipo:'desejo',lid:id,nome:p[0],marca:p[6]||DSC.B[p[1]]||'',ano:p[2]||'',genero:p[3]||'',rating:p[4]||null,votos:p[5]||0,prio:'m',preco:'',ml:'',obs:'',criado:new Date().toISOString(),fonte:'Base de perfumes (Kaggle)',mon:{ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:''}};
-  WISH.set(k,w);try{await col.doc(k).set(w);toast('♥ Na lista de desejos · radar ligado');radarUm(k)}catch(e){WISH.delete(k);toast('Não salvou: '+(e&&e.message||'erro'));return}
+  const ok=radarGate(k,w,!!(WISH.get(k)&&WISH.get(k).mon&&WISH.get(k).mon.ativo));WISH.set(k,w);try{await col.doc(k).set(w);if(ok){toast('♥ Na lista de desejos · radar ligado');radarUm(k)}else planoAviso()}catch(e){WISH.delete(k);toast('Não salvou: '+(e&&e.message||'erro'));return}
   dscSheet(id);if(view==='descobrir')render()}
 async function wishOpen(id,nm,mb){{const w=WISH.get('w_'+id);if(w&&w.mon&&w.mon.novo&&col){w.mon.novo=false;col.doc('w_'+id).set(w).catch(()=>{})}}if(!DSC)try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}
   if(!DSC.P[id]){const w=WISH.get('w_'+id);await dscSheet(id,nm||(w&&w.nome),mb||(w&&w.marca))}else await dscSheet(id)}
@@ -2073,8 +2109,8 @@ async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');re
       mon:{...(old.mon||{}),ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:alvo||((old.mon||{}).alvo)||''}};
     const f=$('#foto')&&$('#foto').files[0];const blob=f?await shrink(f):pendingPhoto;
     if(blob&&assets){try{const r=await assets.upload(blob);w.fotoAsset=r.id;w.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(_){}}
-    WISH.set(k,w);await col.doc(k).set(w);
-    closeSheet();location.hash='#desejos';toast('♥ Na lista de desejos · radar ligado. Conferindo as lojas…');radarUm(k)}
+    const ok=radarGate(k,w,!!(old.mon&&old.mon.ativo));WISH.set(k,w);await col.doc(k).set(w);
+    closeSheet();location.hash='#desejos';if(ok){toast('♥ Na lista de desejos · radar ligado. Conferindo as lojas…');radarUm(k)}else planoAviso()}
   catch(e){toast('Não salvou: '+(e&&e.message||'erro'))}}
 async function aiFill(){
   const fd=new FormData($('#pf')),nome=fd.get('nome'),marca=fd.get('marca');
@@ -2219,7 +2255,7 @@ function renderTools(){
   <section><h2>Instalar no celular</h2><p>iPhone (Safari): botão Compartilhar → “Adicionar à Tela de Início”. Android (Chrome): menu ⋮ → “Adicionar à tela inicial”. Depois é só abrir pelo ícone; você continua conectado.</p></section>
   <section><h2>Backup</h2><p>Copia toda a coleção em CSV (cole no Excel) ou JSON.</p><div class="acts"><button data-a="csv">Copiar CSV</button><button data-a="json">Copiar JSON</button></div><p id="bk"></p></section>
   
-  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p>${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
+  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>Plano ${PLANOS[planoAtual()][0]}</b><small>${PERFIL.admin?'Administrador · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><button type="button" class="btnl" data-planos>Ver planos</button></div>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
   <section><h2>Termos e privacidade</h2><p>Regras de uso, como tratamos seus dados e política de reembolso. Não temos afiliação com marcas nem lojas; preços do radar podem estar atrasados: confira sempre no site da loja.</p><div class="acts"><a class="btnl" href="terms.html" target="_blank" rel="noopener">Termos de Uso</a><a class="btnl" href="privacy.html" target="_blank" rel="noopener">Privacidade</a><a class="btnl" href="refund.html" target="_blank" rel="noopener">Reembolso</a></div><p class="fine">Para apagar sua conta e todos os dados, escreva para o contato indicado na Política de Privacidade.</p></section>
   <section><h2>Sobre</h2><p>Sua coleção fica salva na sua conta e só você vê. “Preencher com Claude” usa o conhecimento do Claude: confira notas e avaliações antes de usar.</p><p class="fine">Avaliações, votos, acordes e estações: <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener">Le Decanteur / Kaggle</a>, licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, uso não comercial.</p></section></div>`;
 }
