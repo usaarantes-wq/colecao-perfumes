@@ -1041,7 +1041,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=072db268"></script>
+<script src="supa.js?v=350190c9"></script>
 </head>
 <body>
 <header>
@@ -2200,6 +2200,7 @@ function renderTools(){
   <section><h2>Backup</h2><p>Copia toda a coleção em CSV (cole no Excel) ou JSON.</p><div class="acts"><button data-a="csv">Copiar CSV</button><button data-a="json">Copiar JSON</button></div><p id="bk"></p></section>
   
   <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p>${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
+  <section><h2>Termos e privacidade</h2><p>Regras de uso, como tratamos seus dados e política de reembolso. Não temos afiliação com marcas nem lojas; preços do radar podem estar atrasados: confira sempre no site da loja.</p><div class="acts"><a class="btnl" href="terms.html" target="_blank" rel="noopener">Termos de Uso</a><a class="btnl" href="privacy.html" target="_blank" rel="noopener">Privacidade</a><a class="btnl" href="refund.html" target="_blank" rel="noopener">Reembolso</a></div><p class="fine">Para apagar sua conta e todos os dados, escreva para o contato indicado na Política de Privacidade.</p></section>
   <section><h2>Sobre</h2><p>Sua coleção fica salva na sua conta e só você vê. “Preencher com Claude” usa o conhecimento do Claude: confira notas e avaliações antes de usar.</p><p class="fine">Avaliações, votos, acordes e estações: <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener">Le Decanteur / Kaggle</a>, licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, uso não comercial.</p></section></div>`;
 }
 function exportData(kind){
