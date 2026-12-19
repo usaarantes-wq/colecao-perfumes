@@ -934,6 +934,7 @@ nav a{position:relative}
 .qsave{grid-column:1/-1;width:100%;margin:6px 0 2px;padding:13px;border-radius:14px;border:1.5px solid #c2185b;background:#fff0f5;color:#ad1457;font-weight:700;font-size:15px}
 #modoBox{display:none!important}.comprei{background:#2e7d32!important;border-color:#2e7d32!important;color:#fff!important;font-weight:700}
 .cbtop{display:block;width:100%;margin:10px 0 4px;padding:13px;border-radius:14px;font-size:15px}
+.dbq{display:block;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;margin:10px 0}.dbq .dbh{display:flex;justify-content:space-between;align-items:center}.dbq .dbh span{font-size:13px;opacity:.7}.dbq ul{margin:8px 0 0;padding:0;list-style:none}.dbq li{font-size:14px;padding:4px 0;border-top:1px solid var(--line2)}.dbq li:first-child{border-top:0}.dbq .m{margin:6px 0 0;font-size:13px}.dbq i.nv{font-style:normal;font-size:10px;font-weight:700;color:#fff;background:#e53935;border-radius:6px;padding:1px 5px}nav{gap:0!important;padding-left:2px!important;padding-right:2px!important}nav a{font-size:10.5px!important;padding:9px 0!important;letter-spacing:-.2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -972,6 +973,7 @@ nav a{position:relative}
 </main>
 <nav>
   <a href="#inicio" data-v="inicio">Início<span>🏠</span><b id="rdDot" hidden></b></a>
+  <a href="#hoje" data-v="hoje">Hoje<span>☀️</span></a>
   <a href="#colecao" data-v="colecao">Coleção<span id="n1"></span></a>
   <a href="#desejos" data-v="desejos">Desejos<span id="n4">♡</span><b id="wDot" hidden></b></a><span id="n3" hidden></span>
   <a href="#descobrir" data-v="descobrir">Descobrir<span>🧭</span></a>
@@ -1605,18 +1607,14 @@ function renderInicio(){
   <a href="#colecao"><b>${casas}</b><span>casas</span><small>${ret} retirados</small></a>
   <a href="#venda"><b>${vd.length}</b><span>à venda</span><small>${vt?usd(vt):'—'}</small></a>
   <a href="#desejos"><b>${W.length}</b><span>desejos</span><small>${R.length?'🔔 '+R.length+' no radar':'—'}</small></a></div>`;
-  {const pn0=PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas.filter(l=>l&&l.ativo&&l.novo):[];if(0)H+=`<div class="dbals">${alr?`<a class="dbal" href="#inicio" data-go="radar">🔔 ${alr} novidade${alr>1?'s':''} no radar</a>`:''}${pn0.length?`<a class="dbal pral" href="#inicio" data-go="promo">🏷️ ${pn0.map(l=>esc((l.nome||MNAME(l.loja))+(l.pct?' '+l.pct+'% off':' em promoção'))).join(' · ')}</a>`:''}</div>`}
-  if(0){const pn=PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas.filter(l=>l&&l.ativo&&l.novo):[];if(pn.length)H+=`<a class="dbal pral" href="#inicio" data-go="promo">🏷️ ${pn.map(l=>esc((l.nome||MNAME(l.loja))+(l.pct?' '+l.pct+'% off':' em promoção'))).join(' · ')}</a>`}
-  H+=`<section class="dbc" id="dbRadar"><div class="dbh"><b>🔔 Radar de preços</b><a href="#desejos">Lista ›</a></div>`+(R.length?radarRows(R)+`<p class="fine">Confere as lojas 2 vezes por dia, por volta das 7h e das 19h. Toque no perfume para ver lojas e alvo.</p>`:`<p class="m">Nenhum perfume monitorado. Abra um perfume da lista de desejos e marque as lojas em “🔔 Monitorar preço e estoque”.</p>`)+`</section>`;
-  H+=promoCard();
-  H+=`<section class="dbc"><div class="dbh"><b>${per==='noite'?'🌙 Para esta noite':'☀️ Para hoje'}</b><a href="#hoje">Noite, nota e diário ›</a></div>${wxStrip()}${pk.length?pickHTML(per,pk,''):'<p class="m">Sem sugestão agora.</p>'}</section>`;
-  H+=`<section class="dbc"><div class="dbh"><b>♡ Lista de desejos</b><a href="#desejos">Ver tudo ›</a></div>`+(W.length?`<div class="dbp">${['a','m','b'].map(k=>`<span><i style="background:${WPR[k][1]}"></i>${WPR[k][0]} <b>${pc[k]}</b></span>`).join('')}${wt?`<span>Total anotado <b>${usd(wt)}</b></span>`:''}</div>`+WL.map(w=>{const r=+w.rating||0;return `<button type="button" class="dbr" data-wopen="${w.lid}"><div class="ph dbw" style="color:${WPR[w.prio||'m'][1]}">♥</div><span class="dbt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}</small></span><span class="dbv">${w.preco?usd(+w.preco):r?'★ '+nf(r,2):''}</span></button>`}).join(''):`<p class="m">Vazia. No Descobrir, toque em “♡ Lista de desejos” na ficha de um perfume.</p>`)+`</section>`;
-  H+=`<section class="dbc"><div class="dbh"><b>🧴 Sua coleção</b><a href="#colecao">Abrir ›</a></div>`;
-  if(en)H+=`<p class="dbs">Estação ideal dos seus ${en} perfumes ativos</p><div class="dbbar">${EST.filter(([k])=>ec[k]).map(([k])=>`<i style="width:${ec[k]/en*100}%;background:${ESTC[k]}"></i>`).join('')}</div><div class="dbl">${EST.filter(([k])=>ec[k]).map(([k,l])=>`<span><i style="background:${ESTC[k]}"></i>${l} ${Math.round(ec[k]/en*100)}%</span>`).join('')}</div>`;
-  if(top.length)H+=`<p class="dbs">Mais bem avaliados (100+ votos)</p>`+top.map(p=>dbRow(p,'★ '+nf(r5(p),2),Number(nvo(p)).toLocaleString('pt-BR')+' votos')).join('');
-  H+=`<p class="dbs">Uso nos últimos 30 dias</p>`+(mu.length?mu.map(([p,q])=>dbRow(p,q+'×')).join('')+`<p class="fine">${nu} uso${nu===1?'':'s'} em 30 dias · ${nunca} perfume${nunca===1?'':'s'} ativo${nunca===1?'':'s'} nunca usado${nunca===1?'':'s'}</p>`:'<p class="m">Nenhum uso marcado ainda. Toque em “✓ Usar hoje” na sugestão do dia.</p>');
-  if(tb.length)H+=`<p class="dbs">Casas com mais perfumes</p><div class="dbm">${tb.map(([m,c])=>`<button type="button" data-gomarca="${esc(m)}">${esc(m)} <b>${c}</b></button>`).join('')}</div>`;
-  H+=`</section></div>`;
+  {const ach=R.filter(r=>r.best).sort((a,b)=>(b.novo-a.novo));const ln=ach.slice(0,3).map(r=>`<li>${r.novo&&r.al?'<i class="nv">NOVO</i> ':''}Achei <b>${esc(r.w.nome)}</b> a <b>${usd(+r.best.preco)}</b> na ${esc(MNAME(r.best.loja))}${r.w.mon.alvo&&+r.best.preco<=+r.w.mon.alvo?' 🎯':''}</li>`).join('');
+   H+=`<a class="dbq" href="#desejos"><div class="dbh"><b>🔔 Radar de preços</b><span>Desejos ›</span></div>${R.length?(ln?`<ul>${ln}</ul>`:'')+(R.length>ach.length?`<p class="m">${R.length-ach.length} ainda sem preço nas lojas</p>`:''):'<p class="m">Nenhum perfume no radar. Em Desejos, toque em “+ Perfume”.</p>'}</a>`}
+  {const L=PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas.filter(l=>l&&l.ativo):[];if(L.length)H+=`<a class="dbq" href="#desejos"><div class="dbh"><b>🏷️ Promoções</b><span>›</span></div><p class="m">${L.slice(0,3).map(l=>esc((l.nome||MNAME(l.loja))+(l.pct?' '+l.pct+'% off':' em promoção'))).join(' · ')}</p></a>`}
+  {let pd=null,pn=null;try{const a=ranking('dia')||[];pd=a.length?a[(skip.dia0||0)%a.length].p:null}catch(e){}try{const a=ranking('noite')||[];pn=a.length?a[(skip.noite0||0)%a.length].p:null}catch(e){}
+   const wx=WX&&WX.c!=null?`${WX.c}° · ${esc(WX.desc||'')}`:'';
+   H+=`<a class="dbq" href="#hoje"><div class="dbh"><b>${per==='noite'?'🌙':'☀️'} Para usar hoje</b><span>Hoje ›</span></div>${wx?`<p class="m">${esc(PERFIL&&PERFIL.cidade||'')} ${wx}</p>`:''}<ul>${pd?`<li>☀️ Dia: <b>${esc(pd.nome)}</b> · ${esc(pd.marca)}</li>`:''}${pn?`<li>🌙 Noite: <b>${esc(pn.nome)}</b> · ${esc(pn.marca)}</li>`:''}</ul>${!pd&&!pn?'<p class="m">Sem sugestão agora.</p>':''}</a>`}
+  {const mx=mu[0];H+=`<a class="dbq" href="#colecao"><div class="dbh"><b>🧴 Sua coleção</b><span>Coleção ›</span></div><p class="m">${mx?`Mais usado em 30 dias: <b>${esc(mx[0].nome)}</b> (${mx[1]}×) · `:''}${nunca} nunca usado${nunca===1?'':'s'}</p></a>`}
+  H+=`</div>`;
   $('#view').innerHTML=H;if(HV==='3')hvTint()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='desejos')dsc.tab='desejos';if(g.dataset.go==='radar'||g.dataset.go==='promo'){e.preventDefault();const r=$(g.dataset.go==='promo'?'#dbPromo':'#dbRadar');if(r)r.scrollIntoView({behavior:'smooth'})}return}
   const m=e.target.closest('[data-gomarca]');if(m){$('#fMarca').value=m.dataset.gomarca;location.hash='#colecao';shown=60;render()}});
