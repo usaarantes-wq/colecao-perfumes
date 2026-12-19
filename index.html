@@ -931,6 +931,7 @@ nav a{position:relative}
 .rdgo{margin-left:auto;margin-right:8px;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink)}
 .modo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(127,127,127,.12);padding:4px;border-radius:12px}.modo button{border:0;border-radius:9px;padding:10px 6px;font-weight:600;background:transparent;color:var(--ink)}.modo button.on{background:var(--ink);color:#fff}.qbox{grid-column:1/-1;border:1px solid var(--line2);border-radius:12px;padding:10px 12px}.qbox p{font-size:12.5px;margin:6px 0 0;opacity:.75}
 .sairb{margin-left:6px;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);white-space:nowrap}
+.qsave{grid-column:1/-1;width:100%;margin:6px 0 2px;padding:13px;border-radius:14px;border:1.5px solid #c2185b;background:#fff0f5;color:#ad1457;font-weight:700;font-size:15px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1833,10 +1834,11 @@ function form(id,pre){
   <label class="w">${pendingPhoto?'Foto tirada (será salva). Trocar:':'Foto do frasco'}<input type="file" accept="image/*" id="foto"></label>
   <button type="button" class="fotob" id="fotoNet">🔎 Buscar foto do frasco na internet</button><div id="fotoGrid" class="fgrid" hidden></div>
   <label class="w pastebox" id="pasteL">Achou? Copie a imagem e cole aqui (Ctrl+V ou toque e segure → Colar)<textarea id="pasteF" rows="1" placeholder="Colar foto aqui"></textarea><img id="pasteP" alt="" hidden></label>
-  <div class="fbtn"><button type="button" data-a="close">Cancelar</button><button class="pri" type="submit">Salvar</button></div></form>`);
+  ${id?'':'<button type="button" class="qsave" data-qsave>♡ Salvar na lista de desejos + radar</button>'}<div class="fbtn"><button type="button" data-a="close">Cancelar</button><button class="pri" type="submit">Salvar</button></div></form>`);
   if(!sample)$('.ai').style.display='none';
   if(!assets)$('#foto').closest('label').style.display='none';
   if(!id)ledSetup();
+  if(!id&&view==='desejos'){const qb=$('#modoBox [data-modo=quero]');if(qb)qb.click()}
   {const b=$('#fotoNet'),g=$('#fotoGrid');if(b){if(!assets||!window.buscarFotos)b.style.display='none';
    b.addEventListener('click',async()=>{const e=$('#pf').elements,q=[e.marca.value,e.nome.value,e.concentracao&&e.concentracao.value].map(v=>(v||'').trim()).filter(Boolean).join(' ');
     if(!e.nome.value.trim()){toast('Digite o nome do perfume primeiro');return}
@@ -1886,6 +1888,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if
   f.dataset.modo=b.dataset.modo;f.querySelectorAll('#modoBox [data-modo]').forEach(x=>x.classList.toggle('on',x===b));
   const q=b.dataset.modo==='quero';$('#queroBox').hidden=!q;const sb=f.querySelector('button[type=submit]');if(sb)sb.textContent=q?'♡ Salvar nos desejos':'Salvar';
   ['restante','situacao','minhaNota'].forEach(k=>{const el=f.elements[k];const l=el&&el.closest('label');if(l)l.style.display=q?'none':''})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qsave]');if(!b)return;const f=$('#pf');if(!f)return;
+  const qb=$('#modoBox [data-modo=quero]');if(qb&&f.dataset.modo!=='quero')qb.click();f.requestSubmit()});
 async function radarUm(k){if(!window.radarAgora)return;try{const j=await radarAgora();const x=(j.perfumes||[]).find(y=>y.id===k);
   toast(x?(x.melhor?'Radar: melhor preço '+x.melhor:'Radar: ainda não achei nas 7 lojas; confiro de novo às 7h e 19h'):'Radar conferido');if(view==='desejos'||view==='inicio')render()}catch(e){toast('Radar: '+(e&&e.message||'erro'))}}
 async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');return}
