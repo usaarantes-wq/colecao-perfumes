@@ -927,6 +927,7 @@ nav a{position:relative}
 .spb{display:flex;gap:6px;margin:2px 0 4px}.spy{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#888;padding:0 0 0;width:52px;text-align:right}.spa{position:relative;flex:1;height:90px;border-left:1px solid #e3def3;border-bottom:1px solid #e3def3}.spa svg{position:absolute;inset:0;width:100%;height:100%}.spa i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#6c4ce0}.spa i.lo{width:10px;height:10px;margin:-5px 0 0 -5px;background:#1a9b5a;border:2px solid #fff}.hsm{font-size:13px;margin:4px 0 6px}.hsm b{color:#1a9b5a}.hsl div{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;font-size:12.5px;padding:3px 0;border-top:1px solid #eee}.hsl span:first-child{color:#888}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px;grid-column:1/-1}.fgrid button{background:#fff;border:2px solid transparent;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px}.fgrid button.on{border-color:var(--acc)}.fgrid img{width:100%;height:84px;object-fit:contain}.fgrid small{font-size:10px;color:#666;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fgm{grid-column:1/-1;font-size:13px;color:var(--mut);margin:2px 0}
 #pasteP.cut{background:var(--stone,#efe9df);border-radius:14px;padding:8px;max-height:220px;object-fit:contain}
+.fnb{margin:0 0 10px}.fnb .fgrid{margin-top:8px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -953,7 +954,7 @@ nav a{position:relative}
   <select id="fN2" aria-label="Nota 2"><option value="">+ Nota 2…</option></select>
   <select id="fGen" aria-label="Gênero"><option value="">Todo gênero</option><option value="m">Masculino</option><option value="f">Feminino</option><option value="u">Unissex</option></select>
   <datalist id="dlNotas"></datalist>
-  <select id="fOrd" aria-label="Ordem"><option value="nome">A–Z perfume</option><option value="marca">A–Z marca</option><option value="rating">Maior nota Fragrantica</option><option value="minha">Maior nota minha</option><option value="recente">Recentes</option><option value="uso">Menos usados</option><option value="restante">Menos restante</option></select>
+  <select id="fOrd" aria-label="Ordem"><option value="nome">A–Z perfume</option><option value="marca">A–Z marca</option><option value="rating">Maior nota</option><option value="minha">Maior nota minha</option><option value="recente">Recentes</option><option value="uso">Menos usados</option><option value="restante">Menos restante</option></select>
   <button id="fLimpa" type="button" hidden>✕ Limpar filtros</button>
   </div>
   <button id="vMode" type="button" aria-label="Mudar visual da lista"></button>
@@ -1162,7 +1163,7 @@ async function dscSheet(id,fn,fb){
   if(!DSC.P[id]&&fn){let d=null;try{d=(await ledShard(id))[id]}catch(e){}let bi=DSC.B.indexOf(fb);if(bi<0){DSC.B.push(fb||'');bi=DSC.B.length-1}DSC.P[id]=[fn,bi,'',d?d[12]:'',d?d[13]:0,d?d[14]:0]}
   const p=DSC.P[id];if(!p)return;const gx=GX[p[3]];
   openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div><h2>${esc(p[0])}</h2><div class="bl2"><span>${esc(DSC.B[p[1]])}</span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
-  ${WISH.has('w_'+id)?wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Lista de desejos'}</button><button class="pri" type="button" data-dadd="${id}">＋ ${WISH.has('w_'+id)?'Comprei · ':''}Adicionar à coleção</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver no Fragrantica ↗</a></div>`);
+  ${WISH.has('w_'+id)?wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Lista de desejos'}</button><button class="pri" type="button" data-dadd="${id}">＋ ${WISH.has('w_'+id)?'Comprei · ':''}Adicionar à coleção</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
   let d;try{d=(await ledShard(id))[id]}catch(e){}
   const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<p class="m">Notas indisponíveis.</p>';return}
   const N=i=>DSC.N[i],tiers=[['Saída',d[2]],['Coração',d[3]],['Fundo',d[4]]];
@@ -1217,8 +1218,8 @@ function avalia(p){
   const r=r5(p),to10=(n,e)=>n!=null&&n!==''&&e?n/e*10:null;
   const box=(t,c,v,src,tx,est,sc=10,dc=1)=>`<div style="--c:${c}"><b>${t}</b>${v!=null?`<strong>${esc(num(v,dc))}<span>/${sc}</span></strong><small>${esc(src)}</small>`:tx?`<strong class="tx">${esc(tx)}</strong><small>${est?'estimativa, não medida':'sem nota numérica'}</small>`:`<strong class="nd">—</strong><small>${esc(src)}</small>`}</div>`;
   const du=to10(p.duracaoNota,p.duracaoEscala),pj=to10(p.projecaoNota,p.projecaoEscala);
-  const dsrc=du!=null?[p.duracao,(p.duracaoFonte||'Parfumo')+(p.duracaoVotos?' · '+Number(p.duracaoVotos).toLocaleString('pt-BR')+' votos':'')].filter(Boolean).join(' · '):(p.duracao?p.duracao+(p.duracaoEstimada?' (estimativa)':''):'Sem dado');
-  const psrc=pj!=null?[p.projecao,(p.projecaoFonte||'Parfumo')+(p.projecaoVotos?' · '+Number(p.projecaoVotos).toLocaleString('pt-BR')+' votos':'')].filter(Boolean).join(' · '):(p.projecao?p.projecao+(p.projecaoEstimada?' (estimativa)':''):'Sem dado');
+  const dsrc=du!=null?[p.duracao,(p.duracaoVotos?''+Number(p.duracaoVotos).toLocaleString('pt-BR')+' votos':'')].filter(Boolean).join(' · '):(p.duracao?p.duracao+(p.duracaoEstimada?' (estimativa)':''):'Sem dado');
+  const psrc=pj!=null?[p.projecao,(p.projecaoVotos?''+Number(p.projecaoVotos).toLocaleString('pt-BR')+' votos':'')].filter(Boolean).join(' · '):(p.projecao?p.projecao+(p.projecaoEstimada?' (estimativa)':''):'Sem dado');
   const mn=p.minhaNota!=null&&p.minhaNota!==''?+p.minhaNota:null;
   return `<div class="sec">Avaliação</div><div class="av">${box('Fragrância','var(--cBlue)',r?+p.rating:null,r?(p.votos?Number(p.votos).toLocaleString('pt-BR')+' votos':''):'Sem rating',0,0,(+p.ratingEscala||(+p.rating>5?10:5)),(+p.ratingEscala||(+p.rating>5?10:5))===5?2:1)}${box('Durabilidade','var(--cPink)',du,dsrc,du==null&&p.duracao,p.duracaoEstimada)}${box('Projeção','var(--cPurp)',pj,psrc,pj==null&&p.projecao,p.projecaoEstimada)}${box('Minha nota','var(--cGreen)',mn,mn!=null?'sua avaliação':'Edite para dar nota')}</div>`;
 }
@@ -1228,8 +1229,8 @@ function parece(p){
   const col=sim.length?`<div class="sub">Na sua coleção · pelas notas em comum</div><div class="sg">${sim.slice(0,3).map(x=>`<button type="button" data-open="${esc(x.q.id)}">${photo(x.q)}<b>${esc(x.q.nome)}</b><small>${esc(x.q.marca)}</small><div class="vb"><i style="width:${Math.round(Math.min(1,x.sc)*100)}%"></i></div><small>${Math.round(Math.min(1,x.sc)*100)}% parecido</small></button>`).join('')}</div>`:'';
   const own=ownMap();
   const fr=v.length?`<div class="sub">Lembra · votos da comunidade</div><div class="lm">${v.map(([n,b,u,d,id])=>{const pc=Math.round(u/(u+d)*100),oid=own.get(norm(n+'|'+b).replace(/[^a-z0-9|]/g,''));return `<div class="lmr" ${oid?`data-open="${esc(oid)}"`:id?`data-sm="${id}" data-smn="${esc(n)}" data-smb="${esc(b)}"`:''}><div class="r1"><span><b>${esc(n)}</b>${b?` <small>${esc(b)}</small>`:''}${oid?' <i class="own">✓ na coleção</i>':''}</span><em>${u.toLocaleString('pt-BR')} votos</em></div><div class="vb"><i style="width:${pc}%"></i></div><em>${pc}% concordam${oid||id?' · toque para ver':''}</em></div>`}).join('')}</div>`:'';
-  const none=!fr&&!me&&!col?`<p class="m">Sem comparação cadastrada. Veja “This perfume reminds me of” no Fragrantica e anote em Editar › Parece com.</p>`:'';
-  return `<div class="sec">Parece com</div>${me}${col}${fr}${none}<a class="pcl" href="${esc(fragUrl(p))}" target="_blank" rel="noopener">Ver “lembra” no Fragrantica ↗</a>`;
+  const none=!fr&&!me&&!col?`<p class="m">Sem comparação cadastrada. Anote em Editar › Parece com.</p>`:'';
+  return `<div class="sec">Parece com</div>${me}${col}${fr}${none}<a class="pcl" href="${esc(fragUrl(p))}" target="_blank" rel="noopener">Ver mais parecidos ↗</a>`;
 }
 const CC=k=>`var(--${CLIMA[k]?k:'pendente'})`;
 const num=(v,d=1)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
@@ -1647,7 +1648,7 @@ const enc=encodeURIComponent;
 function fragUrl(p){return p.fragranticaUrl&&/^https:\/\/www\.fragrantica\.com\//.test(p.fragranticaUrl)?p.fragranticaUrl:'https://www.fragrantica.com/search/?query='+enc(p.marca+' '+p.nome)}
 function perfBlock(p){
   const cell=(t,n,e,v,txt,est,fo)=>{if(n==null&&!txt)return `<div><b>${t}</b><strong>—</strong><small>Sem dado</small></div>`;
-    return `<div><b>${t}</b><strong>${n!=null?esc(num(n))+'/'+esc(e):esc(txt.length<16?txt:'')}</strong>${n!=null?`<div class="meter"><i style="width:${Math.min(100,n/e*100)}%"></i></div>`:''}<small>${esc([n!=null&&txt?txt:(n==null&&txt.length>=16?txt:''),n!=null?(fo||'Parfumo')+(v?' · '+Number(v).toLocaleString('pt-BR')+' votos':''):'',est?'estimativa, não medida':''].filter(Boolean).join(' · '))}</small></div>`};
+    return `<div><b>${t}</b><strong>${n!=null?esc(num(n))+'/'+esc(e):esc(txt.length<16?txt:'')}</strong>${n!=null?`<div class="meter"><i style="width:${Math.min(100,n/e*100)}%"></i></div>`:''}<small>${esc([n!=null&&txt?txt:(n==null&&txt.length>=16?txt:''),n!=null?(v?''+Number(v).toLocaleString('pt-BR')+' votos':''):'',est?'estimativa, não medida':''].filter(Boolean).join(' · '))}</small></div>`};
   return `<div class="sec">Desempenho</div><div class="pf">${cell('⏱ Duração / fixação',p.duracaoNota,p.duracaoEscala,p.duracaoVotos,p.duracao||'',p.duracaoEstimada&&p.duracaoNota==null,p.duracaoFonte)}${cell('📡 Projeção / silagem',p.projecaoNota,p.projecaoEscala,p.projecaoVotos,p.projecao||'',p.projecaoEstimada&&p.projecaoNota==null,p.projecaoFonte)}</div>${estBlock(p)}`;
 }
 function estBlock(p){
@@ -1658,13 +1659,30 @@ function estBlock(p){
 }
 function links(p){
   const k=`${p.marca} ${p.nome}`;
-  return [['Fragrantica',fragUrl(p)],['Mercari à venda','https://www.mercari.com/search/?keyword='+enc(k)],
+  return [['Nota e votos',fragUrl(p)],['Mercari à venda','https://www.mercari.com/search/?keyword='+enc(k)],
   ['eBay vendidos','https://www.ebay.com/sch/i.html?LH_Sold=1&LH_Complete=1&_nkw='+enc(k)],['Google Shopping','https://www.google.com/search?tbm=shop&q='+enc(k)],
   ['FragranceNet','https://www.fragrancenet.com/search?q='+enc(k)]].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('');
 }
-function foto2(p){const lab=(p.formato==='Amostra'||/decant|amostra/i.test(p.formato||''))?'do meu decant':'minha';
+function foto2(p){return fnBox(p)+foto2b(p)}
+function foto2b(p){const lab=(p.formato==='Amostra'||/decant|amostra/i.test(p.formato||''))?'do meu decant':'minha';
   if(p.foto2Asset)return `<div class="dk"><img src="${blobSrc(p.foto2Asset)}" alt="Minha foto" data-f2="zoom"><div class="dkt"><b>Minha foto</b><span>${lab==='minha'?'Tirada por mim':'Meu decant'}</span>${!readOnly&&assets?`<div class="dkb"><button data-f2="add" data-id="${esc(p.id)}">Trocar</button><button data-f2="del" data-id="${esc(p.id)}">Tirar</button></div>`:''}</div></div>`;
   return !readOnly&&assets?`<button class="dkadd" data-f2="add" data-id="${esc(p.id)}">📷 Adicionar ${lab==='minha'?'minha foto':'foto '+lab}</button>`:''}
+const FNAUTO=new Set();
+function fnBox(p){if(readOnly||!assets||!window.buscarFotos)return '';const tem=!!(p.fotoAsset||p.foto);
+  if(!tem&&!FNAUTO.has(p.id)){FNAUTO.add(p.id);setTimeout(()=>fnGo(p.id),60)}
+  return `<div class="fnb" data-fnb="${esc(p.id)}"><button class="dkadd" type="button" data-fn="${esc(p.id)}">🔎 ${tem?'Trocar pela foto da internet':'Buscar foto do frasco na internet'}</button><div class="fgrid" hidden></div></div>`}
+async function fnGo(id){const p=items.get(id),box=document.querySelector(`[data-fnb="${CSS.escape(id)}"]`);if(!p||!box)return;const g=box.querySelector('.fgrid'),b=box.querySelector('[data-fn]');
+  b.disabled=true;b.textContent='Buscando fotos…';g.hidden=false;g.innerHTML='<p class="fgm">Buscando…</p>';
+  try{const L=await buscarFotos([p.marca,p.nome,p.concentracao].filter(Boolean).join(' '));g._L=L;
+    g.innerHTML=L.length?L.map((f,i)=>`<button type="button" data-fi="${i}"><img src="${esc(f.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><small>${esc(String(f.site||'').replace(/^www\./,''))}</small></button>`).join('')+'<p class="fgm">Toque na foto que quer usar. O fundo sai sozinho.</p>':'<p class="fgm">Não achei fotos para este nome.</p>'}
+  catch(x){g.innerHTML='<p class="fgm">Busca indisponível agora ('+esc(x.message)+').</p>'}
+  b.disabled=false;b.textContent='🔎 Buscar outras fotos'}
+document.addEventListener('click',async e=>{const fb=e.target.closest('[data-fn]');if(fb){fnGo(fb.dataset.fn);return}
+  const ft=e.target.closest('.fnb [data-fi]');if(ft){const box=ft.closest('.fnb'),g=box.querySelector('.fgrid'),id=box.dataset.fnb,p=items.get(id),f=g._L&&g._L[+ft.dataset.fi];if(!p||!f)return;
+    g.querySelectorAll('[data-fi]').forEach(x=>{x.classList.toggle('on',x===ft);x.disabled=true});toast('Baixando e tirando o fundo…');
+    try{const cut=await recortarFundo(await baixarFoto(f.url));const r=await assets.upload(cut);const n={...p,fotoAsset:r.id,fotoFull:false};delete n.foto;if(await save(n)){detail(id);toast('Foto salva ✓')}}
+    catch(x){g.querySelectorAll('[data-fi]').forEach(y=>{y.disabled=false;y.classList.remove('on')});const m='Foto não salva: '+(x&&x.message||'erro');toast(m+'. Escolha outra.');try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}
+    return}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-f2]');if(!b)return;const k=b.dataset.f2;
   if(k==='zoom'){b.closest('.dk').classList.toggle('big');return}
   const p=items.get(b.dataset.id);if(!p)return;
@@ -1685,7 +1703,7 @@ function fichaTop(p){const v=p.venda||{},r=r5(p),cls=CLS[p.id]||(p.cls&&p.cls.ac
   const to10=(n,e)=>n!=null&&n!==''&&e?n/e*10:null,du=to10(p.duracaoNota,p.duracaoEscala),pj=to10(p.projecaoNota,p.projecaoEscala);
   const ru=(a,b,val,txt,src)=>`<div class="ru"><div class="rl"><span>${a}</span><b>${b}</b></div><div class="rtr" style="--p:${Math.min(97,Math.max(3,val*10))}%"><i style="left:${Math.min(97,Math.max(3,val*10))}%"></i></div><div class="rs">${esc([txt,src].filter(Boolean).join(' · '))}</div></div>`;
   const ruN=(a,b,txt,ev)=>`<div class="ru"><div class="rl"><span>${a}</span><b>${b}</b></div><div class="rtr${ev==null?' na':''}">${ev!=null?`<i class="es" style="left:${Math.min(97,Math.max(3,ev*10))}%"></i>`:''}</div><div class="rs">${esc(txt||'sem dado')}</div></div>`;
-  const vs=(f,v)=>(f||'')+(v?' · '+Number(v).toLocaleString('pt-BR')+' votos':'');
+  const vs=(f,v)=>(v?Number(v).toLocaleString('pt-BR')+' votos':'');
   const mn=p.minhaNota!=null&&p.minhaNota!==''?+p.minhaNota:null;
   const perf=`<div class="sec2">Desempenho</div><div class="rbox">${du!=null?ru('Some rápido','Dura o dia todo',du,String(p.duracao||'').split(/[,;(]/)[0].trim(),vs(p.duracaoFonte||'Parfumo',p.duracaoVotos)):ruN('Some rápido','Dura o dia todo',p.duracao?p.duracao+(p.duracaoEstimada?' (estimativa)':''):'',(()=>{const m=String(p.duracao||'').match(/(\d+)(?:\s*-\s*(\d+))?\s*h/i);return m?Math.min(10,((+m[1]+(+m[2]||+m[1]))/2)/12*10):null})())}${pj!=null?ru('Perto da pele','Deixa rastro',pj,String(p.projecao||'').split(/[,;(]/)[0].trim(),vs(p.projecaoFonte||'Parfumo',p.projecaoVotos)):ruN('Perto da pele','Deixa rastro',p.projecao?p.projecao+(p.projecaoEstimada?' (estimativa)':''):'',(()=>{const v=projV(p);return v==null?null:v*10})())}
   <div class="mn2"><span>Minha nota</span><b>${mn!=null?esc(nf(mn,mn%1?1:0))+'<small>/10</small>':'—'}</b>${mn==null?'<small>edite para dar nota</small>':''}</div></div>`;
@@ -1700,8 +1718,8 @@ function detail(id){
   ${classif(p)||estBlock(p)}
   ${parece(p)}
   ${p.obs?`<div class="sec">Minhas notas</div><div class="box">${esc(p.obs)}</div>`:''}
-  ${p.aiFill?'<p class="warnt">Dados preenchidos por IA: confira no Fragrantica antes de usar.</p>':''}
-  ${!readOnly&&!p.rating?`<form id="rf" class="ai" data-id="${esc(p.id)}" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><p style="grid-column:1/-1">Sem rating. Abra no Fragrantica, veja a nota e os votos e digite aqui.</p><a class="ghost" style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(fragUrl(p))}">Abrir no Fragrantica</a><label>Rating (0–5)<input name="r" type="number" step="0.01" min="0" max="5" inputmode="decimal" value="${esc(p.rating??'')}"></label><label>Votos<input name="v" type="number" inputmode="numeric" value="${esc(p.votos??'')}"></label><button type="submit" style="grid-column:1/-1">Salvar rating</button></form>`:''}
+  ${p.aiFill?'<p class="warnt">Dados preenchidos por IA: confira antes de usar.</p>':''}
+  ${!readOnly&&!p.rating?`<form id="rf" class="ai" data-id="${esc(p.id)}" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><p style="grid-column:1/-1">Sem nota. Consulte a nota e os votos e digite aqui.</p><a class="ghost" style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(fragUrl(p))}">Consultar nota ↗</a><label>Rating (0–5)<input name="r" type="number" step="0.01" min="0" max="5" inputmode="decimal" value="${esc(p.rating??'')}"></label><label>Votos<input name="v" type="number" inputmode="numeric" value="${esc(p.votos??'')}"></label><button type="submit" style="grid-column:1/-1">Salvar rating</button></form>`:''}
   <div class="sec">Pesquisar preço e ficha</div><div class="links">${links(p)}</div>
 
   <div class="acts">${readOnly?'':`<button class="pri" data-a="sell" data-id="${esc(p.id)}">${v.ativo?'Anúncio e venda':'Vender / anunciar'}</button>
@@ -1713,7 +1731,7 @@ function detail(id){
 const F=[['nome','Perfume','text','w'],['marca','Marca / casa','text'],['concentracao','Concentração','list'],['formato','Formato','sel',['Frasco','Amostra','Decant']],
 ['ml','Tamanho (ml)','number'],['restante','Quanto resta (%)','number'],['familia','Família','sel',FAMS],['familiaOriginal','Família (descrição)','text'],['clima','Clima indicado','sel',Object.keys(CLIMA),CLIMA],
 ['genero','Gênero','sel',['u','m','f'],GEN],['principais','Notas destaque','text','w'],['topo','Topo','textarea','w'],['coracao','Coração','textarea','w'],['fundo','Fundo','textarea','w'],
-['duracao','Duração (ex.: 8-10h)','text'],['projecao','Projeção (ex.: Moderada)','text'],['perfumista','Perfumista','text'],['ano','Ano','text'],['minhaNota','Minha nota (0–10)','number'],['rating','Nota Fragrantica/Parfumo','number'],['votos','Votos','number'],['ratingFonte','Fonte do rating','text'],['ratingData','Data da consulta','date'],['pareceCom','Parece com (ex.: lembra Aventus, mais doce)','textarea','w'],['obs','Minhas notas pessoais','textarea','w']];
+['duracao','Duração (ex.: 8-10h)','text'],['projecao','Projeção (ex.: Moderada)','text'],['perfumista','Perfumista','text'],['ano','Ano','text'],['minhaNota','Minha nota (0–10)','number'],['rating','Nota (0–5)','number'],['votos','Votos','number'],['ratingFonte','Fonte do rating','text'],['ratingData','Data da consulta','date'],['pareceCom','Parece com (ex.: lembra Aventus, mais doce)','textarea','w'],['obs','Minhas notas pessoais','textarea','w']];
 function field([k,l,t,o,lab],p){
   const v=p[k]??'',w=(t==='textarea'||o==='w')?'w':'';
   let inp;
@@ -1774,7 +1792,7 @@ function form(id,pre){
   openSheet(`<div class="ph-head"><h2>${id?'Editar perfume':'Novo perfume'}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   <form id="pf">
   ${field(F[0],p)}${field(F[1],p)}
-  <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero. Rating fica com você (pegue no Fragrantica).</p><button type="button" data-a="ai" id="aiBtn">Preencher com Claude</button></div>
+  <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero.</p><button type="button" data-a="ai" id="aiBtn">Preencher com Claude</button></div>
   ${F.slice(2).map(f=>field(f,p)).join('')}
   <label class="w">${pendingPhoto?'Foto tirada (será salva). Trocar:':'Foto do frasco'}<input type="file" accept="image/*" id="foto"></label>
   <button type="button" class="fotob" id="fotoNet">🔎 Buscar foto do frasco na internet</button><div id="fotoGrid" class="fgrid" hidden></div>
