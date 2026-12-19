@@ -101,6 +101,34 @@ function makeCol(){const docs=new Map(),subs=[];let first=true,busy=null;
       async update(p){const o=docs.get(id);if(!o)throw {code:'not-found'};return put(id,Object.assign({},o,JSON.parse(JSON.stringify(p))))},
       async get(){const o=docs.get(id);return {id,exists:!!o,data:()=>o}},
       async delete(){const {error}=await sb.from('docs').delete().eq('id',id);if(error)throw error;if(docs.delete(id))emit([{type:'removed',id}])}}}}}
+
+// ---------- fotos da internet: busca, download e recorte do fundo ----------
+async function tok(){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre de novo');return session.access_token}
+window.buscarFotos=async q=>{const r=await fetch(SB_URL+'/functions/v1/fotos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({q})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));return j.imgs||[]};
+window.baixarFoto=async url=>{const r=await fetch(SB_URL+'/functions/v1/fotos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({url})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.erro||('erro '+r.status))}return r.blob()};
+// Tira o fundo liso (branco/cinza claro) ligado às bordas, corta as sobras e devolve PNG com transparência.
+window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const M=900,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
+  const W=Math.round(bmp.width*k),H=Math.round(bmp.height*k),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,W,H);
+  const im=x.getImageData(0,0,W,H),d=im.data,N=W*H;
+  // cor do fundo = mediana dos pixels da borda
+  const bd=[];for(let i=0;i<W;i++){bd.push(i,(H-1)*W+i)}for(let j=0;j<H;j++){bd.push(j*W,j*W+W-1)}
+  const ch=o=>bd.map(p=>d[p*4+o]).sort((a,b)=>a-b)[bd.length>>1];const bg=[ch(0),ch(1),ch(2)];
+  if(Math.min(...bg)<232||d[3]===0&&d[(N-1)*4+3]===0){return blob} // fundo escuro ou já transparente: mantém
+  const dist=p=>{const a=p*4;return Math.max(Math.abs(d[a]-bg[0]),Math.abs(d[a+1]-bg[1]),Math.abs(d[a+2]-bg[2]))};
+  const T=16,SOFT=34,seen=new Uint8Array(N),q=new Int32Array(N);let h=0,t=0;
+  for(const p of bd){if(!seen[p]&&dist(p)<=T){seen[p]=1;q[t++]=p}}
+  while(h<t){const p=q[h++],px=p%W;const nb=[px>0?p-1:-1,px<W-1?p+1:-1,p-W,p+W];for(const n of nb){if(n<0||n>=N||seen[n])continue;if(dist(n)<=T){seen[n]=1;q[t++]=n}}}
+  if(t<N*0.05)return blob; // quase nada de fundo liso: não mexe
+  for(let i=0;i<t;i++)d[q[i]*4+3]=0;
+  // borda suave: vizinhos do fundo ficam semitransparentes conforme a distância da cor
+  for(let i=0;i<t;i++){const p=q[i],px=p%W;for(const n of [px>0?p-1:-1,px<W-1?p+1:-1,p-W,p+W]){if(n<0||n>=N||seen[n])continue;const e=dist(n);if(e<SOFT){d[n*4+3]=Math.min(d[n*4+3],Math.round(255*(e-T)/(SOFT-T)))}}}
+  x.putImageData(im,0,0);
+  let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(d[(j*W+i)*4+3]>16){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
+  if(x1<0)return blob;const pad=Math.round(Math.max(x1-x0,y1-y0)*0.04),cw=x1-x0+1+pad*2,chh=y1-y0+1+pad*2;
+  const o=document.createElement('canvas');o.width=cw;o.height=chh;o.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,pad,pad,x1-x0+1,y1-y0+1);
+  return await new Promise(r=>o.toBlob(r,'image/png'))};
 let COL=null;
 window.claude={use:async n=>{await ready;
   if(n==='db')return {collection:()=>COL||(COL=makeCol())};

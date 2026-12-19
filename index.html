@@ -925,6 +925,8 @@ nav a{position:relative}
 .rdhs{display:flex;align-items:center;gap:8px;margin:-2px 0 6px;padding:4px 10px;font-size:12.5px;color:#555}.rdhs .spk{flex:none}.rdhs b{color:#1a9b5a}
 .hsb{background:#faf8ff;border:1px solid #e8e2fb;border-radius:12px;padding:10px 12px;margin:8px 0}.hsh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}.hsh span{font-size:12px;color:#888}
 .spb{display:flex;gap:6px;margin:2px 0 4px}.spy{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#888;padding:0 0 0;width:52px;text-align:right}.spa{position:relative;flex:1;height:90px;border-left:1px solid #e3def3;border-bottom:1px solid #e3def3}.spa svg{position:absolute;inset:0;width:100%;height:100%}.spa i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#6c4ce0}.spa i.lo{width:10px;height:10px;margin:-5px 0 0 -5px;background:#1a9b5a;border:2px solid #fff}.hsm{font-size:13px;margin:4px 0 6px}.hsm b{color:#1a9b5a}.hsl div{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;font-size:12.5px;padding:3px 0;border-top:1px solid #eee}.hsl span:first-child{color:#888}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px;grid-column:1/-1}.fgrid button{background:#fff;border:2px solid transparent;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px}.fgrid button.on{border-color:var(--acc)}.fgrid img{width:100%;height:84px;object-fit:contain}.fgrid small{font-size:10px;color:#666;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fgm{grid-column:1/-1;font-size:13px;color:var(--mut);margin:2px 0}
+#pasteP.cut{background:var(--stone,#efe9df);border-radius:14px;padding:8px;max-height:220px;object-fit:contain}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1721,7 +1723,7 @@ function field([k,l,t,o,lab],p){
   else inp=`<input name="${k}" type="${t}" ${t==='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}">`;
   return `<label class="${w}">${l}${inp}</label>`;
 }
-let pendingPhoto=null;
+let pendingPhoto=null,pendingProd=null;
 // ===== Busca na base Fragrantica (Le Decanteur, Kaggle) =====
 let LED=null,LEDp=null;const LEDd={};
 function ledLoad(){return LEDp||(LEDp=fetch('busca.json').then(r=>r.json()).then(j=>{for(const r of j.I)r.push(' '+norm(r[1]+' '+j.B[r[2]]).replace(/[^a-z0-9]+/g,' ').trim());LED=j;return j}).catch(e=>{LEDp=null;throw e}))}
@@ -1775,13 +1777,22 @@ function form(id,pre){
   <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero. Rating fica com você (pegue no Fragrantica).</p><button type="button" data-a="ai" id="aiBtn">Preencher com Claude</button></div>
   ${F.slice(2).map(f=>field(f,p)).join('')}
   <label class="w">${pendingPhoto?'Foto tirada (será salva). Trocar:':'Foto do frasco'}<input type="file" accept="image/*" id="foto"></label>
-  <a class="fotob" id="fotoBusca" href="https://www.google.com/search?tbm=isch&q=perfume" target="_blank" rel="noopener">🔎 Achar foto na internet</a>
+  <button type="button" class="fotob" id="fotoNet">🔎 Buscar foto do frasco na internet</button><div id="fotoGrid" class="fgrid" hidden></div>
   <label class="w pastebox" id="pasteL">Achou? Copie a imagem e cole aqui (Ctrl+V ou toque e segure → Colar)<textarea id="pasteF" rows="1" placeholder="Colar foto aqui"></textarea><img id="pasteP" alt="" hidden></label>
   <div class="fbtn"><button type="button" data-a="close">Cancelar</button><button class="pri" type="submit">Salvar</button></div></form>`);
   if(!sample)$('.ai').style.display='none';
   if(!assets)$('#foto').closest('label').style.display='none';
   if(!id)ledSetup();
-  {const a=$('#fotoBusca');if(a)a.addEventListener('click',()=>{const e=$('#pf').elements;a.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent([e.marca.value,e.nome.value,'perfume bottle'].filter(Boolean).join(' '))});if(!assets&&a)a.style.display='none'}
+  {const b=$('#fotoNet'),g=$('#fotoGrid');if(b){if(!assets||!window.buscarFotos)b.style.display='none';
+   b.addEventListener('click',async()=>{const e=$('#pf').elements,q=[e.marca.value,e.nome.value,e.concentracao&&e.concentracao.value].map(v=>(v||'').trim()).filter(Boolean).join(' ');
+    if(!e.nome.value.trim()){toast('Digite o nome do perfume primeiro');return}
+    b.disabled=true;b.textContent='Buscando fotos…';g.hidden=false;g.innerHTML='<p class="fgm">Buscando…</p>';
+    try{const L=await buscarFotos(q);g._L=L;g.innerHTML=L.length?L.map((f,i)=>`<button type="button" data-fi="${i}"><img src="${esc(f.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><small>${esc(String(f.site||'').replace(/^www\./,''))}</small></button>`).join('')+'<p class="fgm">Toque na foto que quer usar. O fundo sai sozinho.</p>':'<p class="fgm">Não achei fotos. Confira o nome ou cole uma foto abaixo.</p>'}
+    catch(x){g.innerHTML='<p class="fgm">Busca indisponível agora ('+esc(x.message)+').</p>'}
+    b.disabled=false;b.textContent='🔎 Buscar outras fotos'});
+   g.addEventListener('click',async ev=>{const t=ev.target.closest('[data-fi]');if(!t||!g._L)return;const f=g._L[+t.dataset.fi];g.querySelectorAll('[data-fi]').forEach(x=>x.classList.toggle('on',x===t));toast('Baixando e tirando o fundo…');
+    try{const cut=await recortarFundo(await baixarFoto(f.url));pendingPhoto=cut;pendingProd=cut;const im=$('#pasteP');im.src=URL.createObjectURL(cut);im.hidden=false;im.classList.add('cut');toast('Foto escolhida ✓ Ela será salva junto.')}
+    catch(x){t.classList.remove('on');toast('Essa foto não baixou ('+x.message+'). Escolha outra.')}})}}
   {const t=$('#pasteF');if(t){if(!assets)$('#pasteL').style.display='none';
     t.addEventListener('paste',async ev=>{const fs=[...(ev.clipboardData&&ev.clipboardData.files||[])].filter(f=>/^image\//.test(f.type));ev.preventDefault();
       if(!fs.length){toast('Não veio imagem. Copie a imagem (não o link) e cole de novo.');return}
@@ -1808,7 +1819,7 @@ async function submitForm(e){
   if(!p.id){let b=slug(p.marca+' '+p.nome),k=b,i=2;while(items.has(k))k=b+'-'+i++;p.id=k;p.chave=p.nome+'|'+p.marca;p.criado=new Date().toISOString()}
   const f=$('#foto')&&$('#foto').files[0];
   const blob=f?await shrink(f):pendingPhoto;
-  if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=true;pendingPhoto=null}catch(err){toast('Foto não enviada: '+(err&&err.message||'erro'))}}
+  if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){toast('Foto não enviada: '+(err&&err.message||'erro'))}}
   const id=p.id;if(await save(p)){detail(id);toast('Salvo');if(p.ledId&&WISH.has('w_'+p.ledId)&&col){const wk='w_'+p.ledId;WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
 }
 async function aiFill(){
