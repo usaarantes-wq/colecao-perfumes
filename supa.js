@@ -19,27 +19,37 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg label{display:block;font-size:13px;color:#b3b8e0;margin:12px 0 5px}
 #lg input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#1c2052;color:#fff;font-size:16px}
 #lg button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#ff6b8b;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-#lg button.sec{background:transparent;border:1px solid rgba(255,255,255,.2);font-weight:500;font-size:14px;margin-top:10px}
+#lg button.sec{background:transparent;color:#f4f5ff;border:1px solid rgba(255,255,255,.2);font-weight:500;font-size:14px;margin-top:10px}
 #lg form{display:block;margin:0;padding:0;grid-template-columns:none}#lg label,#lg input,#lg button{display:block;width:100%;max-width:none;flex:none;grid-column:auto}
 #lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
 function box(html){let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
 function close(){const o=document.getElementById('lg');if(o)o.remove()}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
-  if(/rate limit|too many|security purposes/i.test(m))return 'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.';
+  const sec=m.match(/after (\d+) seconds?/i);if(sec)return 'Aguarde '+sec[1]+' segundos para pedir outro e-mail.';
+  if(/rate limit|too many/i.test(m))return 'O limite de e-mails por hora foi atingido. Tente de novo mais tarde.';
+  if(/not authorized|authorized/i.test(m))return 'Este e-mail ainda não pode receber o acesso (cadastro em teste).';
+  if(/token.*(expired|invalid)|otp.*(expired|invalid)|expired.*otp/i.test(m))return 'Código errado ou vencido. Confira ou peça outro.';
   if(/invalid.*email|email.*invalid/i.test(m))return 'Esse e-mail não parece certo.';
   if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
   if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';return m}
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
-  const o=box(`<h1>Minha coleção de perfumes</h1><p>Entre com seu e-mail. Mandamos um link para você entrar, sem senha.</p>
+  const o=box(`<h1>Minha coleção de perfumes</h1><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
-  <button type="submit">Enviar link de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form>`);
+  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form>`);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
-    if(error){b.disabled=false;b.textContent='Enviar link de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
+    if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
     localStorage.setItem('mc_email',em);
-    const o2=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos um link para <b>${esc(em)}</b>. Toque nele neste mesmo aparelho para entrar. Pode demorar 1 ou 2 minutos; olhe também o spam.</p><button class="sec" id="lgB" type="button">Usar outro e-mail</button>`);
-    o2.querySelector('#lgB').onclick=()=>showLogin()}}
+    showCode(em)}}
+function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos para <b>${esc(em)}</b> um código de 6 dígitos. Digite aqui, ou toque no link do e-mail neste mesmo aparelho. Olhe também o spam.</p>
+  <form id="cdF"><label for="cdI">Código</label><input id="cdI" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*" placeholder="123456" required>
+  <button type="submit">Entrar</button><div class="er" id="cdR">${esc(msg||'')}</div></form><button class="sec" id="lgB" type="button">Usar outro e-mail ou pedir de novo</button>`);
+  o.querySelector('#lgB').onclick=()=>showLogin();
+  o.querySelector('#cdF').onsubmit=async e=>{e.preventDefault();const t=o.querySelector('#cdI').value.replace(/\D/g,''),b=o.querySelector('#cdF button');b.disabled=true;b.textContent='Entrando…';
+    const {data,error}=await sb.auth.verifyOtp({email:em,token:t,type:'email'});
+    if(error||!data.session){b.disabled=false;b.textContent='Entrar';o.querySelector('#cdR').textContent=errPt(error||'Código errado ou vencido.');return}
+    entrou(data.session)}}
 function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋</h1><p>Só duas coisas para personalizar o app.</p>
   <form id="pfF"><label for="pfN">Como você quer ser chamado?</label><input id="pfN" required maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}">
   <label for="pfC">Sua cidade (para o clima e a sugestão do dia)</label><input id="pfC" maxlength="60" autocomplete="address-level2" value="${esc(PERFIL.cidade)}" placeholder="ex.: Orlando">
