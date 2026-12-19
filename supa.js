@@ -60,6 +60,7 @@ function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋<
     PERFIL.nome=nome;PERFIL.cidade=cidade;res()}})}
 
 async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
+  try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
   try{const {data}=await sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle();if(data){PERFIL.nome=data.nome||'';PERFIL.cidade=data.cidade||''}}catch(e){}
   PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;try{const {data:pl}=await sb.from('planos').select('*').eq('user_id',uid).maybeSingle();if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}}catch(e){}
   if(!PERFIL.nome)await showPerfil();
