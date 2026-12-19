@@ -1149,30 +1149,31 @@ function parHTML(own){
   const tops=[...v.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([i])=>SIM.An[i]);
   let h=`<div class="sec">Escolha um perfume que você ama</div><div class="parx">${mine.slice(0,10).map(q=>`<button type="button" data-par="${esc(q.id)}" class="${q.id===dsc.par?'on':''}">${photo(q)}<span>${esc(q.nome)}</span></button>`).join('')}</div>`;
   h+=`<select id="parSel" class="dq">${[...mine].sort((a,b)=>(a.marca+a.nome).localeCompare(b.marca+b.nome)).map(q=>`<option value="${esc(q.id)}"${q.id===dsc.par?' selected':''}>${esc(q.marca+' · '+q.nome)}</option>`).join('')}</select>`;
-  const res=[];for(const [r,w,m] of SIM.rows){if(dsc.g!=='a'&&r[4]!==dsc.g)continue;let d=0;for(const [i,s] of v){const t=w.get(i);if(t)d+=s*t}const sim=d/(n*m);if(sim<.8||(v.get(r[7][0])||0)<60)continue;const k=kn(r[1],SIM.B[r[2]]||'');if(k===kp||(hide&&own.has(k)))continue;res.push([r,sim])}
-  const sc=x=>x[1]*.7+dScore(x[0].slice(1,7))/5*.3;res.sort((a,b)=>sc(b)-sc(a));const l=res.slice(0,30);
+  const res=[];for(const [r,w,m] of SIM.rows){if(dsc.g!=='a'&&r[4]!==dsc.g)continue;let d=0;for(const [i,s] of v){const t=w.get(i);if(t)d+=s*t}const sim=d/(n*m);if(r[6]<100||sim<.85||(v.get(r[7][0])||0)<60)continue;const k=kn(r[1],SIM.B[r[2]]||'');if(k===kp||(hide&&own.has(k)))continue;res.push([r,sim])}
+  res.sort((a,b)=>b[0][5]-a[0][5]||b[0][6]-a[0][6]);const l=res.slice(0,30);
   l.forEach(([r])=>{if(!DSC.P[r[0]])DSC.P[r[0]]=r.slice(1,7)});
   h+=`<div class="sec">Parecidos com ${esc(p.nome)}</div>`+dSeg(DG,dsc.g,'data-dg')+dSeg([['1','Só os que não tenho'],['0','Mostrar todos']],hide?'1':'0','data-phide');
-  h+=`<p class="dex">Mesmos acordes principais, na mesma força (${esc(tops.join(', '))}). A barra mostra o quanto parece; empate vai para a nota ★ mais alta.</p>`;
+  h+=`<p class="dex">Mesmos acordes principais, na mesma força (${esc(tops.join(', '))}). Ordem pela nota ★.</p>`;
   h+=l.length?`<div class="lg">${l.map(([r,s],i)=>dRow(r[0],i,own,['Parecido',Math.round(s*100)])).join('')}</div>`:'<p class="m">Nenhum perfume bem parecido com esse filtro.</p>';
   return h}
+const RSO=(a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0);
 function renderDesc(){
   if(!DSC){$('#view').innerHTML='<div class="dsc"><h2 class="dt">Descobrir</h2><p class="m">Carregando a base de perfumes… (só na 1ª vez)</p></div>';dscLoad().catch(()=>{$('#view').innerHTML='<p class="empty">Não consegui abrir a base agora. Tente de novo.</p>'});return}
   const own=ownMap();let h='<div class="dsc">';
   if(dsc.sel){const isN=dsc.sel.t==='n',e=(isN?DSC.notas:DSC.acordes)[dsc.sel.i],name=isN?DSC.N[e[0]]:DSC.A[e[0]];
     let l=[];const gs=dsc.g==='a'?['m','f','u']:[dsc.g];
     const PC={},acN=isN&&e[3]!=null?DSC.A[e[3]]:name,TT=DSC.T||70;gs.forEach(g=>(e[2][g]||[]).forEach(x=>{const ar=Array.isArray(x),id=ar?x[0]:x,mk=isN&&ar?x[1]:15,pc=ar?x[isN?2:1]:0;PC[id]=pc;if(!dsc.lv||mk&dsc.lv)l.push(id)}));
-    const fz=id=>dScore(DSC.P[id])*(0.5+(PC[id]||0)/200);l=[...new Set(l)].sort((a,b)=>fz(b)-fz(a)).slice(0,30);if(dsc.so==='nota')l.sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
+    const fz=id=>dScore(DSC.P[id])*(0.5+(PC[id]||0)/200);l=[...new Set(l)].filter(id=>((DSC.P[id]||[])[5]||0)>=100).sort(RSO).slice(0,30);if(dsc.so==='nota')l.sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
     h+=`<button class="dbk" type="button" data-dback="1">‹ Descobrir</button><div class="dhd"><div><h2 class="dt">${esc(name)}</h2><div class="dpl"><span>${isN?'Nota':'Acorde'}</span><span>${e[1].toLocaleString('pt-BR')} com ${esc(acN.toLowerCase())} forte</span></div></div><div class="dbb">${bub(name)}</div></div>`;
     h+=dSeg(DG,dsc.g,'data-dg')+(isN?dSeg([[0,'Tudo'],[1,'Saída'],[2,'Coração'],[4,'Fundo']],dsc.lv,'data-dl'):'');
-    const so2=dsc.so==='nota'?'nota':'forca';h+=`<div class="sec">${isN&&acN!==name?`${esc(name)} com acorde ${esc(acN.toLowerCase())} forte`:`${esc(name)} como acorde principal`}</div>`+dSeg([['forca','Força + nota'],['nota','Só a nota ★']],so2,'data-dso')+`<p class="dex">Só entram perfumes em que o acorde ${esc(acN.toLowerCase())} tem força de ${TT}% ou mais (100% = o acorde mais forte do perfume). ${so2==='nota'?'Ordem pela nota ★.':'Ordem: força do acorde × nota ★.'}</p>`;
+    h+=`<div class="sec">${isN&&acN!==name?`${esc(name)} com acorde ${esc(acN.toLowerCase())} forte`:`${esc(name)} como acorde principal`}</div><p class="dex">Ordem pela nota ★ · mín. 100 votos</p>`;
     h+=l.length?`<div class="lg">${l.map((id,i)=>dRow(id,i,own,PC[id]?[acN,PC[id]]:null)).join('')}</div>`:'<p class="m">Nenhum perfume bem votado com esse filtro.</p>';
     $('#view').innerHTML=h+'</div>';return}
   h+=`<h2 class="dt">Descobrir</h2>`+dSeg([['notas','Notas'],['parecidos','Parecidos'],['ranking','Ranking']],dsc.tab==='desejos'?(dsc.tab='notas'):dsc.tab,'data-dt');
   if(dsc.tab==='parecidos'){h+=parHTML(own);}else if(dsc.tab==='ranking'){
     const yrs=[['all','Todos']];for(let y=2026;y>=2016;y--)yrs.push([String(y),String(y)]);
-    let l=(DSC.rank[dsc.g]||{})[dsc.per]||[];if(dsc.so==='nota')l=[...l].sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
-    h+=`<div class="sec">Os mais bem avaliados</div>`+dSeg(DG,dsc.g,'data-dg')+dSeg(yrs,dsc.per,'data-dpr')+dSeg([['nota','Só a nota'],['aj','Nota + nº de votos']],dsc.so==='nota'?'nota':'aj','data-dso')+`<p class="dex">${dsc.so==='nota'?'Mesmos perfumes do ranking, em ordem só pela nota ★ (todos com pelo menos 30 votos).':'Ordenado pela nota ajustada pelo número de votos: quem tem poucos votos fica um pouco atrás de quem tem milhares (ex.: 4,38 com 2.796 votos passa 4,71 com 231). Base de set/2026.'}</p>`;
+    let l=[...((DSC.rank[dsc.g]||{})[dsc.per]||[])].sort(RSO);if(0)l=[...l].sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
+    h+=`<div class="sec">Os mais bem avaliados</div>`+dSeg(DG,dsc.g,'data-dg')+dSeg(yrs,dsc.per,'data-dpr')+`<p class="dex">Ordem pela nota ★ · mín. 100 votos</p>`;
     h+=l.length?`<div class="lg">${l.map((id,i)=>dRow(id,i,own)).join('')}</div>`:'<p class="m">Sem perfumes bem votados nesse ano.</p>';
   }else{
     h+=`<input id="dq" class="dq" list="dqL" type="search" placeholder="Buscar nota (ex.: oud, figo, café)" autocomplete="off"><datalist id="dqL">${DSC.notas.map(n=>`<option value="${esc(DSC.N[n[0]])}">`).join('')}</datalist>`;
