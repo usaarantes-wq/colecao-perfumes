@@ -1881,6 +1881,9 @@ const D=[
 ["Melhor custo", "Best value", "Mejor costo"],
 ["Este é o tamanho principal do desejo.", "This is the wish's main size.", "Este es el tamaño principal del deseo."],
 ["Até 3 tamanhos por perfume.", "Up to 3 sizes per perfume.", "Hasta 3 tamaños por perfume."],
+["Salvo:", "Saved:", "Guardado:"],
+["Ficou:", "Now:", "Quedó:"],
+["procurando nas lojas…", "searching the stores…", "buscando en las tiendas…"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2274,7 +2277,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 const TAMSTD=[30,50,75,100,150,200];
 function tamsDe(w){const b=+w.ml||0;return b?[b,...(Array.isArray(w.mls)?w.mls.map(Number).filter(x=>x&&x!==b):[])].slice(0,3):[]}
 function rdTams(w){const m=w.mon||{},T=tamsDe(w);if(!T.length||m.fora)return '';
-  const chips=`<div class="rkch">${[...new Set([...TAMSTD,...T])].sort((a,b)=>a-b).map(n=>`<button type="button" class="${T.includes(n)?'on':''}${n===T[0]?' pri':''}" data-wtam="${esc(w.lid)}|${n}">${n} ml</button>`).join('')}</div>`;
+  const chips=`<div class="rkch">${[...new Set([...TAMSTD,...T])].sort((a,b)=>a-b).map(n=>`<button type="button" class="${T.includes(n)?'on':''}${n===T[0]?' pri':''}" data-wtam="${esc(w.lid)}|${n}">${n===T[0]?'★ ':''}${n} ml</button>`).join('')}</div>`;
   if(T.length<2)return `<details class="rkt0"><summary>＋ Comparar outro tamanho</summary><p>Marque até 3 tamanhos. Conta como 1 perfume no radar.</p>${chips}</details>`;
   const best=L=>(L||[]).filter(l=>l.preco&&l.estoque===true&&l.url).sort((a,b)=>+a.preco-+b.preco)[0];
   const R=T.map(n=>{const L=n===T[0]?m.links:((m.tams||{})[n]||{}).links;const b=best(L);return {n,b,pm:b?+b.preco/n:0,ok:!!L}});
@@ -2284,7 +2287,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   const T=tamsDe(w);if(n===T[0]){toast('Este é o tamanho principal do desejo.');return}
   let X=T.slice(1);const liga=!X.includes(n);if(liga){if(T.length>=3){toast('Até 3 tamanhos por perfume.');return}X=[...X,n]}else X=X.filter(x=>x!==n);
   w.mls=X;if(w.mon){const t={...(w.mon.tams||{})};if(!liga)delete t[n];w.mon={...w.mon,tams:t}}
-  const box=b.closest('.rkt,.rkt0'),op=box&&box.tagName==='DETAILS';try{await col.doc(k).set(w);render();if(liga){toast('Procurando '+n+' ml nas lojas…');radarUm(k)}}catch(x){toast('Não salvou.')}},true);
+  try{await col.doc(k).set(w);render();
+    // a ficha aberta não é redesenhada pelo render(): troca o bloco de tamanhos dela também
+    document.querySelectorAll('[data-wtam^="'+lid+'|"]').forEach(x=>{const bx=x.closest('.rkt,.rkt0');if(bx&&bx.isConnected)bx.outerHTML=rdTams(w)});
+    toast(tr(liga?'Salvo:':'Ficou:')+' '+tamsDe(w).map(x=>x+' ml').join(' + ')+(liga?' · '+tr('procurando nas lojas…'):''));if(liga)radarUm(k)}catch(x){toast('Não salvou.')}},true);
 function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){box.classList.remove('on');return}
     if(!LED){box.innerHTML='<p>Carregando a base… (só na 1ª vez)</p>';box.classList.add('on');try{await ledLoad()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
@@ -3059,7 +3065,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qsave]');if(!b)return;const f=$('#pf');if(!f)return;
   const qb=$('#modoBox [data-modo=quero]');if(qb&&f.dataset.modo!=='quero')qb.click();f.requestSubmit()});
 async function radarUm(k){if(!window.radarAgora)return;try{const j=await radarAgora();const x=(j.perfumes||[]).find(y=>y.id===k);
-  toast(x?(x.melhor?'Radar: melhor preço '+x.melhor:'Radar: ainda não achei nas lojas de confiança; confiro de novo às 7h e 19h'):'Radar conferido');if(view==='desejos'||view==='inicio')render()}catch(e){toast('Radar: '+(e&&e.message||'erro'))}}
+  toast(x?(x.melhor?'Radar: melhor preço '+x.melhor:'Radar: ainda não achei nas lojas de confiança; confiro de novo às 7h e 19h'):'Radar conferido');if(view==='desejos'||view==='inicio')render();setTimeout(()=>{const w=WISH.get(k);if(w&&w.lid!=null)document.querySelectorAll('[data-wtam^="'+w.lid+'|"]').forEach(x=>{const bx=x.closest('.rkt,.rkt0');if(bx&&bx.isConnected)bx.outerHTML=rdTams(w)})},1200)}catch(e){toast('Radar: '+(e&&e.message||'erro'))}}
 async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');return}
   const lid=p.ledId||-(Math.abs([...norm(p.marca+'|'+p.nome)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%1e9||1);
   const k='w_'+lid,old=WISH.get(k)||{};
