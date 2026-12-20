@@ -1109,6 +1109,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .panel .ph-head{position:sticky;top:-18px;z-index:5;background:var(--bg);margin-top:-18px;padding-top:18px;padding-bottom:8px}.panel .ph-head .x{background:#0F2A20;color:#F7F1E6}
 .rksp{display:flex;gap:8px;margin:10px 0 8px;overflow-x:auto}.rksp button{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border-radius:14px;border:1px solid #dfe3df;background:#fff;color:#0F2A20;font:inherit;text-align:left;cursor:pointer}.rksp button b{font-size:15px}.rksp button small{font-size:12px;color:#7a817c}.rksp button em{font-style:normal;font-size:11px;font-weight:700;color:#12a26b}.rksp button.on{background:#0F2A20;border-color:#0F2A20;color:#F7F1E6}.rksp button.on small{color:#cfd8d2}.rksp button.on em{color:#C9A96E}
 .cpb{margin:10px 0}.cpb:empty{display:none}.cph{font-weight:700;color:#0F2A20;margin:0 2px 6px}.cpb small{display:block;color:#7a817c;font-size:12px;margin:4px 2px}.cpi{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 10px;margin:0 0 6px;border:1px solid #dfe3df;border-radius:14px;background:#fff}.cpn{flex:1 1 150px;display:flex;flex-direction:column;gap:2px}.cpn b{font-size:14px}.cpn code{font-size:13px;letter-spacing:.04em;color:#12a26b;font-weight:700}.cpi .btnl{margin:0;text-decoration:none}
+.dh>.dsf{width:92px;height:112px;flex:0 0 92px;border-radius:14px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}.dsf:empty{display:none}.dh>.dsf+div{flex:1 1 auto;min-width:0}.dsf img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1116,7 +1117,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=706609eb"></script>
+<script src="supa.js?v=2ba23497"></script>
 </head>
 <body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -1136,7 +1137,7 @@ const D=[
 // início
 ['frascos','bottles','frascos'],['amostras','samples','muestras'],['casas','houses','casas'],['na coleção','in collection','en la colección'],['desejos','wishes','deseos'],['à venda','for sale','en venta'],
 ['Para usar hoje','To wear today','Para usar hoy'],['Dia','Day','Día'],['Noite','Night','Noche'],['Radar de preços','Price radar','Radar de precios'],['novidade','new','novedad'],['Mostrar mais','Show more','Mostrar más'],
-['Desfazer','Undo','Deshacer'],['Conferido há menos de 10 minutos. Os preços já estão atualizados.','Checked less than 10 minutes ago. Prices are up to date.','Revisado hace menos de 10 minutos. Los precios están al día.'],['Âmbar-cinzento (ambergris)','Ambergris','Ámbar gris'],['Flor de laranjeira / neroli','Orange blossom / neroli','Azahar / neroli'],['Hortelã / menta','Mint','Hierbabuena / menta'],['Incenso / olíbano','Incense / frankincense','Incienso / olíbano'],['Ládano / cisto','Labdanum / cistus','Láudano / cisto'],['Musgo de carvalho','Oakmoss','Musgo de roble'],['Pêssego / damasco','Peach / apricot','Melocotón / albaricoque'],['Notas marinhas / sal','Marine notes / salt','Notas marinas / sal'],['＋ Adicionar perfume','＋ Add perfume','＋ Añadir perfume'],['Sua coleção','Your collection','Tu colección'],['Lista de desejos','Wishlist','Lista de deseos'],
+['Desfazer','Undo','Deshacer'],['Conferido há menos de 10 minutos. Os preços já estão atualizados.','Checked less than 10 minutes ago. Prices are up to date.','Revisado hace menos de 10 minutos. Los precios están al día.'],['♡ Quero + radar','♡ Want + radar','♡ Lo quiero + radar'],['Âmbar-cinzento (ambergris)','Ambergris','Ámbar gris'],['Flor de laranjeira / neroli','Orange blossom / neroli','Azahar / neroli'],['Hortelã / menta','Mint','Hierbabuena / menta'],['Incenso / olíbano','Incense / frankincense','Incienso / olíbano'],['Ládano / cisto','Labdanum / cistus','Láudano / cisto'],['Musgo de carvalho','Oakmoss','Musgo de roble'],['Pêssego / damasco','Peach / apricot','Melocotón / albaricoque'],['Notas marinhas / sal','Marine notes / salt','Notas marinas / sal'],['＋ Adicionar perfume','＋ Add perfume','＋ Añadir perfume'],['Sua coleção','Your collection','Tu colección'],['Lista de desejos','Wishlist','Lista de deseos'],
 // coleção e filtros
 ['⚙︎ Filtros','⚙︎ Filters','⚙︎ Filtros'],['Frascos e amostras','Bottles and samples','Frascos y muestras'],['Frasco','Bottle','Frasco'],['Amostra','Sample','Muestra'],['Decant','Decant','Decant'],
 ['Todo clima','Any weather','Todo clima'],['☀️ Muito quente','☀️ Very hot','☀️ Muy caluroso'],['🌤️ Quente','🌤️ Warm','🌤️ Cálido'],['🍂 Ameno','🍂 Mild','🍂 Templado'],['❄️ Frio','❄️ Cold','❄️ Frío'],['🧊 Muito frio','🧊 Very cold','🧊 Muy frío'],
@@ -2332,12 +2333,22 @@ document.addEventListener('click',async e=>{
   const pr=e.target.closest('[data-wpr]');if(pr){const k='w_'+pr.dataset.wid,w=WISH.get(k);if(!w||!col)return;w.prio=pr.dataset.wpr;document.querySelectorAll('[data-wpr]').forEach(x=>x.classList.toggle('on',x===pr));try{await col.doc(k).set(w)}catch(x){toast('Não salvou.')}return}
   const sv=e.target.closest('[data-wsave]');if(sv){const k='w_'+sv.dataset.wsave,w=WISH.get(k);if(!w||!col)return;w.preco=($('#wPreco').value||'').trim();const _ml0=String(w.ml||'');w.ml=($('#wMl').value||'').trim();if(w.ml!==_ml0&&w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};w.obs=($('#wObs').value||'').trim();try{await col.doc(k).set(w);toast(w.ml!==_ml0&&w.mon?'Tamanho mudou: conferindo as lojas de novo…':'Salvo ✓');if(view==='desejos')render();if(w.ml!==_ml0&&w.mon&&w.mon.ativo!==false)radarUm(k)}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
+const DFOTO=(()=>{try{return JSON.parse(localStorage.getItem('mc_dfoto')||'{}')}catch(e){return {}}})();
+async function dscFoto(id,q){const box=$('#dsF');if(!box||!window.buscarFotos)return;
+  const show=f=>{if(!f||!box.isConnected)return;const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';
+    im.addEventListener('error',()=>{if(f.thumb&&im.src!==f.thumb)im.src=f.thumb;else box.innerHTML=''},{once:false});im.src=f.url;box.innerHTML='';box.appendChild(im)};
+  if(DFOTO[id]){show(DFOTO[id]);return}
+  try{const L=await buscarFotos(q);const f=L&&L[0];if(!f)return;DFOTO[id]={url:f.url,thumb:f.thumb};
+    const ks=Object.keys(DFOTO);if(ks.length>300)delete DFOTO[ks[0]];try{localStorage.setItem('mc_dfoto',JSON.stringify(DFOTO))}catch(e){}
+    show(DFOTO[id])}catch(e){} // limite do plano ou sem rede: fica só o texto
+}
 async function dscSheet(id,fn,fb){
   if(!DSC){try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}}
   if(!DSC.P[id]&&fn){let d=null;try{d=(await ledShard(id))[id]}catch(e){}let bi=DSC.B.indexOf(fb);if(bi<0){DSC.B.push(fb||'');bi=DSC.B.length-1}DSC.P[id]=[fn,bi,'',d?d[12]:'',d?d[13]:0,d?d[14]:0]}
   const p=DSC.P[id];if(!p)return;const gx=GX[p[3]];
-  openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div><h2>${esc(p[0])}</h2><div class="bl2"><span>${esc(DSC.B[p[1]])}</span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
+  openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div class="dsf" id="dsF"></div><div><h2>${esc(p[0])}</h2><div class="bl2"><span>${esc(DSC.B[p[1]])}</span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
   ${WISH.has('w_'+id)?`<button class="pri comprei cbtop" type="button" data-dadd="${id}">✓ Comprei → mover para a Coleção</button>`+wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Quero + radar'}</button><button class="pri${WISH.has('w_'+id)?' comprei':''}" type="button" data-dadd="${id}">${WISH.has('w_'+id)?'✓ Comprei → mover para a Coleção':'＋ Adicionar à coleção'}</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
+  dscFoto(id,DSC.B[p[1]]+' '+p[0]);
   let d;try{d=(await ledShard(id))[id]}catch(e){}
   const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<p class="m">Notas indisponíveis.</p>';return}
   const N=i=>DSC.N[i],tiers=[['Saída',d[2]],['Coração',d[3]],['Fundo',d[4]]];
@@ -3022,7 +3033,7 @@ function form(id,pre){WKEY='';
   <button type="button" class="fotob" id="fotoNet">🔎 Buscar foto do frasco na internet</button><div id="fotoGrid" class="fgrid" hidden></div>
   <label class="w pastebox" id="pasteL">Achou? Copie a imagem e cole aqui (Ctrl+V ou toque e segure → Colar)<textarea id="pasteF" rows="1" placeholder="Colar foto aqui"></textarea><img id="pasteP" alt="" hidden></label>
   ${id?'':'<button type="button" class="qsave" data-qsave>♡ Salvar na lista de desejos + radar</button>'}<div class="fbtn"><button type="button" data-a="close">Cancelar</button><button class="pri" type="submit">Salvar</button></div></form>`);
-  if(!sample)$('.ai').style.display='none';
+  if(!window.iaReq||readOnly)$('.ai').style.display='none';
   if(!assets)$('#foto').closest('label').style.display='none';
   if(!id)ledSetup();
   if(!id&&view==='desejos'){const qb=$('#modoBox [data-modo=quero]');if(qb)qb.click()}
@@ -3096,9 +3107,7 @@ async function aiFill(){
   if(!nome||!marca){$('#aiMsg').textContent='Preencha perfume e marca primeiro.';return}
   const b=$('#aiBtn');b.disabled=true;b.textContent='Consultando…';
   try{
-    const r=await sample.json(`Você é especialista em perfumaria de nicho. Para o perfume "${nome}" da marca "${marca}", responda SOMENTE um objeto JSON com:
-{"conhecido":true|false,"concentracao":"Eau de Parfum etc","familia":uma de ${JSON.stringify(FAMS)},"familiaOriginal":"descrição da família em português","principais":"2 a 4 notas destaque","topo":"notas de topo em português separadas por vírgula","coracao":"...","fundo":"...","clima":"mq|q|a|f|mf (melhor clima para usar em Orlando, Flórida)","genero":"m|f|u","duracao":"faixa típica em horas, ex. 7-9h","projecao":"Suave|Moderada|Forte|Enorme"}
-Use a pirâmide oficial da marca/Fragrantica como você a conhece. Se não conhecer o perfume com segurança, responda {"conhecido":false}. Não invente rating.`,{modelTier:'default'});
+    const r=await iaReq({tipo:'ficha',nome,marca});
     if(!r||r.conhecido===false){$('#aiMsg').textContent='Claude não reconheceu esse perfume com segurança. Preencha manualmente.';return}
     let n=0;for(const k of ['concentracao','familia','familiaOriginal','principais','topo','coracao','fundo','clima','genero','duracao','projecao']){
       const el=$('#pf').elements[k];if(!el||r[k]==null||r[k]==='')continue;
@@ -3106,7 +3115,7 @@ Use a pirâmide oficial da marca/Fragrantica como você a conhece. Se não conhe
       if(!el.value||el.value==='pendente'||el.value==='A classificar'||(k==='genero'&&el.value==='u')){el.value=String(r[k]);n++}}
     editing.aiFill=true;if(r.duracao)editing.duracaoEstimada=true;if(r.projecao)editing.projecaoEstimada=true;
     $('#aiMsg').textContent=`${n} campos preenchidos (só os vazios). Confira antes de salvar.`;
-  }catch(err){$('#aiMsg').textContent=err&&err.code==='not_granted'?'Permissão para Claude não concedida.':'Não deu certo agora: '+(err&&err.message||'erro')}
+  }catch(err){$('#aiMsg').textContent=err&&err.code==='limite'?err.message:'Não deu certo agora: '+(err&&err.message||'erro')}
   finally{b.disabled=false;b.textContent='Preencher com Claude'}
 }
 
@@ -3115,9 +3124,7 @@ async function fromPhoto(file){
   const url=URL.createObjectURL(blob);
   openSheet(`<div class="ph-head"><h2>Identificando…</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div><img class="shot" src="${url}" alt="Foto tirada"><p id="snapMsg">Claude está lendo o rótulo e montando a ficha.</p>`);
   try{
-    const r=await sample.json(`Esta foto mostra um frasco (ou caixa) de perfume. Identifique-o lendo o rótulo, o formato do frasco e a caixa. Responda SOMENTE um objeto JSON:
-{"identificado":true|false,"confianca":"alta|media|baixa","marca":"","nome":"","concentracao":"Eau de Parfum etc","ml":número ou null (SÓ se o tamanho estiver escrito e legível na foto),"formato":"Frasco|Amostra|Decant","familia":uma de ${JSON.stringify(FAMS)},"familiaOriginal":"família em português","principais":"2 a 4 notas destaque","topo":"notas de topo em português, separadas por vírgula","coracao":"...","fundo":"...","clima":"mq|q|a|f|mf (melhor clima para usar em Orlando, Flórida)","genero":"m|f|u","duracao":"faixa típica em horas, ex. 7-9h","projecao":"Suave|Moderada|Forte|Enorme","duvida":"o que não deu para ler, em português, ou vazio"}
-Use a pirâmide oficial da marca/Fragrantica como você a conhece. Não invente o tamanho nem o rating. Se não conseguir identificar o perfume, responda {"identificado":false,"duvida":"motivo"}.`,{images:[blob],modelTier:'complex'});
+    const r=await iaReq({tipo:'foto',img:blob});
     if(!r||r.identificado===false||!r.nome||!r.marca){$('#snapMsg').textContent='Não consegui identificar. '+(r&&r.duvida?r.duvida+' ':'')+'Tente outra foto com o rótulo de frente e boa luz, ou cadastre manualmente.';
       $('#panel').insertAdjacentHTML('beforeend','<div class="fbtn"><button data-a="snapagain">Tirar outra foto</button><button class="pri" data-a="new">Cadastrar manualmente</button></div>');return}
     const dup=[...items.values()].find(x=>norm(x.nome)===norm(r.nome)&&norm(x.marca)===norm(r.marca));
@@ -3132,7 +3139,7 @@ Use a pirâmide oficial da marca/Fragrantica como você a conhece. Não invente 
     const msg=$('#aiMsg');
     msg.textContent=`Identificado pela foto (confiança ${r.confianca||'?'}). ${r.duvida?r.duvida+'. ':''}Confira e toque em Salvar.`;
     if(dup)msg.insertAdjacentHTML('beforeend',`<br><b class="warnt">Você já tem ${esc(dup.nome)} (${esc(dup.situacao)}).</b>`);
-  }catch(err){$('#snapMsg').textContent=err&&err.code==='not_granted'?'Permissão para Claude não concedida.':'Claude não respondeu agora: '+(err&&err.message||'erro')}
+  }catch(err){$('#snapMsg').textContent=err&&err.code==='limite'?err.message:'Claude não respondeu agora: '+(err&&err.message||'erro')}
 }
 function sellForm(id){
   const p=items.get(id),v={nivel:99,caixa:'sim',tampa:'sim',condicao:'Like new',...(p.venda||{})};
@@ -3335,7 +3342,7 @@ route();
     const user=await W.use('user');uid=user&&await user.id();
     if(!db||!uid){await preview('Modo só leitura: entre no claude.ai para salvar sua coleção. Mostrando o catálogo v86.');return}
     col=db.collection('data/users/'+uid);
-    if(sample){try{const L=await sample.limits();if(L&&L.images)$('#snap').hidden=false}catch(e){}}autoTemp()
+    if(window.iaReq)$('#snap').hidden=false;autoTemp()
     col.onSnapshot(s=>{
       if(!loaded&&s.empty&&s.metadata.fromCache)return;
       s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed'){items.delete(id);WISH.delete(id);if(id==='promo_lojas')PROMO=null}else{const d=ch.doc.data();if(d&&d.tipo==='desejo')WISH.set(id,d);else if(d&&d.tipo==='promo'){PROMO=d}else items.set(id,d)}});
