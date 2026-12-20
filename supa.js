@@ -134,7 +134,8 @@ window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const 
   let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(d[(j*W+i)*4+3]>16){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
   if(x1<0)return blob;const pad=Math.round(Math.max(x1-x0,y1-y0)*0.04),cw=x1-x0+1+pad*2,chh=y1-y0+1+pad*2;
   const o=document.createElement('canvas');o.width=cw;o.height=chh;o.getContext('2d').drawImage(c,x0,y0,x1-x0+1,y1-y0+1,pad,pad,x1-x0+1,y1-y0+1);
-  return await new Promise(r=>o.toBlob(r,'image/png'))};
+  const wb=await new Promise(r=>o.toBlob(r,'image/webp',.9));if(wb&&wb.type==='image/webp')return wb; // WebP mantém a transparência e pesa ~5x menos
+  return await new Promise(r=>o.toBlob(r,'image/png'))}; // navegador sem WebP (ex. Safari antigo): PNG como antes
 window.stripeAcao=async acao=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('HTTP '+r.status));return j};
 window.assinar=async(acao,plano)=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
 window.radarAgora=async()=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:'{}'});
