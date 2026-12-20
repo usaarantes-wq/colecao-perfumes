@@ -1124,6 +1124,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .shf{display:block;clear:both;width:100%;min-height:48px;margin:18px 0 calc(6px + env(safe-area-inset-bottom));border:1px solid #dfe3df;border-radius:14px;background:#fff;color:#0F2A20;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 #panel{transition:transform .15s}
 .panel .ph-head{position:sticky;top:-18px;z-index:5;background:var(--bg);margin-top:-18px;padding-top:18px;padding-bottom:8px}.panel .ph-head .x{background:#0F2A20;color:#F7F1E6}
+.rksp{display:flex;gap:8px;margin:10px 0 8px;overflow-x:auto}.rksp button{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border-radius:14px;border:1px solid #dfe3df;background:#fff;color:#0F2A20;font:inherit;text-align:left;cursor:pointer}.rksp button b{font-size:15px}.rksp button small{font-size:12px;color:#7a817c}.rksp button em{font-style:normal;font-size:11px;font-weight:700;color:#12a26b}.rksp button.on{background:#0F2A20;border-color:#0F2A20;color:#F7F1E6}.rksp button.on small{color:#cfd8d2}.rksp button.on em{color:#C9A96E}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1889,6 +1890,7 @@ const D=[
 ["Ficou:", "Now:", "Quedó:"],
 ["procurando nas lojas…", "searching the stores…", "buscando en las tiendas…"],
 ["Fechar", "Close", "Cerrar"],
+["Editar tamanhos", "Edit sizes", "Editar tamaños"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2260,9 +2262,9 @@ const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo),fora=w.mon.fora;
   const st=fora?'<span class="rkw">Fora do plano</span>':b?`<b class="rkp${al?' ok':''}">${usd(+b.preco)}</b><span class="rks"><i></i>em estoque</span>`:r.chk?'<span class="rkw">sem preço nas lojas</span>':'<span class="rkw">procurando…</span>';
   return `<section class="rdk${r.novo?' nv':''}${fora?' fo':''}"><button type="button" class="rdr" data-wopen="${w.lid}">${photo(w,'')}<div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}${w.ml?' · '+esc(w.ml)+' ml':''}</small>${r.al?`<span class="rda">${esc(r.al.txt)}</span>`:''}</div><div class="rdp">${st}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>
-  ${fora?`<div class="rkf"><span>O radar do seu plano já está cheio. Este perfume ficou salvo, sem conferir preço.</span><button type="button" data-wel="planos">Ver planos</button></div>`:`${histLine(w)}${rdMlq(w)}${rdBuy(w,b)}${rdTams(w)}${rdOut(w)}${rdUsed(w)}${r.chk&&r.total?`<p class="rdq">Conferido ${esc(hhmm(r.chk))} · ${r.achou} de ${r.total} lojas</p>`:''}`}</section>`}).join('')}
+  ${fora?`<div class="rkf"><span>O radar do seu plano já está cheio. Este perfume ficou salvo, sem conferir preço.</span><button type="button" data-wel="planos">Ver planos</button></div>`:`${histLine(w)}${rdMlq(w)}${rdSizes(w,b)}${rdOut(w)}${rdUsed(w)}${r.chk&&r.total?`<p class="rdq">Conferido ${esc(hhmm(r.chk))} · ${r.achou} de ${r.total} lojas</p>`:''}`}</section>`}).join('')}
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)&&l.estoque!==false&&!lojaSem(l)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
-  return `<div class="rkl">${L.map(l=>`<a class="rkr${l===b?' best':''}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="rkn">${l===b?'<em>Comprar</em>':''}${esc(MNAME(l.loja))}</span><span class="rkm">${l.preco&&l.ml?esc(l.ml)+' ml':''}</span><span class="rkv">${l.preco?usd(+l.preco):'confira'}</span>${RDI.ext}</a>`).join('')}</div>`}
+  return `<div class="rkl">${L.map(l=>`<a class="rkr${l===b?' best':''}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="rkn">${l===b?'<em>Comprar</em>':''}${esc(MNAME(l.loja))}</span><span class="rkm">${l.preco&&l.ml?mlN(l.ml)+' ml':''}</span><span class="rkv">${l.preco?usd(+l.preco):'confira'}</span>${RDI.ext}</a>`).join('')}</div>`}
 function rdOut(w){const P=((w.mon||{}).links||[]).map(l=>+l.preco).filter(p=>p>0),ref=P.length?Math.min(...P):0;
   const O=((w.mon||{}).outras||[]).filter(o=>o&&o.url&&/^https:\/\//.test(o.url)&&!(o.ml&&o.ml<30)&&!/\b(samples?|decants?|vials?|minis?|travel|discovery|atomizers?|splits?)\b/i.test(o.nome||'')&&+o.preco>=(ref?ref*0.4:15));if(!O.length)return '';
   return `<details class="rko"><summary>${RDI.wa}<span>Outras lojas</span><small>não verificadas</small><b>${O.length}</b>${RDI.dn}</summary><p>Fora da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a class="rkr" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="rkn">${esc(o.loja)}</span><span class="rkm">${o.ml?esc(o.ml)+' ml':''}</span><span class="rkv">${usd(+o.preco)}</span>${RDI.ext}</a>`).join('')}</details>`}
@@ -2296,6 +2298,18 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     // a ficha aberta não é redesenhada pelo render(): troca o bloco de tamanhos dela também
     document.querySelectorAll('[data-wtam^="'+lid+'|"]').forEach(x=>{const bx=x.closest('.rkt,.rkt0');if(bx&&bx.isConnected)bx.outerHTML=rdTams(w)});
     toast(tr(liga?'Salvo:':'Ficou:')+' '+tamsDe(w).map(x=>x+' ml').join(' + ')+(liga?' · '+tr('procurando nas lojas…'):''));if(liga)radarUm(k)}catch(x){toast('Não salvou.')}},true);
+const SZSEL={};function mlN(x){x=+x;return x>=20?Math.round(x/5)*5:Math.round(x)}
+function rdSizes(w,b){const T=tamsDe(w),m=w.mon||{};if(T.length<2)return rdBuy(w,b)+rdTams(w);
+  const ok=l=>l&&l.preco&&l.estoque===true&&l.url;
+  const S=T.map(n=>{const L=n===T[0]?(m.links||[]):(((m.tams||{})[n]||{}).links||[]);const bb=L.filter(ok).sort((x,y)=>+x.preco-+y.preco)[0];return {n,L,bb,pm:bb?+bb.preco/n:0,seen:n===T[0]||!!(m.tams||{})[n]}});
+  const C=S.filter(x=>x.bb),min=C.length>1?Math.min(...C.map(x=>x.pm)):-1;
+  const sel=T.includes(SZSEL[w.lid])?SZSEL[w.lid]:T[0],cur=S.find(x=>x.n===sel);
+  const pills=`<div class="rksp" role="tablist">${S.map(x=>`<button type="button" role="tab" aria-selected="${x.n===sel}" class="${x.n===sel?'on':''}" data-wsz="${esc(w.lid)}|${x.n}"><b>${x.n===T[0]?'★ ':''}${x.n} ml</b><small>${x.bb?usd(x.pm)+'/ml':(x.seen?'sem preço':'procurando…')}</small>${x.pm===min?'<em>Melhor custo</em>':''}</button>`).join('')}</div>`;
+  const list=cur.L.length?rdBuy({...w,ml:String(cur.n),mon:{...m,links:cur.L}},cur.bb):`<p class="rdq">${cur.seen?'sem preço':'procurando…'}</p>`;
+  const chips=`<div class="rkch">${[...new Set([...TAMSTD,...T])].sort((a,c)=>a-c).map(n=>`<button type="button" class="${T.includes(n)?'on':''}${n===T[0]?' pri':''}" data-wtam="${esc(w.lid)}|${n}">${n===T[0]?'★ ':''}${n} ml</button>`).join('')}</div>`;
+  return `<div class="rksz">${pills}${list}<details class="rkt0"><summary>Editar tamanhos</summary>${chips}</details></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wsz]');if(!b)return;e.preventDefault();e.stopPropagation();const [lid,n]=b.dataset.wsz.split('|');SZSEL[lid]=+n;const w=WISH.get('w_'+lid);
+  document.querySelectorAll('.rksz').forEach(bx=>{if(bx.querySelector('[data-wsz^="'+lid+'|"]')&&w){const bb=null;bx.outerHTML=rdSizes(w,(w.mon.links||[]).filter(l=>l.preco&&l.estoque===true&&l.url).sort((x,y)=>+x.preco-+y.preco)[0])}})},true);
 function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){box.classList.remove('on');return}
     if(!LED){box.innerHTML='<p>Carregando a base… (só na 1ª vez)</p>';box.classList.add('on');try{await ledLoad()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
