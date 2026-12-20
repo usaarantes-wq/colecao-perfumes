@@ -6,7 +6,16 @@ const SB_URL='https://wofgxkayyqykogxnzapq.supabase.co',SB_KEY='sb_publishable_J
 const H=new URLSearchParams(location.hash.slice(1));
 const back={at:H.get('access_token'),rt:H.get('refresh_token'),err:H.get('error_description')};
 if(back.at||back.err)history.replaceState(null,'',location.pathname+location.search);
-const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+// Sessão guardada em dois lugares (localStorage + IndexedDB): o iPhone às vezes perde um deles no app da Tela de Início
+const SKEY='sb-wofgxkayyqykogxnzapq-auth-token';
+const IDB=(()=>{let p;const db=()=>p||(p=new Promise((ok,no)=>{try{const r=indexedDB.open('scentavie',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  const tx=(m,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+  return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),set:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>{}),del:k=>tx('readwrite',s=>s.delete(k)).catch(()=>{})}})();
+const STORE={getItem:async k=>{let v=null;try{v=localStorage.getItem(k)}catch(e){}if(v==null){v=await IDB.get(k);if(v!=null)try{localStorage.setItem(k,v)}catch(e){}}return v??null},
+  setItem:async(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}await IDB.set(k,v)},
+  removeItem:async k=>{try{localStorage.removeItem(k)}catch(e){}await IDB.del(k)}};
+const alog=(ev,x)=>{try{const L=JSON.parse(localStorage.getItem('mc_authlog')||'[]');L.push([new Date().toISOString().slice(5,16),ev,String(x||'').slice(0,80)]);localStorage.setItem('mc_authlog',JSON.stringify(L.slice(-20)))}catch(e){}};
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:STORE,storageKey:SKEY}});
 window.SB=sb;
 const BLOB=new Map();window.blobSrc=id=>BLOB.get(id)||'';
 window.PERFIL={nome:'',cidade:'',email:''};
@@ -36,7 +45,8 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
   if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
   if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';return m}
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
-  const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156"><p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
+  const velho=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/(^|\.)scentavie\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
+  const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
   <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
@@ -75,8 +85,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 async function boot(){
   if(back.err){showLogin(errPt(back.err));return}
   if(back.at&&back.rt){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
-  const {data:{session}}=await sb.auth.getSession();if(session)return entrou(session);showLogin()}
-sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
+  let session=null;try{({data:{session}}=await sb.auth.getSession())}catch(e){alog('getSession',e&&e.message)}
+  if(!session){ // tem sessão guardada mas a renovação falhou (ex.: celular abrindo sem internet): tenta de novo antes de pedir o e-mail
+    let rt=null;try{rt=JSON.parse(await STORE.getItem(SKEY)||'null')?.refresh_token}catch(e){}
+    for(let i=0;rt&&!session&&i<4;i++){
+      if(!navigator.onLine)await new Promise(r=>{addEventListener('online',r,{once:true});setTimeout(r,8000)});
+      const {data,error}=await sb.auth.refreshSession({refresh_token:rt});session=data&&data.session;
+      if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
+  if(session)return entrou(session);showLogin()}
+sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESSION')alog(ev,s?'com sessão':'sem sessão');if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
 // ---------- fotos ----------
