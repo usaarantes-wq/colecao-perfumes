@@ -86,6 +86,9 @@ function visto(u){try{const md=u.user_metadata||{},hoje=new Date().toISOString()
     if(window.radarAgora)window.radarAgora().catch(()=>{})}}catch(e){}}
 window.adminUsuarios=async()=>{const {data,error}=await sb.rpc('admin_usuarios');if(error)throw error;return data||[]};
 window.adminDarPlano=async(alvo,novo,dias)=>{const {error}=await sb.rpc('admin_dar_plano',{alvo,novo,dias:dias==null?null:dias});if(error)throw error};
+window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao:'excluir_conta',confirmar:'EXCLUIR'})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
+  try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
 window.sairConta=async()=>{try{await sb.auth.signOut()}catch(e){}location.replace(location.pathname)};
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
