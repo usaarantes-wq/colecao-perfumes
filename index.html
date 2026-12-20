@@ -1117,6 +1117,9 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .rkb{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;background:#0F2A20;color:#F7F1E6;border-radius:18px;padding:14px 16px;margin:0 0 14px}.rkb div{display:flex;flex-direction:column;gap:3px}.rkb b{font-size:15.5px}.rkb span{font-size:13px;color:#cfd8d2;line-height:1.4}.rkb em{font-style:normal;grid-row:1;grid-column:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#C9A96E;color:#0F2A20;font-weight:800}.rkb button{grid-column:1/-1;border:0;background:#F7F1E6;color:#0F2A20;border-radius:12px;min-height:44px;font:inherit;font-weight:700;font-size:15px}
 .rdk :focus-visible{outline:2px solid #0F2A20;outline-offset:2px}
 .rku summary svg,.rkup svg{fill:none}.rkup{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:12px 2px 2px;border:0;border-top:1px solid #eef0ec;background:none;color:#5b625e;font:inherit;font-size:14px;text-align:left;cursor:pointer}.rkup svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5}.rkup span{flex:1}.rksw{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:#d9ddd9;border:0;padding:0;cursor:pointer}.rksw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .15s}.rksw.on{background:#12a26b}.rksw.on::after{transform:translateX(16px)}.rkoff{display:block;margin:8px auto 2px;border:0;background:none;color:#7a817c;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}div.rkup{cursor:default}.rkpl{background:#0F2A20;color:#F7F1E6;border-radius:999px;padding:3px 10px;font-size:12px}.rknv{font-style:normal;margin-left:6px;font-size:11px;font-weight:700;color:#12a26b;background:#e8f6ef;border-radius:999px;padding:1px 7px}.rkv i{font-style:normal}.rkv small{display:block;font-style:normal;font-size:11px;font-weight:500;color:#7a817c}
+.rkt{margin:12px 0 0}.rkth{font-size:13px;font-weight:700;color:#5b625e;margin:0 2px 6px}.rkt .rkv small{display:block;font-size:11px;font-weight:500;color:#7a817c;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkr.best .rkv small{color:#cfd8d2}.rkw{font-size:13px;font-weight:500;color:#7a817c}.rkbc{display:block;font-size:11px;font-weight:600;color:#C9A96E;letter-spacing:.02em}
+.rkch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.rkch button{border:1px solid #dfe3df;background:#fff;color:#3d4440;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}.rkch button.on{background:#0F2A20;border-color:#0F2A20;color:#F7F1E6}.rkch button.pri{box-shadow:inset 0 0 0 2px #C9A96E}
+.rkt0{margin:10px 0 0;border-top:1px solid #eef0ec;padding-top:10px}.rkt0 summary{list-style:none;cursor:pointer;color:#0F2A20;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}.rkt0 summary::-webkit-details-marker{display:none}.rkt0 p{margin:2px 0 0;font-size:13px;color:#7a817c}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1872,6 +1875,12 @@ const D=[
 ["Procurando no eBay e Mercari…", "Searching eBay and Mercari…", "Buscando en eBay y Mercari…"],
 ["Parar de procurar este perfume", "Stop searching for this perfume", "Dejar de buscar este perfume"],
 ["Limite de 4 perfumes no eBay e Mercari. Desligue um para ligar este.", "Limit of 4 perfumes on eBay and Mercari. Turn one off to turn this one on.", "Límite de 4 perfumes en eBay y Mercari. Desactiva uno para activar este."],
+["＋ Comparar outro tamanho", "＋ Compare another size", "＋ Comparar otro tamaño"],
+["Marque até 3 tamanhos. Conta como 1 perfume no radar.", "Pick up to 3 sizes. Counts as 1 perfume on the radar.", "Marca hasta 3 tamaños. Cuenta como 1 perfume en el radar."],
+["Comparar tamanhos", "Compare sizes", "Comparar tamaños"],
+["Melhor custo", "Best value", "Mejor costo"],
+["Este é o tamanho principal do desejo.", "This is the wish's main size.", "Este es el tamaño principal del deseo."],
+["Até 3 tamanhos por perfume.", "Up to 3 sizes per perfume.", "Hasta 3 tamaños por perfume."],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2126,7 +2135,7 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   ${al.length?`<div class="mal">${al.map(a=>`<div>🔔 ${esc(a.txt)} <small>${esc(mdy(a.data))}</small></div>`).join('')}</div>`:''}
   ${histBlock(w)}
   <div class="sec3">Lojas de confiança (procuro o perfume em todas)</div>
-  <div class="mls">${(()=>{const h=MSTO.map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdOut(w)}${rdUsed(w.lid?w:{...w,lid:id})}
+  <div class="mls">${(()=>{const h=MSTO.map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdTams(w.lid?w:{...w,lid:id})}${rdOut(w)}${rdUsed(w.lid?w:{...w,lid:id})}
   <div class="sec3">Me avise quando</div>
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
@@ -2243,7 +2252,7 @@ const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo),fora=w.mon.fora;
   const st=fora?'<span class="rkw">Fora do plano</span>':b?`<b class="rkp${al?' ok':''}">${usd(+b.preco)}</b><span class="rks"><i></i>em estoque</span>`:r.chk?'<span class="rkw">sem preço nas lojas</span>':'<span class="rkw">procurando…</span>';
   return `<section class="rdk${r.novo?' nv':''}${fora?' fo':''}"><button type="button" class="rdr" data-wopen="${w.lid}">${photo(w,'')}<div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}${w.ml?' · '+esc(w.ml)+' ml':''}</small>${r.al?`<span class="rda">${esc(r.al.txt)}</span>`:''}</div><div class="rdp">${st}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>
-  ${fora?`<div class="rkf"><span>O radar do seu plano já está cheio. Este perfume ficou salvo, sem conferir preço.</span><button type="button" data-wel="planos">Ver planos</button></div>`:`${histLine(w)}${rdMlq(w)}${rdBuy(w,b)}${rdOut(w)}${rdUsed(w)}${r.chk&&r.total?`<p class="rdq">Conferido ${esc(hhmm(r.chk))} · ${r.achou} de ${r.total} lojas</p>`:''}`}</section>`}).join('')}
+  ${fora?`<div class="rkf"><span>O radar do seu plano já está cheio. Este perfume ficou salvo, sem conferir preço.</span><button type="button" data-wel="planos">Ver planos</button></div>`:`${histLine(w)}${rdMlq(w)}${rdBuy(w,b)}${rdTams(w)}${rdOut(w)}${rdUsed(w)}${r.chk&&r.total?`<p class="rdq">Conferido ${esc(hhmm(r.chk))} · ${r.achou} de ${r.total} lojas</p>`:''}`}</section>`}).join('')}
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)&&l.estoque!==false&&!lojaSem(l)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
   return `<div class="rkl">${L.map(l=>`<a class="rkr${l===b?' best':''}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="rkn">${l===b?'<em>Comprar</em>':''}${esc(MNAME(l.loja))}</span><span class="rkm">${l.preco&&l.ml?esc(l.ml)+' ml':''}</span><span class="rkv">${l.preco?usd(+l.preco):'confira'}</span>${RDI.ext}</a>`).join('')}</div>`}
 function rdOut(w){const P=((w.mon||{}).links||[]).map(l=>+l.preco).filter(p=>p>0),ref=P.length?Math.min(...P):0;
@@ -2262,6 +2271,20 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(liga&&!PERFIL.admin){const n=[...WISH.values()].filter(x=>x&&x.mon&&x.mon.mkt&&!x.mon.fora).length;if(n>=MKT_LIM){toast('Limite de 4 perfumes no eBay e Mercari. Desligue um para ligar este.');return}}
   w.mon=liga?{...w.mon,mkt:true,mktEm:new Date().toISOString(),usados:null}:{...w.mon,mkt:false,usados:null};
   const box=b.closest('.rku,.rkup');try{await col.doc(k).set(w);render();if(box&&box.isConnected)box.outerHTML=rdUsed(w);if(liga){toast('Procurando no eBay e Mercari…');radarUm(k)}}catch(x){toast('Não salvou.')}},true);
+const TAMSTD=[30,50,75,100,150,200];
+function tamsDe(w){const b=+w.ml||0;return b?[b,...(Array.isArray(w.mls)?w.mls.map(Number).filter(x=>x&&x!==b):[])].slice(0,3):[]}
+function rdTams(w){const m=w.mon||{},T=tamsDe(w);if(!T.length||m.fora)return '';
+  const chips=`<div class="rkch">${[...new Set([...TAMSTD,...T])].sort((a,b)=>a-b).map(n=>`<button type="button" class="${T.includes(n)?'on':''}${n===T[0]?' pri':''}" data-wtam="${esc(w.lid)}|${n}">${n} ml</button>`).join('')}</div>`;
+  if(T.length<2)return `<details class="rkt0"><summary>＋ Comparar outro tamanho</summary><p>Marque até 3 tamanhos. Conta como 1 perfume no radar.</p>${chips}</details>`;
+  const best=L=>(L||[]).filter(l=>l.preco&&l.estoque===true&&l.url).sort((a,b)=>+a.preco-+b.preco)[0];
+  const R=T.map(n=>{const L=n===T[0]?m.links:((m.tams||{})[n]||{}).links;const b=best(L);return {n,b,pm:b?+b.preco/n:0,ok:!!L}});
+  const min=Math.min(...R.filter(r=>r.b).map(r=>r.pm));
+  return `<div class="rkt"><div class="rkth">Comparar tamanhos</div><div class="rkl">${R.map(r=>r.b?`<a class="rkr${r.pm===min&&R.filter(x=>x.b).length>1?' best':''}" href="${esc(r.b.url)}" target="_blank" rel="noopener"><span class="rkn">${r.n} ml${r.pm===min&&R.filter(x=>x.b).length>1?'<small class="rkbc">Melhor custo</small>':''}</span><span class="rkm">${usd(r.pm)}/ml</span><span class="rkv">${usd(+r.b.preco)}<small>${esc(MNAME(r.b.loja))}</small></span>${RDI.ext}</a>`:`<div class="rkr"><span class="rkn">${r.n} ml</span><span class="rkm"></span><span class="rkv rkw">${r.ok?'sem preço':'procurando…'}</span></div>`).join('')}</div>${chips}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-wtam]');if(!b)return;e.preventDefault();e.stopPropagation();const [lid,ns]=b.dataset.wtam.split('|'),n=+ns,k='w_'+lid,w=WISH.get(k);if(!w||!col)return;
+  const T=tamsDe(w);if(n===T[0]){toast('Este é o tamanho principal do desejo.');return}
+  let X=T.slice(1);const liga=!X.includes(n);if(liga){if(T.length>=3){toast('Até 3 tamanhos por perfume.');return}X=[...X,n]}else X=X.filter(x=>x!==n);
+  w.mls=X;if(w.mon){const t={...(w.mon.tams||{})};if(!liga)delete t[n];w.mon={...w.mon,tams:t}}
+  const box=b.closest('.rkt,.rkt0'),op=box&&box.tagName==='DETAILS';try{await col.doc(k).set(w);render();if(liga){toast('Procurando '+n+' ml nas lojas…');radarUm(k)}}catch(x){toast('Não salvou.')}},true);
 function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){box.classList.remove('on');return}
     if(!LED){box.innerHTML='<p>Carregando a base… (só na 1ª vez)</p>';box.classList.add('on');try{await ledLoad()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
