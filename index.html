@@ -1120,6 +1120,10 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .rkt{margin:12px 0 0}.rkth{font-size:13px;font-weight:700;color:#5b625e;margin:0 2px 6px}.rkt .rkv small{display:block;font-size:11px;font-weight:500;color:#7a817c;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkr.best .rkv small{color:#cfd8d2}.rkw{font-size:13px;font-weight:500;color:#7a817c}.rkbc{display:block;font-size:11px;font-weight:600;color:#C9A96E;letter-spacing:.02em}
 .rkch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.rkch button{border:1px solid #dfe3df;background:#fff;color:#3d4440;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}.rkch button.on{background:#0F2A20;border-color:#0F2A20;color:#F7F1E6}.rkch button.pri{box-shadow:inset 0 0 0 2px #C9A96E}
 .rkt0{margin:10px 0 0;border-top:1px solid #eef0ec;padding-top:10px}.rkt0 summary{list-style:none;cursor:pointer;color:#0F2A20;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}.rkt0 summary::-webkit-details-marker{display:none}.rkt0 p{margin:2px 0 0;font-size:13px;color:#7a817c}
+.shx{position:sticky;top:0;float:right;z-index:5;margin:-6px -4px 0 8px;width:44px;height:44px;border-radius:999px;border:0;background:#0F2A20;color:#F7F1E6;font-size:18px;font-weight:700;box-shadow:0 2px 10px #0003;cursor:pointer}
+.shf{display:block;clear:both;width:100%;min-height:48px;margin:18px 0 calc(6px + env(safe-area-inset-bottom));border:1px solid #dfe3df;border-radius:14px;background:#fff;color:#0F2A20;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#panel{transition:transform .15s}
+.panel .ph-head{position:sticky;top:-18px;z-index:5;background:var(--bg);margin-top:-18px;padding-top:18px;padding-bottom:8px}.panel .ph-head .x{background:#0F2A20;color:#F7F1E6}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1884,6 +1888,7 @@ const D=[
 ["Salvo:", "Saved:", "Guardado:"],
 ["Ficou:", "Now:", "Quedó:"],
 ["procurando nas lojas…", "searching the stores…", "buscando en las tiendas…"],
+["Fechar", "Close", "Cerrar"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2821,9 +2826,12 @@ async function remove(id){
   try{await col.doc(id).delete();toast('Perfume excluído',async()=>{await save(old)})}catch(e){items.set(id,old);render();toast('Não excluiu.')}
 }
 
-function openSheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0}
+function openSheet(html){$('#panel').innerHTML=(/data-a="close"/.test(html)?'':'<button type="button" class="shx" data-shx aria-label="Fechar">✕</button>')+html+'<button type="button" class="shf" data-shx>Fechar</button>';$('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0}
 function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';editing=null}
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||(e.target.closest&&e.target.closest('[data-shx]')))closeSheet()});
+{let y0=null,top0=false;const P=$('#panel');P.addEventListener('touchstart',e=>{top0=P.scrollTop<=0;y0=e.touches[0].clientY},{passive:true});
+ P.addEventListener('touchmove',e=>{if(!top0||y0==null)return;const d=e.touches[0].clientY-y0;if(d>0)P.style.transform='translateY('+Math.min(d,240)+'px)'},{passive:true});
+ P.addEventListener('touchend',e=>{if(y0==null)return;const d=(e.changedTouches[0]||{}).clientY-y0;P.style.transform='';if(top0&&d>110)closeSheet();y0=null},{passive:true});}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 document.addEventListener('change',e=>{if(e.target.id==='hn0'||e.target.id==='hn1'){HN=[($('#hn0')||{}).value||'',($('#hn1')||{}).value||''].map(x=>x.trim());if(!HN[0]&&HN[1])HN=[HN[1],''];skip={dia:0,noite:0};render()}});
 
