@@ -1077,6 +1077,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .welc.one div{display:flex;flex-direction:column;gap:3px}
 .weli{align-self:center;margin-top:4px}
 @media(max-width:360px){.wels{grid-template-columns:1fr}}
+.rdml{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff6e0;color:#6b4e00;font-size:13px}.rdml span{flex:1 1 100%}.rdml button{border:1px solid #e0c27a;background:#fff;color:#6b4e00;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1805,6 +1806,8 @@ const D=[
 ["Planos", "Plans", "Planes"],
 ["Comece grátis", "Start for free", "Empieza gratis"],
 ["Importar catálogo (admin)", "Import catalog (admin)", "Importar catálogo (admin)"],
+["Tamanho mudou: conferindo as lojas de novo…", "Size changed: checking the stores again…", "Cambió el tamaño: revisando las tiendas de nuevo…"],
+["Sem tamanho: o radar pode misturar frascos de 50 e 100 ml. Escolha o tamanho:", "No size set: the radar may mix 50 and 100 ml bottles. Choose the size:", "Sin tamaño: el radar puede mezclar frascos de 50 y 100 ml. Elige el tamaño:"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2138,11 +2141,15 @@ function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+
   return `<button type="button" class="rdr${r.novo?' nv':''}" data-wopen="${w.lid}"><div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}</small>
   ${r.al?`<span class="rda">🔔 ${esc(r.al.txt)}${r.al.data?` <small>(${esc(md(r.al.data))})</small>`:''}</span>`:''}
   <small>${r.chk?'Conferido '+esc(hhmm(r.chk))+' · ':''}achei em ${r.achou} de ${r.total} loja${r.total>1?'s':''}</small></div>
-  <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdBuy(w,b)}${rdOut(w)}`}).join('')}
-function rdOut(w){const O=((w.mon||{}).outras||[]).filter(o=>o&&o.url&&/^https:\/\//.test(o.url));if(!O.length)return '';
-  return `<div class="rdo"><div class="rdoh">⚠ Outras lojas (não verificadas)</div><p>Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.loja)} · ${usd(+o.preco)} ↗</a>`).join('')}</div>`}
+  <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdMlq(w)}${rdBuy(w,b)}${rdOut(w)}`}).join('')}
+function rdOut(w){const P=((w.mon||{}).links||[]).map(l=>+l.preco).filter(p=>p>0),ref=P.length?Math.min(...P):0;
+  const O=((w.mon||{}).outras||[]).filter(o=>o&&o.url&&/^https:\/\//.test(o.url)&&!(o.ml&&o.ml<30)&&!/\b(samples?|decants?|vials?|minis?|travel|discovery|atomizers?|splits?)\b/i.test(o.nome||'')&&+o.preco>=(ref?ref*0.4:15));if(!O.length)return '';
+  return `<div class="rdo"><div class="rdoh">⚠ Outras lojas (não verificadas)</div><p>Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.loja)} · ${usd(+o.preco)}${o.ml?' · '+o.ml+' ml':''} ↗</a>`).join('')}</div>`}
+function rdMlq(w){if(w.ml||!w.lid)return '';return `<div class="rdml"><span>Sem tamanho: o radar pode misturar frascos de 50 e 100 ml. Escolha o tamanho:</span>${[50,75,100].map(n=>`<button type="button" data-wmlq="${esc(w.lid)}|${n}">${n} ml</button>`).join('')}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-wmlq]');if(!b)return;e.preventDefault();e.stopPropagation();const [lid,n]=b.dataset.wmlq.split('|'),k='w_'+lid,w=WISH.get(k);if(!w||!col)return;
+  w.ml=n;if(w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};try{await col.doc(k).set(w);toast('Tamanho mudou: conferindo as lojas de novo…');render();radarUm(k)}catch(x){toast('Não salvou.')}},true);
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)&&l.estoque!==false&&!lojaSem(l)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
-  return `<div class="rdb">${L.map(l=>`<a class="${l===b?'best':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l===b?'🛒 Comprar na '+esc(MNAME(l.loja)):esc(MNAME(l.loja))+(l.preco?' · '+usd(+l.preco):(l.estoque===false?'':' · preço não lido, confira'))}${l.estoque===false?' (sem estoque)':''} ↗</a>`).join('')}</div>`}
+  return `<div class="rdb">${L.map(l=>`<a class="${l===b?'best':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l===b?'🛒 Comprar na '+esc(MNAME(l.loja)):esc(MNAME(l.loja))+(l.preco?' · '+usd(+l.preco):(l.estoque===false?'':' · preço não lido, confira'))}${l.preco&&l.ml?' · '+l.ml+' ml':''}${l.estoque===false?' (sem estoque)':''} ↗</a>`).join('')}</div>`}
 function radarCard(){const R=radarData();if(!R.length)return '';
   return `<div class="rdc"><div class="rdh"><b>🔔 Radar de preços</b><button type="button" data-radar class="rdgo">↻ Conferir</button><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div>${radarRows(R)}</div>`}
 function radarDot(){const nv=[...WISH.values()].some(w=>w.mon&&w.mon.novo),d=$('#rdDot'),w=$('#wDot'),n=$('#n4');if(d)d.hidden=!nv;if(w)w.hidden=!nv;if(n)n.textContent=WISH.size?WISH.size+' ♡':'♡'}
@@ -2190,7 +2197,7 @@ document.addEventListener('click',async e=>{
   const wo=e.target.closest('[data-wopen]');if(wo){wishOpen(+wo.dataset.wopen);return}
   const wp=e.target.closest('[data-wpick]');if(wp){const id=+wp.dataset.wpick,r=LED&&LED.I.find(x=>x[0]===id);wishOpen(id,r&&r[1],r&&LED.B[r[2]]);return}
   const pr=e.target.closest('[data-wpr]');if(pr){const k='w_'+pr.dataset.wid,w=WISH.get(k);if(!w||!col)return;w.prio=pr.dataset.wpr;document.querySelectorAll('[data-wpr]').forEach(x=>x.classList.toggle('on',x===pr));try{await col.doc(k).set(w)}catch(x){toast('Não salvou.')}return}
-  const sv=e.target.closest('[data-wsave]');if(sv){const k='w_'+sv.dataset.wsave,w=WISH.get(k);if(!w||!col)return;w.preco=($('#wPreco').value||'').trim();w.ml=($('#wMl').value||'').trim();w.obs=($('#wObs').value||'').trim();try{await col.doc(k).set(w);toast('Salvo ✓');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
+  const sv=e.target.closest('[data-wsave]');if(sv){const k='w_'+sv.dataset.wsave,w=WISH.get(k);if(!w||!col)return;w.preco=($('#wPreco').value||'').trim();const _ml0=String(w.ml||'');w.ml=($('#wMl').value||'').trim();if(w.ml!==_ml0&&w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};w.obs=($('#wObs').value||'').trim();try{await col.doc(k).set(w);toast(w.ml!==_ml0&&w.mon?'Tamanho mudou: conferindo as lojas de novo…':'Salvo ✓');if(view==='desejos')render();if(w.ml!==_ml0&&w.mon&&w.mon.ativo!==false)radarUm(k)}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
 async function dscSheet(id,fn,fb){
   if(!DSC){try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}}
