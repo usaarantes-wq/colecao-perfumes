@@ -171,6 +171,11 @@ window.stripeAcao=async acao=>{const r=await fetch(SB_URL+'/functions/v1/stripe'
 window.assinar=async(acao,plano)=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
 window.radarAgora=async id=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify(typeof id==='string'?{id}:{})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));if(COL&&COL._sync)await COL._sync();return j};
+// IA (função "ia"): o app manda só o tipo e os dados; o texto do pedido fica no servidor
+window.iaReq=async o=>{let b={...o,lang:window.LANG||'pt'};
+  if(o.img instanceof Blob){const u8=new Uint8Array(await o.img.arrayBuffer());let t='';for(let i=0;i<u8.length;i+=32768)t+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));b.img=btoa(t)}
+  const r=await fetch(SB_URL+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify(b)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erro||('erro '+r.status));e.code=j.codigo||('http'+r.status);throw e}return j};
 let COL=null;
 window.claude={use:async n=>{await ready;
   if(n==='db')return {collection:()=>COL||(COL=makeCol())};
