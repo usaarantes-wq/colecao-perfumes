@@ -1110,6 +1110,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .rksp{display:flex;gap:8px;margin:10px 0 8px;overflow-x:auto}.rksp button{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border-radius:14px;border:1px solid #dfe3df;background:#fff;color:#0F2A20;font:inherit;text-align:left;cursor:pointer}.rksp button b{font-size:15px}.rksp button small{font-size:12px;color:#7a817c}.rksp button em{font-style:normal;font-size:11px;font-weight:700;color:#12a26b}.rksp button.on{background:#0F2A20;border-color:#0F2A20;color:#F7F1E6}.rksp button.on small{color:#cfd8d2}.rksp button.on em{color:#C9A96E}
 .cpb{margin:10px 0}.cpb:empty{display:none}.cph{font-weight:700;color:#0F2A20;margin:0 2px 6px}.cpb small{display:block;color:#7a817c;font-size:12px;margin:4px 2px}.cpi{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 10px;margin:0 0 6px;border:1px solid #dfe3df;border-radius:14px;background:#fff}.cpn{flex:1 1 150px;display:flex;flex-direction:column;gap:2px}.cpn b{font-size:14px}.cpn code{font-size:13px;letter-spacing:.04em;color:#12a26b;font-weight:700}.cpi .btnl{margin:0;text-decoration:none}
 .dh>.dsf{width:92px;height:112px;flex:0 0 92px;border-radius:14px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}.dsf:empty{display:none}.dh>.dsf+div{flex:1 1 auto;min-width:0}.dsf img{max-width:100%;max-height:100%;object-fit:contain}
+.btnl.delb{margin-top:18px;color:#a3242b;border-color:#e3b8bb;background:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1117,7 +1118,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=2ba23497"></script>
+<script src="supa.js?v=a86a45c4"></script>
 </head>
 <body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -1890,6 +1891,14 @@ const D=[
 ["Seus cupons aparecem aqui depois que o 1º pagamento for confirmado.", "Your coupons show up here once your 1st payment is confirmed.", "Tus cupones aparecen aquí cuando se confirme tu 1er pago."],
 ["Cupom copiado", "Coupon copied", "Cupón copiado"],
 ["Assinatura cancelada: os cupons foram desligados. Reative para usar de novo.", "Subscription canceled: your coupons were turned off. Reactivate to use them again.", "Suscripción cancelada: tus cupones se desactivaron. Reactívala para usarlos de nuevo."],
+["Excluir minha conta", "Delete my account", "Eliminar mi cuenta"],
+["Excluir sua conta para sempre?", "Delete your account forever?", "¿Eliminar tu cuenta para siempre?"],
+["Apaga sua coleção, desejos, fotos e login. Se você assina o Plus ou o Pro, a assinatura é cancelada na hora, sem nova cobrança, e os cupons da loja deixam de valer. Não dá para desfazer.", "This erases your collection, wishlist, photos and login. If you subscribe to Plus or Pro, the subscription is canceled right away with no further charges, and your store coupons stop working. This cannot be undone.", "Borra tu colección, deseos, fotos e inicio de sesión. Si tienes Plus o Pro, la suscripción se cancela al instante, sin más cobros, y los cupones de la tienda dejan de valer. No se puede deshacer."],
+["EXCLUIR", "DELETE", "ELIMINAR"],
+["Para confirmar, digite", "To confirm, type", "Para confirmar, escribe"],
+["Palavra diferente. Nada foi apagado.", "The word does not match. Nothing was deleted.", "La palabra no coincide. No se borró nada."],
+["Excluindo…", "Deleting…", "Eliminando…"],
+["Sua conta foi excluída. Obrigado por usar o Scentavie.", "Your account was deleted. Thank you for using Scentavie.", "Tu cuenta fue eliminada. Gracias por usar Scentavie."],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2978,9 +2987,13 @@ let pendingPhoto=null,pendingProd=null;
 let LED=null,LEDp=null;const LEDd={};
 function ledLoad(){return LEDp||(LEDp=fetch('busca.json').then(r=>r.json()).then(j=>{for(const r of j.I)r.push(' '+norm(r[1]+' '+j.B[r[2]]).replace(/[^a-z0-9]+/g,' ').trim());LED=j;return j}).catch(e=>{LEDp=null;throw e}))}
 function ledShard(id){const k=id%8;return LEDd[k]||(LEDd[k]=fetch('d/'+k+'.json').then(r=>r.json()).catch(e=>{delete LEDd[k];throw e}))}
-function ledSearch(q){const t=norm(q).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);if(!t.length||!LED)return[];
-  const out=[];for(const r of LED.I){const k=r[5];if(t.every(w=>k.includes(' '+w)||k.startsWith(w)))out.push(r)}
-  return out.sort((a,b)=>b[4]-a[4]).slice(0,8)}
+const LGEN=new Set(['perfume','perfumes','parfum','parfums','profumo','eau','de','du','des','la','le','el','edp','edt','edc','extrait','toilette','cologne','colonia','spray','vaporisateur','ml','oz','fl','by','the','tester','new','nova','novo','frasco']);
+function ledSearch(q){const t=[...new Set(norm(q).replace(/\d+([.,]\d+)?\s*(ml|oz)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean))];if(!t.length||!LED)return[];
+  let req=t.filter(w=>!LGEN.has(w));const gen=t.filter(w=>LGEN.has(w));if(!req.length)req=gen.splice(0);
+  const need=req.length>=3?req.length-1:req.length,has=(k,w)=>k.includes(' '+w)||k.startsWith(w);
+  const out=[];for(const r of LED.I){const k=r[5];let m=0;for(const w of req)if(has(k,w))m++;if(m<need)continue;out.push([m*10,r])}
+  if(gen.length)for(const x of out){const n=' '+norm(x[1][1]).replace(/[^a-z0-9]+/g,' ');for(const w of gen)if(n.includes(' '+w))x[0]++}
+  return out.sort((a,b)=>b[0]-a[0]||b[1][4]-a[1][4]).slice(0,8).map(x=>x[1])}
 const FAMMAP={woody:'Amadeirado',citrus:'Cítrico',sweet:'Gourmand',caramel:'Gourmand',cacao:'Gourmand',coffee:'Gourmand',chocolate:'Gourmand',almond:'Gourmand',honey:'Gourmand',nutty:'Gourmand',gourmand:'Gourmand',vanilla:'Baunilha',aromatic:'Aromático / Fougère',lavender:'Aromático / Fougère',herbal:'Aromático / Fougère','fresh spicy':'Aromático / Fougère',fresh:'Aromático / Fougère',green:'Aromático / Fougère',powdery:'Almiscarado / Aldeídico',musky:'Almiscarado / Aldeídico',aldehydic:'Almiscarado / Aldeídico',iris:'Floral',violet:'Floral',fruity:'Frutado',tropical:'Frutado',cherry:'Frutado','warm spicy':'Âmbar / Oriental',amber:'Âmbar / Oriental',balsamic:'Âmbar / Oriental','soft spicy':'Âmbar / Oriental',cinnamon:'Âmbar / Oriental',smoky:'Âmbar / Oriental',floral:'Floral','white floral':'Floral',rose:'Floral','yellow floral':'Floral',tuberose:'Floral',leather:'Couro',oud:'Oud',tobacco:'Tabaco',aquatic:'Aquático',marine:'Aquático',ozonic:'Aquático',salty:'Aquático',mossy:'Chipre',patchouli:'Chipre',earthy:'Chipre',animalic:'Couro',coconut:'Gourmand',rum:'Gourmand',whiskey:'Gourmand'};
 function ledSetup(){
   const f=$('#pf');if(!f)return;const inp=f.elements.nome,mar=f.elements.marca;
@@ -3102,6 +3115,12 @@ async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');re
     const ok=radarGate(k,w,!!(old.mon&&old.mon.ativo));WISH.set(k,w);await col.doc(k).set(w);
     closeSheet();location.hash='#desejos';if(ok){toast('♥ Na lista de desejos · radar ligado. Conferindo as lojas…');radarUm(k)}else planoAviso()}
   catch(e){toast('Não salvou: '+(e&&e.message||'erro'))}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-excluir]');if(!b||!window.excluirConta)return;e.preventDefault();
+  if(!confirm(tr('Excluir sua conta para sempre?')+'\n\n'+tr('Apaga sua coleção, desejos, fotos e login. Se você assina o Plus ou o Pro, a assinatura é cancelada na hora, sem nova cobrança, e os cupons da loja deixam de valer. Não dá para desfazer.')))return;
+  const w=tr('EXCLUIR'),v=prompt(tr('Para confirmar, digite')+' '+w);if(v==null)return;if(String(v).trim().toUpperCase()!==w.toUpperCase()){toast(tr('Palavra diferente. Nada foi apagado.'));return}
+  b.disabled=true;b.textContent=tr('Excluindo…');
+  try{await window.excluirConta();alert(tr('Sua conta foi excluída. Obrigado por usar o Scentavie.'));location.replace(location.pathname)}
+  catch(x){b.disabled=false;b.textContent=tr('Excluir minha conta');toast(tr('Não deu certo. Tente de novo.')+' '+(x&&x.message||''))}});
 async function aiFill(){
   const fd=new FormData($('#pf')),nome=fd.get('nome'),marca=fd.get('marca');
   if(!nome||!marca){$('#aiMsg').textContent='Preencha perfume e marca primeiro.';return}
@@ -3241,7 +3260,7 @@ function renderTools(){
   <section><h2>Instalar no celular</h2><p>iPhone (Safari): botão Compartilhar → “Adicionar à Tela de Início”. Android (Chrome): menu ⋮ → “Adicionar à tela inicial”. Depois é só abrir pelo ícone; você continua conectado.</p></section>
   <section><h2>Backup</h2><p>Copia toda a coleção em CSV (cole no Excel) ou JSON.</p><div class="acts"><button data-a="csv">Copiar CSV</button><button data-a="json">Copiar JSON</button></div><p id="bk"></p></section>
   
-  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>Plano ${PLANOS[planoAtual()][0]}</b><small>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos>Ver planos</button>${planoAtual()!=='gratis'&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button></section>
+  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>Plano ${PLANOS[planoAtual()][0]}</b><small>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos>Ver planos</button>${planoAtual()!=='gratis'&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-sair>Sair da conta</button>${PERFIL.admin?'':'<button type="button" class="btnl delb" data-excluir>Excluir minha conta</button>'}</section>
   <section><h2>Termos e privacidade</h2><p>Regras de uso, como tratamos seus dados e política de reembolso. Não temos afiliação com marcas nem lojas; preços do radar podem estar atrasados: confira sempre no site da loja.</p><div class="acts"><a class="btnl" href="terms.html" target="_blank" rel="noopener">Termos de Uso</a><a class="btnl" href="privacy.html" target="_blank" rel="noopener">Privacidade</a><a class="btnl" href="refund.html" target="_blank" rel="noopener">Reembolso</a></div><p class="fine">Para apagar sua conta e todos os dados, escreva para o contato indicado na Política de Privacidade.</p></section>
   <section><h2>Sobre</h2><p>Sua coleção fica salva na sua conta e só você vê. “Preencher com Claude” usa o conhecimento do Claude: confira notas e avaliações antes de usar.</p><p class="fine">Avaliações, votos, acordes e estações: <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes" target="_blank" rel="noopener">Le Decanteur / Kaggle</a>, licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, uso não comercial.</p></section></div>`;
 }
