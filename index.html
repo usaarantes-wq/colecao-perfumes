@@ -1895,8 +1895,8 @@ const D=[
 ["usado", "used", "usado"],
 ["Cupons na loja de decants", "Decant shop coupons", "Cupones en la tienda de decants"],
 ["Plus: 5% na 1ª compra. Pro: 10% na 1ª compra, 5% em toda compra e frete grátis 1 pedido por mês.", "Plus: 5% off your 1st order. Pro: 10% off your 1st order, 5% off every order and free shipping on 1 order a month.", "Plus: 5% en tu 1ª compra. Pro: 10% en tu 1ª compra, 5% en cada compra y envío gratis en 1 pedido al mes."],
-["Frete grátis · 1 pedido", "Free shipping · 1 order", "Envío gratis · 1 pedido"],
-["até", "until", "hasta"],
+["Frete grátis em 1 pedido", "Free shipping on 1 order", "Envío gratis en 1 pedido"],
+["use até", "use by", "úsalo hasta"],
 ["5% em toda compra", "5% off every order", "5% en cada compra"],
 ["na 1ª compra", "off your 1st order", "en tu 1ª compra"],
 ["Copiar", "Copy", "Copiar"],
@@ -1905,6 +1905,7 @@ const D=[
 ["O frete grátis soma com um desconto; o de 1ª compra não soma com o de 5%.", "Free shipping stacks with one discount; the 1st-order coupon does not stack with the 5%.", "El envío gratis se suma a un descuento; el de la 1ª compra no se suma al 5%."],
 ["Seus cupons aparecem aqui depois que o 1º pagamento for confirmado.", "Your coupons show up here once your 1st payment is confirmed.", "Tus cupones aparecen aquí cuando se confirme tu 1er pago."],
 ["Cupom copiado", "Coupon copied", "Cupón copiado"],
+["Assinatura cancelada: os cupons foram desligados. Reative para usar de novo.", "Subscription canceled: your coupons were turned off. Reactivate to use them again.", "Suscripción cancelada: tus cupones se desactivaron. Reactívala para usarlos de nuevo."],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2328,8 +2329,8 @@ function cpSlot(){setTimeout(cpFill,0);return '<div id="cpBox" class="cpb"></div
 async function cpFill(){const bx=document.getElementById('cpBox');if(!bx||!window.stripeAcao)return;
   if(planoAtual()==='gratis'&&!PERFIL.admin){bx.innerHTML='<div class="cph">🎁 '+tr('Cupons na loja de decants')+'</div><small>'+tr('Plus: 5% na 1ª compra. Pro: 10% na 1ª compra, 5% em toda compra e frete grátis 1 pedido por mês.')+'</small>';return}
   let j;try{j=await window.stripeAcao('cupons')}catch(e){return}if(!bx.isConnected)return;const L=(j&&j.cupons)||[];
-  const nome=c=>c.tipo==='frete'?tr('Frete grátis · 1 pedido')+(c.ate?' · '+tr('até')+' '+md(c.ate):''):c.tipo==='pro5'?tr('5% em toda compra'):c.valor+'% '+tr('na 1ª compra');
-  bx.innerHTML='<div class="cph">🎁 '+tr('Cupons na loja de decants')+'</div>'+(L.length?L.map(c=>'<div class="cpi"><div class="cpn"><b>'+esc(nome(c))+'</b><code>'+esc(c.codigo)+'</code></div><button type="button" class="btnl" data-cpc="'+esc(c.codigo)+'">'+tr('Copiar')+'</button><a class="btnl" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+tr('Usar na loja')+' ↗</a></div>').join('')+'<small>'+tr('No checkout, use o e-mail da sua conta')+' ('+esc(PERFIL.email||'')+'). '+tr('O frete grátis soma com um desconto; o de 1ª compra não soma com o de 5%.')+'</small>':'<small>'+tr('Seus cupons aparecem aqui depois que o 1º pagamento for confirmado.')+'</small>')}
+  const nome=c=>c.tipo==='frete'?tr('Frete grátis em 1 pedido')+(c.ate?' · '+tr('use até')+' '+((d=>(d.getMonth()+1)+'/'+d.getDate())(new Date(c.ate))):''):c.tipo==='pro5'?tr('5% em toda compra'):c.valor+'% '+tr('na 1ª compra');
+  bx.innerHTML='<div class="cph">🎁 '+tr('Cupons na loja de decants')+'</div>'+(L.length?L.map(c=>'<div class="cpi"><div class="cpn"><b>'+esc(nome(c))+'</b><code>'+esc(c.codigo)+'</code></div><button type="button" class="btnl" data-cpc="'+esc(c.codigo)+'">'+tr('Copiar')+'</button><a class="btnl" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+tr('Usar na loja')+' ↗</a></div>').join('')+'<small>'+tr('No checkout, use o e-mail da sua conta')+' ('+esc(PERFIL.email||'')+'). '+tr('O frete grátis soma com um desconto; o de 1ª compra não soma com o de 5%.')+'</small>':'<small>'+(PERFIL.cancela?tr('Assinatura cancelada: os cupons foram desligados. Reative para usar de novo.'):tr('Seus cupons aparecem aqui depois que o 1º pagamento for confirmado.'))+'</small>')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cpc]');if(!b)return;const c=b.dataset.cpc;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast(tr('Cupom copiado')+': '+c),()=>toast(c))});
 function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){box.classList.remove('on');return}
