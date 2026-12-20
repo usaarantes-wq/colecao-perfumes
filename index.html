@@ -1060,6 +1060,23 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .rdoh{font-size:13px;font-weight:700;color:#9a6a12}
 .rdo p{margin:2px 0 8px;font-size:12px;color:#8a7a60}
 .rdo a{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #ead7b4;color:#6b5a3d;font-size:12.5px;text-decoration:none}
+.wel{max-width:640px;margin:0 auto;padding:6px 2px 30px;display:flex;flex-direction:column;gap:14px}
+.welh{background:#0F2A20;color:#F7F1E6;border-radius:24px;padding:26px 22px 24px;text-align:center;box-shadow:var(--sh)}
+.welh img{width:118px;height:auto;display:block;margin:0 auto 10px}
+.welh p{margin:0 auto;max-width:400px;font-size:16px;line-height:1.45;color:#F7F1E6;opacity:.92}
+.welt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:6px 4px 0}
+.wels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.welc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-height:132px;font:inherit;text-decoration:none;cursor:pointer;position:relative;transition:transform .15s ease}
+.welc:active{transform:scale(.97)}
+.welc i{font-style:normal;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--wc,#C9A96E)}
+.welc b{font-size:15.5px;line-height:1.25}
+.welc span{font-size:13px;line-height:1.35;color:var(--mut)}
+.welc.ok::after{content:'✓';position:absolute;top:12px;right:14px;color:#12a26b;font-weight:800;font-size:18px}
+.welc.one{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;gap:14px;background:#C9A96E;color:#0F2A20;border:0}
+.welc.one i{background:#0F2A20;color:#F7F1E6}.welc.one span{color:#0F2A20;opacity:.8}
+.welc.one div{display:flex;flex-direction:column;gap:3px}
+.weli{align-self:center;margin-top:4px}
+@media(max-width:360px){.wels{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1776,6 +1793,18 @@ const D=[
 ["Topo", "Top", "Salida"],
 ["Vender", "Sell", "Vender"],
 ["Tudo", "All", "Todo"],
+["Sua coleção de perfumes num só lugar. Descubra novos cheiros e pague menos com o radar de preços.", "Your perfume collection in one place. Discover new scents and pay less with the price radar.", "Tu colección de perfumes en un solo lugar. Descubre nuevos aromas y paga menos con el radar de precios."],
+["Cadastre seu primeiro perfume", "Add your first perfume", "Agrega tu primer perfume"],
+["Digite o nome ou tire uma foto do frasco", "Type the name or take a photo of the bottle", "Escribe el nombre o toma una foto del frasco"],
+["Para começar", "Get started", "Para empezar"],
+["Descubra por nota", "Discover by note", "Descubre por nota"],
+["Baunilha, oud, rosa… os mais bem votados", "Vanilla, oud, rose… the top rated", "Vainilla, oud, rosa… los mejor valorados"],
+["O radar avisa quando o preço cai", "The radar alerts you when the price drops", "El radar te avisa cuando baja el precio"],
+["Sua conta", "Your account", "Tu cuenta"],
+["Nome, cidade (para o clima) e idioma", "Name, city (for weather) and language", "Nombre, ciudad (para el clima) e idioma"],
+["Planos", "Plans", "Planes"],
+["Comece grátis", "Start for free", "Empieza gratis"],
+["Importar catálogo (admin)", "Import catalog (admin)", "Importar catálogo (admin)"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2117,6 +2146,21 @@ function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.tes
 function radarCard(){const R=radarData();if(!R.length)return '';
   return `<div class="rdc"><div class="rdh"><b>🔔 Radar de preços</b><button type="button" data-radar class="rdgo">↻ Conferir</button><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div>${radarRows(R)}</div>`}
 function radarDot(){const nv=[...WISH.values()].some(w=>w.mon&&w.mon.novo),d=$('#rdDot'),w=$('#wDot'),n=$('#n4');if(d)d.hidden=!nv;if(w)w.hidden=!nv;if(n)n.textContent=WISH.size?WISH.size+' ♡':'♡'}
+function welcomeHTML(){
+  const nw=(typeof WISH!=='undefined'&&WISH.size)||0,adm=!!(window.PERFIL&&PERFIL.admin);
+  return `<div class="wel">
+  <div class="welh"><img src="logo-login.svg" alt="Scentavie"><p>Sua coleção de perfumes num só lugar. Descubra novos cheiros e pague menos com o radar de preços.</p></div>
+  <button type="button" class="welc one" data-a="new"><i>＋</i><div><b>Cadastre seu primeiro perfume</b><span>Digite o nome ou tire uma foto do frasco</span></div></button>
+  <div class="welt">Para começar</div>
+  <div class="wels">
+  <a class="welc" href="#descobrir" style="--wc:#e7d8f7"><i>🧭</i><b>Descubra por nota</b><span>Baunilha, oud, rosa… os mais bem votados</span></a>
+  <a class="welc${nw?' ok':''}" href="#desejos" style="--wc:#ffe0e6"><i>♡</i><b>Lista de desejos</b><span>O radar avisa quando o preço cai</span></a>
+  <a class="welc" href="#mais" style="--wc:#fff1c9"><i>☀️</i><b>Sua conta</b><span>Nome, cidade (para o clima) e idioma</span></a>
+  <button type="button" class="welc" data-wel="planos" style="--wc:#d7f1e4"><i>⭐</i><b>Planos</b><span>Comece grátis</span></button>
+  </div>
+  ${adm&&!readOnly?'<button class="ghost weli" data-a="import">Importar catálogo (admin)</button>':''}
+  </div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-wel="planos"]'))planoAviso(false)});
 function wishPage(){
   const L=[...WISH.entries()].map(([k,w])=>({k,w})).sort((a,b)=>'amb'.indexOf(a.w.prio||'m')-'amb'.indexOf(b.w.prio||'m')||(b.w.rating||0)-(a.w.rating||0));
   const tot=L.reduce((s,x)=>s+(+x.w.preco||0),0);
@@ -2314,8 +2358,7 @@ function render(){
   if(view==='descobrir'){renderDesc();$('#more').style.display='none';return}
   if(view==='desejos'){$('#view').innerHTML='<div class="dsc">'+wishPage()+'</div>';wishWire();$('#more').style.display='none';return}
   if(!items.size){
-    $('#view').innerHTML=`<div class="empty"><h2>Sua coleção está vazia</h2><p>Importe o catálogo que já existe (543 fichas, com fotos) ou comece do zero.</p>
-    ${readOnly?'':'<button class="big" data-a="import">Importar meu catálogo</button>'}<button class="ghost" data-a="new">Cadastrar o primeiro</button></div>`;
+    $('#view').innerHTML=welcomeHTML();
     $('#more').style.display='none';return}
   if(view==='hoje'){renderHoje();$('#more').style.display='none';return}
   if(view==='inicio'){renderInicio();$('#more').style.display='none';return}
