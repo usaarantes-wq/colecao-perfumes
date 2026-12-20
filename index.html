@@ -2126,7 +2126,7 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   ${al.length?`<div class="mal">${al.map(a=>`<div>🔔 ${esc(a.txt)} <small>${esc(mdy(a.data))}</small></div>`).join('')}</div>`:''}
   ${histBlock(w)}
   <div class="sec3">Lojas de confiança (procuro o perfume em todas)</div>
-  <div class="mls">${(()=>{const h=MSTO.map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdOut(w)}
+  <div class="mls">${(()=>{const h=MSTO.map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdOut(w)}${rdUsed(w.lid?w:{...w,lid:id})}
   <div class="sec3">Me avise quando</div>
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
@@ -2261,7 +2261,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   const liga=!w.mon.mkt;
   if(liga&&!PERFIL.admin){const n=[...WISH.values()].filter(x=>x&&x.mon&&x.mon.mkt&&!x.mon.fora).length;if(n>=MKT_LIM){toast('Limite de 4 perfumes no eBay e Mercari. Desligue um para ligar este.');return}}
   w.mon=liga?{...w.mon,mkt:true,mktEm:new Date().toISOString(),usados:null}:{...w.mon,mkt:false,usados:null};
-  try{await col.doc(k).set(w);render();if(liga){toast('Procurando no eBay e Mercari…');radarUm(k)}}catch(x){toast('Não salvou.')}},true);
+  const box=b.closest('.rku,.rkup');try{await col.doc(k).set(w);render();if(box&&box.isConnected)box.outerHTML=rdUsed(w);if(liga){toast('Procurando no eBay e Mercari…');radarUm(k)}}catch(x){toast('Não salvou.')}},true);
 function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){box.classList.remove('on');return}
     if(!LED){box.innerHTML='<p>Carregando a base… (só na 1ª vez)</p>';box.classList.add('on');try{await ledLoad()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
