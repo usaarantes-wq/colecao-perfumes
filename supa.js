@@ -115,23 +115,29 @@ const assets={async upload(blob){const ext=/png/.test(blob.type)?'png':/webp/.te
   await signIds([name]);return {id:name}}};
 
 // ---------- banco (mesma forma do db do Claude) ----------
-function makeCol(){const docs=new Map(),subs=[];let first=true,busy=null;
+function makeCol(){const docs=new Map(),ver=new Map(),subs=[];let first=true,busy=null;
   const emit=ch=>{const s={empty:docs.size===0,size:docs.size,metadata:{fromCache:false,hasPendingWrites:false},docChanges:()=>ch.map(c=>({type:c.type,doc:{id:c.id,exists:c.type!=='removed',data:()=>c.data}}))};subs.forEach(([f])=>{try{f(s)}catch(e){console.error(e)}})};
-  async function fetchAll(){const out=new Map();for(let f=0;;f+=1000){const {data,error}=await sb.from('docs').select('id,data').order('id').range(f,f+999);if(error)throw error;data.forEach(r=>out.set(r.id,r.data));if(data.length<1000)break}return out}
+  async function pages(cols){const out=[];for(let f=0;;f+=1000){const {data,error}=await sb.from('docs').select(cols).order('id').range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+  async function fetchAll(){const out=new Map();
+    if(first||!docs.size){(await pages('id,data,atualizado')).forEach(r=>{out.set(r.id,r.data);ver.set(r.id,r.atualizado)});return out}
+    const L=await pages('id,atualizado'),muda=L.filter(r=>!docs.has(r.id)||ver.get(r.id)!==r.atualizado).map(r=>r.id);
+    L.forEach(r=>{if(docs.has(r.id))out.set(r.id,docs.get(r.id))});
+    for(let i=0;i<muda.length;i+=100){const {data,error}=await sb.from('docs').select('id,data,atualizado').in('id',muda.slice(i,i+100));if(error)throw error;data.forEach(r=>{out.set(r.id,r.data);ver.set(r.id,r.atualizado)})}
+    return out}
   async function sync(){if(busy)return busy;busy=(async()=>{try{const all=await fetchAll();await signIds(fotoIds([...all.values()]));const ch=[];
     all.forEach((d,id)=>{const o=docs.get(id);if(!o)ch.push({type:'added',id,data:d});else if(JSON.stringify(o)!==JSON.stringify(d))ch.push({type:'modified',id,data:d})});
-    docs.forEach((d,id)=>{if(!all.has(id))ch.push({type:'removed',id})});
+    docs.forEach((d,id)=>{if(!all.has(id)){ch.push({type:'removed',id});ver.delete(id)}});
     ch.forEach(c=>c.type==='removed'?docs.delete(c.id):docs.set(c.id,c.data));if(ch.length||first)emit(ch);first=false}
     catch(e){subs.forEach(([,er])=>er&&er({code:e.code||e.message||'erro'}))}finally{busy=null}})();return busy}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!first)sync()});
   setInterval(()=>{if(document.visibilityState==='visible')sync()},5*60*1000);
-  const put=async(id,data)=>{const had=docs.has(id);const {error}=await sb.from('docs').upsert({user_id:uid,id,data},{onConflict:'user_id,id'});if(error)throw error;docs.set(id,data);await signIds(fotoIds([data]));emit([{type:had?'modified':'added',id,data}])};
+  const put=async(id,data)=>{const had=docs.has(id);const {data:rw,error}=await sb.from('docs').upsert({user_id:uid,id,data},{onConflict:'user_id,id'}).select('atualizado');if(error)throw error;docs.set(id,data);ver.set(id,rw&&rw[0]?rw[0].atualizado:null);await signIds(fotoIds([data]));emit([{type:had?'modified':'added',id,data}])};
   return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
     doc(id){id=String(id);return {id,
       set:d=>put(id,JSON.parse(JSON.stringify(d))),
       async update(p){const o=docs.get(id);if(!o)throw {code:'not-found'};return put(id,Object.assign({},o,JSON.parse(JSON.stringify(p))))},
       async get(){const o=docs.get(id);return {id,exists:!!o,data:()=>o}},
-      async delete(){const {error}=await sb.from('docs').delete().eq('id',id);if(error)throw error;if(docs.delete(id))emit([{type:'removed',id}])}}}}}
+      async delete(){const {error}=await sb.from('docs').delete().eq('id',id);if(error)throw error;ver.delete(id);if(docs.delete(id))emit([{type:'removed',id}])}}}}}
 
 // ---------- fotos da internet: busca, download e recorte do fundo ----------
 async function tok(){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre de novo');return session.access_token}
@@ -163,7 +169,7 @@ window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const 
   return await new Promise(r=>o.toBlob(r,'image/png'))}; // navegador sem WebP (ex. Safari antigo): PNG como antes
 window.stripeAcao=async acao=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('HTTP '+r.status));return j};
 window.assinar=async(acao,plano)=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
-window.radarAgora=async()=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:'{}'});
+window.radarAgora=async id=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify(typeof id==='string'?{id}:{})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));if(COL&&COL._sync)await COL._sync();return j};
 let COL=null;
 window.claude={use:async n=>{await ready;
