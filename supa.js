@@ -75,7 +75,15 @@ async function entrou(session){if(started)return;started=true;uid=session.user.i
   try{const {data}=await sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle();if(data){PERFIL.nome=data.nome||'';PERFIL.cidade=data.cidade||''}}catch(e){}
   PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;try{const {data:pl}=await sb.from('planos').select('*').eq('user_id',uid).maybeSingle();if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.cancela=!!pl.cancela;PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}}catch(e){}
   if(!PERFIL.nome)await showPerfil();
-  close();readyRes(uid)}
+  close();readyRes(uid);visto(session.user)}
+// último acesso (user_metadata.visto, 1x/dia): o radar pausa o plano Grátis após 15 dias sem abrir o app; abrir reativa
+function visto(u){try{const md=u.user_metadata||{},hoje=new Date().toISOString().slice(0,10),ant=md.visto||'';if(ant===hoje)return;
+  sb.auth.updateUser({data:{visto:hoje}}).catch(()=>{});
+  const pago=PERFIL.admin||PERFIL.plano!=='gratis';
+  if(!pago&&ant&&(Date.parse(hoje)-Date.parse(ant))>15*864e5){const L=window.LANG||'en';
+    const m={pt:'Seu radar estava pausado por falta de uso e voltou a funcionar.',es:'Tu radar estaba en pausa por falta de uso y volvió a funcionar.',en:'Your radar was paused for inactivity and is running again.'}[L]||'';
+    setTimeout(()=>{try{window.toast&&window.toast(m)}catch(e){}},1500);
+    if(window.radarAgora)window.radarAgora().catch(()=>{})}}catch(e){}}
 window.adminUsuarios=async()=>{const {data,error}=await sb.rpc('admin_usuarios');if(error)throw error;return data||[]};
 window.adminDarPlano=async(alvo,novo,dias)=>{const {error}=await sb.rpc('admin_dar_plano',{alvo,novo,dias:dias==null?null:dias});if(error)throw error};
 window.sairConta=async()=>{try{await sb.auth.signOut()}catch(e){}location.replace(location.pathname)};
