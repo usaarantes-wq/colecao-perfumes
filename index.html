@@ -1078,6 +1078,25 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .weli{align-self:center;margin-top:4px}
 @media(max-width:360px){.wels{grid-template-columns:1fr}}
 .rdml{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff6e0;color:#6b4e00;font-size:13px}.rdml span{flex:1 1 100%}.rdml button{border:1px solid #e0c27a;background:#fff;color:#6b4e00;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+/* radar em cards (20/12) */
+.rdc2{background:none;border:0;padding:0;margin:18px 0 14px}
+.rdc2>.rdh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}.rdc2>.rdh div{display:flex;flex-direction:column}.rdc2>.rdh b{font-size:19px}.rdc2>.rdh span{font-size:12.5px;color:var(--mut)}
+.rdk{background:#fff;border-radius:20px;padding:14px 14px 10px;margin:0 0 14px;box-shadow:0 1px 2px rgba(15,42,32,.06),0 6px 18px rgba(15,42,32,.07);border:1px solid #ece7dc;border-left:5px solid #0F2A20}
+.rdk.nv{border-left-color:#C9A96E;background:#fffaf0}.rdk.sp{border-left-color:#c9c9cf}
+.rdk .rdr{display:flex;align-items:center;gap:12px;border:0;padding:0 0 10px;margin:0;background:none;border-radius:0}
+.rdk .rdr .ph{width:58px!important;height:58px!important;min-width:58px;aspect-ratio:auto!important;flex:none;border-radius:14px!important;font-size:22px;padding:4px!important;margin:0!important;background-color:#f6f3ec!important}
+.rdk .rdt b{font-size:16.5px}.rdk .rdq{font-size:11.5px;color:#8e8e96}
+.rdk .rdp b{font-size:21px;color:#0F2A20}.rdk .rdp b.ok{color:#12a26b}
+.rdk .rdhs{background:#f6f3ec;border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.rdk .rdb{margin:4px 0 6px}.rdk .rdb a{border-radius:12px}
+.rdk details.rdo{margin:6px 0 4px;padding:0;background:#fffaf0;border:1px dashed #e0c27a;border-radius:12px}
+.rdk details.rdo summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;cursor:pointer}
+.rdk details.rdo summary::-webkit-details-marker{display:none}
+.rdk details.rdo summary::after{content:'▾';color:#9a6a12;font-size:13px;transition:transform .15s}
+.rdk details.rdo[open] summary::after{transform:rotate(180deg)}
+.rdk .rdon{margin-left:auto;background:#f3e2bb;color:#6b4e00;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.rdk details.rdo p,.rdk details.rdo>a{margin-left:12px}.rdk details.rdo p{margin-top:0;margin-right:12px}
+.rdk details.rdo>a:last-child{margin-bottom:10px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -2138,20 +2157,20 @@ function histBlock(w){const H=histPts(w);if(!H.length)return '<p class="dex">O h
   <div class="hsm">Menor preço com estoque: <b>${usd(lo.p)}</b> na ${esc(MNAME(lo.l))}, ${dm(lo.t)}${esgNota(w,lo)}</div>
   <div class="hsl">${last.map(h=>`<div><span>${esc(hhmm(h.t.toISOString()))}</span><span>${esc(MNAME(h.l))}</span><b>${usd(h.p)}</b></div>`).join('')}</div></div>`}
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo);
-  return `<button type="button" class="rdr${r.novo?' nv':''}" data-wopen="${w.lid}"><div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}</small>
+  return `<section class="rdk${r.novo?' nv':''}${b?'':' sp'}"><button type="button" class="rdr" data-wopen="${w.lid}">${photo(w,'')}<div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}${w.ml?' · '+esc(w.ml)+' ml':''}</small>
   ${r.al?`<span class="rda">🔔 ${esc(r.al.txt)}${r.al.data?` <small>(${esc(md(r.al.data))})</small>`:''}</span>`:''}
-  <small>${r.chk?'Conferido '+esc(hhmm(r.chk))+' · ':''}achei em ${r.achou} de ${r.total} loja${r.total>1?'s':''}</small></div>
-  <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdMlq(w)}${rdBuy(w,b)}${rdOut(w)}`}).join('')}
+  ${r.chk&&r.total?`<small class="rdq">Conferido ${esc(hhmm(r.chk))} · achei em ${r.achou} de ${r.total} loja${r.total>1?'s':''}</small>`:''}</div>
+  <div class="rdp">${b?`<b class="${al?'ok':''}">${usd(+b.preco)}</b><small>${esc(MNAME(b.loja))}</small><small class="st">🟢 em estoque</small>`:r.chk?'<small>sem preço<br>nas lojas</small>':'<small>aguardando<br>1ª conferência</small>'}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>${histLine(w)}${rdMlq(w)}${rdBuy(w,b)}${rdOut(w)}</section>`}).join('')}
 function rdOut(w){const P=((w.mon||{}).links||[]).map(l=>+l.preco).filter(p=>p>0),ref=P.length?Math.min(...P):0;
   const O=((w.mon||{}).outras||[]).filter(o=>o&&o.url&&/^https:\/\//.test(o.url)&&!(o.ml&&o.ml<30)&&!/\b(samples?|decants?|vials?|minis?|travel|discovery|atomizers?|splits?)\b/i.test(o.nome||'')&&+o.preco>=(ref?ref*0.4:15));if(!O.length)return '';
-  return `<div class="rdo"><div class="rdoh">⚠ Outras lojas (não verificadas)</div><p>Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.loja)} · ${usd(+o.preco)}${o.ml?' · '+o.ml+' ml':''} ↗</a>`).join('')}</div>`}
+  return `<details class="rdo"><summary><span class="rdoh">⚠ Outras lojas (não verificadas)</span><span class="rdon">${O.length}</span></summary><p>Não fazem parte da nossa lista de confiança. Confira a loja antes de comprar.</p>${O.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.loja)} · ${usd(+o.preco)}${o.ml?' · '+o.ml+' ml':''} ↗</a>`).join('')}</details>`}
 function rdMlq(w){if(w.ml||!w.lid)return '';return `<div class="rdml"><span>Sem tamanho: o radar pode misturar frascos de 50 e 100 ml. Escolha o tamanho:</span>${[50,75,100].map(n=>`<button type="button" data-wmlq="${esc(w.lid)}|${n}">${n} ml</button>`).join('')}</div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-wmlq]');if(!b)return;e.preventDefault();e.stopPropagation();const [lid,n]=b.dataset.wmlq.split('|'),k='w_'+lid,w=WISH.get(k);if(!w||!col)return;
   w.ml=n;if(w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};try{await col.doc(k).set(w);toast('Tamanho mudou: conferindo as lojas de novo…');render();radarUm(k)}catch(x){toast('Não salvou.')}},true);
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)&&l.estoque!==false&&!lojaSem(l)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
   return `<div class="rdb">${L.map(l=>`<a class="${l===b?'best':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${l===b?'🛒 Comprar na '+esc(MNAME(l.loja)):esc(MNAME(l.loja))+(l.preco?' · '+usd(+l.preco):(l.estoque===false?'':' · preço não lido, confira'))}${l.preco&&l.ml?' · '+l.ml+' ml':''}${l.estoque===false?' (sem estoque)':''} ↗</a>`).join('')}</div>`}
 function radarCard(){const R=radarData();if(!R.length)return '';
-  return `<div class="rdc"><div class="rdh"><b>🔔 Radar de preços</b><button type="button" data-radar class="rdgo">↻ Conferir</button><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div>${radarRows(R)}</div>`}
+  return `<div class="rdc rdc2"><div class="rdh"><div><b>🔔 Radar de preços</b><span>${R.length} perfume${R.length>1?'s':''} monitorado${R.length>1?'s':''}</span></div><button type="button" data-radar class="rdgo">↻ Conferir</button></div>${radarRows(R)}</div>`}
 function radarDot(){const nv=[...WISH.values()].some(w=>w.mon&&w.mon.novo),d=$('#rdDot'),w=$('#wDot'),n=$('#n4');if(d)d.hidden=!nv;if(w)w.hidden=!nv;if(n)n.textContent=WISH.size?WISH.size+' ♡':'♡'}
 function welcomeHTML(){
   const nw=(typeof WISH!=='undefined'&&WISH.size)||0,adm=!!(window.PERFIL&&PERFIL.admin);
