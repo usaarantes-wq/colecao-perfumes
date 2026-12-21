@@ -73,7 +73,7 @@ function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋<
 async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
   try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
   try{const {data}=await sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle();if(data){PERFIL.nome=data.nome||'';PERFIL.cidade=data.cidade||''}}catch(e){}
-  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;try{const {data:pl}=await sb.from('planos').select('*').eq('user_id',uid).maybeSingle();if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.cancela=!!pl.cancela;PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}}catch(e){}
+  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;try{const {data:pl}=await sb.from('planos').select('*').eq('user_id',uid).maybeSingle();if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.cancela=!!pl.cancela;PERFIL.anual=!!(pl.stripe_sub&&pl.ate&&new Date(pl.ate)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}}catch(e){}
   if(!PERFIL.nome)await showPerfil();
   close();readyRes(uid);visto(session.user)}
 // último acesso (user_metadata.visto, 1x/dia): o radar pausa o plano Grátis após 15 dias sem abrir o app; abrir reativa
@@ -148,6 +148,9 @@ window.buscarFotos=async q=>{const r=await fetch(SB_URL+'/functions/v1/fotos',{m
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));return j.imgs||[]};
 window.baixarFoto=async url=>{const r=await fetch(SB_URL+'/functions/v1/fotos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({url})});
   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.erro||('erro '+r.status))}return r.blob()};
+// Código de barras → títulos que as lojas usam para ele (o app acha o perfume na base)
+window.codigoReq=async ean=>{const r=await fetch(SB_URL+'/functions/v1/fotos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({ean})});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erro||('erro '+r.status));if(r.status===429)e.code='limite';throw e}return j};
 // Tira o fundo liso (branco/cinza claro) ligado às bordas, corta as sobras e devolve PNG com transparência.
 window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const M=900,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
   const W=Math.round(bmp.width*k),H=Math.round(bmp.height*k),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,W,H);
@@ -171,7 +174,7 @@ window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const 
   const wb=await new Promise(r=>o.toBlob(r,'image/webp',.9));if(wb&&wb.type==='image/webp')return wb; // WebP mantém a transparência e pesa ~5x menos
   return await new Promise(r=>o.toBlob(r,'image/png'))}; // navegador sem WebP (ex. Safari antigo): PNG como antes
 window.stripeAcao=async acao=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('HTTP '+r.status));return j};
-window.assinar=async(acao,plano)=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
+window.assinar=async(acao,plano,ciclo)=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano,ciclo})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
 window.radarAgora=async id=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify(typeof id==='string'?{id}:{})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));if(COL&&COL._sync)await COL._sync();return j};
 // IA (função "ia"): o app manda só o tipo e os dados; o texto do pedido fica no servidor
