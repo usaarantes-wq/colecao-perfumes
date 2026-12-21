@@ -2137,7 +2137,7 @@ function wishBlock(id){const w=WISH.get('w_'+id);if(!w)return '';
   <div class="sec2">Preço médio</div><p class="dex">Não tenho uma base de preços confiável, então não invento média. Veja o preço de hoje aqui:</p><div class="wln">${wLinks(w)}</div>
   <p class="dex">Na lista desde ${esc(mdy(w.criado))}</p></div>`}
 
-const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com','So Avant Garde'],['fragflex.com','FragFlex'],['ediscountperfumes.com','eDiscount Perfumes'],['jomashop.com','Jomashop'],['twistedlily.com','Twisted Lily'],['ministryofscent.com','Ministry of Scent'],['osswaldnyc.com','Osswald NYC'],['indigoperfumery.com','Indigo Perfumery'],['aedes.com','Aedes de Venustas'],['scentrabbit.com','ScentRabbit']];
+const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com','So Avant Garde'],['fragflex.com','FragFlex'],['ediscountperfumes.com','eDiscount Perfumes'],['jomashop.com','Jomashop'],['twistedlily.com','Twisted Lily'],['ministryofscent.com','Ministry of Scent'],['osswaldnyc.com','Osswald NYC'],['indigoperfumery.com','Indigo Perfumery'],['aedes.com','Aedes de Venustas'],['scentrabbit.com','ScentRabbit'],['venbafragrance.com','Venba Fragrance']];
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[]);
   const lk=d=>L.find(l=>(l.loja||hostOf(l.url))===d);
