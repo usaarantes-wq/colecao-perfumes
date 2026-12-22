@@ -1130,6 +1130,8 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 #shF[hidden]{display:none}.shv{display:grid;place-items:center;min-height:220px;background:#e4e7e4;border-radius:18px;padding:12px}.shv img{display:block;max-width:100%;max-height:58vh;border-radius:10px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}.shb{display:grid;gap:8px}.shd{min-height:48px;border:1.5px solid #0F2A20;border-radius:14px;background:#fff;color:#0F2A20;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.stp[hidden]{display:none}
 .plpr{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.plpr small{font-size:12px;font-weight:500;color:#0e7a50;max-width:150px;line-height:1.3}.plci{margin:0!important}.plci button{flex:1}.plren{text-align:center;margin:0}
 #toast{width:max-content}.plpr small{white-space:nowrap}#shT{flex-wrap:wrap}#tundo{flex:none!important;width:auto!important;white-space:nowrap}
+.av22{grid-column:1/-1;display:grid;gap:9px;background:#fff6df;border:1px solid #ecd08a;border-radius:16px;padding:14px}.av22 p{margin:0 0 2px;font-size:16px;font-weight:600;color:#1c1c1e}
+@media(max-width:760px){input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px!important}}
 #pf [hidden]{display:none!important}#view .w22 h2{font-size:23px!important;line-height:1.25!important;margin:0 0 4px}.h22 .dmono{color:#0F2A20;font-size:34px;font-weight:700;background:none}
 .hav{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;font-weight:700;font-size:16px;color:#0F2A20;text-decoration:none}.hav.on{background:#0F2A20;color:#F7F1E6}
 .top #add,.top .snapb{display:none!important}.top{flex-wrap:nowrap}header h1#hi{font-size:22px!important;line-height:1.2!important;min-width:0}header h1#hi small{display:block;font-size:13.5px;font-weight:400;color:#6b6b72;margin-top:2px;letter-spacing:0}
@@ -2055,6 +2057,16 @@ const D=[
 ["Como evolui", "How it evolves", "Cómo evoluciona"],
 ["primeiros minutos", "first minutes", "primeros minutos"],
 ["✅ Usado hoje", "✅ Worn today", "✅ Usado hoy"],
+["Este perfume já está na sua coleção.", "This perfume is already in your collection.", "Este perfume ya está en tu colección."],
+["Abrir o que já tenho", "Open the one I have", "Abrir el que ya tengo"],
+["Adicionar outro frasco", "Add another bottle", "Agregar otro frasco"],
+["Você já teve este perfume. Ele está em Retirados.", "You had this perfume before. It’s in Retired.", "Ya tuviste este perfume. Está en Retirados."],
+["Cadastrar como outro frasco", "Add as another bottle", "Registrar como otro frasco"],
+["Este perfume já está nos seus Desejos.", "This perfume is already on your Wishlist.", "Este perfume ya está en tus Deseos."],
+["Atualizar e ligar o radar", "Update and turn on the radar", "Actualizar y activar el radar"],
+["Salvo na sua coleção", "Saved to your collection", "Guardado en tu colección"],
+["Não deu para salvar agora. Confira a internet e tente de novo.", "We couldn’t save it. Check your internet and try again.", "No se pudo guardar. Revisa tu internet e inténtalo de nuevo."],
+["Tentar de novo", "Try again", "Intentar de nuevo"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2988,7 +3000,7 @@ $('#tundo').onclick=async()=>{$('#toast').classList.remove('on');if(undo){const 
 
 async function save(p){
   if(readOnly||!col){toast('Sem conexão para salvar. Abra pelo claude.ai com sua conta.');return false}
-  p.atualizado=new Date().toISOString();
+  p.atualizado=new Date().toISOString();p.marca=marcaIgual22(p.marca);
   const clean=JSON.parse(JSON.stringify(p));
   items.set(p.id,clean);render();
   try{await col.doc(p.id).set(clean);return true}
@@ -3242,19 +3254,19 @@ async function shrink(file){
 let salvando=false;
 async function submitForm(e){
   e.preventDefault();if(salvando)return;const sb=$('#pf button.pri');salvando=true;if(sb){sb.disabled=true;sb.textContent='Salvando…'}
-  try{await submitForm2()}finally{salvando=false;if(sb&&sb.isConnected){sb.disabled=false;sb.textContent='Salvar'}}}
+  tiraAviso22();try{await submitForm2()}catch(x){naoSalvou22(x)}finally{salvando=false;if(sb&&sb.isConnected){sb.disabled=false;sb.textContent='Salvar'}}}
 async function submitForm2(){const p=readForm();
-  if(!p.nome||!p.marca){if(p.nome&&marca22())toast('Falta a marca. Escolha na lista ou digite.');else toast('Preencha perfume e marca.');return}
+  if(!p.nome||!p.marca){if(p.nome&&marca22())aviso22('Falta a marca. Escolha na lista ou digite.',[]);else aviso22('Preencha perfume e marca.',[]);return}
   if($('#pf')&&$('#pf').dataset.modo==='quero')return salvarDesejo(p);
-  {const e=+p.ratingEscala||5;if(p.rating!=null&&(p.rating<0||p.rating>e)){toast('A nota deve ficar entre 0 e '+e+'.');return}}
-  if(p.minhaNota!=null&&p.minhaNota!==''&&(p.minhaNota<0||p.minhaNota>10)){toast('Minha nota vai de 0 a 10.');return}
+  {const e=+p.ratingEscala||5;if(p.rating!=null&&(p.rating<0||p.rating>e)){aviso22('A nota deve ficar entre 0 e '+e+'.',[]);return}}
+  if(p.minhaNota!=null&&p.minhaNota!==''&&(p.minhaNota<0||p.minhaNota>10)){aviso22('Minha nota vai de 0 a 10.',[]);return}
   if(!p.id){const nn=norm(p.nome+'|'+p.marca),dup=[...items.values()].find(x=>x.situacao!=='Vendido'&&norm((x.nome||'')+'|'+(x.marca||''))===nn);
-    if(dup&&!confirm('Você já tem "'+dup.nome+'" de '+dup.marca+' na coleção. Salvar outro igual?'))return}
+    if(dup&&!REPOK){repetido22(dup,p);return}REPOK=false}
   if(!p.id){let b=slug(p.marca+' '+p.nome),k=b,i=2;while(items.has(k))k=b+'-'+i++;p.id=k;p.chave=p.nome+'|'+p.marca;p.criado=new Date().toISOString()}
   const f=$('#foto')&&$('#foto').files[0];
   const blob=f?await shrink(f):pendingPhoto;
-  if(blob&&assets){try{toast('Enviando foto…');const r=await assets.upload(blob);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){const m='Foto não enviada: '+(err&&(err.message||err.error)||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}}
-  const id=p.id;if(await save(p)){detail(id);toast('Salvo');const wk=WKEY||(p.ledId?'w_'+p.ledId:'');WKEY='';if(wk&&WISH.has(wk)&&col){WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
+  if(blob&&assets){try{toast('Enviando foto…');const r=await prazo22(assets.upload(blob),40);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){const m='Foto não enviada: '+(err&&(err.message||err.error)||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}}
+  const id=p.id,antes=items.get(id);let foi=false,er=null;try{foi=await prazo22(save(p),25)}catch(x){er=x}if(!foi){if(antes)items.set(id,antes);else items.delete(id);render();naoSalvou22(er);return}{detail(id);toast('Salvo na sua coleção');const wk=WKEY||(p.ledId?'w_'+p.ledId:'');WKEY='';if(wk&&WISH.has(wk)&&col){WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;const f=$('#pf');if(!f)return;
   f.dataset.modo=b.dataset.modo;f.querySelectorAll('#modoBox [data-modo]').forEach(x=>x.classList.toggle('on',x===b));
@@ -3267,7 +3279,7 @@ async function radarUm(k){if(!window.radarAgora)return;try{const j=await radarAg
 async function salvarDesejo(p){if(readOnly||!col){toast('Entre para salvar.');return}
   const lid=p.ledId||-(Math.abs([...norm(p.marca+'|'+p.nome)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%1e9||1);
   const k='w_'+lid,old=WISH.get(k)||{};
-  if(WISH.has(k)&&!confirm('"'+p.nome+'" já está na lista de desejos. Atualizar e ligar o radar?'))return;
+  if(WISH.has(k)&&!REPOK){aviso22('Este perfume já está nos seus Desejos.',[['Atualizar e ligar o radar',outro22]]);return}REPOK=false;
   try{const alvo=(($('#qAlvo')||{}).value||'').trim();
     const w={...old,tipo:'desejo',lid,nome:p.nome,marca:p.marca,ano:p.ano||old.ano||'',genero:p.genero||old.genero||'',rating:p.rating!=null?p.rating:(old.rating||null),votos:p.votos||old.votos||0,prio:old.prio||'m',preco:old.preco||'',ml:p.ml||old.ml||'',obs:old.obs||'',criado:old.criado||new Date().toISOString(),fonte:'Base de perfumes',
       mon:{...(old.mon||{}),ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:alvo||((old.mon||{}).alvo)||''}};
@@ -3653,14 +3665,36 @@ function curto22(p,pre){const f=$('#pf');if(!f)return;const el=f.elements,lab=k=
   tam22(p.ml);
   if(p.ledId&&p.nome&&p.marca)escolhido22();
   if(FOCO22){FOCO22=false;el.nome.focus()}
-  el.nome.addEventListener('input',()=>{ec.hidden=true;if(editing&&editing.ledId){editing.ledId=null;el.marca.value='';editing.cls=null}})}
+  el.nome.addEventListener('input',()=>{tiraAviso22();ec.hidden=true;if(editing&&editing.ledId){editing.ledId=null;el.marca.value='';editing.cls=null}})}
 function tam22(v){const f=$('#pf');if(!f)return;const k=v==null||v===''?'':+v===50||+v===100?String(+v):'o';f.querySelectorAll('[data-tam]').forEach(b=>b.classList.toggle('on',b.dataset.tam===k));const l=f.elements.ml.closest('label');l.hidden=k!=='o';l.classList.remove('need')}
-function escolhido22(){const f=$('#pf'),ec=$('#esc22'),bx=$('#sug');if(!f||!ec)return;const n=f.elements.nome.value,m=f.elements.marca.value;if(bx)bx.classList.remove('on');f.elements.marca.closest('label').hidden=true;
+function escolhido22(){tiraAviso22();const f=$('#pf'),ec=$('#esc22'),bx=$('#sug');if(!f||!ec)return;const n=f.elements.nome.value,m=f.elements.marca.value;if(bx)bx.classList.remove('on');f.elements.marca.closest('label').hidden=true;
   ec.innerHTML=`<i>${esc((n||'?')[0].toUpperCase())}</i><div><b>${esc(n)}</b><small>${esc(m)}</small></div><em aria-label="Escolhido">✓</em>`;ec.hidden=false;f.elements.nome.blur()}
 function marca22(){const f=$('#pf');if(!f||!f.dataset.curto)return false;const l=f.elements.marca.closest('label');l.hidden=false;f.elements.marca.focus();return true}
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s),t=q('[data-tam]');
   if(t){const f=$('#pf');if(t.dataset.tam==='o'){f.elements.ml.value='';tam22('');t.classList.add('on');f.elements.ml.closest('label').hidden=false;f.elements.ml.focus()}else{f.elements.ml.value=t.dataset.tam;tam22(t.dataset.tam)}return}
   if(q('[data-nach]')){const b=$('#sug');if(b)b.classList.remove('on');marca22()}});
+
+// ---------- perfume repetido: aviso dentro da tela (22/12). O confirm() do navegador pode não aparecer em app que abre link por dentro, e aí o Salvar parecia não fazer nada ----------
+let REPOK=false;
+function tiraAviso22(){const a=$('#av22');if(a)a.remove()}
+function aviso22(txt,L){tiraAviso22();const f=$('#pf'),b=f&&f.querySelector('.fbtn');if(!b)return;const d=document.createElement('div');d.className='av22';d.id='av22';d.setAttribute('role','alert');
+  const p=document.createElement('p');p.textContent=txt;d.append(p);L.forEach(([t,fn],i)=>{const x=document.createElement('button');x.type='button';x.className='b22'+(i?'':' p');x.textContent=t;x.onclick=fn;d.append(x)});b.before(d);d.scrollIntoView({block:'center',behavior:'smooth'})}
+function prazo22(pr,s){let t;return Promise.race([pr,new Promise((_,no)=>{t=setTimeout(()=>no(new Error('demorou')),s*1000)})]).finally(()=>clearTimeout(t))}
+function naoSalvou22(x){if(x)try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · Salvar: '+(x.message||x))}catch(_){}
+  $('#toast').classList.remove('on');aviso22('Não deu para salvar agora. Confira a internet e tente de novo.',[['Tentar de novo',()=>$('#pf').requestSubmit()]])}
+function outro22(){REPOK=true;tiraAviso22();$('#pf').requestSubmit()}
+function repetido22(dup,p){
+  if(dup.situacao==='Ativo'){aviso22('Este perfume já está na sua coleção.',[['Abrir o que já tenho',()=>detail(dup.id)],['Adicionar outro frasco',outro22]]);return}
+  aviso22('Você já teve este perfume. Ele está em Retirados.',[['Voltar para a coleção',async e=>{const b=e.currentTarget;b.disabled=true;const n={...dup,situacao:'Ativo'};if(p.ml)n.ml=p.ml;if(await save(n)){detail(n.id);toast('De volta à coleção',()=>save(dup))}else b.disabled=false}],['Cadastrar como outro frasco',outro22]])}
+
+// ---------- a mesma marca escrita de dois jeitos (acento, maiúscula, ponto) aparece como uma só. Vale a grafia com acento; sem acento, a mais usada ----------
+const MK22={christianprovenzanoparfums:'christianprovenzano',parfumsquartana:'quartana',sospiroperfumes:'sospiro',spiritofkings:'thespiritofkings'};
+const mk22=m=>{const k=norm(m).replace(/[^a-z0-9]/g,'');return MK22[k]||k||norm(m)};
+let MARCAS22=new Map();
+function unirMarcas22(){const g=new Map();for(const p of items.values()){if(!p.marca)continue;const k=mk22(p.marca);if(!g.has(k))g.set(k,new Map());const c=g.get(k);c.set(p.marca,(c.get(p.marca)||0)+1)}
+  const ac=m=>norm(m)!==m.toLowerCase()?1:0;MARCAS22=new Map();for(const [k,c] of g)MARCAS22.set(k,[...c].sort((a,b)=>ac(b[0])-ac(a[0])||b[1]-a[1])[0][0]);
+  for(const [id,p] of items){if(!p.marca)continue;const m=MARCAS22.get(mk22(p.marca));if(m!==p.marca)items.set(id,{...p,marca:m})}}
+function marcaIgual22(m){return m&&MARCAS22.get(mk22(m))||m}
 
 function renderTools(){
   $('#view').innerHTML=`<div class="tools">
@@ -3774,7 +3808,7 @@ route();
       if(!loaded&&s.empty&&s.metadata.fromCache)return;
       s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed'){items.delete(id);WISH.delete(id);if(id==='promo_lojas')PROMO=null}else{const d=ch.doc.data();if(d&&d.tipo==='desejo')WISH.set(id,d);else if(d&&d.tipo==='promo'){PROMO=d}else items.set(id,d)}});
       if(!s.metadata.fromCache){clearTimeout(timer);note('')}
-      loaded=true;render();
+      unirMarcas22();loaded=true;render();
       
       if(!s.metadata.fromCache){setTimeout(autoFotos,1500)}
     },err=>{clearTimeout(timer);loaded=true;note('Não consegui abrir seus dados agora ('+(err&&err.code||'erro')+'). Tente recarregar mais tarde.');render()});
