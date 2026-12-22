@@ -64,8 +64,9 @@ function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu
     entrou(data.session)}}
 function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋</h1><p>Só duas coisas para personalizar o app.</p>
   <form id="pfF"><label for="pfN">Como você quer ser chamado?</label><input id="pfN" required maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}">
-  <label for="pfC">Sua cidade (para o clima e a sugestão do dia)</label><input id="pfC" maxlength="60" autocomplete="address-level2" value="${esc(PERFIL.cidade)}" placeholder="ex.: Orlando">
+  <label for="pfC">Onde você está? É para a sugestão do dia combinar com o clima.</label>${window.pedirLocal22&&navigator.geolocation?'<button class="sec" id="pfG" type="button" style="margin-top:2px">📍 Usar minha localização</button>':''}<input id="pfC" maxlength="60" autocomplete="address-level2" value="${esc(PERFIL.cidade)}" placeholder="Ou digite a cidade" style="margin-top:10px">
   <button type="submit">Começar</button><div class="er" id="pfR"></div></form>`);
+  const gb=o.querySelector('#pfG');if(gb)gb.onclick=async()=>{const R=o.querySelector('#pfR');R.textContent='';gb.disabled=true;gb.textContent='Procurando…';try{await window.pedirLocal22();gb.textContent='✓ Localização pronta'}catch(e){gb.textContent='📍 Usar minha localização';gb.disabled=false;R.textContent=e.message}};
   o.querySelector('#pfF').onsubmit=async e=>{e.preventDefault();const nome=o.querySelector('#pfN').value.trim(),cidade=o.querySelector('#pfC').value.trim();
     const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error){o.querySelector('#pfR').textContent=errPt(error);return}
     PERFIL.nome=nome;PERFIL.cidade=cidade;res()}})}
@@ -103,7 +104,9 @@ async function boot(){
       if(!navigator.onLine)await new Promise(r=>{addEventListener('online',r,{once:true});setTimeout(r,8000)});
       const {data,error}=await sb.auth.refreshSession({refresh_token:rt});session=data&&data.session;
       if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
-  if(session)return entrou(session);showLogin()}
+  if(session)return entrou(session);
+  try{if(window.guiaAntes)await window.guiaAntes()}catch(e){} // cliente novo no celular: ensina a pôr o ícone antes do login (no iPhone o login do Safari não passa para o ícone)
+  showLogin()}
 sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESSION')alog(ev,s?'com sessão':'sem sessão');if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
