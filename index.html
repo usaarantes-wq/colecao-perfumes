@@ -2638,9 +2638,8 @@ function brandStats(ma,all){
   const avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0;
   const best=at.filter(p=>p.rating).sort((x,y)=>(+y.ratingEscala===10?y.rating/2:y.rating)-(+x.ratingEscala===10?x.rating/2:x.rating))[0];
   const ec={};at.forEach(p=>{const k=estDom(p);if(k)ec[k]=(ec[k]||0)+1});
-  const ret=bs.length-at.length;
   $('#stats').innerHTML=`<div class="bsum"><div class="bh"><b class="bn">${esc(ma)}</b><button type="button" class="bx" data-a="clrMarca" aria-label="Ver coleção inteira">× coleção inteira</button></div>
-  <div class="bl"><span><b>${at.length}</b>${at.length===1?'perfume':'perfumes'}</span><span>${fr} ${fr===1?'frasco':'frascos'}${at.length-fr?' · '+(at.length-fr)+' amostra'+(at.length-fr>1?'s':''):''}</span>${ret?`<span>${ret} retirado${ret>1?'s':''}</span>`:''}${avg?`<span>★ média ${avg.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`:''}</div>
+  <div class="bl"><span><b>${at.length}</b>${at.length===1?'perfume':'perfumes'}</span><span>${fr} ${fr===1?'frasco':'frascos'}${at.length-fr?' · '+(at.length-fr)+' amostra'+(at.length-fr>1?'s':''):''}</span>${avg?`<span>★ média ${avg.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`:''}</div>
   <div class="bl">${EST.filter(([k])=>ec[k]).map(([k,l])=>`<span class="bes">${l} <b>${ec[k]}</b></span>`).join('')||'<span>Sem dados de estação</span>'}</div>
   ${best?`<div class="bl"><span>Melhor avaliado: <b>${esc(best.nome)}</b> ${rating(best)}</span></div>`:''}</div>`;
   return at;
@@ -2712,11 +2711,11 @@ function fillNotas(force){try{const at=[...items.values()].filter(p=>p.situacao=
 ['fN1','fN2'].forEach(id=>['focus','pointerdown','touchstart'].forEach(ev=>$('#'+id).addEventListener(ev,()=>fillNotas(),{passive:true})));
 $('#fBtn').addEventListener('click',()=>fillNotas());
 function fillOpts(){
-  const sig=items.size+'|'+[...items.values()].reduce((a,p)=>a+(p.atualizado||'').length,0);if(sig===optSig)return;optSig=sig;
+  const na22=p=>view==='retirados'?p.situacao!=='Ativo':p.situacao==='Ativo',sig=(view==='retirados'?'r':'c')+[...items.values()].filter(na22).map(p=>p.id+(p.atualizado||'')+p.marca).join('|');if(sig===optSig)return;optSig=sig;
   const mc=new Map(),nc=new Map();
-  for(const p of items.values()){if(p.situacao!=='Ativo'&&view==='colecao')continue;if(p.marca)mc.set(p.marca,(mc.get(p.marca)||0)+1);
+  for(const p of items.values()){if(!na22(p))continue;if(p.marca)mc.set(p.marca,(mc.get(p.marca)||0)+1);
     for(const n of [p.topo,p.coracao,p.fundo].join(',').split(/[,;]/)){const t=n.trim();if(t&&t.length<40)nc.set(t,(nc.get(t)||0)+1)}}
-  {const fc=new Map();for(const p of items.values()){if(p.situacao!=='Ativo')continue;famOf(p).forEach(f=>fc.set(f,(fc.get(f)||0)+1))}
+  {const fc=new Map();for(const p of items.values()){if(!na22(p))continue;famOf(p).forEach(f=>fc.set(f,(fc.get(f)||0)+1))}
    const fs=$('#fFam'),fcur=fs.value;fs.innerHTML='<option value="">Toda família</option>'+[...fc].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).map(([f,c])=>`<option value="${esc(f)}">${esc(f)} (${c})</option>`).join('');fs.value=fcur}
   const sel=$('#fMarca'),cur=sel.value;
   sel.innerHTML='<option value="">Todas as marcas ('+mc.size+')</option>'+[...mc].sort((a,b)=>norm(a[0]).localeCompare(norm(b[0]))).map(([m,c])=>`<option value="${esc(m)}">${esc(m)} (${c})</option>`).join('');
