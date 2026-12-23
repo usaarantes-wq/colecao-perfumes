@@ -1169,6 +1169,12 @@ body.pouco .bar #fBtn,body.pouco .bar #vMode,body.pouco .oco,body.pouco .lh,body
 #pf.curto #modoBox,#pf.curto .det22 .ai:empty{display:none}#pf.curto>label:first-of-type{grid-column:1/-1}.tam22{grid-column:1/-1}.tam22>b{display:block;font-size:16px;margin:8px 2px 8px}.tam22>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tam22 button{min-height:50px;border-radius:14px;border:1px solid var(--line2);background:#fff;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.tam22 button.on{border:2px solid #0F2A20;background:#e6f4ec;font-weight:700}.tam22 label{margin-top:10px}
 .esc22{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 14px}.esc22 i{flex:none;width:44px;height:44px;border-radius:12px;background:#f3efe6;color:#0F2A20;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:18px}.esc22 div{min-width:0;flex:1}.esc22 b{display:block;font-size:16px}.esc22 small{color:#6b6b72;font-size:13.5px}.esc22 em{font-style:normal;font-weight:700;color:#0f6b45;font-size:18px}
 .det22{grid-column:1/-1}.det22>summary{list-style:none;cursor:pointer;text-align:center;color:#0F2A20;font-weight:600;font-size:15.5px;min-height:48px;display:grid;place-items:center}.det22>summary::-webkit-details-marker{display:none}.det22>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:8px}.sug .nach{color:#0F2A20;font-weight:600;min-height:48px}#pf.curto .qsave{background:none;border:0;color:#0F2A20;font-weight:600;font-size:15.5px;min-height:48px;padding:0}#pf.curto .fbtn .pri{min-height:54px;font-size:17px}
+.pc31{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:2px 14px}.pr31{padding:13px 0;display:grid;gap:10px}.pr31+.pr31,.pc31 details{border-top:1px solid var(--line2)}
+.px31 b{display:block;font-size:16px;color:#1c1c1e}.px31 span{display:block;font-size:15px;line-height:1.35;color:#3d4440;margin-top:2px;overflow-wrap:anywhere}.px31 small{display:block;font-size:13px;color:#6b6b72;margin-top:2px}
+.pr31.s{grid-template-columns:minmax(0,1fr) auto;align-items:center}.pr31.s .pb31>*{min-width:0}
+.pb31{display:flex;flex-wrap:wrap;gap:8px}.pb31>*{flex:1 1 auto;min-width:130px;white-space:nowrap;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;padding:6px 12px}
+.pb31 a{background:#0F2A20;color:#F7F1E6;border:1.5px solid #0F2A20}.pb31 button{background:#fff;color:#0F2A20;border:1.5px dashed #0F2A20}.pb31 code{font-size:14.5px;font-weight:700;letter-spacing:.03em}.pb31 i{font-style:normal;font-size:13px;font-weight:500;color:#5b625e}
+.pc31 summary{list-style:none;cursor:pointer;min-height:48px;display:grid;place-items:center;color:#0F2A20;font-size:15px;font-weight:600}.pc31 summary::-webkit-details-marker{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1176,7 +1182,7 @@ body.pouco .bar #fBtn,body.pouco .bar #vMode,body.pouco .oco,body.pouco .lh,body
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=4dc2d36e"></script>
+<script src="supa.js?v=7c329f28"></script>
 </head>
 <body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -2156,6 +2162,13 @@ const D=[
 ["Depois é só entrar pelo ícone.", "Then just open it from the icon.", "Luego solo entra desde el ícono."],
 ["Continuar sem o ícone", "Continue without the icon", "Continuar sin el ícono"],
 ["Adicionar", "Add", "Agregar"],
+["Promoções das lojas", "Store promotions", "Promociones de tiendas"],
+["Ir à loja", "Go to store", "Ir a la tienda"],
+["Copiar código", "Copy code", "Copiar código"],
+["Ver todas", "See all", "Ver todas"],
+["Até", "Until", "Hasta"],
+["Publicadas no site da loja. Podem não valer para todos os perfumes.", "Published on the store’s site. May not apply to every perfume.", "Publicadas en la web de la tienda. Pueden no valer para todos los perfumes."],
+["Conferidas em", "Checked on", "Revisadas el"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -3052,7 +3065,7 @@ function renderInicio(){
    const row=r=>{const w=r.w,b=r.best,hs=(w.mon.hist||[]).map(h=>h.p).filter(v=>v>0),prev=hs.length>1?hs[hs.length-2]:null,dl=prev&&+b.preco<prev?prev-(+b.preco):0,alvo=w.mon.alvo&&+b.preco<=+w.mon.alvo,src=w.fotoAsset?blobSrc(w.fotoAsset):'';
      return `<button type="button" class="drow" data-wopen="${w.lid}"><span class="dthumb">${src?`<img src="${esc(src)}" alt="">`:mono(w.nome)}</span><span class="dtx"><b>${esc(w.nome)}</b><small>${esc(MNAME(b.loja))}${r.novo&&r.al?' · <em>novidade</em>':''}</small></span><span class="dpr"><b>${usd(+b.preco)}</b>${dl?`<i class="ddn">${IC.baixo}${usd(dl)}</i>`:alvo?'<i class="dok">no alvo</i>':''}</span></button>`};
    H+=`<section class="dsec" style="--i:1"><div class="dhd"><h3>${IC.sino}Radar de preços</h3><a href="#desejos">Desejos${IC.seta}</a></div>${ach.length?`<div class="dlist">${ach.slice(0,3).map(row).join('')}</div>`:''}${R.length>ach.length?`<p class="dnote">${R.length-ach.length} perfume${R.length-ach.length>1?'s':''} ainda sem preço nas lojas</p>`:''}</section>`;if(!R.length){H=H.slice(0,H.lastIndexOf('<section class="dsec" style="--i:1">'))+pagar22()}}
-  {const L=PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas.filter(l=>l&&l.ativo):[];if(L.length)H+=`<a class="dpromo" href="#desejos" style="--i:2">${IC.tag}<span>${L.slice(0,3).map(l=>`<b>${esc(l.nome||MNAME(l.loja))}</b>${l.pct?' '+l.pct+'% off':''}`).join(' · ')}</span></a>`}
+  H+=promoCard31(IC.tag);
   if(at.length>=MUITOS)H+=`<section class="dsec" style="--i:3"><div class="dstats d3">
    <a href="#colecao" class="dst c1">${IC.gota}<b>${at.length}</b><span>na coleção</span></a>
    <a href="#colecao" class="dst c2">${IC.casa}<b>${casas}</b><span>casas</span></a>
@@ -3870,6 +3883,24 @@ function guia22(antes){return new Promise(fim=>{const velho=document.getElementB
   addEventListener('beforeinstallprompt',poe);addEventListener('appinstalled',feito);pinta()})}
 window.guiaAntes=()=>{let v=null;try{v=localStorage.getItem('mc_guia')||localStorage.getItem('mc_email')}catch(e){}return(IOS22||AND22)&&!APP22()&&!v?guia22(true):Promise.resolve()};
 
+// ===== Pacote 31 (22/12/2026): promoções oficiais das lojas do radar, no Início =====
+// Vêm da função "promos" (iguais para todos). A última lista fica no aparelho para o cartão não pular na tela ao abrir.
+try{PROMO=JSON.parse(localStorage.getItem('mc_promos')||'null')}catch(e){}
+function promoVale31(l){const h=hojeISO(),d=new Date(Date.now()-3*864e5),lim=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return l&&l.ativo&&l.txt&&/^https:\/\//.test(l.url||'')&&(l.visto||'')>=lim&&(!l.ate||l.ate>=h)}
+async function promos31(){if(!window.promosLojas)return;
+  try{const j=await window.promosLojas();if(!j||!Array.isArray(j.lojas))return;
+    const muda=JSON.stringify(j.lojas)!==JSON.stringify(PROMO&&PROMO.lojas||[]);PROMO={lojas:j.lojas};
+    try{localStorage.setItem('mc_promos',JSON.stringify(PROMO))}catch(e){}
+    if(muda&&loaded&&view==='inicio')render()}catch(e){/* sem promoções o Início segue igual */}}
+function promoRow31(l){const t=l.txt[window.LANG]||l.txt.en;
+  return `<div class="pr31${l.codigo?'':' s'}"><div class="px31"><b>${esc(l.nome)}</b><span>${esc(t)}</span>${l.ate?`<small>${esc(tr('Até'))} ${md(l.ate)}</small>`:''}</div>
+   <div class="pb31">${l.codigo?`<button type="button" data-cpc="${esc(l.codigo)}" aria-label="${esc(tr('Copiar código'))} ${esc(l.codigo)}"><code>${esc(l.codigo)}</code><i>${esc(tr('Copiar'))}</i></button>`:''}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(tr('Ir à loja'))} ↗</a></div></div>`}
+function promoCard31(ic){const L=(PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas:[]).filter(promoVale31);if(!L.length)return '';
+  const v=L.map(l=>l.visto).sort()[0];
+  return `<section class="dsec" id="dbPromo" style="--i:2"><div class="dhd"><h3>${ic}${esc(tr('Promoções das lojas'))}</h3></div><div class="pc31">${L.slice(0,3).map(promoRow31).join('')}${L.length>3?`<details><summary>${esc(tr('Ver todas'))} (${L.length})</summary>${L.slice(3).map(promoRow31).join('')}</details>`:''}</div>
+  <p class="dnote">${esc(tr('Publicadas no site da loja. Podem não valer para todos os perfumes.'))} ${esc(tr('Conferidas em'))} ${md(v)}.</p></section>`}
+
 function renderTools(){
   $('#view').innerHTML=`<div class="tools">
   <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>Plano ${PLANOS[planoAtual()][0]}</b><small>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos>Ver planos</button>${planoAtual()!=='gratis'&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-instalar${window.__dip?'':' hidden'}>📲 Instalar o app</button><button type="button" class="btnl" data-sair>Sair da conta</button>${PERFIL.admin?'':'<button type="button" class="btnl delb" data-excluir>Excluir minha conta</button>'}</section>
@@ -3978,10 +4009,10 @@ route();
     const user=await W.use('user');uid=user&&await user.id();
     if(!db||!uid){await preview('Modo só leitura: entre no claude.ai para salvar sua coleção. Mostrando o catálogo v86.');return}
     col=db.collection('data/users/'+uid);
-    if(window.iaReq)$('#snap').hidden=false;autoTemp()
+    if(window.iaReq)$('#snap').hidden=false;autoTemp();promos31()
     col.onSnapshot(s=>{
       if(!loaded&&s.empty&&s.metadata.fromCache)return;
-      s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed'){items.delete(id);WISH.delete(id);if(id==='promo_lojas')PROMO=null}else{const d=ch.doc.data();if(d&&d.tipo==='desejo')WISH.set(id,d);else if(d&&d.tipo==='promo'){PROMO=d}else items.set(id,d)}});
+      s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed'){items.delete(id);WISH.delete(id);}else{const d=ch.doc.data();if(d&&d.tipo==='desejo')WISH.set(id,d);else if(d&&d.tipo==='promo'){}else items.set(id,d)}});
       if(!s.metadata.fromCache){clearTimeout(timer);note('')}
       unirMarcas22();loaded=true;render();
       
