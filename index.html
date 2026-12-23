@@ -1175,6 +1175,9 @@ body.pouco .bar #fBtn,body.pouco .bar #vMode,body.pouco .oco,body.pouco .lh,body
 .pb31{display:flex;flex-wrap:wrap;gap:8px}.pb31>*{flex:1 1 auto;min-width:130px;white-space:nowrap;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;padding:6px 12px}
 .pb31 a{background:#0F2A20;color:#F7F1E6;border:1.5px solid #0F2A20}.pb31 button{background:#fff;color:#0F2A20;border:1.5px dashed #0F2A20}.pb31 code{font-size:14.5px;font-weight:700;letter-spacing:.03em}.pb31 i{font-style:normal;font-size:13px;font-weight:500;color:#5b625e}
 .pc31 summary{list-style:none;cursor:pointer;min-height:48px;display:grid;place-items:center;color:#0F2A20;font-size:15px;font-weight:600}.pc31 summary::-webkit-details-marker{display:none}
+@media (max-width:760px){html{height:100%}body:not(.shpage){position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;padding:0!important;overflow:hidden!important}
+body:not(.shpage)>#rol{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}body:not(.shpage)>#rol>main{padding-bottom:28px}
+body:not(.shpage)>nav{position:relative;inset:auto;flex:none}body:not(.shpage)>#toast{position:absolute}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -2258,7 +2261,7 @@ const oc=window.confirm.bind(window),oa=window.alert.bind(window),op=window.prom
 window.confirm=s=>oc(tr(String(s)));window.alert=s=>oa(tr(String(s)));window.prompt=(s,d)=>op(tr(String(s)),d);
 })();
 </script>
-<header>
+<div id="rol"><header>
   <div class="top"><h1 id="hi">Scentavie</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><a href="#mais" class="hav" id="hav" aria-label="Sua conta"></a></div>
   <input type="file" id="cam" accept="image/*" hidden>
   <div class="stats" id="stats">Carregando sua coleção…</div>
@@ -2285,7 +2288,7 @@ window.confirm=s=>oc(tr(String(s)));window.alert=s=>oa(tr(String(s)));window.pro
   <div id="note"></div>
   <div id="view"></div>
   <button id="more" type="button">Mostrar mais</button>
-</main>
+</main></div>
 <nav>
   <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.8V19.5h4.5v-5h3v5H18V9.8"/></svg><span class="nl">Início</span><b id="rdDot" hidden></b></a>
   <a href="#colecao" data-v="colecao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v3M13.5 3.5v3"/><rect x="6.5" y="6.5" width="11" height="14" rx="2.5"/><path d="M6.5 12h11"/></svg><span class="nl">Coleção</span><span id="n1" hidden></span></a>
@@ -2397,7 +2400,7 @@ function renderDesc(){
     h+=`<div class="sec">Categorias</div><div class="lg">${DSC.acordes.map((a,i)=>`<button class="lr dc" type="button" data-da="${i}">${bub(DSC.A[a[0]])}<span class="ln">${esc(DSC.A[a[0]])}</span><span class="lv">${a[1].toLocaleString('pt-BR')}</span><span class="chev">›</span></button>`).join('')}</div>`;
   }
   $('#view').innerHTML=h+'</div>';
-  const ps=$('#parSel');if(ps)ps.addEventListener('change',()=>{dsc.par=ps.value;render()});const q=$('#dq');if(q)q.addEventListener('change',()=>{const v=norm(q.value.trim());const i=DSC.notas.findIndex(n=>norm(DSC.N[n[0]])===v);if(i>=0){dsc.sel={t:'n',i};dsc.lv=0;render();scrollTo(0,0)}});
+  const ps=$('#parSel');if(ps)ps.addEventListener('change',()=>{dsc.par=ps.value;render()});const q=$('#dq');if(q)q.addEventListener('change',()=>{const v=norm(q.value.trim());const i=DSC.notas.findIndex(n=>norm(DSC.N[n[0]])===v);if(i>=0){dsc.sel={t:'n',i};dsc.lv=0;render();irPara32(0)}});
 }
 
 // ===== Lista de desejos (18/12) =====
@@ -2796,7 +2799,7 @@ function render(){
   $('#more').style.display=a.length>shown?'block':'none';
   $('#more').textContent=`Mostrar mais (${a.length-shown})`;
 }
-function route(){view=(location.hash||'#inicio').slice(1);if(!['inicio','hoje','colecao','descobrir','desejos','venda','retirados','mais'].includes(view))view='inicio';if(view==='venda'&&!PERFIL.admin)view='colecao';shown=60;render();window.scrollTo(0,0)}
+function route(){view=(location.hash||'#inicio').slice(1);if(!['inicio','hoje','colecao','descobrir','desejos','venda','retirados','mais'].includes(view))view='inicio';if(view==='venda'&&!PERFIL.admin)view='colecao';shown=60;render();irPara32(0)}
 addEventListener('hashchange',route);
 ['q','fFormato','fClima','fFam','fOrd','fMarca','fGen','fN1','fN2'].forEach(id=>$('#'+id).addEventListener('input',()=>{shown=60;render()}));
 $('#fBtn').addEventListener('click',()=>{const o=document.body.classList.toggle('fopen');$('#fBtn').setAttribute('aria-expanded',o)});
@@ -3119,9 +3122,16 @@ function sheetHist(){if($('#sheet').classList.contains('on'))return;if(history.s
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__dip=e;document.querySelectorAll('[data-instalar]').forEach(b=>b.hidden=false)});
 addEventListener('appinstalled',()=>{window.__dip=null;document.querySelectorAll('[data-instalar]').forEach(b=>b.hidden=true)});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-instalar]');if(!b||!window.__dip)return;const d=window.__dip;window.__dip=null;b.hidden=true;try{await d.prompt()}catch(x){}});
+// ---------- rolagem: no celular quem rola é #rol; no computador, a página ----------
+const dentro32=()=>SHPAGE()&&!document.body.classList.contains('shpage');
+const onde32=()=>dentro32()?$('#rol').scrollTop:scrollY;
+function irPara32(y){if(dentro32()){window.scrollTo(0,0);$('#rol').scrollTop=y;volta32()}else window.scrollTo(0,y)}
+// depois do teclado o Safari pode deixar a janela deslocada: põe de volta
+function volta32(){const f=()=>{const a=document.activeElement;if(dentro32()&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&(scrollY||document.documentElement.scrollTop||document.body.scrollTop)){window.scrollTo(0,0);document.body.scrollTop=0}};f();setTimeout(f,150);setTimeout(f,450)}
+addEventListener('focusout',volta32);addEventListener('pageshow',volta32);document.addEventListener('visibilitychange',volta32);if(window.visualViewport)visualViewport.addEventListener('resize',volta32);
 const SHPAGE=()=>matchMedia('(max-width:760px)').matches;let SHY=0;
-function openSheet(html){if(SHPAGE()&&!$('#sheet').classList.contains('on')){SHY=scrollY}sheetHist();$('#panel').innerHTML=(/data-a="close"/.test(html)?'':'<button type="button" class="shx" data-shx aria-label="Fechar">✕</button>')+html+'<button type="button" class="shf" data-shx>Fechar</button>';$('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0;if(SHPAGE()){document.body.classList.add('shpage');scrollTo(0,0);topoCerto22()}}
-function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';editing=null;if(document.body.classList.contains('shpage')){document.body.classList.remove('shpage');scrollTo(0,SHY)}if(history.state&&history.state.scv==='sh'){history.replaceState({scv:'dup'},'');SCV='dup';SCVh=location.hash}}
+function openSheet(html){if(SHPAGE()&&!$('#sheet').classList.contains('on')){SHY=onde32()}sheetHist();$('#panel').innerHTML=(/data-a="close"/.test(html)?'':'<button type="button" class="shx" data-shx aria-label="Fechar">✕</button>')+html+'<button type="button" class="shf" data-shx>Fechar</button>';$('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0;if(SHPAGE()){document.body.classList.add('shpage');scrollTo(0,0);topoCerto22()}}
+function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';editing=null;if(document.body.classList.contains('shpage')){document.body.classList.remove('shpage');irPara32(SHY)}if(history.state&&history.state.scv==='sh'){history.replaceState({scv:'dup'},'');SCV='dup';SCVh=location.hash}}
 let SCV=history.state&&history.state.scv,SCVskip=false,SCVh=location.hash;
 addEventListener('popstate',e=>{const st=e.state&&e.state.scv,prev=SCV;SCV=st;
   if($('#sheet').classList.contains('on')){closeSheet();return}
@@ -3935,9 +3945,9 @@ document.addEventListener('click',async e=>{
   const hx=e.target.closest('[data-hnx]');if(hx){HN=['',''];skip={dia:0,noite:0};render();return}
   const oc=e.target.closest('[data-occ]');if(oc){occ=oc.dataset.occ;lsSet('mc_occ',occ);skip={dia:0,noite:0};render();return}
   const dtb=e.target.closest('[data-dt]');if(dtb){dsc.tab=dtb.dataset.dt;dsc.g='a';render();return}
-  const dn=e.target.closest('[data-dn]');if(dn){dsc.sel={t:'n',i:+dn.dataset.dn};dsc.lv=0;render();scrollTo(0,0);return}
-  const da=e.target.closest('[data-da]');if(da){dsc.sel={t:'a',i:+da.dataset.da};dsc.lv=0;render();scrollTo(0,0);return}
-  const dbk=e.target.closest('[data-dback]');if(dbk){dsc.sel=null;render();scrollTo(0,0);return}
+  const dn=e.target.closest('[data-dn]');if(dn){dsc.sel={t:'n',i:+dn.dataset.dn};dsc.lv=0;render();irPara32(0);return}
+  const da=e.target.closest('[data-da]');if(da){dsc.sel={t:'a',i:+da.dataset.da};dsc.lv=0;render();irPara32(0);return}
+  const dbk=e.target.closest('[data-dback]');if(dbk){dsc.sel=null;render();irPara32(0);return}
   const dg=e.target.closest('[data-dg]');if(dg){dsc.g=dg.dataset.dg;render();return}
   const dl=e.target.closest('[data-dl]');if(dl){dsc.lv=+dl.dataset.dl;render();return}
   const dpr=e.target.closest('[data-dpr]');if(dpr){dsc.per=dpr.dataset.dpr;render();return}
