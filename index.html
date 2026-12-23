@@ -2437,7 +2437,8 @@ function wishBlock(id){const w=WISH.get('w_'+id);if(!w)return '';
   <div class="sec2">Preço médio</div><p class="dex">Não tenho uma base de preços confiável, então não invento média. Veja o preço de hoje aqui:</p><div class="wln">${wLinks(w)}</div>
   <p class="dex">Na lista desde ${esc(mdy(w.criado))}</p></div>`}
 
-const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com','So Avant Garde'],['fragflex.com','FragFlex'],['ediscountperfumes.com','eDiscount Perfumes'],['jomashop.com','Jomashop'],['twistedlily.com','Twisted Lily'],['ministryofscent.com','Ministry of Scent'],['osswaldnyc.com','Osswald NYC'],['indigoperfumery.com','Indigo Perfumery'],['aedes.com','Aedes de Venustas'],['scentrabbit.com','ScentRabbit'],['venbafragrance.com','Venba Fragrance']];
+const MSTO=[['olfactoryfactoryllc.com','Olfactory Factory'],['so-avant-garde.com','So Avant Garde'],['fragflex.com','FragFlex'],['ediscountperfumes.com','eDiscount Perfumes'],['jomashop.com','Jomashop'],['twistedlily.com','Twisted Lily'],['ministryofscent.com','Ministry of Scent'],['osswaldnyc.com','Osswald NYC'],['indigoperfumery.com','Indigo Perfumery'],['aedes.com','Aedes de Venustas'],['scentrabbit.com','ScentRabbit'],['venbafragrance.com','Venba Fragrance'],['shop.thebkcircus.com','The Brooklyn Circus']];
+const OFIC=[['amouage.com','Amouage.com'],['borntostandout.com','Borntostandout.com'],['atelier-materi.com','Atelier-Materi.com'],['creedboutique.com','CreedBoutique.com'],['boadiceaperfume.com','BoadiceaPerfume.com'],['ormondejayne.com','OrmondeJayne.com']];
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[]);
   const lk=d=>L.find(l=>(l.loja||hostOf(l.url))===d);
@@ -2457,7 +2458,7 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   ${al.length?`<div class="mal">${al.map(a=>`<div>🔔 ${esc(a.txt)} <small>${esc(mdy(a.data))}</small></div>`).join('')}</div>`:''}
   ${histBlock(w)}
   <div class="sec3">Lojas de confiança (procuro o perfume em todas)</div>
-  <div class="mls">${(()=>{const h=MSTO.map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdTams(w.lid?w:{...w,lid:id})}${rdOut(w)}${rdUsed(w.lid?w:{...w,lid:id})}
+  <div class="mls">${(()=>{const h=[...MSTO,...OFIC.filter(x=>lk(x[0]))].map(row).join('');return h+(nada.length?`<div class="mnd"><b>Não vende hoje:</b> ${nada.map(esc).join(', ')}</div>`:'')})()}</div>${rdTams(w.lid?w:{...w,lid:id})}${rdOut(w)}${rdUsed(w.lid?w:{...w,lid:id})}
   <div class="sec3">Me avise quando</div>
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
@@ -2501,7 +2502,7 @@ document.addEventListener('click',async e=>{
 });
 
 // ===== Meu Radar (18/12) =====
-const MNAME=d=>(MSTO.find(x=>x[0]===d)||[0,d])[1];
+const MNAME=d=>([...MSTO,...OFIC].find(x=>x[0]===d)||[0,d])[1];
 function radarData(){return [...WISH.values()].filter(w=>w.mon&&w.mon.ativo).map(w=>{const L=(w.mon.links||[]),ok=L.filter(l=>l.url&&l.preco&&l.estoque===true).sort((a,b)=>+a.preco-+b.preco);
   return {w,best:ok[0]||null,achou:L.filter(l=>l.url).length,total:(w.mon.lojas||[]).length,al:(w.mon.alertas||[])[0]||null,novo:!!w.mon.novo,chk:w.mon.checado||''}}).sort((a,b)=>(b.novo-a.novo)||(b.best?1:0)-(a.best?1:0))}
 function hhmm(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return String(iso).slice(0,16).replace('T',' ');const t=new Date();const sd=d.toDateString()===t.toDateString();return (sd?'hoje':(d.getMonth()+1)+'/'+d.getDate())+' às '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
