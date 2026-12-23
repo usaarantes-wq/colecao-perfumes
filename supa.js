@@ -24,6 +24,16 @@ const com=(q,s)=>{const sig=typeof s==='number'?corta(s):s;return Promise.race([
 // lê 1 linha com até 3 tentativas; ok=false quer dizer "não sei", nunca "não existe"
 async function ler1(f){for(let i=0;i<3;i++){try{const {data,error}=await com(f(),10);if(!error)return {ok:true,data}}catch(e){}if(i<2)await espera(800*(i+1))}return {ok:false,data:null}}
 const BLOB=new Map();window.blobSrc=id=>BLOB.get(id)||'';
+// Links das fotos guardados no aparelho: com o mesmo link, o navegador reaproveita a foto já baixada (link novo = baixar tudo de novo)
+const FKEY='mc_fotos',FURL=new Map();let fdono=null,ftm=null;
+function lerLinks(){if(fdono===uid)return;fdono=uid;fprova=null;FURL.clear();BLOB.clear();try{const j=JSON.parse(localStorage.getItem(FKEY)||'null');
+  if(j&&j.u===uid)for(const k in j.f){const [url,t]=j.f[k]||[];if(typeof url==='string'&&url.startsWith(SB_URL+'/storage/')&&t>Date.now()+864e5){FURL.set(k,[url,t]);BLOB.set(k,url)}}}catch(e){}
+  if(FURL.size)fprova=provaLinks()} // só links com mais de 1 dia de validade
+let fprova=null;
+// abre 2 fotos guardadas; se as duas forem recusadas, os links perderam o valor: joga todos fora e pede novos
+async function provaLinks(){const L=[...FURL.values()].slice(0,2).map(x=>x[0]),abre=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(1);i.onerror=()=>r(0);i.src=u;setTimeout(()=>r(1),4000)});
+  const R=await Promise.all(L.map(abre));if(navigator.onLine&&!R.some(x=>x)){FURL.clear();BLOB.clear()}}
+function guardaLinks(){clearTimeout(ftm);const d=uid;ftm=setTimeout(()=>{if(d!==uid||fdono!==d||!started)return;try{localStorage.setItem(FKEY,JSON.stringify({u:d,f:Object.fromEntries(FURL)}))}catch(e){try{localStorage.removeItem(FKEY)}catch(_){}}},300)}
 window.PERFIL={nome:'',cidade:'',email:''};
 let readyRes;const ready=new Promise(r=>readyRes=r);let uid=null,started=false;
 
@@ -107,7 +117,7 @@ window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
   try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
 // sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
-window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');['mc_email','mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
+window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',FKEY,'mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
@@ -130,13 +140,17 @@ sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESS
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
 // ---------- fotos ----------
-const DAY=86400;
-async function signIds(ids){ids=[...new Set(ids.filter(i=>i&&!BLOB.has(i)))];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);
-  const {data,error}=await Promise.race([sb.storage.from('fotos').createSignedUrls(part.map(x=>uid+'/'+x),7*DAY),espera(15000).then(()=>({error:'demorou'}))]).catch(error=>({error}));if(error){console.warn(error);continue}
-  (data||[]).forEach((r,j)=>{if(r&&r.signedUrl)BLOB.set(part[j],r.signedUrl)})}}
+const DAY=86400,FDIAS=7;
+async function signIds(ids){lerLinks();if(fprova)await fprova;ids=[...new Set(ids.filter(i=>i&&!BLOB.has(i)))];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);
+  const {data,error}=await Promise.race([sb.storage.from('fotos').createSignedUrls(part.map(x=>uid+'/'+x),FDIAS*DAY),espera(15000).then(()=>({error:'demorou'}))]).catch(error=>({error}));if(error){console.warn(error);continue}
+  (data||[]).forEach((r,j)=>{if(r&&r.signedUrl){BLOB.set(part[j],r.signedUrl);FURL.set(part[j],[r.signedUrl,Date.now()+FDIAS*DAY*1000])}});guardaLinks()}}
+// foto guardada que não abriu (link vencido ou recusado): pede outro link, uma vez por foto
+const FTENT=new Set();
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||!navigator.onLine)return;const u=im.currentSrc||im.src;
+  for(const [k,[url]] of FURL)if(url===u){if(FTENT.has(k))return;FTENT.add(k);FURL.delete(k);BLOB.delete(k);guardaLinks();signIds([k]).then(()=>{const n=BLOB.get(k);if(n&&n!==u&&im.src===u)im.src=n});return}},true);
 const fotoIds=list=>list.flatMap(d=>d?[d.fotoAsset,d.foto2Asset]:[]);
 const assets={async upload(blob){const ext=/png/.test(blob.type)?'png':/webp/.test(blob.type)?'webp':'jpg';const name=crypto.randomUUID()+'.'+ext;
-  const {error}=await sb.storage.from('fotos').upload(uid+'/'+name,blob,{contentType:blob.type||'image/jpeg',upsert:false});if(error)throw new Error(errPt(error));
+  const {error}=await sb.storage.from('fotos').upload(uid+'/'+name,blob,{contentType:blob.type||'image/jpeg',cacheControl:'31536000',upsert:false});if(error)throw new Error(errPt(error));
   await signIds([name]);return {id:name}}};
 
 // ---------- banco (mesma forma do db do Claude) ----------
