@@ -17,6 +17,12 @@ const STORE={getItem:async k=>{let v=null;try{v=localStorage.getItem(k)}catch(e)
 const alog=(ev,x)=>{try{const L=JSON.parse(localStorage.getItem('mc_authlog')||'[]');L.push([new Date().toISOString().slice(5,16),ev,String(x||'').slice(0,80)]);localStorage.setItem('mc_authlog',JSON.stringify(L.slice(-20)))}catch(e){}};
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:STORE,storageKey:SKEY}});
 window.SB=sb;
+const corta=s=>{const c=new AbortController();setTimeout(()=>c.abort(),s*1000);return c.signal}; // prazo: pedido sem resposta vira erro, não espera eterna
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+// o prazo vale também enquanto o login está sendo renovado (aí o pedido nem saiu e só cancelar não bastaria)
+const com=(q,s)=>{const sig=typeof s==='number'?corta(s):s;return Promise.race([q.abortSignal(sig),new Promise((_,r)=>{const f=()=>r({code:'demorou',message:'demorou'});sig.aborted?f():sig.addEventListener('abort',f)})])};
+// lê 1 linha com até 3 tentativas; ok=false quer dizer "não sei", nunca "não existe"
+async function ler1(f){for(let i=0;i<3;i++){try{const {data,error}=await com(f(),10);if(!error)return {ok:true,data}}catch(e){}if(i<2)await espera(800*(i+1))}return {ok:false,data:null}}
 const BLOB=new Map();window.blobSrc=id=>BLOB.get(id)||'';
 window.PERFIL={nome:'',cidade:'',email:''};
 let readyRes;const ready=new Promise(r=>readyRes=r);let uid=null,started=false;
@@ -41,23 +47,28 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
   if(/rate limit|too many/i.test(m))return 'O limite de e-mails por hora foi atingido. Tente de novo mais tarde.';
   if(/not authorized|authorized/i.test(m))return 'Este e-mail ainda não pode receber o acesso (cadastro em teste).';
   if(/token.*(expired|invalid)|otp.*(expired|invalid)|expired.*otp/i.test(m))return 'Código errado ou vencido. Confira ou peça outro.';
+  if(/link.*(expired|invalid)|(expired|invalid).*link/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
   if(/invalid.*email|email.*invalid/i.test(m))return 'Esse e-mail não parece certo.';
   if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
-  if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';return m}
+  if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';if(/^Código/.test(m))return m;alog('erro',m);return 'Não deu certo agora. Tente de novo em alguns minutos.'}
+const COD='mc_cod',COD_MIN=50; // o código vale 1 hora
+function guardaCod(em){try{localStorage.setItem(COD,JSON.stringify({em,t:Date.now()}))}catch(e){}}
+function codAberto(){try{const j=JSON.parse(localStorage.getItem(COD)||'null');return j&&j.em&&Date.now()-j.t<COD_MIN*6e4?j.em:''}catch(e){return ''}}
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
   const velho=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/(^|\.)scentavie\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
   const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
-  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
+  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><button class="sec" id="lgC" type="button">Já tenho o código</button><p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
+  o.querySelector('#lgC').onclick=()=>{const i=o.querySelector('#lgE'),em=i.value.trim().toLowerCase();if(!em||!i.checkValidity()){o.querySelector('#lgR').textContent='Digite seu e-mail primeiro.';i.focus();return}showCode(em)};
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,data:{lang:window.LANG||'en'}}});
     if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
-    localStorage.setItem('mc_email',em);
+    localStorage.setItem('mc_email',em);guardaCod(em);
     showCode(em)}}
 function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos para <b>${esc(em)}</b> um código de 6 dígitos. Digite aqui, ou toque no link do e-mail neste mesmo aparelho. Olhe também o spam.</p>
-  <form id="cdF"><label for="cdI">Código</label><input id="cdI" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*" placeholder="123456" required>
+  <form id="cdF"><label for="cdI">Código</label><input id="cdI" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required>
   <button type="submit">Entrar</button><div class="er" id="cdR">${esc(msg||'')}</div></form><button class="sec" id="lgB" type="button">Usar outro e-mail ou pedir de novo</button>`);
-  o.querySelector('#lgB').onclick=()=>showLogin();
+  o.querySelector('#lgB').onclick=()=>{try{localStorage.removeItem(COD)}catch(e){}showLogin()};
   o.querySelector('#cdF').onsubmit=async e=>{e.preventDefault();const t=o.querySelector('#cdI').value.replace(/\D/g,''),b=o.querySelector('#cdF button');b.disabled=true;b.textContent='Entrando…';
     const {data,error}=await sb.auth.verifyOtp({email:em,token:t,type:'email'});
     if(error||!data.session){b.disabled=false;b.textContent='Entrar';o.querySelector('#cdR').textContent=errPt(error||'Código errado ou vencido.');return}
@@ -67,20 +78,25 @@ function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋<
   <label for="pfC">Onde você está? É para a sugestão do dia combinar com o clima.</label>${window.pedirLocal22&&navigator.geolocation?'<button class="sec" id="pfG" type="button" style="margin-top:2px">📍 Usar minha localização</button>':''}<input id="pfC" maxlength="60" autocomplete="address-level2" value="${esc(PERFIL.cidade)}" placeholder="Ou digite a cidade" style="margin-top:10px">
   <button type="submit">Começar</button><div class="er" id="pfR"></div></form>`);
   const gb=o.querySelector('#pfG');if(gb)gb.onclick=async()=>{const R=o.querySelector('#pfR');R.textContent='';gb.disabled=true;gb.textContent='Procurando…';try{await window.pedirLocal22();gb.textContent='✓ Localização pronta'}catch(e){gb.textContent='📍 Usar minha localização';gb.disabled=false;R.textContent=e.message}};
-  o.querySelector('#pfF').onsubmit=async e=>{e.preventDefault();const nome=o.querySelector('#pfN').value.trim(),cidade=o.querySelector('#pfC').value.trim();
+  o.querySelector('#pfF').onsubmit=async e=>{e.preventDefault();const nome=o.querySelector('#pfN').value.trim(),cidade=o.querySelector('#pfC').value.trim();if(!nome){o.querySelector('#pfR').textContent='Digite seu nome.';return}
     const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error){o.querySelector('#pfR').textContent=errPt(error);return}
     PERFIL.nome=nome;PERFIL.cidade=cidade;res()}})}
 
+async function lePerfil(){const r=await ler1(()=>sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle());if(r.ok&&r.data){PERFIL.nome=r.data.nome||'';PERFIL.cidade=r.data.cidade||''}return r}
+async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq('user_id',uid).maybeSingle()),pl=r.data;PERFIL.planoErro=!r.ok;if(!r.ok){PERFIL.plano=PERFIL.plano||'gratis';return r}
+  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;
+  if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.cancela=!!pl.cancela;PERFIL.anual=!!(pl.stripe_sub&&pl.ate&&new Date(pl.ate)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
 async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
   try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
-  try{const {data}=await sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle();if(data){PERFIL.nome=data.nome||'';PERFIL.cidade=data.cidade||''}}catch(e){}
-  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;try{const {data:pl}=await sb.from('planos').select('*').eq('user_id',uid).maybeSingle();if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.cancela=!!pl.cancela;PERFIL.anual=!!(pl.stripe_sub&&pl.ate&&new Date(pl.ate)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}}catch(e){}
-  if(!PERFIL.nome)await showPerfil();
+  try{localStorage.removeItem(COD)}catch(e){}
+  const [pf,pl]=await Promise.all([lePerfil(),lePlano()]);
+  if(pf.ok&&!PERFIL.nome)await showPerfil(); // só pergunta quando a leitura deu certo e está mesmo vazio
+  if(!pf.ok||!pl.ok)(async()=>{let a=pf.ok,b=pl.ok;while(!a||!b){await espera(20000);if(!a)a=(await lePerfil()).ok;if(!b)b=(await lePlano()).ok;dispatchEvent(new Event('perfil33'))}})();
   close();readyRes(uid);visto(session.user)}
 // último acesso (user_metadata.visto, 1x/dia): o radar pausa o plano Grátis após 15 dias sem abrir o app; abrir reativa
 function visto(u){try{const md=u.user_metadata||{},hoje=new Date().toISOString().slice(0,10),ant=md.visto||'';if(ant===hoje)return;
   sb.auth.updateUser({data:{visto:hoje}}).catch(()=>{});
-  const pago=PERFIL.admin||PERFIL.plano!=='gratis';
+  const pago=PERFIL.planoErro||PERFIL.admin||PERFIL.plano!=='gratis';
   if(!pago&&ant&&(Date.parse(hoje)-Date.parse(ant))>15*864e5){const L=window.LANG||'en';
     const m={pt:'Seu radar estava pausado por falta de uso e voltou a funcionar.',es:'Tu radar estaba en pausa por falta de uso y volvió a funcionar.',en:'Your radar was paused for inactivity and is running again.'}[L]||'';
     setTimeout(()=>{try{window.toast&&window.toast(m)}catch(e){}},1500);
@@ -90,12 +106,13 @@ window.adminDarPlano=async(alvo,novo,dias)=>{const {error}=await sb.rpc('admin_d
 window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao:'excluir_conta',confirmar:'EXCLUIR'})});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
   try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
-window.sairConta=async()=>{try{await sb.auth.signOut()}catch(e){}location.replace(location.pathname)};
+// sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
+window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');['mc_email','mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
 
 async function boot(){
-  if(back.err){showLogin(errPt(back.err));return}
   if(back.at&&back.rt){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
   let session=null;try{({data:{session}}=await sb.auth.getSession())}catch(e){alog('getSession',e&&e.message)}
   if(!session){ // tem sessão guardada mas a renovação falhou (ex.: celular abrindo sem internet): tenta de novo antes de pedir o e-mail
@@ -105,6 +122,8 @@ async function boot(){
       const {data,error}=await sb.auth.refreshSession({refresh_token:rt});session=data&&data.session;
       if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
   if(session)return entrou(session);
+  if(back.err){showLogin(errPt(back.err));return}
+  {const em=codAberto();if(em){showCode(em);return}} // voltou do e-mail e o app recarregou: abre direto onde digita o código
   try{if(window.guiaAntes)await window.guiaAntes()}catch(e){} // cliente novo no celular: ensina a pôr o ícone antes do login (no iPhone o login do Safari não passa para o ícone)
   showLogin()}
 sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESSION')alog(ev,s?'com sessão':'sem sessão');if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
@@ -113,7 +132,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // ---------- fotos ----------
 const DAY=86400;
 async function signIds(ids){ids=[...new Set(ids.filter(i=>i&&!BLOB.has(i)))];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);
-  const {data,error}=await sb.storage.from('fotos').createSignedUrls(part.map(x=>uid+'/'+x),7*DAY);if(error){console.warn(error);continue}
+  const {data,error}=await Promise.race([sb.storage.from('fotos').createSignedUrls(part.map(x=>uid+'/'+x),7*DAY),espera(15000).then(()=>({error:'demorou'}))]).catch(error=>({error}));if(error){console.warn(error);continue}
   (data||[]).forEach((r,j)=>{if(r&&r.signedUrl)BLOB.set(part[j],r.signedUrl)})}}
 const fotoIds=list=>list.flatMap(d=>d?[d.fotoAsset,d.foto2Asset]:[]);
 const assets={async upload(blob){const ext=/png/.test(blob.type)?'png':/webp/.test(blob.type)?'webp':'jpg';const name=crypto.randomUUID()+'.'+ext;
@@ -121,29 +140,66 @@ const assets={async upload(blob){const ext=/png/.test(blob.type)?'png':/webp/.te
   await signIds([name]);return {id:name}}};
 
 // ---------- banco (mesma forma do db do Claude) ----------
-function makeCol(){const docs=new Map(),ver=new Map(),subs=[];let first=true,busy=null;
+// Junta duas versões da mesma ficha (outro aparelho ou o radar salvou no meio): cada lado leva só o que mudou desde "base".
+const vazio=v=>v==null||v==='',obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const cj=v=>vazio(v)?'null':Array.isArray(v)?'['+v.map(cj).join()+']':obj(v)?'{'+Object.keys(v).filter(k=>!vazio(v[k])).sort().map(k=>JSON.stringify(k)+':'+cj(v[k])).join()+'}':JSON.stringify(v);
+const igual=(a,b)=>cj(a)===cj(b);
+function junta(base,meu,deles){const o={};base=base||{};
+  for(const k of new Set([...Object.keys(deles),...Object.keys(meu)])){const b=base[k],m=meu[k],d=deles[k];let v;
+    if(k==='usos'&&(Array.isArray(m)||Array.isArray(d))){const B=new Set(b||[]),M=new Set(m||[]),S=new Set(d||[]);for(const x of M)if(!B.has(x))S.add(x);for(const x of B)if(!M.has(x))S.delete(x);v=[...S].sort().reverse()}
+    else if(igual(m,b))v=d;else if(igual(d,b))v=m;
+    else if(/^(links|hist|outras|alertas)$/.test(k)&&Array.isArray(m)&&m.length&&Array.isArray(d))v=d; // quem escreve estas listas é o radar; o app só as zera (troca de tamanho)
+    else if(obj(m)&&obj(d))v=junta(obj(b)?b:{},m,d);
+    else v=m; // os dois mudaram o mesmo campo: vale quem salvou por último
+    if(v!==undefined)o[k]=v}
+  return o}
+function makeCol(){const docs=new Map(),ver=new Map(),bas=new Map(),ger=new Map(),fila=new Map(),subs=[];let first=true,busy=null,falhas=0,tm=null;
+  // docs = o que o app vê; bas = cópia (texto) do que está no servidor; ver = versão dessa cópia
   const emit=ch=>{const s={empty:docs.size===0,size:docs.size,metadata:{fromCache:false,hasPendingWrites:false},docChanges:()=>ch.map(c=>({type:c.type,doc:{id:c.id,exists:c.type!=='removed',data:()=>c.data}}))};subs.forEach(([f])=>{try{f(s)}catch(e){console.error(e)}})};
-  async function pages(cols){const out=[];for(let f=0;;f+=1000){const {data,error}=await sb.from('docs').select(cols).order('id').range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
-  async function fetchAll(){const out=new Map();
-    if(first||!docs.size){(await pages('id,data,atualizado')).forEach(r=>{out.set(r.id,r.data);ver.set(r.id,r.atualizado)});return out}
+  async function pages(cols){const out=[];for(let f=0;;f+=1000){const {data,error}=await com(sb.from('docs').select(cols).order('id').range(f,f+999),45);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+  async function fetchAll(){ // devolve id → linha nova, ou null quando não mudou
+    const out=new Map();if(first||!docs.size){(await pages('id,data,atualizado')).forEach(r=>out.set(r.id,r));return out}
     const L=await pages('id,atualizado'),muda=L.filter(r=>!docs.has(r.id)||ver.get(r.id)!==r.atualizado).map(r=>r.id);
-    L.forEach(r=>{if(docs.has(r.id))out.set(r.id,docs.get(r.id))});
-    for(let i=0;i<muda.length;i+=100){const {data,error}=await sb.from('docs').select('id,data,atualizado').in('id',muda.slice(i,i+100));if(error)throw error;data.forEach(r=>{out.set(r.id,r.data);ver.set(r.id,r.atualizado)})}
+    L.forEach(r=>out.set(r.id,null));
+    for(let i=0;i<muda.length;i+=100){const {data,error}=await com(sb.from('docs').select('id,data,atualizado').in('id',muda.slice(i,i+100)),45);if(error)throw error;data.forEach(r=>out.set(r.id,r))}
     return out}
-  async function sync(){if(busy)return busy;busy=(async()=>{try{const all=await fetchAll();await signIds(fotoIds([...all.values()]));const ch=[];
-    all.forEach((d,id)=>{const o=docs.get(id);if(!o)ch.push({type:'added',id,data:d});else if(JSON.stringify(o)!==JSON.stringify(d))ch.push({type:'modified',id,data:d})});
-    docs.forEach((d,id)=>{if(!all.has(id)){ch.push({type:'removed',id});ver.delete(id)}});
-    ch.forEach(c=>c.type==='removed'?docs.delete(c.id):docs.set(c.id,c.data));if(ch.length||first)emit(ch);first=false}
-    catch(e){subs.forEach(([,er])=>er&&er({code:e.code||e.message||'erro'}))}finally{busy=null}})();return busy}
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!first)sync()});
-  setInterval(()=>{if(document.visibilityState==='visible')sync()},5*60*1000);
-  const put=async(id,data)=>{const had=docs.has(id);const {data:rw,error}=await sb.from('docs').upsert({user_id:uid,id,data},{onConflict:'user_id,id'}).select('atualizado');if(error)throw error;docs.set(id,data);ver.set(id,rw&&rw[0]?rw[0].atualizado:null);await signIds(fotoIds([data]));emit([{type:had?'modified':'added',id,data}])};
+  async function sync(){if(busy)return busy;clearTimeout(tm);busy=(async()=>{try{const g0=new Map(ger),all=await fetchAll();await signIds(fotoIds([...all.values()].map(r=>r&&r.data)));const ch=[];
+    const mexeu=id=>fila.has(id)||ger.get(id)!==g0.get(id); // salvo neste aparelho durante a leitura: o que chegou já é velho
+    all.forEach((r,id)=>{if(!r||mexeu(id))return;const o=bas.has(id)?JSON.parse(bas.get(id)):null;docs.set(id,r.data);bas.set(id,JSON.stringify(r.data));ver.set(id,r.atualizado);if(!o)ch.push({type:'added',id,data:r.data});else if(!igual(o,r.data))ch.push({type:'modified',id,data:r.data})});
+    [...docs.keys()].forEach(id=>{if(!all.has(id)&&!mexeu(id)){docs.delete(id);bas.delete(id);ver.delete(id);ch.push({type:'removed',id})}});
+    const era=first||falhas;first=false;falhas=0;if(ch.length||era)emit(ch)}
+    catch(e){falhas++;subs.forEach(([,er])=>er&&er({code:e.code||e.message||'erro'}));tm=setTimeout(()=>{if(document.visibilityState==='visible')sync()},Math.min(60,5*2**falhas)*1000)}finally{busy=null}})();return busy}
+  const volta=()=>{if(document.visibilityState==='visible'&&subs.length)sync()};
+  document.addEventListener('visibilitychange',volta);addEventListener('online',volta);
+  setInterval(volta,5*60*1000);
+  const grava=(id,data,at)=>{docs.set(id,data);bas.set(id,JSON.stringify(data));ver.set(id,at);ger.set(id,(ger.get(id)||0)+1)};
+  async function put1(id,meu,b0){const sig=corta(22),ja=bas.get(id);const erro=e=>{throw e};
+    const le=async()=>{const {data,error}=await com(sb.from('docs').select('data,atualizado').eq('id',id),sig);if(error)erro(error);return data&&data[0]};
+    let m=meu,b=ja?JSON.parse(ja):null,v=ver.get(id);
+    if(b&&b0&&b0!==ja)m=junta(JSON.parse(b0),m,b); // outra gravação daqui terminou antes desta
+    for(let i=0;i<6;i++){
+      if(b&&v){const {data,error}=await com(sb.from('docs').update({data:m}).eq('id',id).eq('atualizado',v).select('atualizado'),sig);if(error)erro(error);
+        if(data&&data.length)return fim(m,data[0].atualizado);
+        const c=await le();if(!c){b=null;v=null;continue} // apagada no outro aparelho: grava de novo, não perde o que foi escrito aqui
+        m=junta(b,m,c.data);b=c.data;v=c.atualizado}
+      else{const {data,error}=await com(sb.from('docs').insert({user_id:uid,id,data:m}).select('atualizado'),sig);
+        if(!error)return fim(m,data&&data[0]?data[0].atualizado:null);
+        if(error.code!=='23505')erro(error);
+        const c=await le();if(!c)continue;
+        const sem=x=>({...x,atualizado:null,criado:null});
+        if(igual(sem(m),sem(c.data)))return fim(c.data,c.atualizado); // era a nossa gravação anterior, que chegou sem resposta
+        if(m.tipo!=='desejo'){const nova=!docs.has(id);grava(id,c.data,c.atualizado);await signIds(fotoIds([c.data]));emit([{type:nova?'added':'modified',id,data:c.data}]);erro({code:'exists',message:'Este perfume já está na sua coleção.'})}
+        m=junta({},m,c.data);b=c.data;v=c.atualizado}}
+    erro({code:'conflito',message:'conflito'});
+    async function fim(d,at){const had=docs.has(id);grava(id,d,at);await signIds(fotoIds([d]));emit([{type:had?'modified':'added',id,data:d}])}}
+  function put(id,data){const b0=bas.get(id),ant=fila.get(id)||Promise.resolve();const p=ant.catch(()=>{}).then(()=>put1(id,data,b0));fila.set(id,p);const sai=()=>{if(fila.get(id)===p)fila.delete(id)};p.then(sai,sai);return p}
   return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
     doc(id){id=String(id);return {id,
+      base:()=>bas.has(id)?JSON.parse(bas.get(id)):null,
       set:d=>put(id,JSON.parse(JSON.stringify(d))),
       async update(p){const o=docs.get(id);if(!o)throw {code:'not-found'};return put(id,Object.assign({},o,JSON.parse(JSON.stringify(p))))},
       async get(){const o=docs.get(id);return {id,exists:!!o,data:()=>o}},
-      async delete(){const {error}=await sb.from('docs').delete().eq('id',id);if(error)throw error;ver.delete(id);if(docs.delete(id))emit([{type:'removed',id}])}}}}}
+      async delete(){const {error}=await com(sb.from('docs').delete().eq('id',id),22);if(error)throw error;ger.set(id,(ger.get(id)||0)+1);bas.delete(id);ver.delete(id);if(docs.delete(id))emit([{type:'removed',id}])}}}}}
 
 // ---------- fotos da internet: busca, download e recorte do fundo ----------
 async function tok(){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre de novo');return session.access_token}
