@@ -2187,6 +2187,7 @@ const D=[
 ["Digite seu nome.", "Type your name.", "Escribe tu nombre."],
 ["Não deu certo agora. Tente de novo em alguns minutos.", "That didn’t work. Try again in a few minutes.", "No funcionó. Inténtalo de nuevo en unos minutos."],
 ["O limite de e-mails por hora foi atingido. Tente de novo mais tarde.", "Hourly email limit reached. Try again later.", "Se alcanzó el límite de correos por hora. Inténtalo más tarde."],
+["a loja não respondeu", "store did not respond", "la tienda no respondió"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2195,6 +2196,8 @@ const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agost
 const E=(en,es)=>I===0?en:es;
 // textos com números/nomes: [regex, função]
 const R=[
+[/^🔔 (?!Caiu de|Voltou ao)(.+)$/,(m,t)=>{const x=aviso35(t);return x===t?m:'🔔 '+x}],
+[/^(\d+ ml: )?(Caiu de|Chegou a|Voltou ao estoque) .+$/,m=>aviso35(m)],
 [/^Aguarde (\d+) segundos para pedir outro e-mail\.$/,(m,n)=>E('Wait '+n+' seconds to request another email.','Espera '+n+' segundos para pedir otro correo.')],
 [/^(Bom dia|Boa tarde|Boa noite)(,.*)?$/,(m,a,b)=>({'Bom dia':E('Good morning','Buenos días'),'Boa tarde':E('Good afternoon','Buenas tardes'),'Boa noite':E('Good evening','Buenas noches')}[a])+(b||'')],
 [/^(Dom|Seg|Ter|Qua|Qui|Sex|Sáb), (\d+) (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(.*)$/,(m,d,n,mm,r)=>{const i=DIA.indexOf(d),k=MES.indexOf(mm);return (I===0?DEN[i]+', '+MEN[k]+' '+n:DES[i]+', '+n+' '+MES_ES[k])+r.split(' · ').map((x,j)=>j?tr(x):x).join(' · ')}],
@@ -2494,7 +2497,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(e.target.closest&&e.target.closest('[data-admin]'))adminPainel()});
 function monRead(w){const m=w.mon||(w.mon={links:[]});m.ativo=!!($('#mAt')&&$('#mAt').checked);m.estoque=!!($('#mEs')&&$('#mEs').checked);m.queda=!!($('#mQd')&&$('#mQd').checked);m.alvo=(($('#mAl')||{}).value||'').trim();m.links=m.links||[];m.lojas=[...document.querySelectorAll('.mLj:checked')].map(x=>x.value);return m}
 document.addEventListener('click',async e=>{
-  const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=WISH.get(k);if(!w||!col)return;const was=!!(w.mon&&w.mon.ativo);monRead(w);if(w.mon.lojas.length&&!$('#mAt').dataset.touched)w.mon.ativo=true;const bloq=!radarGate(k,w,was);if(bloq&&$('#mAt'))$('#mAt').checked=false;try{await wput(k,w);if(bloq){planoAviso();return}toast(w.mon.ativo?(w.mon.lojas.length?'🔔 Monitorando em '+w.mon.lojas.length+' loja'+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
+  const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=WISH.get(k);if(!w||!col)return;const was=!!(w.mon&&w.mon.ativo);monRead(w);const bloq=!radarGate(k,w,was);if(bloq&&$('#mAt'))$('#mAt').checked=false;try{await wput(k,w);if(bloq){planoAviso();return}toast(w.mon.ativo?(w.mon.lojas.length?'🔔 Monitorando em '+w.mon.lojas.length+' loja'+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
 
 // ===== Meu Radar (18/12) =====
@@ -3179,6 +3182,11 @@ function mede33(){const st=document.documentElement.style,d=document.createEleme
     o.textContent=['tela '+screen.width+'x'+S,'inner '+innerHeight+' cliente '+document.documentElement.clientHeight,'vv '+(v?Math.round(v.height)+' topo '+Math.round(v.offsetTop):'-'),'svh '+sv+' dvh '+q('100dvh')+' lvh '+q('100lvh'),'usada '+h+' rolagem '+Math.round(scrollY),b?'menu '+Math.round(b.top)+'-'+Math.round(b.bottom):'','icone '+(navigator.standalone===true)].join('\n')}}
 mede33();['resize','orientationchange','pageshow','focusout'].forEach(e=>addEventListener(e,()=>{mede33();setTimeout(mede33,350)}));if(window.visualViewport)visualViewport.addEventListener('resize',mede33);
 addEventListener('focusout',volta32);addEventListener('pageshow',volta32);document.addEventListener('visibilitychange',volta32);if(window.visualViewport)visualViewport.addEventListener('resize',volta32);
+// aviso do radar gravado em português → idioma da tela (mesmos textos do e-mail)
+function aviso35(t){const l=LANG;if(l==='pt')return t;const p=t.match(/^(\d+ ml): (.+)$/);if(p)return p[1]+': '+aviso35(p[2]);const en=l==='en';
+  let m=t.match(/^Caiu de (\$[\d.]+) para (\$[\d.]+) na (.+)$/);if(m)return en?`Dropped from ${m[1]} to ${m[2]} at ${m[3]}`:`Bajó de ${m[1]} a ${m[2]} en ${m[3]}`;
+  m=t.match(/^Voltou ao estoque na (.+) por (\$[\d.]+)$/);if(m)return en?`Back in stock at ${m[1]} for ${m[2]}`:`Volvió a estar disponible en ${m[1]} por ${m[2]}`;
+  m=t.match(/^Chegou a (\$[\d.]+) na (.+) \(alvo (\$[\d.]+)\)$/);if(m)return en?`Reached ${m[1]} at ${m[2]} (target ${m[3]})`:`Llegó a ${m[1]} en ${m[2]} (objetivo ${m[3]})`;return t}
 const SHPAGE=()=>matchMedia('(max-width:760px)').matches;let SHY=0;
 function openSheet(html){if(SHPAGE()&&!$('#sheet').classList.contains('on')){SHY=onde32()}sheetHist();$('#panel').innerHTML=(/data-a="close"/.test(html)?'':'<button type="button" class="shx" data-shx aria-label="Fechar">✕</button>')+html+'<button type="button" class="shf" data-shx>Fechar</button>';$('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#panel').scrollTop=0;if(SHPAGE()){document.body.classList.add('shpage');scrollTo(0,0);topoCerto22()}}
 function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';editing=null;if(document.body.classList.contains('shpage')){document.body.classList.remove('shpage');irPara32(SHY)}if(history.state&&history.state.scv==='sh'){history.replaceState({scv:'dup'},'');SCV='dup';SCVh=location.hash}}
