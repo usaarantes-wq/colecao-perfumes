@@ -94,8 +94,9 @@ function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋<
 
 async function lePerfil(){const r=await ler1(()=>sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle());if(r.ok&&r.data){PERFIL.nome=r.data.nome||'';PERFIL.cidade=r.data.cidade||''}return r}
 async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq('user_id',uid).maybeSingle()),pl=r.data;PERFIL.planoErro=!r.ok;if(!r.ok){PERFIL.plano=PERFIL.plano||'gratis';return r}
-  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;
-  if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;PERFIL.cancela=!!pl.cancela;PERFIL.anual=!!(pl.stripe_sub&&pl.ate&&new Date(pl.ate)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
+  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;PERFIL.assina=false;PERFIL.pagoAte=null;
+  if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;const nv='pago_plano' in pl,pa=nv?pl.pago_ate:(pl.stripe_sub?pl.ate:null);PERFIL.assina=!!((nv?/^(plus|pro)$/.test(pl.pago_plano||''):pl.stripe_sub&&pl.plano!=='gratis')&&(!pa||new Date(pa)>new Date()));PERFIL.pagoAte=PERFIL.assina?pa:null;PERFIL.cancela=PERFIL.assina&&!!pl.cancela;PERFIL.anual=!!(PERFIL.assina&&pa&&new Date(pa)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
+window.relePlano=async()=>{if(!uid)return false;const r=await lePlano();dispatchEvent(new Event('perfil33'));return r.ok};
 async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
   try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
   try{localStorage.removeItem(COD)}catch(e){}
