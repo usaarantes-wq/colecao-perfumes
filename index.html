@@ -1179,6 +1179,8 @@ body.pouco .bar #fBtn,body.pouco .bar #vMode,body.pouco .oco,body.pouco .lh,body
 body:not(.shpage)>#rol{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}body:not(.shpage)>#rol>main{padding-bottom:28px}
 body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 0 120px #fff;clip-path:inset(-1px 0 -240px 0)}body:not(.shpage)>#toast{position:absolute}}
 .plq [hidden]{display:none!important}.fal33{text-align:center;padding:48px 22px}.fal33 h2{margin:0 0 8px;color:#0F2A20;font-size:20px}.fal33 p{color:#5c635e;margin:0 0 18px}.fal33 .b22{max-width:320px;margin:0 auto 10px}
+.plb{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.plb>*{flex:none}
+.plb .plc{position:sticky;top:0;right:auto;align-self:flex-end;margin-bottom:-42px;z-index:3}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1186,7 +1188,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=be37e880"></script>
+<script src="supa.js?v=4ff52f38"></script>
 </head>
 <body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -2050,8 +2052,8 @@ const D=[
 ["$5,00/mês · 44% off", "$5.00/mo · save 44%", "$5,00/mes · ahorra 44%"],
 ["Mudar para o Plus anual", "Switch to yearly Plus", "Cambiar a Plus anual"],
 ["Mudar para o Pro anual", "Switch to yearly Pro", "Cambiar a Pro anual"],
-["Cobrança única por ano. Renova sozinho; cancele quando quiser em Mais → Conta.", "Charged once a year. Renews automatically; cancel anytime in More → Account.", "Se cobra una vez al año. Se renueva solo; cancela cuando quieras en Más → Cuenta."],
-["Cobrança todo mês. Renova sozinho; cancele quando quiser em Mais → Conta.", "Charged every month. Renews automatically; cancel anytime in More → Account.", "Se cobra cada mes. Se renueva solo; cancela cuando quieras en Más → Cuenta."],
+["Cobrança única por ano. Renova sozinho; cancele quando quiser em Sua conta.", "Charged once a year. Renews automatically; cancel anytime in Your account.", "Se cobra una vez al año. Se renueva solo; cancela cuando quieras en Tu cuenta."],
+["Cobrança todo mês. Renova sozinho; cancele quando quiser em Sua conta.", "Charged every month. Renews automatically; cancel anytime in Your account.", "Se cobra cada mes. Se renueva solo; cancela cuando quieras en Tu cuenta."],
 ["Foto tirada (será salva). Trocar:", "Photo taken (it will be saved). Change:", "Foto tomada (se guardará). Cambiar:"],
 ["✓ Preenchido pela base de perfumes. Confira e digite o tamanho em ml.", "✓ Filled in from the perfume database. Check it and type the size in ml.", "✓ Completado con la base de perfumes. Revisa y escribe el tamaño en ml."],
 ["Acordes", "Accords", "Acordes"],
@@ -2188,6 +2190,8 @@ const D=[
 ["Não deu certo agora. Tente de novo em alguns minutos.", "That didn’t work. Try again in a few minutes.", "No funcionó. Inténtalo de nuevo en unos minutos."],
 ["O limite de e-mails por hora foi atingido. Tente de novo mais tarde.", "Hourly email limit reached. Try again later.", "Se alcanzó el límite de correos por hora. Inténtalo más tarde."],
 ["a loja não respondeu", "store did not respond", "la tienda no respondió"],
+["Assinatura cancelada.", "Subscription canceled.", "Suscripción cancelada."],
+["Ainda não recebi a confirmação do pagamento. Feche e abra o app em alguns minutos.", "I haven’t received the payment confirmation yet. Close and reopen the app in a few minutes.", "Aún no recibí la confirmación del pago. Cierra y vuelve a abrir la app en unos minutos."],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -2473,16 +2477,23 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mvol
   document.querySelectorAll('[data-mvolta]').forEach(x=>{x.classList.toggle('on',on);x.textContent=on?'✓ Vou avisar quando voltar':'🔔 Avisar quando voltar'});
   try{await wput(k,w);toast(on?'🔔 Te aviso por e-mail quando voltar ao estoque':'Aviso de estoque desligado')}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}});
 const PLANOS={gratis:['Grátis',2,'$0','Radar em até 2 perfumes'],plus:['Plus',5,'$3,99/mês','Radar em até 5 perfumes'],pro:['Pro',100,'$8,99/mês','Radar ilimitado']};
+const L40=a=>a[{pt:0,en:1,es:2}[window.LANG||'en']||0];
 function planoAtual(){return PERFIL.admin?'pro':(PLANOS[PERFIL.plano]?PERFIL.plano:'gratis')}
 function radarLim(){return PERFIL.admin||PERFIL.planoErro?100:PLANOS[planoAtual()][1]}
 function radarUsados(k){return [...WISH.entries()].filter(([kk,x])=>kk!==k&&x&&x.mon&&x.mon.ativo).length}
 function radarGate(k,w,was){const m=w.mon;if(!m||!m.ativo||was)return true;if(radarUsados(k)>=radarLim()){m.ativo=false;return false}m.ligado=new Date().toISOString();return true}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-cancelar],[data-reativar]');if(!b||b.disabled||!window.stripeAcao)return;const can=!!b.dataset.cancelar;
-  if(can&&!confirm(tr('Cancelar a assinatura?')+'\n\n'+tr('Seu plano continua valendo até o fim do período pago')+(PERFIL.ate?' ('+dmy(PERFIL.ate)+')':'')+'.'))return;
+  if(can&&!confirm(tr('Cancelar a assinatura?')+'\n\n'+tr('Seu plano continua valendo até o fim do período pago')+'.'))return;
   b.disabled=true;const t0=b.textContent;b.textContent=tr('Aguarde…');
-  try{const j=await window.stripeAcao(can?'cancelar':'reativar');PERFIL.cancela=!!j.cancela;if(j.ate)PERFIL.ate=j.ate;toast(can?tr('Assinatura cancelada. Vale até')+' '+dmy(PERFIL.ate):tr('Assinatura reativada'));if(document.querySelector('.plq'))renderTools()}
+  try{const j=await window.stripeAcao(can?'cancelar':'reativar');PERFIL.cancela=!!j.cancela;if(j.ate)PERFIL.ate=j.ate;if(window.relePlano)await window.relePlano();toast(!can?tr('Assinatura reativada'):j.cancela&&j.ate?tr('Assinatura cancelada. Vale até')+' '+dmy(PERFIL.pagoAte||j.ate):tr('Assinatura cancelada.'));if(document.querySelector('.plq'))renderTools()}
   catch(x){b.disabled=false;b.textContent=t0;toast(tr('Não deu certo. Tente de novo.'))}});
-(function(){const q=new URLSearchParams(location.search).get('assinou');if(!q)return;history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='0'?tr('Assinatura não concluída.'):tr('Assinatura confirmada! Obrigado.')),1500)})();
+// volta do Stripe: ?assinou=0 desistiu · plus|pro pagou ou trocou · ver = voltou do portal. Pergunta ao servidor até o plano aparecer (o aviso do Stripe pode demorar)
+(async function(){const q=new URLSearchParams(location.search).get('assinou');if(!q)return;history.replaceState(null,'',location.pathname+location.hash);
+  const W=ms=>new Promise(r=>setTimeout(r,ms)),ordem={gratis:0,plus:1,pro:2};if(q==='0'){await W(1500);toast(tr('Assinatura não concluída.'));return}
+  for(let i=0;i<120&&!(PERFIL.email&&window.stripeAcao);i++)await W(500);if(!PERFIL.email)return;
+  for(const t of q==='ver'?[300]:[300,3000,5000,8000,12000]){await W(t);let j=null;try{j=await window.stripeAcao('conferir')}catch(e){}
+    if(!j)continue;if(q==='ver'||(ordem[j.plano]||0)>=(ordem[q]||1)){if(window.relePlano)await window.relePlano();if(q!=='ver')toast(tr('Assinatura confirmada! Obrigado.'));return}}
+  if(q!=='ver')toast(tr('Ainda não recebi a confirmação do pagamento. Feche e abra o app em alguns minutos.'))})();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-planos]'))planoAviso(false)});
 const dmy=s=>{const d=new Date(s);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()+'/'+String(d.getFullYear()).slice(2)};
 async function adminPainel(){let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
@@ -2491,8 +2502,8 @@ async function adminPainel(){let o=document.getElementById('plx');if(o)o.remove(
 async function adminLista(){const box=document.getElementById('admL');if(!box)return;let U=[];
   try{U=await window.adminUsuarios()}catch(e){box.innerHTML='<p class="dex">Não consegui abrir: '+esc(e&&e.message||'erro')+'</p>';return}
   box.innerHTML=`<p class="dex">${U.length} usuário${U.length!==1?'s':''}. O prazo acaba sozinho e a pessoa volta ao Grátis.</p>`+U.map(u=>{const venc=u.ate&&new Date(u.ate)<new Date(),pl=venc?'gratis':u.plano,P=PLANOS[pl]||PLANOS.gratis;
-    return `<div class="adr"><div class="adt"><b>${esc(u.email||'(sem e-mail)')}</b><small><span class="adp ${pl}">${u.admin?'Admin · ':''}${P[0]}</span>${pl!=='gratis'?(u.ate?' até '+dmy(u.ate):' para sempre'):''}${venc?' · venceu '+dmy(u.ate):''} · radar ${u.radar||0}${u.ultimo?' · entrou '+dmy(u.ultimo):''}</small></div>
-    ${u.admin?'':`<div class="adb">${[[2,'2 dias'],[10,'10 dias'],[30,'30 dias'],[null,'Sempre']].map(([d,t])=>`<button type="button" data-adm="${u.user_id}" data-pl="pro" data-dias="${d==null?'':d}">Pro ${t}</button>`).join('')}${pl!=='gratis'?`<button type="button" class="tir" data-adm="${u.user_id}" data-pl="gratis" data-dias="">Tirar</button>`:''}</div>`}</div>`}).join('')}
+    return `<div class="adr"><div class="adt"><b>${esc(u.email||'(sem e-mail)')}</b><small><span class="adp ${pl}">${u.admin?'Admin · ':''}${P[0]}</span>${u.pago?' · assina '+PLANOS[u.pago][0]:''}${u.cortesia?' · cortesia':''}${pl!=='gratis'?(u.ate?' até '+dmy(u.ate):' para sempre'):''}${venc?' · venceu '+dmy(u.ate):''} · radar ${u.radar||0}${u.ultimo?' · entrou '+dmy(u.ultimo):''}</small></div>
+    ${u.admin?'':`<div class="adb">${[[2,'2 dias'],[10,'10 dias'],[30,'30 dias'],[null,'Sempre']].map(([d,t])=>`<button type="button" data-adm="${u.user_id}" data-pl="pro" data-dias="${d==null?'':d}">Pro ${t}</button>`).join('')}${u.cortesia?`<button type="button" class="tir" data-adm="${u.user_id}" data-pl="gratis" data-dias="">Tirar</button>`:''}</div>`}</div>`}).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-adm]');if(b){b.disabled=true;
   try{await window.adminDarPlano(b.dataset.adm,b.dataset.pl,b.dataset.dias?+b.dataset.dias:null);toast(b.dataset.pl==='gratis'?'Plano tirado':'Pro dado: '+b.textContent.replace('Pro ',''));await adminLista()}catch(x){b.disabled=false;toast('Não salvou: '+(x&&x.message||'erro'))}return}
   if(e.target.closest&&e.target.closest('[data-admin]'))adminPainel()});
@@ -3785,13 +3796,13 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.targe
 const PRECOS={plus:{mes:['$3,99/mês',''],ano:['$29,99/ano','$2,50/mês · 37% off']},pro:{mes:['$8,99/mês',''],ano:['$59,99/ano','$5,00/mês · 44% off']}};
 let PCI='ano';
 function planoAviso(bateu=true){if(PERFIL.planoErro){toast('Não consegui conferir seu plano agora. Tente de novo em instantes.');return}const cur=planoAtual(),u=radarUsados('');let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
-  const pinta=()=>{const adm=PERFIL.admin,an=!!PERFIL.anual,mudar=!adm&&cur!=='gratis'&&PCI==='ano'&&!an;
+  const pinta=()=>{const adm=PERFIL.admin,an=!!PERFIL.anual,mudar=!adm&&PERFIL.assina&&cur!=='gratis'&&PCI==='ano'&&!an;
     const B=[];if(!adm&&cur==='gratis')B.push(['plus','Assinar Plus']);if(!adm&&mudar)B.push([cur,cur==='plus'?'Mudar para o Plus anual':'Mudar para o Pro anual']);if(!adm&&cur!=='pro')B.push(['pro','Assinar Pro']);
     o.innerHTML=`<div class="plb" role="dialog" aria-modal="true"><button type="button" class="plc" aria-label="Fechar">✕</button>
   <h3>${bateu?'Você chegou ao limite do radar':'Planos do radar'}</h3><p class="dex">${bateu?`Seu plano ${PLANOS[cur][0]} cobre ${PLANOS[cur][1]} perfumes. O perfume ficou salvo na lista, sem radar.`:`Você usa o radar em ${u} perfume${u!==1?'s':''}.`}</p>
   <div class="oc cseg plci">${[['mes','Mensal'],['ano','Anual']].map(([k,t])=>`<button type="button" data-pci="${k}" class="${k===PCI?'on':''}" aria-pressed="${k===PCI}">${t}</button>`).join('')}</div>
   ${Object.entries(PLANOS).map(([id,p])=>{const pr=PRECOS[id]?PRECOS[id][PCI]:[p[2],''];return `<div class="plr${id===cur?' cur':''}${id==='pro'?' pro':''}"><div><b>${p[0]}</b><small>${p[3]}</small></div><span class="plpr"><span>${pr[0]}</span>${pr[1]?`<small>${pr[1]}</small>`:''}</span>${id===cur?'<em>seu plano</em>':''}</div>`}).join('')}
-  ${B.map(([id,t])=>`<button type="button" class="plgo" data-assinar="${id}">${esc(tr(t)+' · '+tr(PRECOS[id][PCI][0]))}</button>`).join('')}${B.length?`<p class="dex plren">${PCI==='ano'?'Cobrança única por ano. Renova sozinho; cancele quando quiser em Mais → Conta.':'Cobrança todo mês. Renova sozinho; cancele quando quiser em Mais → Conta.'}</p>`:''}${cur!=='gratis'&&!adm?'<button type="button" class="plgo plgest" data-portal="1">Trocar cartão ou plano</button>':''}</div>`};
+  ${B.map(([id,t])=>`<button type="button" class="plgo" data-assinar="${id}">${esc(tr(t)+' · '+tr(PRECOS[id][PCI][0]))}</button>`).join('')}${B.length?`<p class="dex plren">${PCI==='ano'?'Cobrança única por ano. Renova sozinho; cancele quando quiser em Sua conta.':'Cobrança todo mês. Renova sozinho; cancele quando quiser em Sua conta.'}</p>`:''}${PERFIL.assina&&!adm?'<button type="button" class="plgo plgest" data-portal="1">Trocar cartão ou plano</button>':''}</div>`};
   pinta();document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc')){o.remove();return}const c=e.target.closest('[data-pci]');if(c){PCI=c.dataset.pci;pinta();return}
     const b=e.target.closest('[data-assinar],[data-portal]');if(!b||b.disabled||!window.assinar)return;b.disabled=true;const t0=b.textContent;b.textContent=tr('Abrindo o pagamento…');window.assinar(b.dataset.assinar?'checkout':'portal',b.dataset.assinar,PCI).catch(er=>{b.disabled=false;b.textContent=t0;toast(tr('Não deu para abrir o pagamento. Tente de novo.'))})})}
 
@@ -3976,7 +3987,7 @@ function promoCard31(ic){const L=(PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas:
 
 function renderTools(){
   $('#view').innerHTML=`<div class="tools">
-  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':''}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?'até '+dmy(PERFIL.ate)+' · ':''}usando ${radarUsados('')}${planoAtual()==='pro'?' · ilimitado':' de '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${planoAtual()!=='gratis'&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-instalar${window.__dip?'':' hidden'}>📲 Instalar o app</button><button type="button" class="btnl" data-sair>Sair da conta</button>${PERFIL.admin?'':'<button type="button" class="btnl delb" data-excluir>Excluir minha conta</button>'}</section>
+  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':''}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&PERFIL.assina&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?(L40(['até','until','hasta'])+' '+dmy(PERFIL.ate)+' · '):''}${L40(['radar em','radar on','radar en'])} ${radarUsados('')}${planoAtual()==='pro'?' · '+L40(['ilimitado','unlimited','ilimitado']):' '+L40(['de','of','de'])+' '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${PERFIL.assina&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-instalar${window.__dip?'':' hidden'}>📲 Instalar o app</button><button type="button" class="btnl" data-sair>Sair da conta</button>${PERFIL.admin?'':'<button type="button" class="btnl delb" data-excluir>Excluir minha conta</button>'}</section>
   ${extras22()}
   ${clima22()}
   <section><h2>Colocar na tela de início</h2><p>Passo a passo com desenhos, para iPhone e Android.</p><div class="acts"><button type="button" data-guia22>Ver passo a passo</button></div></section>
