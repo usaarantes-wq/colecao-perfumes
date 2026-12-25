@@ -1205,6 +1205,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .del47{margin-top:18px;padding-top:14px;border-top:1px solid #ececf1}.btnl.delb{margin-top:0}
 .acts a.btnl{flex:1 1 140px;min-height:48px}
 @media(min-width:761px){.dash::before{left:calc(50% - 50vw);right:calc(50% - 50vw);border-radius:0}.tools,.db.dash{width:100%;max-width:760px;margin-left:auto;margin-right:auto}}
+.plren b{color:#0F2A20}.plok{display:flex;gap:12px;align-items:center;text-align:left;min-height:48px;margin-top:10px;padding:10px 12px;border:1px solid #cfd3da;border-radius:14px;color:#1c1f26;cursor:pointer}.plok input{flex:none;width:24px;height:24px;margin:0;accent-color:#6c4ce0}.plokE{display:block;margin-top:6px;color:#b42318;font-weight:600}.plokE[hidden]{display:none}.pllk{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center}.pllk a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1212,7 +1213,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=6aa297ef"></script>
+<script src="supa.js?v=4c00d389"></script>
 </head>
 <body><!-- Pacote 45: página de entrada (só para quem ainda não entrou neste aparelho). Inglês no HTML; espanhol e português no dicionário abaixo. -->
 <div id="lp" hidden>
@@ -4064,6 +4065,10 @@ const MAIS45={gratis:[['5 fotos de frasco identificadas por mês','5 bottle phot
  plus:[['30 fotos de frasco identificadas por mês','30 bottle photos identified a month','30 fotos de frasco identificadas al mes'],['5% na 1ª compra na loja de decants','5% off your first decant store order','5% en tu primera compra en la tienda de decants']],
  pro:[['300 fotos de frasco identificadas por mês','300 bottle photos identified a month','300 fotos de frasco identificadas al mes'],['Loja de decants: 10% na 1ª compra, 5% nas seguintes e frete grátis em 1 pedido por mês','Decant store: 10% off the first order, 5% off the next ones, free shipping on 1 order a month','Tienda de decants: 10% en la primera compra, 5% en las siguientes y envío gratis en 1 pedido al mes']]};
 const mais45=id=>(MAIS45[id]||[]).map(t=>'<small class="m45">'+L40(t)+'</small>').join('');
+// o valor e a renovação ficam escritos junto do botão de assinar
+const TERMOS49='2026-12-25'; // versão dos Termos/Reembolso aceita; o servidor guarda com a assinatura
+function renova49(ids){const an=PCI==='ano',L=ids.map(id=>PLANOS[id][0]+': '+tr(PRECOS[id][PCI][0]).split('/')[0]).join(' · ');
+  return `<b>${L}</b> ${an?L40(['cobrado todo ano.','charged every year.','cobrado cada año.']):L40(['cobrado todo mês.','charged every month.','cobrado cada mes.'])} ${L40(['Renova sozinho até você cancelar, em Sua conta. A primeira cobrança pode ser devolvida em até 7 dias.','Renews automatically until you cancel, in Your account. Your first charge can be refunded within 7 days.','Se renueva solo hasta que canceles, en Tu cuenta. El primer cobro se puede reembolsar dentro de 7 días.'])}<label class="plok"><input type="checkbox" id="plok" aria-describedby="plokE"><span>${L40(['Eu concordo com os Termos de Uso, a Política de Reembolso e a renovação automática no valor acima.','I agree to the Terms of Use, the Refund Policy and the automatic renewal at the price above.','Acepto los Términos de Uso, la Política de Reembolso y la renovación automática al precio de arriba.'])}</span></label><span class="plokE" id="plokE" role="alert" hidden>${L40(['Marque a caixa para continuar.','Check the box to continue.','Marca la casilla para continuar.'])}</span><span class="pllk"><a href="terms.html" target="_blank" rel="noopener">${L40(['Termos de Uso','Terms of Use','Términos de uso'])}</a><a href="refund.html" target="_blank" rel="noopener">${L40(['Reembolso e cancelamento','Refunds and cancellation','Reembolsos y cancelación'])}</a></span>`}
 function planoAviso(bateu=true){if(window.medir)window.medir('planos');if(PERFIL.planoErro){toast('Não consegui conferir seu plano agora. Tente de novo em instantes.');return}const cur=planoAtual(),u=radarUsados('');let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
   const pinta=()=>{const adm=PERFIL.admin,an=!!PERFIL.anual,mudar=!adm&&PERFIL.assina&&cur!=='gratis'&&PCI==='ano'&&!an;
     const B=[];if(!adm&&cur==='gratis')B.push(['plus','Assinar Plus']);if(!adm&&mudar)B.push([cur,cur==='plus'?'Mudar para o Plus anual':'Mudar para o Pro anual']);if(!adm&&cur!=='pro')B.push(['pro',PERFIL.assina?'Mudar para o Pro':'Assinar Pro']);
@@ -4071,9 +4076,10 @@ function planoAviso(bateu=true){if(window.medir)window.medir('planos');if(PERFIL
   <h3>${bateu?'Você chegou ao limite do radar':L40(['Planos','Plans','Planes'])}</h3><p class="dex">${bateu?`Seu plano ${PLANOS[cur][0]} cobre ${PLANOS[cur][1]} perfumes. O perfume ficou salvo na lista, sem radar.`:`Você usa o radar em ${u} perfume${u!==1?'s':''}.`}</p>
   <div class="oc cseg plci">${[['mes','Mensal'],['ano','Anual']].map(([k,t])=>`<button type="button" data-pci="${k}" class="${k===PCI?'on':''}" aria-pressed="${k===PCI}">${t}</button>`).join('')}</div>
   ${Object.entries(PLANOS).map(([id,p])=>{const pr=PRECOS[id]?PRECOS[id][PCI]:[p[2],''];return `<div class="plr${id===cur?' cur':''}${id==='pro'?' pro':''}"><div><b>${p[0]}</b><small>${p[3]}</small>${mais45(id)}</div><span class="plpr"><span>${pr[0]}</span>${pr[1]?`<small>${pr[1]}</small>`:''}</span>${id===cur?'<em>seu plano</em>':''}</div>`}).join('')}
-  ${B.map(([id,t])=>`<button type="button" class="plgo" data-assinar="${id}">${esc(tr(t)+' · '+tr(PRECOS[id][PCI][0]))}</button>`).join('')}${B.length?`<p class="dex plren">${PCI==='ano'?'Cobrança única por ano. Renova sozinho; cancele quando quiser em Sua conta.':'Cobrança todo mês. Renova sozinho; cancele quando quiser em Sua conta.'}</p>`:''}${PERFIL.assina&&!adm?'<button type="button" class="plgo plgest" data-portal="1">Trocar cartão ou plano</button>':''}</div>`};
-  pinta();document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc')){o.remove();return}const c=e.target.closest('[data-pci]');if(c){PCI=c.dataset.pci;pinta();return}
-    const b=e.target.closest('[data-assinar],[data-portal]');if(!b||b.disabled||!window.assinar)return;b.disabled=true;const t0=b.textContent;b.textContent=tr('Abrindo o pagamento…');window.assinar(b.dataset.assinar?'checkout':'portal',b.dataset.assinar,PCI).catch(er=>{b.disabled=false;b.textContent=t0;toast(tr('Não deu para abrir o pagamento. Tente de novo.'))})})}
+  ${B.length?`<p class="dex plren">${renova49(B.map(x=>x[0]))}</p>`:''}
+  ${B.map(([id,t])=>`<button type="button" class="plgo" data-assinar="${id}">${esc(tr(t)+' · '+tr(PRECOS[id][PCI][0]))}</button>`).join('')}${B.length?``:''}${PERFIL.assina&&!adm?'<button type="button" class="plgo plgest" data-portal="1">Trocar cartão ou plano</button>':''}</div>`};
+  pinta();document.body.appendChild(o);o.addEventListener('change',e=>{if(e.target.id==='plok'&&e.target.checked){o.querySelector('#plokE').hidden=true;e.target.removeAttribute('aria-invalid')}});o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc')){o.remove();return}const c=e.target.closest('[data-pci]');if(c){PCI=c.dataset.pci;pinta();return}
+    const b=e.target.closest('[data-assinar],[data-portal]');if(!b||b.disabled||!window.assinar)return;if(b.dataset.assinar){const k=o.querySelector('#plok'),er=o.querySelector('#plokE');if(!k||!k.checked){if(k){er.hidden=false;k.setAttribute('aria-invalid','true');k.closest('label').scrollIntoView({block:'center'});k.focus()}return}}b.disabled=true;const t0=b.textContent;b.textContent=tr('Abrindo o pagamento…');window.assinar(b.dataset.assinar?'checkout':'portal',b.dataset.assinar,PCI,b.dataset.assinar?TERMOS49:undefined).catch(er=>{b.disabled=false;b.textContent=t0;toast(tr('Não deu para abrir o pagamento. Tente de novo.'))})})}
 
 // ===== Pacote 22 (21/12/2026): app simples para iniciantes =====
 const MUITOS=10; // a partir de 10 perfumes aparecem filtros, ordem, números e grade
