@@ -4,11 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#131315">
-<title>Scentavie</title>
+<title>Scentavie: perfume collection app with price alerts</title>
+<meta name="description" content="Keep your perfume collection in one place, get a suggestion for today's weather and an e-mail when a perfume you want gets cheaper. Free to start.">
+<link rel="canonical" href="https://scentavie.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scentavie"><meta property="og:url" content="https://scentavie.com/">
+<meta property="og:title" content="Know what you own, what to wear and when to buy"><meta property="og:description" content="The app for people who collect perfume. Free to start.">
+<meta property="og:image" content="https://scentavie.com/lp/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="Scentavie">
 <meta name="application-name" content="Scentavie">
 <script>if(/\.github\.io$/.test(location.hostname))location.replace('https://scentavie.com/'+location.search+location.hash)</script>
-<meta name="claude:search" content="App pessoal de coleção de perfumes: cadastre frascos e amostras digitando ou tirando uma foto do frasco, com notas de topo, coração e fundo, família olfativa, clima indicado e rating com fonte. Marque perfumes à venda, gere anúncio para Mercari e Facebook Marketplace e abra buscas de preço. Lista com fotos, busca e filtros, num visual grafite sóbrio, com cartões cor de pedra onde a foto do frasco se funde ao fundo.">
 <style>
 :root{color-scheme:dark;--bg:#181b44;--bg2:#20245a;--card:#262b66;--bg3:#30367a;--ink:#f4f5ff;--mut:#b3b8e0;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);
 --gold:#ff6b8b;--gold2:#ffd166;--acc:#ff6b8b;--accInk:#fff;--soft:rgba(255,107,139,.14);--ok:#5be0a0;--warn:#ffb36b;--sh:0 2px 10px rgba(5,6,25,.35);--star:#ffd166;
@@ -1180,6 +1184,8 @@ body:not(.shpage)>#rol{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:a
 body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 0 120px #fff;clip-path:inset(-1px 0 -240px 0)}body:not(.shpage)>#toast{position:absolute}}
 .plq [hidden]{display:none!important}.fal33{text-align:center;padding:48px 22px}.fal33 h2{margin:0 0 8px;color:#0F2A20;font-size:20px}.fal33 p{color:#5c635e;margin:0 0 18px}.fal33 .b22{max-width:320px;margin:0 auto 10px}
 .plb{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.plb>*{flex:none}
+.plr small.m45{display:block;margin-top:3px}.plr{gap:14px}.plr>div:first-child{flex:1 1 0;min-width:0}.plr>.plpr{flex:none}#av45{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;max-width:460px;margin:0 auto;background:#0F2A20;color:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 34px rgba(0,0,0,.3)}#av45 p{margin:0 0 10px;font-size:15px;line-height:1.45}#av45 div{display:flex;gap:10px;align-items:center;justify-content:flex-end}#av45 a{color:#fff;padding:11px 12px}#av45 button{min-height:44px;border:0;border-radius:12px;background:#F7F1E6;color:#0F2A20;font-weight:650;padding:0 18px}
+.b45{position:relative;display:flex;justify-content:space-between;gap:10px;padding:9px 0 13px;font-size:15px}.b45 b{font-variant-numeric:tabular-nums}.b45 i{position:absolute;left:0;bottom:5px;height:4px;border-radius:2px;background:#0F6B4A;min-width:2px}.s45{display:flex;gap:8px;margin:4px 0 8px}.s45 button{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid #c9cfcb;background:#fff;color:#16211c}.s45 [aria-pressed=true]{background:#0F2A20;color:#fff}
 .plb .plc{position:sticky;top:0;right:auto;align-self:flex-end;margin-bottom:-42px;z-index:3}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1188,9 +1194,154 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=0abf5800"></script>
+<script src="supa.js?v=eae98047"></script>
 </head>
-<body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
+<body><!-- Pacote 45: página de entrada (só para quem ainda não entrou neste aparelho). Inglês no HTML; espanhol e português no dicionário abaixo. -->
+<div id="lp" hidden>
+<style>
+#lp{display:none;color:#16211c;background:#fff;font:17px/1.55 Inter,Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+html.lp45,html.lp45 body{height:auto!important;min-height:0!important;overflow:visible!important;padding:0!important;background:#0F2A20!important;color-scheme:light}
+html.lp45 body{display:block!important}
+html.lp45 body>*:not(#lp){display:none!important}html.lp45 #lp{display:block}
+#lp *{box-sizing:border-box}#lp h1,#lp h2,#lp h3,#lp p,#lp ul,#lp ol,#lp dl,#lp dd{margin:0;padding:0}
+#lp h1,#lp h2,#lp h3{font-family:inherit;color:inherit;text-wrap:balance}#lp ul,#lp ol{list-style:none}
+#lp section,#lp footer{padding:72px 22px}#lp .z-in{max-width:1080px;margin:0 auto}
+#lp h2{font-size:clamp(28px,4.4vw,42px);line-height:1.12;letter-spacing:-.022em;font-weight:700}
+#lp h3{font-size:19px;line-height:1.3;font-weight:650}
+#lp .z-t{font-size:18px;color:#45524b;margin-top:16px;max-width:54ch;text-wrap:pretty}
+#lp .z-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 26px;border-radius:15px;border:0;background:#0F2A20;color:#fff;font:inherit;font-size:18px;font-weight:650;cursor:pointer;transition:transform .15s,background .15s}
+#lp .z-cta:active{transform:scale(.98)}#lp .z-g .z-cta{background:#F7F1E6;color:#0F2A20}
+#lp button:focus-visible,#lp a:focus-visible,#lp summary:focus-visible{outline:3px solid #d8a94a;outline-offset:3px}
+#lp .z-g{background:#0F2A20;color:#F7F1E6}#lp .z-g .z-t,#lp .z-g small{color:#c9d5cd}
+#lp img.z-tela{display:block;width:100%;height:auto;max-width:none;border-radius:30px;box-shadow:0 0 0 7px #0a1b15,0 28px 60px rgba(5,18,13,.32)}
+/* topo e abertura */
+#lp header{all:unset;display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:14px 0}
+#lp .z-mk{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650;margin-right:auto}#lp .z-mk img{width:36px;height:36px;border-radius:9px}
+#lp .z-lk{background:none;border:0;color:inherit;font:inherit;font-size:16px;min-height:44px;padding:8px 6px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#lp .z-ab{padding:0 22px;overflow:hidden}
+#lp .z-ab .z-gr{display:grid;gap:44px;justify-items:start;padding:30px 0 0}
+#lp .z-cat{font-size:16px;color:#d9c28c;margin-bottom:12px!important}
+#lp h1{font-size:clamp(37px,6.4vw,64px);line-height:1.04;letter-spacing:-.032em;font-weight:720;max-width:13ch}
+#lp .z-ab .z-t{font-size:19px;margin:20px 0 28px}#lp .z-ab small{display:block;margin-top:12px;font-size:15px}
+#lp .z-ab .z-fo{width:min(330px,86vw);justify-self:center;height:430px;overflow:hidden;padding:8px 8px 0}
+/* passos */
+#lp .z-ps{display:grid;gap:30px;margin-top:36px}#lp .z-ps p{color:#45524b;margin-top:6px}
+/* partes com tela */
+#lp .z-du{display:grid;gap:40px;align-items:center}#lp .z-du .z-fo{width:min(330px,86vw);margin:0 auto;padding:8px}
+#lp .z-cz{background:#eef1ee}
+#lp .z-rec{height:478px;overflow:hidden;border-radius:38px 38px 0 0;padding:8px 8px 0;background:#0a1b15}#lp .z-rec img.z-tela{box-shadow:none;border-radius:30px 30px 0 0}
+/* planos */
+#lp .z-pl{display:grid;gap:14px;margin-top:36px}#lp .z-pl article{all:unset;display:block;background:#173a2d;border-radius:22px;padding:24px 22px}
+#lp .z-pl .z-pr{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:8px 0 2px;font-variant-numeric:tabular-nums}#lp .z-pl .z-an{color:#c9d5cd;font-size:16px;min-height:1.5em}
+#lp .z-pl ul{margin-top:16px;display:grid;gap:9px}#lp .z-pl li{padding-left:18px;position:relative;font-size:16px}#lp .z-pl li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#d9c28c}
+#lp .z-nt{margin-top:22px!important;font-size:16px;color:#c9d5cd;max-width:66ch}
+/* perguntas */
+#lp details{border-top:1px solid #d5dcd7}#lp details:last-child{border-bottom:1px solid #d5dcd7}#lp summary{cursor:pointer;min-height:58px;padding:16px 34px 16px 0;font-size:18px;font-weight:600;list-style:none;position:relative}
+#lp summary::-webkit-details-marker{display:none}#lp summary:after{content:"+";position:absolute;right:6px;top:11px;font-size:26px;font-weight:400;color:#45524b}#lp details[open] summary:after{content:"–"}
+#lp details p{padding:0 0 20px;color:#45524b;max-width:64ch}#lp .z-pg{margin-top:28px}
+#lp .z-fi{text-align:center}#lp .z-fi .z-t{margin:16px auto 28px}
+#lp footer{padding:26px 22px 40px;border-top:1px solid #234a3b;font-size:15px}#lp footer .z-in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+#lp footer a,#lp .z-lg button{color:#F7F1E6;min-height:44px;display:inline-flex;align-items:center}#lp .z-lg{display:flex;gap:4px;margin-right:auto}#lp .z-lg button{background:none;border:0;font:inherit;padding:0 10px;cursor:pointer;border-radius:10px}#lp .z-lg [aria-pressed=true]{background:#234a3b}
+#lp .z-nx{color:#c9d5cd;flex-basis:100%;margin-top:8px!important}
+@media (min-width:820px){#lp section{padding:104px 40px}#lp .z-ab{padding:0 40px}#lp footer{padding-inline:40px}
+#lp .z-ab .z-gr{grid-template-columns:1.2fr .8fr;align-items:center;padding-top:20px}#lp .z-ab .z-fo{width:350px;height:560px;align-self:end}#lp .z-ab .z-tx{padding-bottom:64px}
+#lp .z-ps{grid-template-columns:repeat(3,1fr);gap:40px}#lp .z-du{grid-template-columns:1.1fr .9fr;gap:72px}#lp .z-du.z-iv .z-fo{order:-1}#lp .z-pl{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){#lp .z-cta{transition:none}}
+</style>
+<div class="z-g"><section class="z-ab"><header><span class="z-mk"><img src="icon-192.png" alt="" width="36" height="36">Scentavie</span><button type="button" class="z-lk" data-entrar="conta" data-k="conta">Sign in</button></header>
+<div class="z-in z-gr"><div class="z-tx"><p class="z-cat" data-k="cat">The app for people who collect perfume</p>
+<h1 data-k="h1">Know what you own, what to wear and when to buy</h1>
+<p class="z-t" data-k="sub">Scentavie keeps your bottles in one place, picks one for today’s weather and e-mails you when a perfume you want gets cheaper.</p>
+<button type="button" class="z-cta" data-entrar="topo" data-k="cta">Start free</button><small data-k="ctas">No card needed. We send a sign-in code to your e&#8209;mail.</small></div>
+<div class="z-fo"><img class="z-tela" data-tela="inicio" width="390" height="844" alt="Scentavie home screen with a perfume suggestion and two price drops" data-ka="alt1"></div></div></section></div>
+
+<main style="all:unset;display:block">
+<section class="z-cz"><div class="z-in z-du"><div><h2 data-k="o0">Your whole collection in your pocket</h2>
+<p class="z-t" data-k="o1">Bottles and samples with photo, size and notes. In the store, a quick look tells you what you already have.</p></div>
+<div class="z-fo"><div class="z-rec"><img class="z-tela" data-tela="colecao" width="390" height="844" loading="lazy" alt="Collection screen with sample bottles" data-ka="alt3"></div></div></div></section>
+
+<section><div class="z-in z-du z-iv"><div><h2 data-k="w0">One less decision before you go out</h2>
+<p class="z-t" data-k="w1">Scentavie reads the weather in your city and suggests one of your own perfumes for the day and another for the night. Tap “Wore it today” and it keeps count.</p></div>
+<div class="z-fo"><div class="z-rec"><img class="z-tela" data-tela="hoje" width="390" height="844" loading="lazy" alt="Suggestions for today by weather" data-ka="alt4"></div></div></div></section>
+
+<section class="z-cz"><div class="z-in z-du"><div><h2 data-k="r0">The price radar watches the stores for you</h2>
+<p class="z-t" data-k="r1">Up to twice a day, it looks for the perfumes you marked. You see who has it in stock and for how much, and you get an e-mail when the price falls.</p></div>
+<div class="z-fo"><div class="z-rec"><img class="z-tela" data-tela="desejos" width="390" height="844" loading="lazy" alt="Wishlist with prices found and stores with stock" data-ka="alt2"></div></div></div></section>
+
+<section><div class="z-in"><h2 data-k="c0">How it works</h2><ol class="z-ps">
+<li><h3 data-k="c1">Add a perfume</h3><p data-k="c1t">Type the name, scan the barcode on the box or take a photo of the bottle.</p></li>
+<li><h3 data-k="c2">Tell us your city</h3><p data-k="c2t">That is how the suggestion of the day follows the weather.</p></li>
+<li><h3 data-k="c3">Mark what you want to buy</h3><p data-k="c3t">Turn on the radar for it. We check the stores and write to you.</p></li></ol></div></section>
+</main>
+
+<div class="z-g"><section><div class="z-in"><h2 data-k="p0">Start free. Pay if you want to follow more perfumes.</h2><div class="z-pl">
+<article><h3 data-k="pg">Free</h3><p class="z-pr">$0</p><p class="z-an" data-k="pga">No card</p><ul><li data-k="pg1">Your collection and daily suggestion</li><li data-k="pg2">Price radar for 2 perfumes</li><li data-k="pg3">5 bottle photos identified a month</li></ul></article>
+<article><h3>Plus</h3><p class="z-pr" data-k="pp">$3.99 a month</p><p class="z-an" data-k="ppa">or $29.99 a year</p><ul><li data-k="pp1">Price radar for 5 perfumes</li><li data-k="pp2">30 bottle photos identified a month</li><li data-k="pp3">5% off your first order at our decant store</li></ul></article>
+<article><h3>Pro</h3><p class="z-pr" data-k="pr">$8.99 a month</p><p class="z-an" data-k="pra">or $59.99 a year</p><ul><li data-k="pr1">Price radar for up to 100 perfumes</li><li data-k="pr2">300 bottle photos identified a month</li><li data-k="pr3">At our decant store: 10% off the first order, 5% off the next ones and free shipping on one order a month</li></ul></article></div>
+<p class="z-nt" data-k="pn">Our decant store is Orlando Niche Fragrances. On the Free plan, the radar pauses if you don’t open the app for 15 days and starts again when you come back.</p></div></section></div>
+
+<section><div class="z-in"><h2 data-k="q0">Questions</h2><div class="z-pg">
+<details><summary data-k="n1">Do you sell the perfumes on the radar?</summary><p data-k="n1t">No. You buy from the store. Check the price there, because it can change between our checks.</p></details>
+<details><summary data-k="n2">Which stores does the radar cover?</summary><p data-k="r2">Jomashop, FragFlex, Olfactory Factory, So Avant Garde, eDiscount Perfumes, Twisted Lily, Ministry of Scent, Osswald NYC, Indigo Perfumery, Aedes de Venustas, ScentRabbit, The Brooklyn Circus and Venba Fragrance, plus the official sites of some brands. Some perfumes won’t have a price.</p></details>
+<details><summary data-k="q1">Is it on the App Store or Google Play?</summary><p data-k="q1t">Not yet. It opens in the browser of your iPhone, Android or computer, and we show you how to put the icon on your phone. It needs internet.</p></details>
+<details><summary data-k="q3">What if my perfume isn’t in the database?</summary><p data-k="q3t">There are 140,000 perfumes in it. If yours is missing, type the name and brand and save it. You can add the notes and a photo later.</p></details>
+<details><summary data-k="q2">Who can see my collection?</summary><p data-k="q2t">Only you. There is no public profile, we don’t show ads and we don’t sell your data.</p></details>
+<details><summary data-k="q4">How do I cancel a paid plan?</summary><p data-k="q4t">In the app, under Your account. You keep the plan until the end of the period you paid for. The first charge can be refunded within 7 days.</p></details></div></div></section>
+
+<div class="z-g"><section class="z-fi"><div class="z-in"><h2 data-k="z0">Which perfume will you add first?</h2><p class="z-t" data-k="z1">All you need is its name.</p><button type="button" class="z-cta" data-entrar="fim" data-k="cta">Start free</button></div></section>
+<footer><div class="z-in"><div class="z-lg" role="group" aria-label="Language"><button type="button" data-lpl="en" lang="en">English</button><button type="button" data-lpl="es" lang="es">Español</button><button type="button" data-lpl="pt" lang="pt">Português</button></div>
+<a href="terms.html" data-k="t1">Terms</a><a href="privacy.html" data-k="t2">Privacy</a><a href="refund.html" data-k="t3">Refunds</a><a href="mailto:contato@scentavie.com" data-k="t4">Contact</a>
+<p class="z-nx" data-k="nx">The screens show the real app with sample bottles and prices. Brand names belong to their owners, and Scentavie has no ties to them.</p></div></footer></div>
+</div>
+<script>(function(){
+const D={
+conta:['Entrar','Entrar'],cat:['La app para quien colecciona perfumes','O app para quem coleciona perfumes'],
+h1:['Sabe qué tienes, cuál usar y cuándo comprar','Saiba o que você tem, qual usar e quando comprar'],
+sub:['Scentavie guarda tus frascos en un solo lugar, elige uno para el clima de hoy y te avisa por correo cuando baja de precio un perfume que quieres.','O Scentavie guarda seus frascos num só lugar, escolhe um para o clima de hoje e avisa por e-mail quando um perfume que você quer fica mais barato.'],
+cta:['Empezar gratis','Começar grátis'],ctas:['Sin tarjeta. Entras con un código que te enviamos por correo.','Sem cartão. Você entra com um código que mandamos por e-mail.'],
+o0:['Toda tu colección en el bolsillo','Sua coleção inteira no bolso'],o1:['Frascos y muestras con foto, tamaño y notas. En la tienda, una mirada rápida te dice lo que ya tienes.','Frascos e amostras com foto, tamanho e notas. Na loja, uma olhada rápida mostra o que você já tem.'],
+w0:['Una decisión menos antes de salir','Uma decisão a menos antes de sair'],w1:['Scentavie mira el clima de tu ciudad y sugiere uno de tus propios perfumes para el día y otro para la noche. Toca “Lo usé hoy” y lleva la cuenta.','O Scentavie olha o clima da sua cidade e sugere um dos seus próprios perfumes para o dia e outro para a noite. Toque em “Usei hoje” e ele guarda a conta.'],
+r0:['El radar vigila las tiendas por ti','O radar vigia as lojas para você'],r1:['Hasta dos veces al día, busca los perfumes que marcaste. Ves quién lo tiene en stock y a qué precio, y recibes un correo cuando baja.','Até duas vezes por dia, ele procura os perfumes que você marcou. Você vê quem tem em estoque e por quanto, e recebe um e-mail quando o preço cai.'],
+c0:['Cómo funciona','Como funciona'],c1:['Agrega un perfume','Cadastre um perfume'],c1t:['Escribe el nombre, escanea el código de la caja o toma una foto del frasco.','Digite o nome, leia o código de barras da caixa ou tire uma foto do frasco.'],
+c2:['Dinos tu ciudad','Diga sua cidade'],c2t:['Así la sugerencia del día acompaña el clima.','É assim que a sugestão do dia acompanha o clima.'],c3:['Marca lo que quieres comprar','Marque o que quer comprar'],c3t:['Activa el radar. Nosotros revisamos las tiendas y te escribimos.','Ligue o radar. Nós conferimos as lojas e avisamos você.'],
+n1:['¿Ustedes venden los perfumes del radar?','Vocês vendem os perfumes do radar?'],n1t:['No. Compras en la tienda. Confirma el precio allí, porque puede cambiar entre una revisión y otra.','Não. Você compra na loja. Confirme o preço lá, porque ele pode mudar entre uma conferida e outra.'],
+n2:['¿Qué tiendas revisa el radar?','Quais lojas o radar confere?'],r2:['Jomashop, FragFlex, Olfactory Factory, So Avant Garde, eDiscount Perfumes, Twisted Lily, Ministry of Scent, Osswald NYC, Indigo Perfumery, Aedes de Venustas, ScentRabbit, The Brooklyn Circus y Venba Fragrance, además de los sitios oficiales de algunas marcas. Algunos perfumes no tendrán precio.','Jomashop, FragFlex, Olfactory Factory, So Avant Garde, eDiscount Perfumes, Twisted Lily, Ministry of Scent, Osswald NYC, Indigo Perfumery, Aedes de Venustas, ScentRabbit, The Brooklyn Circus e Venba Fragrance, além dos sites oficiais de algumas marcas. Alguns perfumes ficam sem preço.'],
+p0:['Empieza gratis. Paga si quieres seguir más perfumes.','Comece grátis. Pague se quiser acompanhar mais perfumes.'],pg:['Gratis','Grátis'],pga:['Sin tarjeta','Sem cartão'],pg1:['Tu colección y la sugerencia del día','Sua coleção e a sugestão do dia'],pg2:['Radar de precio para 2 perfumes','Radar de preço para 2 perfumes'],pg3:['5 fotos de frasco identificadas al mes','5 fotos de frasco identificadas por mês'],
+pp:['$3.99 al mes','$3.99 por mês'],ppa:['o $29.99 al año','ou $29.99 por ano'],pp1:['Radar de precio para 5 perfumes','Radar de preço para 5 perfumes'],pp2:['30 fotos de frasco identificadas al mes','30 fotos de frasco identificadas por mês'],pp3:['5% de descuento en tu primera compra en nuestra tienda de decants','5% de desconto na 1ª compra na nossa loja de decants'],
+pr:['$8.99 al mes','$8.99 por mês'],pra:['o $59.99 al año','ou $59.99 por ano'],pr1:['Radar de precio para hasta 100 perfumes','Radar de preço para até 100 perfumes'],pr2:['300 fotos de frasco identificadas al mes','300 fotos de frasco identificadas por mês'],pr3:['En nuestra tienda de decants: 10% en la primera compra, 5% en las siguientes y envío gratis en un pedido al mes','Na nossa loja de decants: 10% na 1ª compra, 5% nas seguintes e frete grátis em um pedido por mês'],
+pn:['Nuestra tienda de decants es Orlando Niche Fragrances. En el plan Gratis, el radar se pausa si pasas 15 días sin abrir la app y vuelve cuando regresas.','Nossa loja de decants é a Orlando Niche Fragrances. No plano Grátis, o radar pausa se você ficar 15 dias sem abrir o app e volta quando você voltar.'],
+q0:['Preguntas','Perguntas'],q1:['¿Está en App Store o Google Play?','Está na App Store ou no Google Play?'],q1t:['Todavía no. Se abre en el navegador del iPhone, Android o computadora, y te mostramos cómo poner el ícono en tu celular. Necesita internet.','Ainda não. Ele abre no navegador do iPhone, do Android ou do computador, e mostramos como colocar o ícone no celular. Precisa de internet.'],
+q3:['¿Y si mi perfume no está en la base?','E se meu perfume não estiver na base?'],q3t:['La base tiene 140,000 perfumes. Si falta el tuyo, escribe el nombre y la marca y guárdalo. Después puedes agregar las notas y una foto.','A base tem 140 mil perfumes. Se faltar o seu, digite o nome e a marca e salve. Depois você pode colocar as notas e uma foto.'],
+q2:['¿Quién puede ver mi colección?','Quem pode ver minha coleção?'],q2t:['Solo tú. No hay perfil público, no mostramos anuncios y no vendemos tus datos.','Só você. Não existe perfil público, não mostramos anúncios e não vendemos seus dados.'],
+q4:['¿Cómo cancelo un plan de pago?','Como cancelo um plano pago?'],q4t:['En la app, en Tu cuenta. Conservas el plan hasta el final del período pagado. El primer cobro se puede reembolsar en los primeros 7 días.','No app, em Sua conta. O plano vale até o fim do período que você pagou. A primeira cobrança pode ser devolvida em até 7 dias.'],
+z0:['¿Qué perfume vas a agregar primero?','Qual perfume você vai cadastrar primeiro?'],z1:['Solo necesitas el nombre.','Você só precisa do nome.'],
+t1:['Términos','Termos'],t2:['Privacidad','Privacidade'],t3:['Reembolsos','Reembolso'],t4:['Contacto','Contato'],nx:['Las pantallas muestran la app real con frascos y precios de ejemplo. Las marcas pertenecen a sus dueños y Scentavie no tiene relación con ellas.','As telas mostram o app de verdade, com frascos e preços de exemplo. As marcas pertencem aos seus donos, e o Scentavie não tem ligação com elas.'],
+alt1:['Pantalla de inicio de Scentavie con una sugerencia y dos bajadas de precio','Tela inicial do Scentavie com uma sugestão e duas quedas de preço'],alt2:['Lista de deseos con precios encontrados y tiendas con stock','Lista de desejos com preços achados e lojas com estoque'],alt3:['Pantalla Colección con frascos de ejemplo','Tela Coleção com frascos de exemplo'],alt4:['Sugerencias de hoy según el clima','Sugestões de hoje pelo clima']};
+const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},Q=new URLSearchParams(location.search),lp=document.getElementById('lp'),R=document.documentElement;
+const s=g('mc_lang'),n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase(),L=['en','es','pt'].includes(s)?s:(['es','pt'].includes(n)?n:'en');
+// ---------- medição própria: soma passos, sem nome, sem e-mail, sem cookie. Uma vez por dia por aparelho ----------
+const dia=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+let de='direto';{const q=(Q.get('de')||Q.get('utm_source')||'').toLowerCase(),r=document.referrer;
+  const m=q||(/google\.|bing\.|duckduckgo/.test(r)?'busca':/instagram/.test(r)?'instagram':/facebook|fb\./.test(r)?'facebook':/tiktok/.test(r)?'tiktok':/orlandonichefragrances/.test(r)?'loja':r&&!r.includes(location.host)?'outro':'');
+  let k=null;try{k=sessionStorage.getItem('mc_de')}catch(e){}de=['qr','loja','instagram','facebook','tiktok','busca','outro'].includes(m)?m:(m?'outro':k||'direto');try{sessionStorage.setItem('mc_de',de)}catch(e){}}
+window.medir=p=>{try{if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)&&!window.__teste45)return;if(window.PERFIL&&window.PERFIL.admin)return;
+  const h=dia();let j=null;try{j=JSON.parse(g('mc_med')||'null')}catch(e){}if(!j||j.d!==h)j={d:h,p:[]};if(j.p.includes(p))return;j.p.push(p);localStorage.setItem('mc_med',JSON.stringify(j));
+  fetch('https://wofgxkayyqykogxnzapq.supabase.co/rest/v1/rpc/medir',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_JSTrOXKkF8jSqMTH6HAX6g_nC20xTBY'},body:JSON.stringify({p_passo:p,p_idioma:L,p_origem:de})}).catch(()=>{})}catch(e){}};
+// ---------- mostrar ou não ----------
+const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const conhece=g('sb-wofgxkayyqykogxnzapq-auth-token')||g('mc_email')||g('mc_cod')||g('mc_guia');
+let solta=()=>{};const fecha=()=>{if(!lp.isConnected)return;R.classList.remove('lp45');lp.remove();try{scrollTo(0,0)}catch(e){}solta()};
+window.lp45={espera:()=>lp.isConnected?new Promise(r=>solta=r):Promise.resolve(),fecha};
+if(!Q.has('sobre')&&(app||conhece||/access_token=|error_description=/.test(location.hash)||Q.has('assinou'))){lp.remove();return}
+R.lang=L==='pt'?'pt-BR':L;lp.hidden=false;R.classList.add('lp45');
+if(L!=='en'){const i=L==='es'?0:1;lp.querySelectorAll('[data-k]').forEach(e=>{const t=D[e.dataset.k];if(t)e.innerHTML=t[i]});lp.querySelectorAll('[data-ka]').forEach(e=>{e.alt=D[e.dataset.ka][i]})}
+lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=1'});
+lp.querySelectorAll('[data-lpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lpl===L));
+lp.addEventListener('click',e=>{const b=e.target.closest('[data-entrar],[data-lpl]');if(!b)return;
+  if(b.dataset.lpl){try{localStorage.setItem('mc_lang',b.dataset.lpl)}catch(x){}location.reload();return}
+  if(b.dataset.entrar==='conta'){try{localStorage.setItem('mc_guia','1')}catch(x){}}else window.medir('comecar');fecha()});
+window.medir('visita')})()</script>
+<script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
 (function(){
 const LS=(()=>{try{return localStorage.getItem('mc_lang')}catch(e){return null}})();
@@ -2533,9 +2684,18 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(q!=='ver')toast(tr('Ainda não recebi a confirmação do pagamento. Feche e abra o app em alguns minutos.'))})();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-planos]'))planoAviso(false)});
 const dmy=s=>{const d=new Date(s);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()+'/'+String(d.getFullYear()).slice(2)};
+// aviso único da mudança na política de privacidade (contas antigas)
+window.aviso45=ok=>{const d=document.createElement('div');d.id='av45';d.setAttribute('role','status');d.innerHTML='<p>'+L40(['Mudamos a política de privacidade: agora contamos, nós mesmos, em que dias cada conta abre o app, para saber o que melhorar.','We updated the privacy policy: we now count, ourselves, the days each account opens the app, so we know what to improve.','Cambiamos la política de privacidad: ahora contamos, nosotros mismos, qué días abre la app cada cuenta, para saber qué mejorar.'])+'</p><div><a href="privacy.html" target="_blank" rel="noopener">'+L40(['Ler','Read it','Leer'])+'</a><button type="button">'+L40(['Entendi','Got it','Entendido'])+'</button></div>';
+  d.querySelector('button').onclick=()=>{ok();d.remove()};document.body.appendChild(d)};
+async function medida45(d){const o=document.getElementById('med45');if(!o)return;o.innerHTML='<p class="dex">Carregando…</p>';let m;try{m=await window.adminMedida(d)}catch(e){o.innerHTML='<p class="dex">Não consegui abrir a medição.</p>';return}
+  const P=m.passos||{},v=k=>+P[k]||0,L=[['Viram a página de entrada',v('visita')],['Tocaram em Começar',v('comecar')],['Pediram o código',v('codigo')],['Criaram conta',m.contas],['Cadastraram perfume',m.perfume],['Salvaram um desejo',m.desejo],['Abriram os planos',v('planos')],['Foram para o pagamento',v('pagar')],['Assinam hoje',m.paga]],mx=Math.max(1,...L.map(x=>x[1]));
+  const O=Object.entries(m.origens||{}).sort((a,b)=>b[1]-a[1]),N={direto:'direto',qr:'QR code',loja:'loja de decants',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',busca:'Google e outros',outro:'outros sites'};
+  o.innerHTML='<div class="s45">'+[7,30,90].map(x=>'<button type="button" data-med="'+x+'" aria-pressed="'+(x===d)+'">'+x+' dias</button>').join('')+'</div>'+L.map(([t,n])=>'<div class="b45"><span>'+t+'</span><b>'+n+'</b><i style="width:'+(n/mx*100).toFixed(1)+'%"></i></div>').join('')
+   +'<p class="dex">Abriram o app em '+d+' dias: <b>'+m.ativos+'</b> contas. Voltaram depois do 1º dia: <b>'+m.voltou+'</b> de '+m.voltou_de+'.</p>'+(O.length?'<p class="dex">De onde vieram: '+O.map(([k,n])=>(N[k]||k)+' '+n).join(', ')+'.</p>':'')+'<p class="dex">Os passos do site contam aparelhos, 1 vez por dia. Sua conta não entra.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-med]');if(b)medida45(+b.dataset.med)});
 async function adminPainel(){let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
-  o.innerHTML='<div class="plb adm" role="dialog" aria-modal="true"><button type="button" class="plc" aria-label="Fechar">✕</button><h3>Admin · usuários</h3><div id="admL"><p class="dex">Carregando…</p></div></div>';
-  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc'))o.remove()});await adminLista()}
+  o.innerHTML='<div class="plb adm" role="dialog" aria-modal="true"><button type="button" class="plc" aria-label="Fechar">✕</button><h3>Admin · uso do app</h3><div id="med45"></div><h3>Usuários</h3><div id="admL"><p class="dex">Carregando…</p></div></div>';
+  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc'))o.remove()});medida45(30);await adminLista()}
 async function adminLista(){const box=document.getElementById('admL');if(!box)return;let U=[];
   try{U=await window.adminUsuarios()}catch(e){box.innerHTML='<p class="dex">Não consegui abrir: '+esc(e&&e.message||'erro')+'</p>';return}
   box.innerHTML=`<p class="dex">${U.length} usuário${U.length!==1?'s':''}. O prazo acaba sozinho e a pessoa volta ao Grátis.</p>`+U.map(u=>{const venc=u.ate&&new Date(u.ate)<new Date(),pl=venc?'gratis':u.plano,P=PLANOS[pl]||PLANOS.gratis;
@@ -2941,6 +3101,10 @@ const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto
 const wxN=x=>(x===null||x===undefined||x===''||typeof x==='boolean')?NaN:+String(x).replace(/[^\d.\-]/g,'');
 const wxOk=w=>w&&isFinite(w.c)&&!(w.c===0&&!w.max&&!w.min)&&!(w.max!=null&&w.min!=null&&(w.c<w.min-2||w.c>w.max+2));
 let TEMP=null,WX=null,wxBusy=false,wxFail=false,wxErr='';try{const j=JSON.parse(localStorage.getItem('mc_wx')||'null');if(j&&j.v===5&&wxOk(j)&&Date.now()-j.ts<1.5*36e5){WX=j;TEMP=j.c}else localStorage.removeItem('mc_wx')}catch(e){}
+const US45=window.LANG==='en'&&/^(America|Pacific\/Honolulu)/.test((()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})());
+const gr45=c=>(US45?Math.round(c*9/5+32)+'°F':c+'°');
+const WD45={'céu limpo':['clear','despejado'],'parcial nublado':['partly cloudy','parcialmente nublado'],'nublado':['cloudy','nublado'],'neblina':['fog','niebla'],'garoa':['drizzle','llovizna'],'chuva':['rain','lluvia'],'neve':['snow','nieve'],'pancadas':['showers','chubascos'],'tempestade':['storm','tormenta']};
+const wd45=t=>{const x=WD45[t];return x&&window.LANG!=='pt'?x[window.LANG==='es'?1:0]:t||''};
 const WMO=c=>c===0?'céu limpo':c<=2?'parcial nublado':c===3?'nublado':c<=48?'neblina':c<=57?'garoa':c<=67?'chuva':c<=77?'neve':c<=82?'pancadas':c<=99?'tempestade':'';
 async function autoTempOM(force){if(wxBusy)return;if(!force&&WX&&Date.now()-WX.ts<1.5*36e5)return;
   const cid=String((window.PERFIL&&PERFIL.cidade)||'').trim();const loc=loc22();if(!cid&&!loc){wxErr='cidade não informada';wxFail=!WX;render();return}
@@ -3011,7 +3175,7 @@ function pontua(p,per,E,o){
   const d=diasSem(p);if(d!=null&&d<=2)s-=3;else if(d!=null&&d<7)s-=1.5;else if(d==null||d>30)s+=.4;
   if(p.formato!=='Frasco')s-=.3;if(p.restante!=null&&p.restante!==''&&+p.restante<=5)s-=4;
   s+=hsh(p.id+hojeISO()+occ+per)*.9;
-  {const m=E.t!=null?E.t+'°':MES[new Date().getMonth()];if(es&&es.votos){const tv=Object.keys(E.w).length>2?.3:.4;why.unshift(sz>=tv?'📅 Ótimo p/ '+m:sz>=tv*.8?'📅 Bom p/ '+m:'📅 Fraco p/ '+m)}else if(p.clima&&CLIMA[p.clima])why.unshift(CLIMA[p.clima])}
+  {const m=E.t!=null?gr45(E.t):MES[new Date().getMonth()];if(es&&es.votos){const tv=Object.keys(E.w).length>2?.3:.4;why.unshift(sz>=tv?'📅 Ótimo p/ '+m:sz>=tv*.8?'📅 Bom p/ '+m:'📅 Fraco p/ '+m)}else if(p.clima&&CLIMA[p.clima])why.unshift(CLIMA[p.clima])}
   why.push(d==null?'🆕 Nunca usado':d===0?'✅ Usado hoje':'⏳ Há '+d+(d===1?' dia':' dias')+'##SU##sar');
   return {p,s,why}}
 function ranking(per){const E=epoca(per),o=OCCF[occ]||OCCF.casual;
@@ -3049,7 +3213,7 @@ function wxStrip(){
   if(wxBusy&&!WX)return `<div class="wxs1">🌡️ buscando clima…</div>`;
   if(!WX)return wxFail?`<button type="button" class="wxs1" data-wx="1">🌡️ clima indisponível, usando a época do ano${wxErr?' ('+esc(wxErr)+')':''} · 🔄</button>`:'';
   const d=x=>esc(String(x||'').replace(/^(predominantemente|parcialmente|principalmente|majoritariamente)\s+/i,'').split(/[,;]/)[0]),n=WX.noite;
-  return `<button type="button" class="wxs1" data-wx="1" aria-label="Atualizar clima"><span>${wxIco(WX.desc,'dia')} <b>${WX.c}°</b> ${d(WX.desc)}${WX.max!=null?` · ↑${WX.max}° ↓${WX.min}°`:''}${WX.chuva!=null&&WX.chuva>=20?` · ☔${WX.chuva}%`:''}</span>${n?`<span class="sep">|</span><span>🌙 <b>${n.c}°</b> ${d(n.desc)}${n.chuva!=null&&n.chuva>=20?` · ☔${n.chuva}%`:''}</span>`:''}<span class="rf">${wxBusy?'…':'🔄'}</span></button>`}
+  return `<button type="button" class="wxs1" data-wx="1" aria-label="Atualizar clima"><span>${wxIco(WX.desc,'dia')} <b>${gr45(WX.c)}</b> ${d(wd45(WX.desc))}${WX.max!=null?` · ↑${gr45(WX.max)} ↓${gr45(WX.min)}`:''}${WX.chuva!=null&&WX.chuva>=20?` · ☔${WX.chuva}%`:''}</span>${n?`<span class="sep">|</span><span>🌙 <b>${gr45(n.c)}</b> ${d(wd45(n.desc))}${n.chuva!=null&&n.chuva>=20?` · ☔${n.chuva}%`:''}</span>`:''}<span class="rf">${wxBusy?'…':'🔄'}</span></button>`}
 
 // ===== Hoje: escolher 1 ou 2 notas =====
 let HN=['',''];
@@ -3134,7 +3298,7 @@ function renderInicio(){
   const mono=t=>`<span class="dmono">${esc(String(t||'?').trim().charAt(0).toUpperCase())}</span>`;
   let pd=null,pn=null;try{const a=ranking('dia')||[];pd=a.length?a[(skip.dia0||0)%a.length].p:null}catch(e){}try{const a=ranking('noite')||[];pn=a.length?a[(skip.noite0||0)%a.length].p:null}catch(e){}
   const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>`:'<small>Sem sugestão</small>'}</a>`};
-  const wx=WX&&WX.c!=null?`<span class="dwx">${WX.c}°<small>${esc(WX.desc||'')}</small></span>`:chipLocal22();
+  const wx=WX&&WX.c!=null?`<span class="dwx">${gr45(WX.c)}<small>${esc(wd45(WX.desc))}</small></span>`:chipLocal22();
   let H=`<div class="db dash p${DPAL}">`;
   H+=hoje22(per,per==='noite'?pn:pd,wx);
   {const ach=R.filter(r=>r.best).sort((a,b)=>(b.novo-a.novo));
@@ -3844,13 +4008,17 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.targe
 // ---------- 3. Planos com opção anual ----------
 const PRECOS={plus:{mes:['$3,99/mês',''],ano:['$29,99/ano','$2,50/mês · 37% off']},pro:{mes:['$8,99/mês',''],ano:['$59,99/ano','$5,00/mês · 44% off']}};
 let PCI='ano';
-function planoAviso(bateu=true){if(PERFIL.planoErro){toast('Não consegui conferir seu plano agora. Tente de novo em instantes.');return}const cur=planoAtual(),u=radarUsados('');let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
+const MAIS45={gratis:[['5 fotos de frasco identificadas por mês','5 bottle photos identified a month','5 fotos de frasco identificadas al mes']],
+ plus:[['30 fotos de frasco identificadas por mês','30 bottle photos identified a month','30 fotos de frasco identificadas al mes'],['5% na 1ª compra na loja de decants','5% off your first decant store order','5% en tu primera compra en la tienda de decants']],
+ pro:[['300 fotos de frasco identificadas por mês','300 bottle photos identified a month','300 fotos de frasco identificadas al mes'],['Loja de decants: 10% na 1ª compra, 5% nas seguintes e frete grátis em 1 pedido por mês','Decant store: 10% off the first order, 5% off the next ones, free shipping on 1 order a month','Tienda de decants: 10% en la primera compra, 5% en las siguientes y envío gratis en 1 pedido al mes']]};
+const mais45=id=>(MAIS45[id]||[]).map(t=>'<small class="m45">'+L40(t)+'</small>').join('');
+function planoAviso(bateu=true){if(window.medir)window.medir('planos');if(PERFIL.planoErro){toast('Não consegui conferir seu plano agora. Tente de novo em instantes.');return}const cur=planoAtual(),u=radarUsados('');let o=document.getElementById('plx');if(o)o.remove();o=document.createElement('div');o.id='plx';
   const pinta=()=>{const adm=PERFIL.admin,an=!!PERFIL.anual,mudar=!adm&&PERFIL.assina&&cur!=='gratis'&&PCI==='ano'&&!an;
     const B=[];if(!adm&&cur==='gratis')B.push(['plus','Assinar Plus']);if(!adm&&mudar)B.push([cur,cur==='plus'?'Mudar para o Plus anual':'Mudar para o Pro anual']);if(!adm&&cur!=='pro')B.push(['pro',PERFIL.assina?'Mudar para o Pro':'Assinar Pro']);
     o.innerHTML=`<div class="plb" role="dialog" aria-modal="true"><button type="button" class="plc" aria-label="Fechar">✕</button>
-  <h3>${bateu?'Você chegou ao limite do radar':'Planos do radar'}</h3><p class="dex">${bateu?`Seu plano ${PLANOS[cur][0]} cobre ${PLANOS[cur][1]} perfumes. O perfume ficou salvo na lista, sem radar.`:`Você usa o radar em ${u} perfume${u!==1?'s':''}.`}</p>
+  <h3>${bateu?'Você chegou ao limite do radar':L40(['Planos','Plans','Planes'])}</h3><p class="dex">${bateu?`Seu plano ${PLANOS[cur][0]} cobre ${PLANOS[cur][1]} perfumes. O perfume ficou salvo na lista, sem radar.`:`Você usa o radar em ${u} perfume${u!==1?'s':''}.`}</p>
   <div class="oc cseg plci">${[['mes','Mensal'],['ano','Anual']].map(([k,t])=>`<button type="button" data-pci="${k}" class="${k===PCI?'on':''}" aria-pressed="${k===PCI}">${t}</button>`).join('')}</div>
-  ${Object.entries(PLANOS).map(([id,p])=>{const pr=PRECOS[id]?PRECOS[id][PCI]:[p[2],''];return `<div class="plr${id===cur?' cur':''}${id==='pro'?' pro':''}"><div><b>${p[0]}</b><small>${p[3]}</small></div><span class="plpr"><span>${pr[0]}</span>${pr[1]?`<small>${pr[1]}</small>`:''}</span>${id===cur?'<em>seu plano</em>':''}</div>`}).join('')}
+  ${Object.entries(PLANOS).map(([id,p])=>{const pr=PRECOS[id]?PRECOS[id][PCI]:[p[2],''];return `<div class="plr${id===cur?' cur':''}${id==='pro'?' pro':''}"><div><b>${p[0]}</b><small>${p[3]}</small>${mais45(id)}</div><span class="plpr"><span>${pr[0]}</span>${pr[1]?`<small>${pr[1]}</small>`:''}</span>${id===cur?'<em>seu plano</em>':''}</div>`}).join('')}
   ${B.map(([id,t])=>`<button type="button" class="plgo" data-assinar="${id}">${esc(tr(t)+' · '+tr(PRECOS[id][PCI][0]))}</button>`).join('')}${B.length?`<p class="dex plren">${PCI==='ano'?'Cobrança única por ano. Renova sozinho; cancele quando quiser em Sua conta.':'Cobrança todo mês. Renova sozinho; cancele quando quiser em Sua conta.'}</p>`:''}${PERFIL.assina&&!adm?'<button type="button" class="plgo plgest" data-portal="1">Trocar cartão ou plano</button>':''}</div>`};
   pinta();document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.plc')){o.remove();return}const c=e.target.closest('[data-pci]');if(c){PCI=c.dataset.pci;pinta();return}
     const b=e.target.closest('[data-assinar],[data-portal]');if(!b||b.disabled||!window.assinar)return;b.disabled=true;const t0=b.textContent;b.textContent=tr('Abrindo o pagamento…');window.assinar(b.dataset.assinar?'checkout':'portal',b.dataset.assinar,PCI).catch(er=>{b.disabled=false;b.textContent=t0;toast(tr('Não deu para abrir o pagamento. Tente de novo.'))})})}
