@@ -1188,7 +1188,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=4ff52f38"></script>
+<script src="supa.js?v=88f1bfc8"></script>
 </head>
 <body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -2289,12 +2289,14 @@ const oc=window.confirm.bind(window),oa=window.alert.bind(window),op=window.prom
 window.confirm=s=>oc(tr(String(s)));window.alert=s=>oa(tr(String(s)));window.prompt=(s,d)=>op(tr(String(s)),d);
 })();
 </script>
+<style>#av43{margin:10px 14px;padding:14px;border:1px solid #e3c27a;border-radius:14px;background:#fff8e6;color:#3b2f10;font-size:15px;line-height:1.4}#av43[hidden]{display:none}#av43 p{margin:0 0 10px}#av43 div{display:flex;flex-wrap:wrap;gap:8px}#av43 button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #b98f2e;background:transparent;color:#3b2f10;font:inherit;font-weight:600}#av43 .p{background:#0F2A20;border-color:#0F2A20;color:#fff}#av43 .c{border-color:transparent;font-weight:400;text-decoration:underline}</style>
 <div id="rol"><header>
   <div class="top"><h1 id="hi">Scentavie</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><a href="#mais" class="hav" id="hav" aria-label="Sua conta"></a></div>
   <input type="file" id="cam" accept="image/*" hidden>
   <div class="stats" id="stats">Carregando sua coleção…</div>
   <div class="cbar" id="cbar"></div>
 </header>
+<div id="av43" role="status" hidden></div>
 <div class="bar"><div>
   <input id="q" type="search" placeholder="Buscar nome, marca ou nota" aria-label="Buscar">
   <button id="fBtn" type="button" aria-expanded="false" aria-controls="fMore">⚙︎ Filtros</button>
@@ -2484,6 +2486,23 @@ const PLANOS={gratis:['Grátis',2,'$0','Radar em até 2 perfumes'],plus:['Plus',
 const L40=a=>a[{pt:0,en:1,es:2}[window.LANG||'en']||0];
 // assinatura em dia: mostra a data da renovação (o plano dura 3 dias a mais, para dar tempo ao cartão); cortesia, cancelada ou atrasada: até quando vale
 function linhaAte41(){const r=PERFIL.assina&&!PERFIL.cancela&&PERFIL.pagoAte===PERFIL.ate?new Date(new Date(PERFIL.ate)-3*864e5):null;return (r&&r>new Date()?L40(['renova','renews','renueva'])+' '+dmy(r):L40(['até','until','hasta'])+' '+dmy(PERFIL.ate))+' · '}
+let ATR43=false,RUN43=false;
+function aviso43(j){if(!j||j.atrasada===undefined)return;ATR43=!!j.atrasada;const b=document.getElementById('av43');if(!b)return;b.hidden=!ATR43||!!PERFIL.admin;if(b.hidden){b.innerHTML='';return}
+  const v=PERFIL.assina&&PERFIL.pagoAte&&new Date(PERFIL.pagoAte)>new Date();
+  b.innerHTML='<p><b>'+L40(['Seu cartão foi recusado.','Your card was declined.','Tu tarjeta fue rechazada.'])+'</b> '+(v?L40(['Pague a fatura até ','Pay the invoice by ','Paga la factura antes del '])+dmy(PERFIL.pagoAte)+L40([' para não perder seu plano.',' to keep your plan.',' para no perder tu plan.']):L40(['Seu plano pago parou. Pague a fatura para voltar a ele.','Your paid plan has stopped. Pay the invoice to get it back.','Tu plan de pago se detuvo. Paga la factura para recuperarlo.']))+'</p><div><button type="button" class="p" data-c43="pagar">'+L40(['Pagar agora','Pay now','Pagar ahora'])+'</button><button type="button" data-c43="portal">'+L40(['Trocar cartão','Change card','Cambiar tarjeta'])+'</button><button type="button" class="c" data-c43="cancelar">'+L40(['Cancelar assinatura','Cancel subscription','Cancelar suscripción'])+'</button></div>'}
+async function confere43(){if(RUN43||!window.stripeAcao||!PERFIL.cliente||PERFIL.admin)return;RUN43=true;
+  try{const j=await window.stripeAcao('conferir');try{localStorage.setItem('mc_cf43',Date.now()+'|'+(j.atrasada?1:0))}catch(e){}
+    const d=x=>x?Date.parse(x):0;if((j.plano!==PERFIL.plano||d(j.ate)!==d(PERFIL.ate)||!!j.cancela!==!!PERFIL.cancela)&&window.relePlano)await window.relePlano();aviso43(j)}catch(e){}finally{RUN43=false}}
+// ao abrir: no máximo 1 vez a cada 6 h; com cartão recusado, sempre
+(async function(){if(new URLSearchParams(location.search).get('assinou'))return;for(let i=0;i<240&&!('cliente' in PERFIL);i++)await new Promise(r=>setTimeout(r,500));
+  let u=['0','0'];try{u=(localStorage.getItem('mc_cf43')||'0|0').split('|')}catch(e){}if(u[1]==='1'||Date.now()-u[0]>6*36e5)confere43()})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ATR43)confere43()});
+addEventListener('perfil33',()=>{if(ATR43)confere43()});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-c43]');if(!b||b.disabled||!window.stripeAcao)return;const a=b.dataset.c43;
+  if(a==='cancelar'&&!confirm(L40(['Cancelar a assinatura? Ela termina agora e o cartão não será mais cobrado.','Cancel the subscription? It ends now and your card will not be charged again.','¿Cancelar la suscripción? Termina ahora y no se cobrará más a tu tarjeta.'])))return;
+  b.disabled=true;const t0=b.textContent;b.textContent=tr('Aguarde…');
+  try{if(a==='cancelar'){await window.stripeAcao(a);await confere43();toast(tr('Assinatura cancelada.'))}else await window.assinar(a)}
+  catch(x){toast(tr('Não deu certo. Tente de novo.'))}b.disabled=false;b.textContent=t0});
 function planoAtual(){return PERFIL.admin?'pro':(PLANOS[PERFIL.plano]?PERFIL.plano:'gratis')}
 function radarLim(){return PERFIL.admin||PERFIL.planoErro?100:PLANOS[planoAtual()][1]}
 function radarUsados(k){return [...WISH.entries()].filter(([kk,x])=>kk!==k&&x&&x.mon&&x.mon.ativo).length}
@@ -2498,7 +2517,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   const W=ms=>new Promise(r=>setTimeout(r,ms)),ordem={gratis:0,plus:1,pro:2};if(q==='0'){await W(1500);toast(tr('Assinatura não concluída.'));return}
   for(let i=0;i<120&&!(PERFIL.email&&window.stripeAcao);i++)await W(500);if(!PERFIL.email)return;
   for(const t of q==='ver'?[300]:[300,3000,5000,8000,12000]){await W(t);let j=null;try{j=await window.stripeAcao('conferir')}catch(e){}
-    if(!j)continue;if(q==='ver'||(ordem[j.plano]||0)>=(ordem[q]||1)){if(window.relePlano)await window.relePlano();if(q!=='ver')toast(tr('Assinatura confirmada! Obrigado.'));return}}
+    if(!j)continue;if(q==='ver'||(ordem[j.plano]||0)>=(ordem[q]||1)){if(window.relePlano)await window.relePlano();aviso43(j);if(q!=='ver')toast(tr('Assinatura confirmada! Obrigado.'));return}}
   if(q!=='ver')toast(tr('Ainda não recebi a confirmação do pagamento. Feche e abra o app em alguns minutos.'))})();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-planos]'))planoAviso(false)});
 const dmy=s=>{const d=new Date(s);return isNaN(d)?'':(d.getMonth()+1)+'/'+d.getDate()+'/'+String(d.getFullYear()).slice(2)};
