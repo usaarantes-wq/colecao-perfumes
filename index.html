@@ -1274,7 +1274,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=4c00d389"></script>
+<script src="supa.js?v=df14f985"></script>
 </head>
 <body><!-- Pacote 45: página de entrada (só para quem ainda não entrou neste aparelho). Inglês no HTML; espanhol e português no dicionário abaixo. -->
 <div id="lp" hidden>
@@ -1326,6 +1326,12 @@ html.lp45 body>*:not(#lp){display:none!important}html.lp45 #lp{display:block}
 @media (min-width:820px){#lp section{padding:104px 40px}#lp .z-ab{padding:0 40px}#lp footer{padding-inline:40px}
 #lp .z-ab .z-gr{grid-template-columns:1.2fr .8fr;align-items:center;padding-top:20px}#lp .z-ab .z-fo{width:350px;height:560px;align-self:end}#lp .z-ab .z-tx{padding-bottom:64px}
 #lp .z-ps{grid-template-columns:repeat(3,1fr);gap:40px}#lp .z-du{grid-template-columns:1.1fr .9fr;gap:72px}#lp .z-du.z-iv .z-fo{order:-1}#lp .z-pl{grid-template-columns:repeat(3,1fr)}}
+/* Pacote 54: ícone no celular */
+html.lp45 body>#gui22{display:block!important}
+#lp .ic54h{display:flex;align-items:center;gap:16px}#lp .ic54h img{border-radius:14px;flex:none}#lp #ic54{padding-block:52px}
+#lp #ic54 ol{display:grid;gap:20px;margin:28px 0}#lp #ic54 li{display:flex;gap:14px}#lp #ic54 li>b{flex:none;width:34px;height:34px;border-radius:50%;background:#0F2A20;color:#F7F1E6;display:grid;place-items:center;font-size:17px}#lp #ic54 li h3{margin-top:4px}#lp #ic54 li p{color:#45524b;margin-top:3px}#lp #ic54 .z-cta{width:100%}
+#lp .ic54d{display:grid;gap:30px;margin-top:32px}#lp .ic54d ol{margin-bottom:0!important}#lp h3.ic54n{font-size:22px}
+@media (min-width:600px){#lp #ic54 .z-cta{width:auto}}@media (min-width:820px){#lp #ic54{padding-block:80px}#lp .ic54d{grid-template-columns:1fr 1fr;gap:72px}}
 @media (prefers-reduced-motion:reduce){#lp .z-cta{transition:none}}
 </style>
 <div class="z-g"><section class="z-ab"><header><span class="z-mk"><img src="icon-192.png" alt="" width="36" height="36">Scentavie</span><button type="button" class="z-lk" data-entrar="conta" data-k="conta">Sign in</button></header>
@@ -1415,11 +1421,26 @@ window.lp45={espera:()=>lp.isConnected?new Promise(r=>solta=r):Promise.resolve()
 if(!Q.has('sobre')&&(app||conhece||/access_token=|error_description=/.test(location.hash)||Q.has('assinou'))){lp.remove();return}
 R.lang=L==='pt'?'pt-BR':L;lp.hidden=false;R.classList.add('lp45');
 if(L!=='en'){const i=L==='es'?0:1;lp.querySelectorAll('[data-k]').forEach(e=>{const t=D[e.dataset.k];if(t)e.innerHTML=t[i]});lp.querySelectorAll('[data-ka]').forEach(e=>{e.alt=D[e.dataset.ka][i]})}
+// ---------- Pacote 54: como pôr o ícone no celular, já certo para iPhone ou Android ----------
+{const T=(en,es,pt)=>({en,es,pt})[L],U=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(U)||(/Macintosh/.test(U)&&navigator.maxTouchPoints>1),and=/Android/.test(U),sam=/SamsungBrowser/.test(U),cri=/CriOS/.test(U);
+const oI=[[T('Tap Share','Toca Compartir','Toque em Compartilhar'),cri?T('The square with an arrow pointing up, next to the address.','El cuadrado con la flecha hacia arriba, junto a la dirección.','O quadrado com a seta para cima, ao lado do endereço.'):T('The square with an arrow pointing up. Don’t see it? Tap the three dots first.','El cuadrado con la flecha hacia arriba. ¿No aparece? Toca antes los tres puntos.','O quadrado com a seta para cima. Não apareceu? Toque antes nos três pontinhos.')],[T('Choose “Add to Home Screen”','Elige “Agregar a Inicio”','Escolha “Adicionar à Tela de Início”'),T('Scroll down the list to find it.','Baja por la lista hasta encontrarlo.','Role a lista para baixo até achar.')],[T('Tap “Add”','Toca “Agregar”','Toque em “Adicionar”'),T('Then open Scentavie from the icon and sign in there.','Luego abre Scentavie desde el ícono e inicia sesión allí.','Depois abra o Scentavie pelo ícone e entre por lá.')]];
+const abre=T('Then open Scentavie from the icon.','Luego abre Scentavie desde el ícono.','Depois abra o Scentavie pelo ícone.');
+const oA=sam?[[T('Tap the three-line menu','Toca el menú de tres líneas','Toque no menu de três risquinhos'),T('At the bottom right.','Abajo a la derecha.','Embaixo, à direita.')],[T('Choose “Add page to”','Elige “Agregar página a”','Escolha “Adicionar página a”'),T('Then tap “Home screen”.','Luego toca “Pantalla de inicio”.','Depois toque em “Tela inicial”.')],[T('Tap “Add”','Toca “Agregar”','Toque em “Adicionar”'),abre]]
+ :[[T('Tap the three dots','Toca los tres puntos','Toque nos três pontinhos'),T('At the top right of the screen.','Arriba a la derecha de la pantalla.','No alto da tela, à direita.')],[T('Choose “Add to Home screen”','Elige “Agregar a la pantalla principal”','Escolha “Adicionar à tela inicial”'),T('On some phones it says “Install app”.','En algunos celulares aparece “Instalar app”.','Em alguns celulares aparece “Instalar app”.')],[T('Tap “Install”','Toca “Instalar”','Toque em “Instalar”'),abre]];
+const li=o=>'<ol>'+o.map((x,i)=>`<li><b>${i+1}</b><div><h3>${x[0]}</h3><p>${x[1]}</p></div></li>`).join('')+'</ol>',cel=ios||and,ap=ios?'iPhone':'Android',s54=document.createElement('section');s54.id='ic54';
+s54.innerHTML=`<div class="z-in"><div class="ic54h"><img src="icon-192.png" alt="" width="60" height="60"><h2>${cel?T('Put Scentavie on your '+ap,'Pon Scentavie en tu '+ap,'Coloque o Scentavie no seu '+ap):T('Put Scentavie on your phone','Pon Scentavie en tu celular','Coloque o Scentavie no seu celular')}</h2></div>
+<p class="z-t">${cel?T('It opens with one tap, like any app. Takes less than a minute.','Se abre con un toque, como cualquier app. Toma menos de 1 minuto.','Ele abre com um toque, como qualquer app. Leva menos de 1 minuto.'):T('Open scentavie.com on your phone and follow these steps.','Abre scentavie.com en tu celular y sigue estos pasos.','Abra scentavie.com no celular e siga estes passos.')}</p>
+${cel?li(ios?oI:oA)+`<button type="button" class="z-cta" data-ver54>${T('See it with pictures','Ver con dibujos','Ver com desenhos')}</button>`:`<div class="ic54d"><div><h3 class="ic54n">iPhone</h3>${li(oI)}</div><div><h3 class="ic54n">Android</h3>${li(oA)}</div></div>`}</div>`;
+lp.querySelector('main').prepend(s54);
+const bt=s54.querySelector('[data-ver54]'),inst=T('Install now','Instalar ahora','Instalar agora');
+if(bt){if(and)addEventListener('beforeinstallprompt',()=>{if(bt.isConnected)bt.textContent=inst});
+ addEventListener('appinstalled',()=>{if(s54.isConnected)s54.querySelector('.z-t').textContent=T('Installed. Close this page and open Scentavie from the icon.','Instalada. Cierra esta página y abre Scentavie desde el ícono.','Instalado. Feche esta página e abra o Scentavie pelo ícone.')});
+ bt.onclick=async()=>{const d=window.__dip;if(d){window.__dip=null;bt.textContent=T('See it with pictures','Ver con dibujos','Ver com desenhos');try{await d.prompt()}catch(e){}return}if(window.guia22)window.guia22('lp')}}}
 lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=1'});
 lp.querySelectorAll('[data-lpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lpl===L));
 lp.addEventListener('click',e=>{const b=e.target.closest('[data-entrar],[data-lpl]');if(!b)return;
   if(b.dataset.lpl){try{localStorage.setItem('mc_lang',b.dataset.lpl)}catch(x){}location.reload();return}
-  if(b.dataset.entrar==='conta'){try{localStorage.setItem('mc_guia','1')}catch(x){}}else window.medir('comecar');fecha()});
+  if(b.dataset.entrar!=='conta')window.medir('comecar');fecha()});
 window.medir('visita')})()</script>
 <script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -2557,6 +2578,7 @@ button.st46{border:0;background:none;padding:0;font:inherit;color:inherit;cursor
 .tb52.tb53>*{grid-template-columns:minmax(0,1fr) 62px 66px 74px;gap:6px}.tb53 b{font-size:14.5px}.tb53 .me53{color:#0f6b45}#pr53 .b22{margin-top:10px}#rel53{display:none}
 @media print{body:has(>#rel53)>*:not(#rel53){display:none!important}html:has(#rel53),body:has(>#rel53){display:block!important;height:auto!important;overflow:visible!important;background:#fff!important;position:static!important}
 #rel53#rel53#rel53{display:block!important}#rel53{font:11pt/1.35 Arial,sans-serif;color:#000}#rel53 h1{font-size:18pt;margin:0 0 2pt}#rel53 h2{font-size:13pt;margin:16pt 0 4pt;break-after:avoid}#rel53 table{width:100%;border-collapse:collapse;font-size:9.5pt}#rel53 th,#rel53 td{text-align:left;padding:4pt 5pt;border-bottom:.5pt solid #999;vertical-align:top;overflow-wrap:anywhere}#rel53 tr{break-inside:avoid}#rel53 .r1 td:last-child,#rel53 .r4 :is(th,td):nth-child(n+2),#rel53 .r6 :is(th,td):nth-child(n+3){text-align:right;white-space:nowrap}#rel53 .nt{font-size:9pt;margin-top:12pt}@page{margin:14mm}}
+.ic54c{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 6px 10px 12px;color:#1c1c1e}.ic54c img{width:44px;height:44px;border-radius:11px;flex:none}.ic54c div{flex:1;min-width:0}.ic54c b{display:block;font-size:16px;line-height:1.25}.ic54c div button{border:0;background:none;padding:0;min-height:44px;margin:-4px 0 -8px;font:inherit;font-size:15.5px;font-weight:600;color:#0F2A20;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.ic54c .ic54x{flex:none;width:44px;height:44px;border:0;background:none;color:#5f5f66;font-size:17px;cursor:pointer}
 </style>
 <div id="rol"><header>
   <div class="top"><h1 id="hi">Scentavie</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><a href="#mais" class="hav" id="hav" aria-label="Sua conta"></a></div>
@@ -3423,7 +3445,7 @@ function renderInicio(){
   const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>`:'<small>Sem sugestão</small>'}</a>`};
   const wx=WX&&WX.c!=null?`<span class="dwx">${gr45(WX.c)}<small>${esc(wd45(WX.desc))}</small></span>`:chipLocal22();
   let H=`<div class="db dash p${DPAL}">`;
-  H+=hoje22(per,per==='noite'?pn:pd,wx);visto47(per,per==='noite'?pn:pd);H+=valor53();
+  H+=hoje22(per,per==='noite'?pn:pd,wx);visto47(per,per==='noite'?pn:pd);H+=cartao54()+valor53();
   {const ach=R.filter(r=>r.best).sort((a,b)=>(b.novo-a.novo));
    const row=r=>{const w=r.w,b=r.best,hs=(w.mon.hist||[]).map(h=>h.p).filter(v=>v>0),prev=hs.length>1?hs[hs.length-2]:null,dl=prev&&+b.preco<prev?prev-(+b.preco):0,alvo=w.mon.alvo&&+b.preco<=+w.mon.alvo,src=w.fotoAsset?blobSrc(w.fotoAsset):'';
      return `<button type="button" class="drow" data-wopen="${w.lid}"><span class="dthumb">${src?`<img src="${esc(src)}" alt="">`:mono(w.nome)}</span><span class="dtx"><b><bdi>${esc(w.nome)}</bdi></b><small>${esc(MNAME(b.loja))}${r.novo&&r.al?' · <em>novidade</em>':''}</small></span><span class="dpr"><b>${usd(+b.preco)}</b>${dl?`<i class="ddn">${IC.baixo}${usd(dl)}</i>`:alvo?'<i class="dok">no alvo</i>':''}</span></button>`};
@@ -4330,7 +4352,7 @@ GUIA22.crios=[['Toque em Compartilhar','É o quadrado com a seta para cima, ao l
 function guia22(antes){return new Promise(fim=>{const velho=document.getElementById('gui22');if(velho)velho.remove();
   const o=document.createElement('div');o.id='gui22';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Coloque o Scentavie na sua tela');document.body.appendChild(o);
   let ap=AND22?'and':'ios';const eu=IOS22?'ios':AND22?'and':'';
-  const fecha=()=>{removeEventListener('beforeinstallprompt',poe);removeEventListener('appinstalled',feito);o.remove();if(antes)try{localStorage.setItem('mc_guia','1')}catch(e){}fim()};
+  const fecha=()=>{removeEventListener('beforeinstallprompt',poe);removeEventListener('appinstalled',feito);o.remove();if(antes==='lp')window.viu54=true;else if(antes)try{localStorage.setItem('mc_guia','1')}catch(e){}fim()};
   const poe=()=>{if(o.isConnected&&ap==='and')pinta()};
   const feito=()=>{if(o.isConnected){o.dataset.feito='1';pinta()}};
   function pinta(){const k=ap==='ios'?(/CriOS/.test(UA22)?'crios':'safari'):/SamsungBrowser/.test(UA22)?'samsung':'chrome',meu=eu===ap,dentro=DENTRO22&&meu,bt=meu&&ap==='and'&&window.__dip&&!o.dataset.feito;
@@ -4339,12 +4361,22 @@ function guia22(antes){return new Promise(fim=>{const velho=document.getElementB
     ${o.dataset.feito&&meu?'<div class="gav ok"><b>✓ Instalado</b><p>Feche esta página e abra o Scentavie pelo ícone.</p></div>':dentro?`<div class="gav"><b>Abra no ${ap==='ios'?'Safari':'Chrome'} primeiro</b><p>Você está dentro de outro app, e daqui não dá para colocar o ícone. Copie o endereço e cole no navegador.</p><button type="button" class="b22 p" data-cop>Copiar o endereço</button></div>`:''}
     ${bt?'<div class="gav ok"><b>Seu celular instala sozinho</b><button type="button" class="b22 p" data-dip>Instalar agora</button><p>Se não funcionar, siga os desenhos abaixo.</p></div>':''}
     <ol>${GUIA22[k].map(([t,x,d],i)=>`<li><div class="gn"><b>${i+1}</b><div><h3>${t}</h3><p>${x}</p></div></div>${d}</li>`).join('')}</ol>
-    <footer>${antes?`<p>${ap==='ios'?'Faça o login só depois, pelo ícone. No iPhone, o login feito aqui não passa para ele.':'Depois é só entrar pelo ícone.'}</p><button type="button" class="b22" data-gf>Continuar sem o ícone</button>`:'<button type="button" class="b22 p" data-gf>Fechar</button>'}</footer></div>`;
+    <footer>${antes?`<p>${ap==='ios'?'Faça o login só depois, pelo ícone. No iPhone, o login feito aqui não passa para ele.':'Depois é só entrar pelo ícone.'}</p><button type="button" class="b22${antes==='lp'?' p':''}" data-gf>${antes==='lp'?L40(['Voltar','Back','Volver']):'Continuar sem o ícone'}</button>`:`${ap==='ios'?`<p>${L40(['Na primeira vez pelo ícone, entre de novo com o seu e-mail.','The first time you open the icon, sign in again with your e-mail.','La primera vez desde el ícono, entra otra vez con tu correo.'])}</p>`:''}<button type="button" class="b22 p" data-gf>Fechar</button>`}</footer></div>`;
     o.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{ap=b.dataset.ap;pinta();o.scrollTop=0});o.querySelector('[data-gf]').onclick=fecha;
     const c=o.querySelector('[data-cop]');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText('https://scentavie.com');c.textContent='✓ Copiado'}catch(e){c.textContent='scentavie.com'}};
     const d=o.querySelector('[data-dip]');if(d)d.onclick=async()=>{const q=window.__dip;window.__dip=null;d.disabled=true;try{await q.prompt()}catch(e){}pinta()}}
   addEventListener('beforeinstallprompt',poe);addEventListener('appinstalled',feito);pinta()})}
-window.guiaAntes=()=>{let v=null;try{v=localStorage.getItem('mc_guia')||localStorage.getItem('mc_email')}catch(e){}return(IOS22||AND22)&&!APP22()&&!v?guia22(true):Promise.resolve()};
+// ===== Pacote 54 (12/25/2026): o convite para pôr o ícone também no login e no Início =====
+const cel54=()=>(IOS22||AND22)&&!APP22(),NOME54=IOS22?'iPhone':'Android';
+const visto54=()=>{try{return localStorage.getItem('mc_icone')==='1'}catch(e){return false}},some54=()=>{try{localStorage.setItem('mc_icone','1')}catch(e){}document.querySelectorAll('#ic54c').forEach(x=>x.remove())};
+if(AND22&&APP22())some54(); // no Android o ícone e o Chrome dividem a memória: quem abre pelo ícone não vê mais o convite no Chrome. No iPhone são separados.
+addEventListener('appinstalled',some54);
+window.guia22=guia22;
+window.linha54=()=>cel54()?`<button class="sec" type="button" data-guia22>${L40([`Colocar o Scentavie na tela do ${NOME54}`,`Put Scentavie on your ${NOME54} screen`,`Poner Scentavie en la pantalla de tu ${NOME54}`])}</button>`:'';
+function cartao54(){if(!cel54()||visto54()||readOnly)return '';
+  return `<div class="ic54c" id="ic54c"><img src="icon-192.png" alt=""><div><b>${L40([`Scentavie na tela do ${NOME54}`,`Scentavie on your ${NOME54} screen`,`Scentavie en la pantalla de tu ${NOME54}`])}</b><button type="button" data-guia22>${L40(['Ver como colocar','See how to add it','Ver cómo ponerlo'])}</button></div><button type="button" class="ic54x" data-nao54 aria-label="${L40(['Não mostrar mais','Don’t show again','No mostrar más'])}">✕</button></div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-nao54]')){some54();toast(L40(['Se mudar de ideia, está em Sua conta.','If you change your mind, it’s under Your account.','Si cambias de idea, está en Tu cuenta.']))}});
+window.guiaAntes=()=>{if(window.viu54)return Promise.resolve();let v=null;try{v=localStorage.getItem('mc_guia')||localStorage.getItem('mc_email')}catch(e){}return(IOS22||AND22)&&!APP22()&&!v?guia22(true):Promise.resolve()};
 
 // ===== Pacote 31 (22/12/2026): promoções oficiais das lojas do radar, no Início =====
 // Vêm da função "promos" (iguais para todos). A última lista fica no aparelho para o cartão não pular na tela ao abrir.
