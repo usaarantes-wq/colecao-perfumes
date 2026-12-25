@@ -668,6 +668,7 @@ nav a{min-width:0}
 .fh .fph .ph{width:100%!important;aspect-ratio:auto!important;background-color:#fff!important}
 .fh .fph .ph.pimg:not(.full){background-repeat:no-repeat!important;background-position:center!important}
 .fh .fb{font-size:13px;color:var(--mut)}
+button.trocafoto{display:block;width:100%;min-height:48px;margin:10px 0 0;border-radius:999px;border:0;background:#14332b;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}
 .fh h2{font-weight:700!important;line-height:1.2!important}
 .fpl{display:flex;flex-wrap:wrap}
 .fpl span{border-radius:999px;color:var(--ink)}
@@ -1521,7 +1522,7 @@ const D=[
 ['Grátis','Free','Gratis'],['Plano Grátis','Free plan','Plan Gratis'],['Plano Plus','Plus plan','Plan Plus'],['Plano Pro','Pro plan','Plan Pro'],['Radar em até 2 perfumes','Radar on up to 2 perfumes','Radar en hasta 2 perfumes'],['Radar em até 100 perfumes','Radar on up to 100 perfumes','Radar en hasta 100 perfumes'],['Radar em até 5 perfumes','Radar on up to 5 perfumes','Radar en hasta 5 perfumes'],['Radar ilimitado','Unlimited radar','Radar ilimitado'],
 ['seu plano','your plan','tu plan'],['Assinar · em breve','Subscribe · coming soon','Suscribirse · pronto'],['Assinar Plus','Subscribe to Plus','Suscribirse a Plus'],['Assinar Pro','Subscribe to Pro','Suscribirse a Pro'],['Gerenciar assinatura','Manage subscription','Gestionar suscripción'],['Cancelar assinatura','Cancel subscription','Cancelar suscripción'],['Cancelar ou mudar assinatura','Cancel or change subscription','Cancelar o cambiar suscripción'],['Reativar assinatura','Reactivate subscription','Reactivar suscripción'],['Cancelada','Canceled','Cancelada'],['Trocar cartão ou plano','Change card or plan','Cambiar tarjeta o plan'],['Cancelar a assinatura?','Cancel your subscription?','¿Cancelar la suscripción?'],['Seu plano continua valendo até o fim do período pago','Your plan stays active until the end of the paid period','Tu plan sigue activo hasta el fin del período pagado'],['Aguarde…','Please wait…','Espera…'],['Assinatura cancelada. Vale até','Subscription canceled. Active until','Suscripción cancelada. Activa hasta'],['Assinatura reativada','Subscription reactivated','Suscripción reactivada'],['Não deu certo. Tente de novo.','That didn\'t work. Try again.','No funcionó. Inténtalo de nuevo.'],['Abrindo o pagamento…','Opening checkout…','Abriendo el pago…'],['Não deu para abrir o pagamento. Tente de novo.','Could not open checkout. Please try again.','No se pudo abrir el pago. Inténtalo de nuevo.'],['Assinatura não concluída.','Subscription not completed.','Suscripción no completada.'],['Assinatura confirmada! Obrigado.','Subscription confirmed! Thank you.','¡Suscripción confirmada! Gracias.'],['O Pro se paga com o primeiro perfume que o radar achar mais barato.','Pro pays for itself with the first perfume the radar finds cheaper.','El Pro se paga solo con el primer perfume que el radar encuentre más barato.'],
 ['Você chegou ao limite do radar','You’ve reached the radar limit','Llegaste al límite del radar'],['Planos do radar','Radar plans','Planes del radar'],['$3,99/mês','$3.99/mo','$3,99/mes'],['$8,99/mês','$8.99/mo','$8,99/mes'],
-['Admin · usuários','Admin · users','Admin · usuarios'],['Carregando…','Loading…','Cargando…'],['Tirar','Remove','Quitar'],['Pro 2 dias','Pro 2 days','Pro 2 días'],['Pro 10 dias','Pro 10 days','Pro 10 días'],['Pro 30 dias','Pro 30 days','Pro 30 días'],['Pro Sempre','Pro forever','Pro siempre'],
+['Admin · usuários','Admin · users','Admin · usuarios'],['Carregando…','Loading…','Cargando…'],['Tirar','Remove','Quitar'],['📷 Trocar foto','📷 Change photo','📷 Cambiar foto'],['🔎 Buscar na internet','🔎 Search online','🔎 Buscar en internet'],['Usar como foto principal','Use as main photo','Usar como foto principal'],['Foto trocada ✓','Photo changed ✓','Foto cambiada ✓'],['Tirada por mim','Taken by me','Tomada por mí'],['Trocar','Change','Cambiar'],['Pro 2 dias','Pro 2 days','Pro 2 días'],['Pro 10 dias','Pro 10 days','Pro 10 días'],['Pro 30 dias','Pro 30 days','Pro 30 días'],['Pro Sempre','Pro forever','Pro siempre'],
 // descobrir (rótulos)
 ['Notas','Notes','Notas'],['Parecidos','Similar','Parecidos'],['Ranking','Ranking','Ranking'],['Notas populares','Popular notes','Notas populares'],['Categorias','Categories','Categorías'],['Buscar nota (ex.: oud, figo, café)','Search a note (e.g. oud, fig, coffee)','Buscar nota (ej.: oud, higo, café)'],
 // à venda
@@ -3582,10 +3583,12 @@ function links(p){
   ['eBay vendidos','https://www.ebay.com/sch/i.html?LH_Sold=1&LH_Complete=1&_nkw='+enc(k)],['Google Shopping','https://www.google.com/search?tbm=shop&q='+enc(k)],
   ['FragranceNet','https://www.fragrancenet.com/search?q='+enc(k)]].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('');
 }
-function foto2(p){return fnBox(p)+foto2b(p)}
-function foto2b(p){const lab=(p.formato==='Amostra'||/decant|amostra/i.test(p.formato||''))?'do meu decant':'minha';
-  if(p.foto2Asset)return `<div class="dk"><img src="${blobSrc(p.foto2Asset)}" alt="Minha foto" data-f2="zoom"><div class="dkt"><b>Minha foto</b><span>${lab==='minha'?'Tirada por mim':'Meu decant'}</span>${!readOnly&&assets?`<div class="dkb"><button data-f2="add" data-id="${esc(p.id)}">Trocar</button><button data-f2="del" data-id="${esc(p.id)}">Tirar</button></div>`:''}</div></div>`;
-  return !readOnly&&assets?`<button class="dkadd" data-f2="add" data-id="${esc(p.id)}">📷 ${lab==='minha'?'Minha foto':'Foto '+lab}</button>`:''}
+function trocaBtn(p){return !readOnly&&assets?`<button class="trocafoto" type="button" data-f2="troca" data-id="${esc(p.id)}">📷 Trocar foto</button>`:''}
+function foto2(p){return trocaBtn(p)+fnBox(p)+foto2b(p)}
+function ehDecant(p){return p.formato==='Amostra'||/decant|amostra/i.test(p.formato||'')}
+function foto2b(p){const dec=ehDecant(p),lab=dec?'do meu decant':'minha';
+  if(p.foto2Asset)return `<div class="dk"><img src="${blobSrc(p.foto2Asset)}" alt="Minha foto" data-f2="zoom"><div class="dkt"><b>Minha foto</b><span>${lab==='minha'?'Tirada por mim':'Meu decant'}</span>${!readOnly&&assets?`<div class="dkb">${dec?`<button data-f2="add" data-id="${esc(p.id)}">Trocar</button>`:`<button data-f2="main" data-id="${esc(p.id)}">Usar como foto principal</button>`}<button data-f2="del" data-id="${esc(p.id)}">Tirar</button></div>`:''}</div></div>`;
+  return dec&&!readOnly&&assets?`<button class="dkadd" data-f2="add" data-id="${esc(p.id)}">📷 ${lab==='minha'?'Minha foto':'Foto '+lab}</button>`:''}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-radar]');if(!b||!window.radarAgora)return;e.preventDefault();e.stopPropagation();
   b.disabled=true;const t0=b.textContent;b.textContent='Conferindo as lojas…';toast('Conferindo as lojas (até 1 minuto)…');
   try{const j=await radarAgora();const P=j.perfumes||[];const al=P.reduce((a,x)=>a+(x.alertas||0),0),ach=P.filter(x=>x.melhor).length;
@@ -3615,7 +3618,7 @@ async function autoWishFotos(){if(wishAutoBusy||readOnly||!col||!assets||!window
   finally{wishAutoBusy=false}}
 function fnBox(p){if(readOnly||!assets||!window.buscarFotos)return '';const tem=!!(p.fotoAsset||p.foto);
   if(!tem&&!FNAUTO.has(p.id)){FNAUTO.add(p.id);setTimeout(()=>fnGo(p.id),60)}
-  return `<div class="fnb" data-fnb="${esc(p.id)}"><button class="dkadd" type="button" data-fn="${esc(p.id)}">🔎 ${tem?'Outra foto':'Buscar foto'}</button><div class="fgrid" hidden></div></div>`}
+  return `<div class="fnb" data-fnb="${esc(p.id)}"><button class="dkadd" type="button" data-fn="${esc(p.id)}">🔎 ${tem?'Buscar na internet':'Buscar foto'}</button><div class="fgrid" hidden></div></div>`}
 async function fnGo(id){const p=items.get(id),box=document.querySelector(`[data-fnb="${CSS.escape(id)}"]`);if(!p||!box)return;const g=box.querySelector('.fgrid'),b=box.querySelector('[data-fn]');
   b.disabled=true;b.textContent='Buscando fotos…';g.hidden=false;g.innerHTML='<p class="fgm">Buscando…</p>';
   try{const L=await buscarFotos([p.marca,p.nome,p.concentracao].filter(Boolean).join(' '));g._L=L;
@@ -3631,6 +3634,10 @@ document.addEventListener('click',async e=>{const fb=e.target.closest('[data-fn]
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-f2]');if(!b)return;const k=b.dataset.f2;
   if(k==='zoom'){b.closest('.dk').classList.toggle('big');return}
   const p=items.get(b.dataset.id);if(!p)return;
+  if(k==='main'){const antes={...p},n={...p,fotoAsset:p.foto2Asset,fotoFull:false};delete n.foto;delete n.foto2Asset;if(await save(n)){detail(p.id);toast('Foto trocada ✓',async()=>{await save(antes);detail(p.id)})}return}
+  if(k==='troca'){const i2=document.createElement('input');i2.type='file';i2.accept='image/*';
+    i2.onchange=async()=>{const f=i2.files[0];if(!f)return;try{toast('Enviando foto…');const r=await assets.upload(await shrink(f)),antes={...items.get(p.id)},n={...antes,fotoAsset:r.id,fotoFull:false};delete n.foto;if(await save(n)){detail(p.id);toast('Foto trocada ✓',async()=>{await save(antes);detail(p.id)})}}catch(err){toast('Foto não enviada: '+(err&&err.message||'erro'))}};
+    i2.click();return}
   if(k==='del'){const old=p.foto2Asset;delete p.foto2Asset;if(await save(p)){detail(p.id);toast('Foto tirada',async()=>{p.foto2Asset=old;await save(p);detail(p.id)})}return}
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
   inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{toast('Enviando foto…');const img=await createImageBitmap(f),sc=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
