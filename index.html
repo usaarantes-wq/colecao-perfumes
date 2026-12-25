@@ -1188,7 +1188,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=88f1bfc8"></script>
+<script src="supa.js?v=0abf5800"></script>
 </head>
 <body><script>// i18n do app v2 (19/12/2026): o app é escrito em português; aqui troca o texto da tela para inglês ou espanhol.
 // Idioma: localStorage mc_lang (en|es|pt), senão o do celular; padrão inglês.
@@ -1197,11 +1197,13 @@ const LS=(()=>{try{return localStorage.getItem('mc_lang')}catch(e){return null}}
 const NAV=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
 const L=window.LANG=['en','es','pt'].includes(LS)?LS:(['es','pt'].includes(NAV)?NAV:'en');
 document.documentElement.lang=L==='pt'?'pt-BR':L;
+window.NL44=L==='en'?'en-US':'pt-BR';
 window.setLang=v=>{try{localStorage.setItem('mc_lang',v)}catch(e){}location.reload()};
 if(L==='pt'){window.tr=s=>s;return}
 const I=L==='en'?0:1;
 // [português, inglês, espanhol]
 const D=[
+["e a", "and the", "y la"],["voce@exemplo.com", "you@example.com", "tu@ejemplo.com"],["o que fica na pele", "what stays on skin", "lo que queda en la piel"],["primeiros minutos", "first minutes", "primeros minutos"],["depois de 20 a 60 min", "after 20 to 60 min", "después de 20 a 60 min"],["Verão", "Summer", "Verano"],["Inverno", "Winter", "Invierno"],["Outono", "Fall", "Otoño"],["Primavera", "Spring", "Primavera"],["📷 Foto do meu decant", "📷 Photo of my decant", "📷 Foto de mi decant"],["Foto do meu decant", "Photo of my decant", "Foto de mi decant"],["Procurando na lista completa…", "Searching the full list…", "Buscando en la lista completa…"],["Abrindo a lista de perfumes…", "Opening the perfume list…", "Abriendo la lista de perfumes…"],["Não achei essa nota. Tente outra ou escolha abaixo.", "I couldn’t find that note. Try another or pick one below.", "No encontré esa nota. Prueba otra o elige una abajo."],["sem votos ainda", "no votes yet", "sin votos todavía"],["Almíscares", "Musks", "Almizcles"],["Pimenta-rosa", "Pink Pepper", "Pimienta rosa"],["Fava-tonka", "Tonka Bean", "Haba tonka"],["Acácia", "Acacia", "Acacia"],["Madeira de Guáiaco", "Guaiac Wood", "Madera de guayaco"],["Guáiaco", "Guaiac", "Guayaco"],["Âmbar Cristalino", "Crystal Amber", "Ámbar cristalino"],["Cisto-ládano", "Cistus Labdanum", "Jara (ládano)"],["Almíscares brancos", "White Musks", "Almizcles blancos"],["ana@exemplo.com", "ana@example.com", "ana@ejemplo.com"],
 // navegação e topo
 ['Início','Home','Inicio'],['Hoje','Today','Hoy'],['Coleção','Collection','Colección'],['Desejos','Wishlist','Deseos'],['Descobrir','Discover','Descubrir'],['À venda','For sale','En venta'],['Mais','More','Más'],
 ['+ Perfume','+ Perfume','+ Perfume'],['Sair','Sign out','Salir'],['Por foto','By photo','Por foto'],['‹ Início','‹ Home','‹ Inicio'],
@@ -2213,9 +2215,9 @@ const R=[
 [/^Dia (\d+)$/,(m,n)=>E('Day ','Día ')+n],
 [/^(\d+) perfumes?$/,(m,n)=>n+(+n===1?' perfume':' perfumes')],
 [/^(\d+) fragrâncias?$/,(m,n)=>n+E(+n===1?' fragrance':' fragrances',+n===1?' fragancia':' fragancias')],
-[/^([\d.]+) votos$/,(m,n)=>n.replace(/\./g,I===0?',':'.')+E(' votes',' votos')],
-[/^\(([\d.]+) votos\)$/,(m,n)=>'('+n.replace(/\./g,I===0?',':'.')+E(' votes)',' votos)')],
-[/^Longa · ([\d.]+) votos$/,(m,n)=>E('Long','Larga')+' · '+n+E(' votes',' votos')],
+[/^([\d.,]+) votos$/,(m,n)=>n.replace(/\./g,I===0?',':'.')+E(' votes',' votos')],
+[/^\(([\d.,]+) votos\)$/,(m,n)=>'('+n.replace(/\./g,I===0?',':'.')+E(' votes)',' votos)')],
+[/^Longa · ([\d.,]+) votos$/,(m,n)=>E('Long','Larga')+' · '+n+E(' votes',' votos')],
 [/^Mostrar mais \((.*)\)$/,(m,n)=>E('Show more (','Mostrar más (')+n+')'],
 [/^Todas as marcas \((\d+)\)$/,(m,n)=>E('All brands (','Todas las marcas (')+n+')'],
 [/^Clima a conferir (.*)$/,(m,n)=>E('Weather to check ','Clima por revisar ')+n],
@@ -2258,7 +2260,7 @@ const R=[
 [/^Último uso: (\S+) · usado (\d+)×$/,(m,d,n)=>E('Last worn: '+d+' · worn '+n+'×','Último uso: '+d+' · usado '+n+'×')],
 [/^Identificado pela foto \(confiança (\S+)\)\. (.*)Confira e toque em Salvar\.$/,(m,c,d)=>{const k={alta:['high','alta'],media:['medium','media'],baixa:['low','baja']}[c]||[c,c];return E('Identified from the photo ('+k[0]+' confidence). '+d+'Check it and tap Save.','Identificado por la foto (confianza '+k[1]+'). '+d+'Revisa y toca Guardar.')}],
 [/^(\d+) perfumes? ainda sem preço nas lojas$/,(m,n)=>n+E(' perfume'+(+n===1?'':'s')+' with no store price yet',' perfume'+(+n===1?'':'s')+' todavía sin precio en tiendas')],
-[/^([\d.]+) avaliações$/,(m,n)=>n+E(' ratings',' valoraciones')],
+[/^([\d.,]+) avaliações$/,(m,n)=>n+E(' ratings',' valoraciones')],
 [/^📅 (Ótimo|Bom|Fraco) p\/ (.+)$/,(m,q,w)=>{const j=MESL.indexOf(w);return '📅 '+({'Ótimo':E('Great','Ideal'),'Bom':E('Good','Bueno'),'Fraco':E('Weak','Flojo')}[q])+E(' for ',' para ')+(j<0?w:I===0?MENL[j]:MESL_ES[j])}],
 [/^(☀️|🌙) (\d+)% p\/ (dia|noite)$/,(m,e,n,d)=>e+' '+n+'% '+(d==='dia'?E('day','día'):E('night','noche'))],
 [/^📡 Projeção (suave|média|forte|enorme)$/,(m,q)=>'📡 '+({suave:E('Soft','Suave'),'média':E('Medium','Media'),forte:E('Strong','Fuerte'),enorme:E('Huge','Enorme')}[q])+E(' projection',' proyección')],
@@ -2267,6 +2269,11 @@ const R=[
 [/^(\p{Extended_Pictographic}️?) (.+)$/u,(m,e,r)=>{const o=tr(r);return o===r?undefined:e+' '+o}],
 [/^(\d+) perfumes adicionados agora$/,(m,n)=>E(n+' perfumes added just now',n+' perfumes agregados ahora')],
 [/^por (.+)$/,(m,n)=>E('by ','por ')+n],
+[/^(.+) (\d+) \((\d+)%\)$/,(m,a,n,p)=>tr(a)+' '+n+' ('+p+'%)'],
+[/^((?:☀️|🌤️|🍂|❄️|🧊) .+) (\d+)$/u,(m,a,n)=>{const o=tr(a);return o===a?undefined:o+' '+n}],
+[/^((?:\p{Extended_Pictographic}️? )?(?:Inverno|Primavera|Verão|Outono) \d+%(?:, )?)+$/u,m=>m.replace(/Inverno|Primavera|Verão|Outono/g,x=>tr(x))],
+[/^· (.+)$/,(m,r)=>{const o=tr(r);return o===r?undefined:'· '+o}],
+[/^([\d.,]+) com (.+) forte$/,(m,n,a)=>n+E(' with strong ',' con ')+tr(a[0].toUpperCase()+a.slice(1)).toLowerCase()+(I===0?'':' fuerte')],
 [/^(.+?) \((\d+)\)$/,(m,a,n)=>tr(a)+' ('+n+')'], // 20/12: nota/marca com contagem, ex. "Cítrico (117)"
 ];
 const miss=window.__i18nMiss=new Set();
@@ -2276,7 +2283,8 @@ function tr(s){if(!s)return s;const t=s.trim();if(!t)return s;let o=M.get(t);
   return s.replace(t,o)}
 window.tr=tr;
 const ATTR=['placeholder','title','aria-label'];
-function walk(root){if(root.nodeType===3){const pe=root.parentElement;if(pe&&(pe.tagName==='SCRIPT'||pe.tagName==='STYLE'||pe.tagName==='TEXTAREA'))return;const v=root.nodeValue,n=tr(v);if(n!==v)root.nodeValue=n;return}
+const NT44=e=>!!(e&&e.closest&&e.closest('bdi,[translate=no]'));
+function walk(root){if(NT44(root.nodeType===3?root.parentElement:root))return;if(root.nodeType===3){const pe=root.parentElement;if(pe&&(pe.tagName==='SCRIPT'||pe.tagName==='STYLE'||pe.tagName==='TEXTAREA'))return;const v=root.nodeValue,n=tr(v);if(n!==v)root.nodeValue=n;return}
   if(root.nodeType!==1||root.tagName==='SCRIPT'||root.tagName==='STYLE')return;
   for(const a of ATTR){const v=root.getAttribute&&root.getAttribute(a);if(v){const n=tr(v);if(n!==v)root.setAttribute(a,n)}}
   if((root.tagName==='INPUT'||root.tagName==='BUTTON')&&/^(button|submit)$/.test(root.type)&&root.value){const n=tr(root.value);if(n!==root.value)root.value=n}
@@ -2373,13 +2381,17 @@ try{const c=localStorage.getItem('mc_tit');if(c&&/^#[0-9a-f]{6}$/i.test(c))docum
 
 // ===== Descobrir (notas, acordes e ranking da base Fragrantica/Kaggle) =====
 let DSC=null,DSCp=null;const dsc={tab:'notas',sel:null,g:'a',lv:0,per:'all',so:'forca'};const WISH=new Map();
+// nota no idioma da tela; "leather" também acha o acorde Couro
+const nota44=t=>{const o=tr(t);return I44?o.toLowerCase():o};const I44=window.LANG!=='pt';
+function achaNota44(v){const q=norm(v).trim();if(!q)return null;const L=[...DSC.notas.map((n,i)=>['n',i,DSC.N[n[0]]]),...DSC.acordes.map((a,i)=>['a',i,DSC.A[a[0]]])].map(x=>[x[0],x[1],[norm(x[2]),norm(tr(x[2]))]]);
+  const x=L.find(x=>x[2].includes(q))||(q.length>2&&(L.find(x=>x[2].some(n=>n.startsWith(q)))||L.find(x=>x[2].some(n=>(' '+n).includes(' '+q)))));return x?{t:x[0],i:x[1]}:null}
 function dscLoad(){return DSCp||(DSCp=fetch('descobrir.json?v=2').then(r=>r.json()).then(j=>{DSC=j;if(view==='descobrir')render();return j}).catch(e=>{DSCp=null;throw e}))}
 const dScore=p=>{const ra=p[4],rv=p[5];return ra&&rv?(rv*ra+300*4.011)/(rv+300):0};
 const GX={m:['♂','#2f7be6'],f:['♀','#e64588'],u:['⚥','#1fae78']};
 function ownMap(){const m=new Map();for(const p of items.values())m.set(norm(p.nome+'|'+p.marca).replace(/[^a-z0-9|]/g,''),p.id);return m}
 function dRow(id,i,own,pc){const p=DSC.P[id];if(!p)return '';const k=norm(p[0]+'|'+DSC.B[p[1]]).replace(/[^a-z0-9|]/g,''),oid=own.get(k),q=oid&&items.get(oid),gx=GX[p[3]];
   const th=q?photo(q):`<div class="ph dph">${esc((p[0]||'?')[0])}</div>`;
-  return `<button class="lr dr" type="button" ${oid?`data-id="${esc(oid)}"`:`data-dp="${id}"`}><span class="rk">${i+1}.</span>${th}<span class="lt"><span class="ln">${esc(p[0])}${gx?` <i class="gx" style="color:${gx[1]}">${gx[0]}</i>`:''}</span><span class="lb">${esc(DSC.B[p[1]])}${p[2]?' · '+p[2]:''}</span>${pc?`<span class="dpc"><i style="width:${pc[1]}%"></i><em>${esc(pc[0])} ${pc[1]}%</em></span>`:''}</span><span class="lv on">${p[4]?'★ '+nf(p[4],2):''}<small>${p[5]?Number(p[5]).toLocaleString('pt-BR')+' votos':''}</small>${oid?'<span class="own">✓ na coleção</span>':WISH.has('w_'+id)?'<span class="own wsh">♥ desejo</span>':''}</span></button>`}
+  return `<button class="lr dr" type="button" ${oid?`data-id="${esc(oid)}"`:`data-dp="${id}"`}><span class="rk">${i+1}.</span>${th}<span class="lt"><span class="ln"><bdi>${esc(p[0])}</bdi>${gx?` <i class="gx" style="color:${gx[1]}">${gx[0]}</i>`:''}</span><span class="lb"><bdi>${esc(DSC.B[p[1]])}</bdi>${p[2]?' · '+p[2]:''}</span>${pc?`<span class="dpc"><i style="width:${pc[1]}%"></i><em>${esc(pc[0])} ${pc[1]}%</em></span>`:''}</span><span class="lv on">${p[4]?'★ '+nf(p[4],2):''}<small>${p[5]?Number(p[5]).toLocaleString(NL44)+' votos':''}</small>${oid?'<span class="own">✓ na coleção</span>':WISH.has('w_'+id)?'<span class="own wsh">♥ desejo</span>':''}</span></button>`}
 function dSeg(items2,cur,attr){return `<div class="oc">${items2.map(([k,t])=>`<button type="button" ${attr}="${k}" class="${String(k)===String(cur)?'on':''}">${t}</button>`).join('')}</div>`}
 const DG=[['a','Tudo'],['f','Feminino'],['m','Masculino'],['u','Unissex']];
 const ACX=[['^doce','🍬','#ff8fb1'],['aromatic','🌿','#5cb85c'],['atalcad|talco','🫧','#b9a7ff'],['especiado quente','🌶️','#ff6b4a'],['especiado fresco','🫚','#e0b25a'],['almiscar','☁️','#a99bff'],['verde','🌱','#4caf50'],['terros','🪨','#a1887f'],['animal','🐾','#b07a50'],['fumad|defumad','💨','#90a4ae'],['balsam','🍯','#e09b3d'],['resin','🪵','#a0522d'],['amadeirad','🌲','#8d6e63'],['cremos','🥛','#f2d6a2'],['metalic','🔩','#9eaab8'],['salgad|salin','🧂','#7fb3d5'],['aquatic|marinh','🌊','#4fb3ff'],['ozon','💨','#7ec8e3'],['tropical','🍍','#ffc233'],['frutad','🍑','#ff9e7a'],['citric','🍋','#ffd54f'],['floral','🌸','#ff7eb6'],['rosa$|^rosa','🌹','#e75480'],['couro','🧳','#b5653a'],['tabaco','🍂','#c08a4b'],['oud','🪵','#9a5f3a'],['baunilh','🍮','#f0b35a'],['ambar|âmbar','🔶','#ff9f43'],['cafe|café','☕','#8d6e63'],['vinho|alcool|bebida|rum|whisk','🍷','#a4243b'],['mel$|^mel','🍯','#e0a030'],['iris|íris|violet','🪻','#9b7fd4'],['lavanda','🪻','#8e7cc3'],['nuts|noz|amendo','🌰','#b07a50'],['cacau|chocol','🍫','#7b4a2e']];
@@ -2396,12 +2408,12 @@ function parHTML(own){
   const p=items.get(dsc.par),[v,n]=accVec(p),hide=dsc.hide!==false;
   const kn=(a,b)=>norm(a+'|'+b).replace(/[^a-z0-9|]/g,''),kp=kn(p.nome,p.marca);
   const tops=[...v.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([i])=>SIM.An[i]);
-  let h=`<div class="sec">Escolha um perfume que você ama</div><div class="parx">${mine.slice(0,10).map(q=>`<button type="button" data-par="${esc(q.id)}" class="${q.id===dsc.par?'on':''}">${photo(q)}<span>${esc(q.nome)}</span></button>`).join('')}</div>`;
-  h+=`<select id="parSel" class="dq">${[...mine].sort((a,b)=>(a.marca+a.nome).localeCompare(b.marca+b.nome)).map(q=>`<option value="${esc(q.id)}"${q.id===dsc.par?' selected':''}>${esc(q.marca+' · '+q.nome)}</option>`).join('')}</select>`;
+  let h=`<div class="sec">Escolha um perfume que você ama</div><div class="parx">${mine.slice(0,10).map(q=>`<button type="button" data-par="${esc(q.id)}" class="${q.id===dsc.par?'on':''}">${photo(q)}<span><bdi>${esc(q.nome)}</bdi></span></button>`).join('')}</div>`;
+  h+=`<select id="parSel" class="dq">${[...mine].sort((a,b)=>(a.marca+a.nome).localeCompare(b.marca+b.nome)).map(q=>`<option translate="no" value="${esc(q.id)}"${q.id===dsc.par?' selected':''}>${esc(q.marca+' · '+q.nome)}</option>`).join('')}</select>`;
   const res=[];for(const [r,w,m] of SIM.rows){if(dsc.g!=='a'&&r[4]!==dsc.g)continue;let d=0;for(const [i,s] of v){const t=w.get(i);if(t)d+=s*t}const sim=d/(n*m);if(r[6]<100||sim<.85||(v.get(r[7][0])||0)<60)continue;const k=kn(r[1],SIM.B[r[2]]||'');if(k===kp||(hide&&own.has(k)))continue;res.push([r,sim])}
   res.sort((a,b)=>b[0][5]-a[0][5]||b[0][6]-a[0][6]);const l=res.slice(0,30);
   l.forEach(([r])=>{if(!DSC.P[r[0]])DSC.P[r[0]]=r.slice(1,7)});
-  h+=`<div class="sec">Parecidos com ${esc(p.nome)}</div>`+dSeg(DG,dsc.g,'data-dg')+dSeg([['1','Só os que não tenho'],['0','Mostrar todos']],hide?'1':'0','data-phide');
+  h+=`<div class="sec">Parecidos com <bdi>${esc(p.nome)}</bdi></div>`+dSeg(DG,dsc.g,'data-dg')+dSeg([['1','Só os que não tenho'],['0','Mostrar todos']],hide?'1':'0','data-phide');
   h+=`<p class="dex">Mesmos acordes principais, na mesma força (${esc(tops.join(', '))}). Ordem pela nota ★.</p>`;
   h+=l.length?`<div class="lg">${l.map(([r,s],i)=>dRow(r[0],i,own,['Parecido',Math.round(s*100)])).join('')}</div>`:'<p class="m">Nenhum perfume bem parecido com esse filtro.</p>';
   return h}
@@ -2413,7 +2425,7 @@ function renderDesc(){
     let l=[];const gs=dsc.g==='a'?['m','f','u']:[dsc.g];
     const PC={},acN=isN&&e[3]!=null?DSC.A[e[3]]:name,TT=DSC.T||70;gs.forEach(g=>(e[2][g]||[]).forEach(x=>{const ar=Array.isArray(x),id=ar?x[0]:x,mk=isN&&ar?x[1]:15,pc=ar?x[isN?2:1]:0;PC[id]=pc;if(!dsc.lv||mk&dsc.lv)l.push(id)}));
     const fz=id=>dScore(DSC.P[id])*(0.5+(PC[id]||0)/200);l=[...new Set(l)].filter(id=>((DSC.P[id]||[])[5]||0)>=100).sort(RSO).slice(0,30);if(dsc.so==='nota')l.sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
-    h+=`<button class="dbk" type="button" data-dback="1">‹ Descobrir</button><div class="dhd"><div><h2 class="dt">${esc(name)}</h2><div class="dpl"><span>${isN?'Nota':'Acorde'}</span><span>${e[1].toLocaleString('pt-BR')} com ${esc(acN.toLowerCase())} forte</span></div></div><div class="dbb">${bub(name)}</div></div>`;
+    h+=`<button class="dbk" type="button" data-dback="1">‹ Descobrir</button><div class="dhd"><div><h2 class="dt">${esc(name)}</h2><div class="dpl"><span>${isN?'Nota':'Acorde'}</span><span>${e[1].toLocaleString(NL44)} com ${esc(acN.toLowerCase())} forte</span></div></div><div class="dbb">${bub(name)}</div></div>`;
     h+=dSeg(DG,dsc.g,'data-dg')+(isN?dSeg([[0,'Tudo'],[1,'Saída'],[2,'Coração'],[4,'Fundo']],dsc.lv,'data-dl'):'');
     h+=`<div class="sec">${isN&&acN!==name?`${esc(name)} com acorde ${esc(acN.toLowerCase())} forte`:`${esc(name)} como acorde principal`}</div><p class="dex">Ordem pela nota ★ · mín. 100 votos</p>`;
     h+=l.length?`<div class="lg">${l.map((id,i)=>dRow(id,i,own,PC[id]?[acN,PC[id]]:null)).join('')}</div>`:'<p class="m">Nenhum perfume bem votado com esse filtro.</p>';
@@ -2425,12 +2437,12 @@ function renderDesc(){
     h+=`<div class="sec">Os mais bem avaliados</div>`+dSeg(DG,dsc.g,'data-dg')+dSeg(yrs,dsc.per,'data-dpr')+`<p class="dex">Ordem pela nota ★ · mín. 100 votos</p>`;
     h+=l.length?`<div class="lg">${l.map((id,i)=>dRow(id,i,own)).join('')}</div>`:'<p class="m">Sem perfumes bem votados nesse ano.</p>';
   }else{
-    h+=`<input id="dq" class="dq" list="dqL" type="search" placeholder="Buscar nota (ex.: oud, figo, café)" autocomplete="off"><datalist id="dqL">${DSC.notas.map(n=>`<option value="${esc(DSC.N[n[0]])}">`).join('')}</datalist>`;
+    h+=`<input id="dq" class="dq" list="dqL" type="search" placeholder="Buscar nota (ex.: oud, figo, café)" autocomplete="off"><datalist id="dqL">${DSC.notas.map(n=>`<option value="${esc(tr(DSC.N[n[0]]))}">`).join('')}</datalist>`;
     h+=`<div class="sec">Notas populares</div><div class="pn">${DSC.notas.slice(0,16).map((n,i)=>`<button type="button" data-dn="${i}">${bub(DSC.N[n[0]])}<span>${esc(DSC.N[n[0]])}</span></button>`).join('')}</div>`;
-    h+=`<div class="sec">Categorias</div><div class="lg">${DSC.acordes.map((a,i)=>`<button class="lr dc" type="button" data-da="${i}">${bub(DSC.A[a[0]])}<span class="ln">${esc(DSC.A[a[0]])}</span><span class="lv">${a[1].toLocaleString('pt-BR')}</span><span class="chev">›</span></button>`).join('')}</div>`;
+    h+=`<div class="sec">Categorias</div><div class="lg">${DSC.acordes.map((a,i)=>`<button class="lr dc" type="button" data-da="${i}">${bub(DSC.A[a[0]])}<span class="ln">${esc(DSC.A[a[0]])}</span><span class="lv">${a[1].toLocaleString(NL44)}</span><span class="chev">›</span></button>`).join('')}</div>`;
   }
   $('#view').innerHTML=h+'</div>';
-  const ps=$('#parSel');if(ps)ps.addEventListener('change',()=>{dsc.par=ps.value;render()});const q=$('#dq');if(q)q.addEventListener('change',()=>{const v=norm(q.value.trim());const i=DSC.notas.findIndex(n=>norm(DSC.N[n[0]])===v);if(i>=0){dsc.sel={t:'n',i};dsc.lv=0;render();irPara32(0)}});
+  const ps=$('#parSel');if(ps)ps.addEventListener('change',()=>{dsc.par=ps.value;render()});const q=$('#dq');if(q)q.addEventListener('change',()=>{if(!q.value.trim())return;const x=achaNota44(q.value);if(x){dsc.sel=x;dsc.lv=0;render();irPara32(0)}else toast('Não achei essa nota. Tente outra ou escolha abaixo.')});
 }
 
 // ===== Lista de desejos (18/12) =====
@@ -2579,11 +2591,11 @@ function wishPage(){
   let h=`<div class="whd"><div><h3>Minha lista de desejos</h3><p class="dex">${L.length?L.length+' perfume'+(L.length>1?'s':'')+(tot?' · '+usd(tot)+' pelos preços que você anotou':''):''}</p></div></div>`;
   h+=readOnly?'<p class="m">Entre pelo claude.ai para salvar sua lista.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="🔎 Buscar perfume para a lista (140 mil na base)" autocomplete="off"><div id="wSug" class="sug"></div></div>`;
   if(!L.length)return h+``+radarCard();
-  return h+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque!==false))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln">${esc(w.nome)}</span><span class="lb">${esc(w.marca)}${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque!==false).map(l=>+l.preco);return ps.length?'<span class="wfl"><b class="wfp">✓ achado '+usd(Math.min(...ps))+'</b>'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque!==false&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString('pt-BR')+' votos':''}</small></span></button>`}).join('')}</div>`+radarCard()}
+  return h+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque!==false))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln"><bdi>${esc(w.nome)}</bdi></span><span class="lb"><bdi>${esc(w.marca)}</bdi>${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque!==false).map(l=>+l.preco);return ps.length?'<span class="wfl"><b class="wfp">✓ achado '+usd(Math.min(...ps))+'</b>'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque!==false&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString(NL44)+' votos':''}</small></span></button>`}).join('')}</div>`+radarCard()}
 const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg>',dn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',wa:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>'};
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo),fora=w.mon.fora;
   const st=fora?'<span class="rkw">Fora do plano</span>':b?`<b class="rkp${al?' ok':''}">${usd(+b.preco)}</b>${b.tester?'<i class="tstb">Tester</i>':''}${b.cupom?'<i class="cpnb">🏷 '+esc(b.cupom.codigo||'%')+'</i>':''}<span class="rks"><i></i>em estoque</span>`:r.chk?'<span class="rkw">sem preço nas lojas</span>':'<span class="rkw">procurando…</span>';
-  return `<section class="rdk${r.novo?' nv':''}${fora?' fo':''}"><button type="button" class="rdr" data-wopen="${w.lid}">${photo(w,'')}<div class="rdt"><b>${esc(w.nome)}</b><small>${esc(w.marca)}${w.ml?' · '+esc(w.ml)+' ml':''}</small>${r.al?`<span class="rda">${esc(r.al.txt)}</span>`:''}</div><div class="rdp">${st}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>
+  return `<section class="rdk${r.novo?' nv':''}${fora?' fo':''}"><button type="button" class="rdr" data-wopen="${w.lid}">${photo(w,'')}<div class="rdt"><b><bdi>${esc(w.nome)}</bdi></b><small><bdi>${esc(w.marca)}</bdi>${w.ml?' · '+esc(w.ml)+' ml':''}</small>${r.al?`<span class="rda">${esc(r.al.txt)}</span>`:''}</div><div class="rdp">${st}${w.mon.alvo?`<small>alvo ${usd(+w.mon.alvo)}</small>`:''}</div></button>
   ${fora?`<div class="rkf"><span>O radar do seu plano já está cheio. Este perfume ficou salvo, sem conferir preço.</span><button type="button" data-wel="planos">Ver planos</button></div>`:`${histLine(w)}${rdMlq(w)}${rdSizes(w,b)}${rdOut(w)}${rdUsed(w)}${r.chk&&r.total?`<p class="rdq">Conferido ${esc(hhmm(r.chk))} · ${r.achou} de ${r.total} lojas</p>`:''}`}</section>`}).join('')}
 const JCUP={c:'FRAG20',p:20};
 function rdBuy(w,b){const L=(w.mon.links||[]).filter(l=>l.url&&/^https:\/\//.test(l.url)&&l.estoque!==false&&!lojaSem(l)).sort((x,y)=>(x===b?-1:y===b?1:0)||((+x.preco||1e9)-(+y.preco||1e9)));if(!L.length)return '';
@@ -2642,10 +2654,10 @@ async function cpFill(){const bx=document.getElementById('cpBox');if(!bx||!windo
   const nome=c=>c.tipo==='frete'?tr('Frete grátis em 1 pedido')+(c.ate?' · '+tr('use até')+' '+((d=>(d.getMonth()+1)+'/'+d.getDate())(new Date(c.ate))):''):c.tipo==='pro5'?tr('5% em toda compra'):c.valor+'% '+tr('na 1ª compra');
   bx.innerHTML='<div class="cph">🎁 '+tr('Cupons na loja de decants')+'</div>'+(L.length?L.map(c=>'<div class="cpi"><div class="cpn"><b>'+esc(nome(c))+'</b><code>'+esc(c.codigo)+'</code></div><button type="button" class="btnl" data-cpc="'+esc(c.codigo)+'">'+tr('Copiar')+'</button>'+(c.tipo==='frete'?'':'<a class="btnl" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+tr('Usar na loja')+' ↗</a>')+'</div>'+(c.tipo==='frete'?'<small class="cpdica">'+tr('O link da loja aceita só 1 código. Copie este e cole no campo “Código de desconto” do checkout.')+'</small>':'')).join('')+'<small>'+tr('No checkout, use o e-mail da sua conta')+' ('+esc(PERFIL.email||'')+'). '+tr('O frete grátis soma com um desconto; o de 1ª compra não soma com o de 5%.')+'</small>':'<small>'+(PERFIL.cancela?tr('Assinatura cancelada: os cupons foram desligados. Reative para usar de novo.'):j&&j.usou?tr('Você já usou seu cupom de 1ª compra.'):tr('Seus cupons aparecem aqui depois que o 1º pagamento for confirmado.'))+'</small>')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cpc]');if(!b)return;const c=b.dataset.cpc;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast(tr('Cupom copiado')+': '+c),()=>toast(c))});
-function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;
+function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;q.addEventListener('focus',()=>{ledTop().catch(()=>{})},{once:true});
   q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){box.classList.remove('on');return}
-    if(!LED){box.innerHTML='<p>Carregando a base… (só na 1ª vez)</p>';box.classList.add('on');try{await ledLoad()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
-    const r=ledSearch(v);box.innerHTML=r.length?r.map(x=>`<button type="button" data-wpick="${x[0]}"><b>${esc(x[1])}</b> — ${esc(LED.B[x[2]])}<small>${[x[3]||'',x[4]?Number(x[4]).toLocaleString('pt-BR')+' votos':''].filter(Boolean).join(' · ')}${WISH.has('w_'+x[0])?' · ♥ já está na lista':''}</small></button>`).join('')+'<p>Toque para ver a ficha e pôr na lista.</p>':'<p>Nada com esse nome na base.</p>';box.classList.add('on')},200)})}
+    if(!LED){box.innerHTML='<p>Abrindo a lista de perfumes…</p>';box.classList.add('on');try{await ledTop()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
+    if(q.value.trim()!==v)return;const r=ledSearch(v);mais44(r,box,()=>q.value.trim()===v&&box.classList.contains('on'),()=>q.dispatchEvent(new Event('input')));box.innerHTML=!r.length&&LTOP?'<p>Procurando na lista completa…</p>':r.length?r.map(x=>`<button type="button" data-wpick="${x[0]}"><b><bdi>${esc(x[1])}</bdi></b> — <bdi>${esc(LED.B[x[2]])}</bdi><small>${[x[3]||'',x[4]?Number(x[4]).toLocaleString(NL44)+' votos':''].filter(Boolean).join(' · ')}${WISH.has('w_'+x[0])?' · ♥ já está na lista':''}</small></button>`).join('')+'<p>Toque para ver a ficha e pôr na lista.</p>':'<p>Nada com esse nome na base.</p>';box.classList.add('on')},200)})}
 async function wishToggle(id){
   if(readOnly||!col){toast('Entre pelo claude.ai para salvar sua lista.');return}
   const k='w_'+id;
@@ -2679,14 +2691,14 @@ async function dscSheet(id,fn,fb){
   if(!DSC){try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}}
   if(!DSC.P[id]&&fn){let d=null;try{d=(await ledShard(id))[id]}catch(e){}let bi=DSC.B.indexOf(fb);if(bi<0){DSC.B.push(fb||'');bi=DSC.B.length-1}DSC.P[id]=[fn,bi,'',d?d[12]:'',d?d[13]:0,d?d[14]:0]}
   const p=DSC.P[id];if(!p)return;const gx=GX[p[3]];
-  openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div class="dsf" id="dsF"></div><div><h2>${esc(p[0])}</h2><div class="bl2"><span>${esc(DSC.B[p[1]])}</span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
+  openSheet(`<div class="ph-head"><span class="tag">Base de perfumes</span><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="dh"><div class="dsf" id="dsF"></div><div><h2><bdi>${esc(p[0])}</bdi></h2><div class="bl2"><span><bdi>${esc(DSC.B[p[1]])}</bdi></span>${p[2]?`<span class="yr">${p[2]}</span>`:''}${gx?`<span style="color:${gx[1]}">${gx[0]}</span>`:''}</div></div><div class="bdg">${p[4]?`<div class="b5 ${p[4]>=4?'bg':p[4]>=3.5?'ba':'br'}">★ ${esc(nf(p[4],2))}</div>`:''}</div></div><div id="dsN"><p class="m">Carregando notas…</p></div>
   ${WISH.has('w_'+id)?`<button class="pri comprei cbtop" type="button" data-dadd="${id}">✓ Comprei → mover para a Coleção</button>`+wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Quero + radar'}</button><button class="pri${WISH.has('w_'+id)?' comprei':''}" type="button" data-dadd="${id}">${WISH.has('w_'+id)?'✓ Comprei → mover para a Coleção':'＋ Adicionar à coleção'}</button>`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
   dscFoto(id,DSC.B[p[1]]+' '+p[0]);
   let d;try{d=(await ledShard(id))[id]}catch(e){}
   const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<p class="m">Notas indisponíveis.</p>';return}
   const N=i=>DSC.N[i],tiers=[['Saída',d[2]],['Coração',d[3]],['Fundo',d[4]]];
   const pseudo={topo:d[2].map(N).join(', '),coracao:(d[3].length?d[3]:d[5]).map(N).join(', '),fundo:d[4].map(N).join(', ')};
-  box.innerHTML=`${d[1].length?`<div class="acc">${d[1].slice(0,6).map(a=>`<span><i style="--n:${noteCat(DSC.A[a])[2]}"></i>${esc(DSC.A[a])}</span>`).join('')}</div>`:''}<div class="sec">Como cheira</div>${pyramid(pseudo)}<p class="dex">${p[5]?Number(p[5]).toLocaleString('pt-BR')+' votos':''}</p>`;
+  box.innerHTML=`${d[1].length?`<div class="acc">${d[1].slice(0,6).map(a=>`<span><i style="--n:${noteCat(DSC.A[a])[2]}"></i>${esc(DSC.A[a])}</span>`).join('')}</div>`:''}<div class="sec">Como cheira</div>${pyramid(pseudo)}<p class="dex">${p[5]?Number(p[5]).toLocaleString(NL44)+' votos':''}</p>`;
 }
 
 // ===== Classificação (radar) — votos da comunidade Fragrantica, base Kaggle Le Decanteur set/2026 =====
@@ -2721,7 +2733,7 @@ function classif(p){
   if(!tabs.length)return '';
   if(!tabs.some(([k])=>k===clsTab))clsTab=tabs[0][0];
   const b=clsBody(p,clsTab);
-  return `<div id="clsWrap"><div class="sec">Classificação</div><div class="cls" id="clsBox"><div class="oc cseg">${tabs.map(([k,t])=>`<button type="button" data-ct="${k}" data-cid="${esc(p.id)}" class="${k===clsTab?'on':''}">${t}</button>`).join('')}</div>${b.v?`<div class="rdv">${Number(b.v).toLocaleString('pt-BR')} avaliações</div>`:''}${b.h}<p class="rdf">Votos da comunidade</p></div></div>`;
+  return `<div id="clsWrap"><div class="sec">Classificação</div><div class="cls" id="clsBox"><div class="oc cseg">${tabs.map(([k,t])=>`<button type="button" data-ct="${k}" data-cid="${esc(p.id)}" class="${k===clsTab?'on':''}">${t}</button>`).join('')}</div>${b.v?`<div class="rdv">${Number(b.v).toLocaleString(NL44)} avaliações</div>`:''}${b.h}<p class="rdf">Votos da comunidade</p></div></div>`;
 }
 function pyrIco(k){const c=n=>n===k?'var(--ink)':'#d6d6e0';
   return `<svg viewBox="0 0 22 20" aria-hidden="true"><polygon points="11,1 14.33,7 7.67,7" fill="${c(0)}"/><polygon points="7.4,7.8 14.6,7.8 17.4,12.6 4.6,12.6" fill="${c(1)}"/><polygon points="4.1,13.4 17.9,13.4 21,19 1,19" fill="${c(2)}"/></svg>`}
@@ -2735,22 +2747,22 @@ function avalia(p){
   const r=r5(p),to10=(n,e)=>n!=null&&n!==''&&e?n/e*10:null;
   const box=(t,c,v,src,tx,est,sc=10,dc=1)=>`<div style="--c:${c}"><b>${t}</b>${v!=null?`<strong>${esc(num(v,dc))}<span>/${sc}</span></strong><small>${esc(src)}</small>`:tx?`<strong class="tx">${esc(tx)}</strong><small>${est?'estimativa, não medida':'sem nota numérica'}</small>`:`<strong class="nd">—</strong><small>${esc(src)}</small>`}</div>`;
   const du=to10(p.duracaoNota,p.duracaoEscala),pj=to10(p.projecaoNota,p.projecaoEscala);
-  const dsrc=du!=null?[p.duracao,(p.duracaoVotos?''+Number(p.duracaoVotos).toLocaleString('pt-BR')+' votos':'')].filter(Boolean).join(' · '):(p.duracao?p.duracao+(p.duracaoEstimada?' (estimativa)':''):'Sem dado');
-  const psrc=pj!=null?[p.projecao,(p.projecaoVotos?''+Number(p.projecaoVotos).toLocaleString('pt-BR')+' votos':'')].filter(Boolean).join(' · '):(p.projecao?p.projecao+(p.projecaoEstimada?' (estimativa)':''):'Sem dado');
+  const dsrc=du!=null?[p.duracao,(p.duracaoVotos?''+Number(p.duracaoVotos).toLocaleString(NL44)+' votos':'')].filter(Boolean).join(' · '):(p.duracao?p.duracao+(p.duracaoEstimada?' (estimativa)':''):'Sem dado');
+  const psrc=pj!=null?[p.projecao,(p.projecaoVotos?''+Number(p.projecaoVotos).toLocaleString(NL44)+' votos':'')].filter(Boolean).join(' · '):(p.projecao?p.projecao+(p.projecaoEstimada?' (estimativa)':''):'Sem dado');
   const mn=p.minhaNota!=null&&p.minhaNota!==''?+p.minhaNota:null;
-  return `<div class="sec">Avaliação</div><div class="av">${box('Fragrância','var(--cBlue)',r?+p.rating:null,r?(p.votos?Number(p.votos).toLocaleString('pt-BR')+' votos':''):'Sem rating',0,0,(+p.ratingEscala||(+p.rating>5?10:5)),(+p.ratingEscala||(+p.rating>5?10:5))===5?2:1)}${box('Durabilidade','var(--cPink)',du,dsrc,du==null&&p.duracao,p.duracaoEstimada)}${box('Projeção','var(--cPurp)',pj,psrc,pj==null&&p.projecao,p.projecaoEstimada)}${box('Minha nota','var(--cGreen)',mn,mn!=null?'sua avaliação':'Edite para dar nota')}</div>`;
+  return `<div class="sec">Avaliação</div><div class="av">${box('Fragrância','var(--cBlue)',r?+p.rating:null,r?(p.votos?Number(p.votos).toLocaleString(NL44)+' votos':''):'Sem rating',0,0,(+p.ratingEscala||(+p.rating>5?10:5)),(+p.ratingEscala||(+p.rating>5?10:5))===5?2:1)}${box('Durabilidade','var(--cPink)',du,dsrc,du==null&&p.duracao,p.duracaoEstimada)}${box('Projeção','var(--cPurp)',pj,psrc,pj==null&&p.projecao,p.projecaoEstimada)}${box('Minha nota','var(--cGreen)',mn,mn!=null?'sua avaliação':'Edite para dar nota')}</div>`;
 }
 function parece(p){
   const v=(Array.isArray(p.smells)?p.smells:[]),sim=similares(p);
   const me=p.pareceCom?`<div class="box">${esc(p.pareceCom)}</div>`:'';
-  const col=sim.length?`<div class="sub">Na sua coleção · pelas notas em comum</div><div class="sg">${sim.slice(0,3).map(x=>`<button type="button" data-open="${esc(x.q.id)}">${photo(x.q)}<b>${esc(x.q.nome)}</b><small>${esc(x.q.marca)}</small><div class="vb"><i style="width:${Math.round(Math.min(1,x.sc)*100)}%"></i></div><small>${Math.round(Math.min(1,x.sc)*100)}% parecido</small></button>`).join('')}</div>`:'';
+  const col=sim.length?`<div class="sub">Na sua coleção · pelas notas em comum</div><div class="sg">${sim.slice(0,3).map(x=>`<button type="button" data-open="${esc(x.q.id)}">${photo(x.q)}<b><bdi>${esc(x.q.nome)}</bdi></b><small><bdi>${esc(x.q.marca)}</bdi></small><div class="vb"><i style="width:${Math.round(Math.min(1,x.sc)*100)}%"></i></div><small>${Math.round(Math.min(1,x.sc)*100)}% parecido</small></button>`).join('')}</div>`:'';
   const own=ownMap();
-  const fr=v.length?`<div class="sub">Lembra · votos da comunidade</div><div class="lm">${v.map(([n,b,u,d,id])=>{const pc=Math.round(u/(u+d)*100),oid=own.get(norm(n+'|'+b).replace(/[^a-z0-9|]/g,''));return `<div class="lmr" ${oid?`data-open="${esc(oid)}"`:id?`data-sm="${id}" data-smn="${esc(n)}" data-smb="${esc(b)}"`:''}><div class="r1"><span><b>${esc(n)}</b>${b?` <small>${esc(b)}</small>`:''}${oid?' <i class="own">✓ na coleção</i>':''}</span><em>${u.toLocaleString('pt-BR')} votos</em></div><div class="vb"><i style="width:${pc}%"></i></div><em>${pc}% concordam${oid||id?' · toque para ver':''}</em></div>`}).join('')}</div>`:'';
+  const fr=v.length?`<div class="sub">Lembra · votos da comunidade</div><div class="lm">${v.map(([n,b,u,d,id])=>{const pc=Math.round(u/(u+d)*100),oid=own.get(norm(n+'|'+b).replace(/[^a-z0-9|]/g,''));return `<div class="lmr" ${oid?`data-open="${esc(oid)}"`:id?`data-sm="${id}" data-smn="${esc(n)}" data-smb="${esc(b)}"`:''}><div class="r1"><span><b><bdi>${esc(n)}</bdi></b>${b?` <small><bdi>${esc(b)}</bdi></small>`:''}${oid?' <i class="own">✓ na coleção</i>':''}</span><em>${u.toLocaleString(NL44)} votos</em></div><div class="vb"><i style="width:${pc}%"></i></div><em>${pc}% concordam${oid||id?' · toque para ver':''}</em></div>`}).join('')}</div>`:'';
   const none=!fr&&!me&&!col?`<p class="m">Sem comparação cadastrada. Anote em Editar › Parece com.</p>`:'';
   return `<div class="sec">Parece com</div>${me}${col}${fr}${none}<a class="pcl" href="${esc(fragUrl(p))}" target="_blank" rel="noopener">Ver mais parecidos ↗</a>`;
 }
 const CC=k=>`var(--${CLIMA[k]?k:'pendente'})`;
-const num=(v,d=1)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const num=(v,d=1)=>Number(v).toLocaleString(NL44,{maximumFractionDigits:d});
 
 const GEN={m:'Masculino',f:'Feminino',u:'Unissex'};
 const FAMS=['Floral','Cítrico','Âmbar / Oriental','Amadeirado','Frutado','Aromático / Fougère','Couro','Gourmand','Chipre','Oud','Baunilha','Aquático','Tabaco','Almiscarado / Aldeídico','A classificar'];
@@ -2769,12 +2781,14 @@ const FULL=new Set([]);
 function photo(p,cls){
   const src=p.fotoAsset?blobSrc(p.fotoAsset):(p.foto&&/^i\/\d+\.webp$/.test(p.foto)?p.foto:'');
   const full=p.fotoAsset?!!p.fotoFull:(src&&FULL.has(+src.slice(2,-5)));
-  return src?`<div class="ph pimg${full?' full':''}" role="img" aria-label="${esc(p.nome||'')}" style="--img:url('${esc(src)}')" ${cls||''}></div>`:`<div class="ph">${esc((p.nome||'?')[0])}</div>`;
+  return src?`<div class="ph pimg${full?' full':''}" role="img" translate="no" aria-label="${esc(p.nome||'')}" style="--img:url('${esc(src)}')" ${cls||''}></div>`:`<div class="ph">${esc((p.nome||'?')[0])}</div>`;
 }
-const nf=(v,d)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(v,d)=>Number(v).toLocaleString(NL44,{minimumFractionDigits:d,maximumFractionDigits:d});
 
 function rating(p){if(!p.rating)return '';const e=+p.ratingEscala||5;return '★ '+nf(p.rating,e==10?1:2)+(e!=5?'/'+e:'')}
 function minha(p){return p.minhaNota!=null&&p.minhaNota!==''?'Minha nota '+nf(p.minhaNota,p.minhaNota%1?1:0)+'/10':''}
+const NT44c=new Map();
+function notas44(p){if(!I44)return '';const t=[p.principais,p.topo,p.coracao,p.fundo,p.familiaOriginal,p.familia].filter(Boolean).join(',');let o=NT44c.get(t);if(o===undefined){o=t.split(/\s*[,;/]\s*/).map(x=>tr(x)).join(' ');if(NT44c.size>4000)NT44c.clear();NT44c.set(t,o)}return o}
 function filtered(){
   const q=norm($('#q').value),fo=$('#fFormato').value,cl=$('#fClima').value,fa=$('#fFam').value,ord=$('#fOrd').value,ma=$('#fMarca').value,ge=$('#fGen').value,n1=$('#fN1').value,n2=$('#fN2').value;
   {const na=[fo,cl,fa,ma,ge,n1,n2].filter(Boolean).length;$('#fLimpa').hidden=!(q||na);document.body.classList.toggle('flt',!!(q||na));const b=$('#fBtn');b.textContent=na?'⚙︎ Filtros ('+na+')':'⚙︎ Filtros';b.classList.toggle('on',na>0)}
@@ -2788,7 +2802,7 @@ function filtered(){
     if(ma&&p.marca!==ma)return false;
     if(ge&&p.genero!==ge)return false;
     if(n1&&!hnHit(p,n1))return false;if(n2&&!hnHit(p,n2))return false;
-    if(q&&!norm([p.nome,p.marca,p.principais,p.topo,p.coracao,p.fundo,p.familiaOriginal,p.familia,...famOf(p)].join(' ')).includes(q))return false;
+    if(q&&!norm([p.nome,p.marca,p.principais,p.topo,p.coracao,p.fundo,p.familiaOriginal,p.familia,...famOf(p),notas44(p)].join(' ')).includes(q))return false;
     return true});
   const c={nome:(x,y)=>norm(x.nome).localeCompare(norm(y.nome)),marca:(x,y)=>norm(x.marca+x.nome).localeCompare(norm(y.marca+y.nome)),
     rating:(x,y)=>(r5(y)||0)-(r5(x)||0),minha:(x,y)=>(+y.minhaNota||-1)-(+x.minhaNota||-1)||(r5(y)||0)-(r5(x)||0),recente:(x,y)=>(y.atualizado||'').localeCompare(x.atualizado||''),uso:(x,y)=>(lastUse(x)||'').localeCompare(lastUse(y)||'')||norm(x.nome).localeCompare(norm(y.nome)),restante:(x,y)=>(x.restante===''||x.restante==null?999:+x.restante)-(y.restante===''||y.restante==null?999:+y.restante)||norm(x.nome).localeCompare(norm(y.nome))};
@@ -2804,9 +2818,9 @@ function brandStats(ma,all){
   const best=at.filter(p=>p.rating).sort((x,y)=>(+y.ratingEscala===10?y.rating/2:y.rating)-(+x.ratingEscala===10?x.rating/2:x.rating))[0];
   const ec={};at.forEach(p=>{const k=estDom(p);if(k)ec[k]=(ec[k]||0)+1});
   $('#stats').innerHTML=`<div class="bsum"><div class="bh"><b class="bn">${esc(ma)}</b><button type="button" class="bx" data-a="clrMarca" aria-label="Ver coleção inteira">× coleção inteira</button></div>
-  <div class="bl"><span><b>${at.length}</b>${at.length===1?'perfume':'perfumes'}</span><span>${fr} ${fr===1?'frasco':'frascos'}${at.length-fr?' · '+(at.length-fr)+' amostra'+(at.length-fr>1?'s':''):''}</span>${avg?`<span>★ média ${avg.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`:''}</div>
+  <div class="bl"><span><b>${at.length}</b>${at.length===1?'perfume':'perfumes'}</span><span>${fr} ${fr===1?'frasco':'frascos'}${at.length-fr?' · '+(at.length-fr)+' amostra'+(at.length-fr>1?'s':''):''}</span>${avg?`<span>★ média ${avg.toLocaleString(NL44,{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`:''}</div>
   <div class="bl">${EST.filter(([k])=>ec[k]).map(([k,l])=>`<span class="bes">${l} <b>${ec[k]}</b></span>`).join('')||'<span>Sem dados de estação</span>'}</div>
-  ${best?`<div class="bl"><span>Melhor avaliado: <b>${esc(best.nome)}</b> ${rating(best)}</span></div>`:''}</div>`;
+  ${best?`<div class="bl"><span>Melhor avaliado: <b><bdi>${esc(best.nome)}</bdi></b> ${rating(best)}</span></div>`:''}</div>`;
   return at;
 }
 function stats(){
@@ -2854,7 +2868,7 @@ function render(){
     if(ord==='uso')return lastUse(p)?fmt(lastUse(p)):'nunca';
     return p.ml?p.ml+' ml':(p.formato!=='Frasco'?p.formato:'')};
   const lab=(ORDS.find(o=>o[0]===ord)||ORDS[0])[1];
-  $('#view').innerHTML=`<div class="oc oco">${ORDS.map(([k,t])=>`<button type="button" data-ord="${k}" class="${k===ord?'on':''}">${t}</button>`).join('')}</div>`+(a.length?`<div class="lg"><div class="lh"><b>${esc(lab.toUpperCase())}</b><span>${a.length} fragrância${a.length>1?'s':''}</span></div>${a.slice(0,shown).map(p=>`<button class="lr" type="button" data-id="${esc(p.id)}">${photo(p)}<span class="lt"><span class="ln">${esc(p.nome)}</span><span class="lb">${esc(p.marca)}${p.formato&&p.formato!=='Frasco'?' · '+esc(p.formato):''}</span></span><span class="lv${ord!=='nome'&&ord!=='marca'&&ord!=='recente'?' on':''}">${esc(val(p))}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?'<span class="sale">À VENDA</span>':''}</span></button>`).join('')}</div>`:`<p class="empty">${view==='venda'&&!$('#q').value&&!document.body.classList.contains('flt')?'Nenhum perfume à venda agora. Abra a ficha de um perfume e toque em “Vender / anunciar”.':'Nada encontrado com esses filtros.'}</p>`);
+  $('#view').innerHTML=`<div class="oc oco">${ORDS.map(([k,t])=>`<button type="button" data-ord="${k}" class="${k===ord?'on':''}">${t}</button>`).join('')}</div>`+(a.length?`<div class="lg"><div class="lh"><b>${esc(lab.toUpperCase())}</b><span>${a.length} fragrância${a.length>1?'s':''}</span></div>${a.slice(0,shown).map(p=>`<button class="lr" type="button" data-id="${esc(p.id)}">${photo(p)}<span class="lt"><span class="ln"><bdi>${esc(p.nome)}</bdi></span><span class="lb"><bdi>${esc(p.marca)}</bdi>${p.formato&&p.formato!=='Frasco'?' · '+esc(p.formato):''}</span></span><span class="lv${ord!=='nome'&&ord!=='marca'&&ord!=='recente'?' on':''}">${esc(val(p))}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?'<span class="sale">À VENDA</span>':''}</span></button>`).join('')}</div>`:`<p class="empty">${view==='venda'&&!$('#q').value&&!document.body.classList.contains('flt')?'Nenhum perfume à venda agora. Abra a ficha de um perfume e toque em “Vender / anunciar”.':'Nada encontrado com esses filtros.'}</p>`);
   $('#more').style.display=a.length>shown?'block':'none';
   $('#more').textContent=`Mostrar mais (${a.length-shown})`;
 }
@@ -2883,7 +2897,7 @@ function fillOpts(){
   {const fc=new Map();for(const p of items.values()){if(!na22(p))continue;famOf(p).forEach(f=>fc.set(f,(fc.get(f)||0)+1))}
    const fs=$('#fFam'),fcur=fs.value;fs.innerHTML='<option value="">Toda família</option>'+[...fc].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).map(([f,c])=>`<option value="${esc(f)}">${esc(f)} (${c})</option>`).join('');fs.value=fcur}
   const sel=$('#fMarca'),cur=sel.value;
-  sel.innerHTML='<option value="">Todas as marcas ('+mc.size+')</option>'+[...mc].sort((a,b)=>norm(a[0]).localeCompare(norm(b[0]))).map(([m,c])=>`<option value="${esc(m)}">${esc(m)} (${c})</option>`).join('');
+  sel.innerHTML='<option value="">Todas as marcas ('+mc.size+')</option>'+[...mc].sort((a,b)=>norm(a[0]).localeCompare(norm(b[0]))).map(([m,c])=>`<option translate="no" value="${esc(m)}">${esc(m)} (${c})</option>`).join('');
   sel.value=cur;
   $('#dlNotas').innerHTML=[...nc].sort((a,b)=>b[1]-a[1]).slice(0,400).map(([n])=>`<option value="${esc(n)}">`).join('');
 }
@@ -2907,12 +2921,12 @@ function calHTML(){const n=new Date();if(!calM)calM=[n.getFullYear(),n.getMonth(
   return `<div class="sec2">📅 Diário de uso</div><div class="cal"><div class="ch"><button type="button" data-cal="-1" aria-label="Mês anterior">‹</button><b>${MES[mo]} ${y}</b><button type="button" data-cal="1" aria-label="Próximo mês">›</button></div>
   <div class="g7">${['D','S','T','Q','Q','S','S'].map(w=>`<span class="wd">${w}</span>`).join('')}${c}</div></div>
   <p class="fine" style="margin-top:6px">Toque num dia para ver, adicionar ou tirar o que usou.</p><div class="uha two"><button type="button" data-usei>✓ Usei hoje</button><button type="button" data-stats="ano">Estatísticas</button></div>
-  ${top.length?`<div class="sec2">Mais usados em ${MES[mo]} <span style="color:var(--mut);font-size:14px">· ${tot} uso${tot>1?'s':''}, ${Object.keys(cnt).length} perfume${Object.keys(cnt).length>1?'s':''}</span></div><div class="top5">${top.map(([id,q])=>{const p=items.get(id);return `<button type="button" data-det="${esc(id)}">${photo(p)}<span><span class="b" style="color:var(--gold);font-size:11px;font-weight:700;text-transform:uppercase">${esc(p.marca)}</span><br>${esc(p.nome)}</span><span class="q">${q}×</span></button>`}).join('')}</div>`:''}`}
+  ${top.length?`<div class="sec2">Mais usados em ${MES[mo]} <span style="color:var(--mut);font-size:14px">· ${tot} uso${tot>1?'s':''}, ${Object.keys(cnt).length} perfume${Object.keys(cnt).length>1?'s':''}</span></div><div class="top5">${top.map(([id,q])=>{const p=items.get(id);return `<button type="button" data-det="${esc(id)}">${photo(p)}<span><span class="b" style="color:var(--gold);font-size:11px;font-weight:700;text-transform:uppercase"><bdi>${esc(p.marca)}</bdi></span><br><bdi>${esc(p.nome)}</bdi></span><span class="q">${q}×</span></button>`}).join('')}</div>`:''}`}
 function daySheet(k){const L=(usoMap()[k]||[]),[y,m,d]=k.split('-');
   const at=[...items.values()].filter(p=>p.situacao==='Ativo').sort((a,b)=>norm(a.marca+a.nome).localeCompare(norm(b.marca+b.nome)));
   openSheet(`<div class="ph-head"><h2>${new Date(+y,m-1,+d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
-  ${L.length?`<div class="dayl">${L.map(x=>`<div>${photo(x.p)}<span><b>${esc(x.p.nome)}</b><br><span class="m">${esc(x.p.marca)} · ${x.per==='noite'?'🌙 noite':'☀️ dia'}</span></span><button type="button" class="x2" data-a="rmuso" data-id="${esc(x.p.id)}" data-u="${esc(x.u)}" data-day="${k}">Tirar</button></div>`).join('')}</div>`:'<p class="m">Nenhum perfume marcado neste dia.</p>'}
-  ${readOnly?'':`<div class="addu"><b>Adicionar perfume usado</b><select id="auP" aria-label="Perfume"><option value="">Escolha o perfume…</option>${at.map(p=>`<option value="${esc(p.id)}">${esc(p.marca+' · '+p.nome)}</option>`).join('')}</select>
+  ${L.length?`<div class="dayl">${L.map(x=>`<div>${photo(x.p)}<span><b><bdi>${esc(x.p.nome)}</bdi></b><br><span class="m"><bdi>${esc(x.p.marca)}</bdi> · ${x.per==='noite'?'🌙 noite':'☀️ dia'}</span></span><button type="button" class="x2" data-a="rmuso" data-id="${esc(x.p.id)}" data-u="${esc(x.u)}" data-day="${k}">Tirar</button></div>`).join('')}</div>`:'<p class="m">Nenhum perfume marcado neste dia.</p>'}
+  ${readOnly?'':`<div class="addu"><b>Adicionar perfume usado</b><select id="auP" aria-label="Perfume"><option value="">Escolha o perfume…</option>${at.map(p=>`<option translate="no" value="${esc(p.id)}">${esc(p.marca+' · '+p.nome)}</option>`).join('')}</select>
   <select id="auT" aria-label="Período"><option value="dia">☀️ Dia</option><option value="noite">🌙 Noite</option></select><button type="button" data-a="adduso" data-day="${k}">Adicionar</button></div>`}`)}
 async function addUso(p,k,per){const e=k+(per==='noite'?'|n':'');const u=(p.usos||[]).filter(x=>x!==e);u.push(e);u.sort().reverse();return save({...p,usos:u.slice(0,2000)})}
 function diasSem(p){const u=lastUse(p);if(!u)return null;return Math.round((new Date(hojeISO())-new Date(u))/864e5)}
@@ -2921,7 +2935,7 @@ function restBar(p){if(p.restante==null||p.restante==='')return '';const r=Math.
 function notasHTML(p){const a=rating(p),b=minha(p);if(!a&&!b)return '';return `<span class="nts">${b?`<span class="nt me">${esc(b)}</span>`:''}${a?`<span class="nt fr">${esc(a)}</span>`:''}</span>`}
 function gCard(p){
   const sub=[p.concentracao&&p.concentracao.length<18?p.concentracao:'',p.formato!=='Frasco'?p.formato:''].filter(Boolean).join(' · ');
-  return `<button class="card g" type="button" data-id="${esc(p.id)}" style="--c:${CC(p.clima)}">${photo(p)}<span class="t"><span class="b">${esc(p.marca)}</span><span class="n">${esc(p.nome)}</span>${sub?`<span class="m">${esc(sub)}</span>`:''}${notasHTML(p)}${restBar(p)}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?`<span class="tags"><span class="tag sale">À venda ${p.venda.preco?usd(+p.venda.preco):''}</span></span>`:''}</span></button>`}
+  return `<button class="card g" type="button" data-id="${esc(p.id)}" style="--c:${CC(p.clima)}">${photo(p)}<span class="t"><span class="b"><bdi>${esc(p.marca)}</bdi></span><span class="n"><bdi>${esc(p.nome)}</bdi></span>${sub?`<span class="m">${esc(sub)}</span>`:''}${notasHTML(p)}${restBar(p)}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?`<span class="tags"><span class="tag sale">À venda ${p.venda.preco?usd(+p.venda.preco):''}</span></span>`:''}</span></button>`}
 /* ---------- Tela Hoje ---------- */
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const wxN=x=>(x===null||x===undefined||x===''||typeof x==='boolean')?NaN:+String(x).replace(/[^\d.\-]/g,'');
@@ -3006,10 +3020,10 @@ function wxIco(d,per){d=norm(d||'');if(/tempest|trovo/.test(d))return '⛈️';i
 
 function hvBtns(p,per,k){const hoje=(p.usos||[]).includes(hojeISO()+(per==='noite'?'|n':''));
   return `<div class="ic">${hoje?`<button class="done" type="button" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button class="use" type="button" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">✓ Usar hoje</button>`}<button type="button" data-a="outro" data-per="${per}" data-k="${k}" aria-label="Outra sugestão">🔄</button></div>`}
-function hvStar(p){const r=r5(p);return r?`<span class="rt ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${r.toFixed(2).replace('.',',')}</span>`:''}
+function hvStar(p){const r=r5(p);return r?`<span class="rt ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}
 function hvSrc(p){return p.fotoAsset?blobSrc(p.fotoAsset):(p.foto&&/^i\/\d+\.webp$/.test(p.foto)?p.foto:'')}
 function hvWhy(r){return `<p class="wl">${r.why.slice(0,4).map(w=>esc(tr(w))).join(' · ')}</p>`}
-function hvName(p){return `<button type="button" class="pn" data-det="${esc(p.id)}"><span class="b">${esc(p.marca)}</span><b>${esc(p.nome)}</b></button>`}
+function hvName(p){return `<button type="button" class="pn" data-det="${esc(p.id)}"><span class="b"><bdi>${esc(p.marca)}</bdi></span><b><bdi>${esc(p.nome)}</bdi></b></button>`}
 function pickItem(per,r,k){const p=r.p;
   return `<div class="pa"><button class="ft" type="button" data-det="${esc(p.id)}" aria-label="Ver ficha">${photo(p)}</button>
   <div class="pi">${hvName(p)}${hvStar(p)}${hvWhy(r)}${restBar(p)}${hvBtns(p,per,k)}</div></div>`}
@@ -3119,13 +3133,13 @@ function renderInicio(){
     baixo:'<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'};
   const mono=t=>`<span class="dmono">${esc(String(t||'?').trim().charAt(0).toUpperCase())}</span>`;
   let pd=null,pn=null;try{const a=ranking('dia')||[];pd=a.length?a[(skip.dia0||0)%a.length].p:null}catch(e){}try{const a=ranking('noite')||[];pn=a.length?a[(skip.noite0||0)%a.length].p:null}catch(e){}
-  const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b>${esc(p.nome)}</b><small>${esc(p.marca)}</small>`:'<small>Sem sugestão</small>'}</a>`};
+  const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>`:'<small>Sem sugestão</small>'}</a>`};
   const wx=WX&&WX.c!=null?`<span class="dwx">${WX.c}°<small>${esc(WX.desc||'')}</small></span>`:chipLocal22();
   let H=`<div class="db dash p${DPAL}">`;
   H+=hoje22(per,per==='noite'?pn:pd,wx);
   {const ach=R.filter(r=>r.best).sort((a,b)=>(b.novo-a.novo));
    const row=r=>{const w=r.w,b=r.best,hs=(w.mon.hist||[]).map(h=>h.p).filter(v=>v>0),prev=hs.length>1?hs[hs.length-2]:null,dl=prev&&+b.preco<prev?prev-(+b.preco):0,alvo=w.mon.alvo&&+b.preco<=+w.mon.alvo,src=w.fotoAsset?blobSrc(w.fotoAsset):'';
-     return `<button type="button" class="drow" data-wopen="${w.lid}"><span class="dthumb">${src?`<img src="${esc(src)}" alt="">`:mono(w.nome)}</span><span class="dtx"><b>${esc(w.nome)}</b><small>${esc(MNAME(b.loja))}${r.novo&&r.al?' · <em>novidade</em>':''}</small></span><span class="dpr"><b>${usd(+b.preco)}</b>${dl?`<i class="ddn">${IC.baixo}${usd(dl)}</i>`:alvo?'<i class="dok">no alvo</i>':''}</span></button>`};
+     return `<button type="button" class="drow" data-wopen="${w.lid}"><span class="dthumb">${src?`<img src="${esc(src)}" alt="">`:mono(w.nome)}</span><span class="dtx"><b><bdi>${esc(w.nome)}</bdi></b><small>${esc(MNAME(b.loja))}${r.novo&&r.al?' · <em>novidade</em>':''}</small></span><span class="dpr"><b>${usd(+b.preco)}</b>${dl?`<i class="ddn">${IC.baixo}${usd(dl)}</i>`:alvo?'<i class="dok">no alvo</i>':''}</span></button>`};
    H+=`<section class="dsec" style="--i:1"><div class="dhd"><h3>${IC.sino}Radar de preços</h3><a href="#desejos">Desejos${IC.seta}</a></div>${ach.length?`<div class="dlist">${ach.slice(0,3).map(row).join('')}</div>`:''}${R.length>ach.length?`<p class="dnote">${R.length-ach.length} perfume${R.length-ach.length>1?'s':''} ainda sem preço nas lojas</p>`:''}</section>`;if(!R.length){H=H.slice(0,H.lastIndexOf('<section class="dsec" style="--i:1">'))+pagar22()}}
   H+=promoCard31(IC.tag);
   if(at.length>=MUITOS)H+=`<section class="dsec" style="--i:3"><div class="dstats d3">
@@ -3133,7 +3147,7 @@ function renderInicio(){
    <a href="#colecao" class="dst c2">${IC.casa}<b>${casas}</b><span>casas</span></a>
    <a href="#desejos" class="dst c3">${IC.cor}<b>${W.length}</b><span>desejos</span></a>
    </div>
-   ${mu[0]?`<p class="dnote">Mais usado em 30 dias: <b>${esc(mu[0][0].nome)}</b> · ${mu[0][1]}×</p>`:''}</section>`;
+   ${mu[0]?`<p class="dnote">Mais usado em 30 dias: <b><bdi>${esc(mu[0][0].nome)}</bdi></b> · ${mu[0][1]}×</p>`:''}</section>`;
   H+=`</div>`;
   $('#view').innerHTML=H;if(HV==='3')hvTint()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='desejos')dsc.tab='desejos';if(g.dataset.go==='radar'||g.dataset.go==='promo'){e.preventDefault();const r=$(g.dataset.go==='promo'?'#dbPromo':'#dbRadar');if(r)r.scrollIntoView({behavior:'smooth'})}return}
@@ -3250,7 +3264,7 @@ function estBlock(p){
   const e=p.estacoes;if(!e)return '';
   const S=[['❄️ Inverno',e.inv],['🌸 Primavera',e.pri],['☀️ Verão',e.ver],['🍂 Outono',e.out]];const mx=Math.max(...S.map(x=>x[1]||0))||1;
   const bar=(t,v)=>`<div class="est-r"><span>${t}</span><div class="meter"><i style="width:${Math.round((v||0)/mx*100)}%"></i></div><em>${v||0}%</em></div>`;
-  return `<div class="sec">Quando usar (votos)</div><div class="est">${S.map(x=>bar(x[0],x[1])).join('')}${e.dia!=null?`<div class="est-dn"><span>🌞 Dia ${e.dia}%</span><div class="meter"><i style="width:${e.dia}%"></i></div><span>🌙 Noite ${100-e.dia}%</span></div>`:''}<small>${e.votos?''+Number(e.votos).toLocaleString('pt-BR')+' votos':''}</small></div>`;
+  return `<div class="sec">Quando usar (votos)</div><div class="est">${S.map(x=>bar(x[0],x[1])).join('')}${e.dia!=null?`<div class="est-dn"><span>🌞 Dia ${e.dia}%</span><div class="meter"><i style="width:${e.dia}%"></i></div><span>🌙 Noite ${100-e.dia}%</span></div>`:''}<small>${e.votos?''+Number(e.votos).toLocaleString(NL44)+' votos':''}</small></div>`;
 }
 function links(p){
   const k=`${p.marca} ${p.nome}`;
@@ -3315,7 +3329,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-f2]'
 function fichaTop(p){const v=p.venda||{},r=r5(p),cls=(p.cls&&p.cls.ac?p.cls:null);
   const gs={m:'♂',f:'♀',u:'⚥'}[p.genero]||'',conc=String(p.concentracao||'').replace(/eau de parfum/i,'EDP').replace(/eau de toilette/i,'EDT').replace(/eau de cologne/i,'EDC').replace(/extrait( de parfum)?/i,'Extrait');
   const pills=[gs?`<span class="gs">${esc(GEN[p.genero]||'')}</span>`:'',conc?`<span>${esc(conc)}</span>`:'',p.ml?`<span>${esc(p.ml)} ml</span>`:'',p.ano?`<span>${esc(p.ano)}</span>`:'',p.clima?`<span>${esc(CLIMA[p.clima]||p.clima)}</span>`:'',!(cls&&cls.ac&&cls.ac.length)&&p.familia&&p.familia!=='A classificar'?`<span>${esc(p.familia)}</span>`:'',v.ativo&&p.situacao!=='Vendido'?`<span class="sale">À venda${v.preco?' '+usd(+v.preco):''}</span>`:''].filter(Boolean).join('');
-  const badge=r?`<div class="fbd ${r>=4?'bg':r>=3.5?'ba':'br'}">${esc(rating(p))} <small>${p.votos?'('+Number(p.votos).toLocaleString('pt-BR')+' votos)':''}</small></div>`:'';
+  const badge=r?`<div class="fbd ${r>=4?'bg':r>=3.5?'ba':'br'}">${esc(rating(p))} <small>${p.votos?'('+Number(p.votos).toLocaleString(NL44)+' votos)':''}</small></div>`:'';
   let acc='';
   if(cls&&cls.ac&&cls.ac.length){const a=cls.ac.slice(0,6),mx=Math.max(...a.map(x=>x[1]))||100;
     acc=`<div class="sec2">Acordes</div><div class="abar2">${a.map(([n,f])=>`<div class="ar"><span class="an">${esc(n)}</span><span class="at"><i style="width:${Math.max(4,Math.round(f/mx*100))}%;--n:${noteCat(n)[2]}"></i></span></div>`).join('')}</div>`}
@@ -3324,11 +3338,11 @@ function fichaTop(p){const v=p.venda||{},r=r5(p),cls=(p.cls&&p.cls.ac?p.cls:null
   const to10=(n,e)=>n!=null&&n!==''&&e?n/e*10:null,du=to10(p.duracaoNota,p.duracaoEscala),pj=to10(p.projecaoNota,p.projecaoEscala);
   const ru=(a,b,val,txt,src)=>`<div class="ru"><div class="rl"><span>${a}</span><b>${b}</b></div><div class="rtr" style="--p:${Math.min(97,Math.max(3,val*10))}%"><i style="left:${Math.min(97,Math.max(3,val*10))}%"></i></div><div class="rs">${esc([txt,src].filter(Boolean).join(' · '))}</div></div>`;
   const ruN=(a,b,txt,ev)=>`<div class="ru"><div class="rl"><span>${a}</span><b>${b}</b></div><div class="rtr${ev==null?' na':''}">${ev!=null?`<i class="es" style="left:${Math.min(97,Math.max(3,ev*10))}%"></i>`:''}</div><div class="rs">${esc(txt||'sem dado')}</div></div>`;
-  const vs=(f,v)=>(v?Number(v).toLocaleString('pt-BR')+' votos':'');
+  const vs=(f,v)=>(v?Number(v).toLocaleString(NL44)+' votos':'');
   const mn=p.minhaNota!=null&&p.minhaNota!==''?+p.minhaNota:null;
   const perf=`<div class="sec2">Desempenho</div><div class="rbox">${du!=null?ru('Some rápido','Dura o dia todo',du,String(p.duracao||'').split(/[,;(]/)[0].trim(),vs(p.duracaoFonte||'Parfumo',p.duracaoVotos)):ruN('Some rápido','Dura o dia todo',p.duracao?p.duracao+(p.duracaoEstimada?' (estimativa)':''):'',(()=>{const m=String(p.duracao||'').match(/(\d+)(?:\s*-\s*(\d+))?\s*h/i);return m?Math.min(10,((+m[1]+(+m[2]||+m[1]))/2)/12*10):null})())}${pj!=null?ru('Perto da pele','Deixa rastro',pj,String(p.projecao||'').split(/[,;(]/)[0].trim(),vs(p.projecaoFonte||'Parfumo',p.projecaoVotos)):ruN('Perto da pele','Deixa rastro',p.projecao?p.projecao+(p.projecaoEstimada?' (estimativa)':''):'',(()=>{const v=projV(p);return v==null?null:v*10})())}
   <div class="mn2"><span>Minha nota</span><b>${mn!=null?esc(nf(mn,mn%1?1:0))+'<small>/10</small>':'—'}</b>${mn==null?'<small>edite para dar nota</small>':''}</div></div>`;
-  return `<div class="fh"><div class="fph">${photo(p)}</div><div class="fhx"><div class="fb">${esc(p.marca)}</div><h2>${esc(p.nome)}</h2>${pills?`<div class="fpl">${pills}</div>`:''}${badge}${p.perfumista?`<div class="fpf">por ${esc(p.perfumista)}</div>`:''}</div></div>
+  return `<div class="fh"><div class="fph">${photo(p)}</div><div class="fhx"><div class="fb"><bdi>${esc(p.marca)}</bdi></div><h2><bdi>${esc(p.nome)}</bdi></h2>${pills?`<div class="fpl">${pills}</div>`:''}${badge}${p.perfumista?`<div class="fpf">por ${esc(p.perfumista)}</div>`:''}</div></div>
   ${foto2(p)}${restBar(p)}${usoBox(p)}
   ${acc}${tl}${perf}`}
 function detail(id){
@@ -3365,8 +3379,16 @@ function field([k,l,t,o,lab],p){
 let pendingPhoto=null,pendingProd=null;
 // ===== Busca na base Fragrantica (Le Decanteur, Kaggle) =====
 let LED=null,LEDp=null;const LEDd={};
-function ledLoad(){return LEDp||(LEDp=fetch('busca.json').then(r=>r.json()).then(j=>{for(const r of j.I)r.push(' '+norm(r[1]+' '+j.B[r[2]]).replace(/[^a-z0-9]+/g,' ').trim());LED=j;return j}).catch(e=>{LEDp=null;throw e}))}
-function ledShard(id){const k=id%8;return LEDd[k]||(LEDd[k]=fetch('d/'+k+'.json').then(r=>r.json()).catch(e=>{delete LEDd[k];throw e}))}
+const ok44=r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()};
+// prepara o texto de busca em pedaços, para a tela não travar
+async function chave44(j){for(let i=0;i<j.I.length;i++){const r=j.I[i];r.push(' '+norm(r[1]+' '+j.B[r[2]]).replace(/[^a-z0-9]+/g,' ').trim());if(i%4000===3999)await new Promise(r=>setTimeout(r))}return j}
+function ledLoad(){return LEDp||(LEDp=fetch('busca.json').then(ok44).then(chave44).then(j=>{LED=j;LTOP=false;return j}).catch(e=>{LEDp=null;throw e}))}
+let LTOP=false,TOPp=null;
+function ledTop(){if(LED)return Promise.resolve(LED);return TOPp||(TOPp=fetch('busca_top.json?v=1').then(ok44).then(chave44).then(j=>{if(!LED){LED=j;LTOP=true}return LED}).catch(()=>{TOPp=null;return ledLoad()}))}
+// lista leve com poucos resultados: procura também na completa e chama de novo quando chegar
+function mais44(r,box,igual,run){if(!LTOP||r.length>=8)return;ledLoad().then(()=>{if(box.isConnected&&igual())run()},()=>{if(box.isConnected&&igual()&&!r.length)box.innerHTML='<p>Não consegui abrir a base agora.</p>'})}
+function ledParte(p,k){const q=p+'/'+k;return LEDd[q]||(LEDd[q]=fetch(q+'.json').then(ok44).catch(e=>{delete LEDd[q];throw e}))}
+async function ledShard(id){const j=await ledParte('t',id%16).catch(()=>null);return j&&j[id]?j:ledParte('d',id%8)}
 const LGEN=new Set(['perfume','perfumes','parfum','parfums','profumo','eau','de','du','des','la','le','el','edp','edt','edc','extrait','toilette','cologne','colonia','spray','vaporisateur','ml','oz','fl','by','the','tester','new','nova','novo','frasco']);
 function ledSearch(q){const t=[...new Set(norm(q).replace(/\d+([.,]\d+)?\s*(ml|oz)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean))];if(!t.length||!LED)return[];
   let req=t.filter(w=>!LGEN.has(w));const gen=t.filter(w=>LGEN.has(w));if(!req.length)req=gen.splice(0);
@@ -3376,14 +3398,14 @@ function ledSearch(q){const t=[...new Set(norm(q).replace(/\d+([.,]\d+)?\s*(ml|o
   return out.sort((a,b)=>b[0]-a[0]||b[1][4]-a[1][4]).slice(0,8).map(x=>x[1])}
 const FAMMAP={woody:'Amadeirado',citrus:'Cítrico',sweet:'Gourmand',caramel:'Gourmand',cacao:'Gourmand',coffee:'Gourmand',chocolate:'Gourmand',almond:'Gourmand',honey:'Gourmand',nutty:'Gourmand',gourmand:'Gourmand',vanilla:'Baunilha',aromatic:'Aromático / Fougère',lavender:'Aromático / Fougère',herbal:'Aromático / Fougère','fresh spicy':'Aromático / Fougère',fresh:'Aromático / Fougère',green:'Aromático / Fougère',powdery:'Almiscarado / Aldeídico',musky:'Almiscarado / Aldeídico',aldehydic:'Almiscarado / Aldeídico',iris:'Floral',violet:'Floral',fruity:'Frutado',tropical:'Frutado',cherry:'Frutado','warm spicy':'Âmbar / Oriental',amber:'Âmbar / Oriental',balsamic:'Âmbar / Oriental','soft spicy':'Âmbar / Oriental',cinnamon:'Âmbar / Oriental',smoky:'Âmbar / Oriental',floral:'Floral','white floral':'Floral',rose:'Floral','yellow floral':'Floral',tuberose:'Floral',leather:'Couro',oud:'Oud',tobacco:'Tabaco',aquatic:'Aquático',marine:'Aquático',ozonic:'Aquático',salty:'Aquático',mossy:'Chipre',patchouli:'Chipre',earthy:'Chipre',animalic:'Couro',coconut:'Gourmand',rum:'Gourmand',whiskey:'Gourmand'};
 function ledSetup(){
-  const f=$('#pf');if(!f)return;const inp=f.elements.nome,mar=f.elements.marca;
+  const f=$('#pf');if(!f)return;ledTop().catch(()=>{});const inp=f.elements.nome,mar=f.elements.marca;
   const box=document.createElement('div');box.className='sug';box.id='sug';inp.closest('label').after(box);
   inp.setAttribute('autocomplete','off');mar.setAttribute('autocomplete','off');
   let tm=null;
   const run=async()=>{const q=(inp.value+' '+(mar.value||'')).trim();if(norm(inp.value).replace(/\s/g,'').length<2){box.classList.remove('on');return}
-    if(!LED){box.innerHTML='<p>Carregando base de 140 mil perfumes… (só na 1ª vez)</p>';box.classList.add('on');try{await ledLoad()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
-    const r=ledSearch(q);
-    box.innerHTML=r.length?r.map(x=>`<button type="button" data-led="${x[0]}"><b>${esc(x[1])}</b> — ${esc(LED.B[x[2]])}<small>${[x[3]||'',(x[4]?Number(x[4]).toLocaleString('pt-BR')+' votos':'sem votos ainda')].filter(Boolean).join(' · ')}</small></button>`).join('')+'<button type="button" class="nach" data-nach>Não achei o meu na lista</button>':'<button type="button" class="nach" data-nach>Não está na lista. Digitar a marca</button>';
+    if(!LED){box.innerHTML='<p>Abrindo a lista de perfumes…</p>';box.classList.add('on');try{await ledTop()}catch(e){box.innerHTML='<p>Não consegui abrir a base agora.</p>';return}}
+    const agora=()=>(inp.value+' '+(mar.value||'')).trim();if(agora()!==q)return;const r=ledSearch(q);mais44(r,box,()=>agora()===q&&box.classList.contains('on'),run);
+    box.innerHTML=!r.length&&LTOP?'<p>Procurando na lista completa…</p>':r.length?r.map(x=>`<button type="button" data-led="${x[0]}"><b><bdi>${esc(x[1])}</bdi></b> — <bdi>${esc(LED.B[x[2]])}</bdi><small>${[x[3]||'',(x[4]?Number(x[4]).toLocaleString(NL44)+' votos':'sem votos ainda')].filter(Boolean).join(' · ')}</small></button>`).join('')+'<button type="button" class="nach" data-nach>Não achei o meu na lista</button>':'<button type="button" class="nach" data-nach>Não está na lista. Digitar a marca</button>';
     box.classList.add('on')};
   const deb=()=>{clearTimeout(tm);tm=setTimeout(run,180)};
   inp.addEventListener('input',deb);mar.addEventListener('input',deb);
@@ -3543,14 +3565,14 @@ async function fromPhoto(file){const sn33=++SNAP33;
     form(null,pre);
     const msg=$('#aiMsg');
     msg.textContent=`Identificado pela foto (confiança ${r.confianca||'?'}). ${r.duvida?r.duvida+'. ':''}Confira e toque em Salvar.`;
-    if(dup)msg.insertAdjacentHTML('beforeend',`<br><b class="warnt">Você já tem ${esc(dup.nome)} (${esc(dup.situacao)}).</b>`);
+    if(dup)msg.insertAdjacentHTML('beforeend',`<br><b class="warnt">Você já tem <bdi>${esc(dup.nome)}</bdi> (${esc(dup.situacao)}).</b>`);
     await fotoBase(r.nome,r.marca);
   }catch(err){if(SNAP33===sn33&&$('#snapMsg'))$('#snapMsg').textContent=err&&err.code==='limite'?err.message:'Claude não respondeu agora: '+(err&&err.message||'erro')}
 }
 function sellForm(id){
   const p=items.get(id),v={nivel:99,caixa:'sim',tampa:'sim',condicao:'Like new',...(p.venda||{})};
   editing=p;
-  openSheet(`<div class="ph-head"><div><h2>Vender</h2><div class="m">${esc(p.marca)} · ${esc(p.nome)}</div></div><button class="x" data-a="close" aria-label="Fechar">×</button></div>
+  openSheet(`<div class="ph-head"><div><h2>Vender</h2><div class="m"><bdi>${esc(p.marca)}</bdi> · <bdi>${esc(p.nome)}</bdi></div></div><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   ${SO_FB.test(p.marca)?'<p class="warnt">Marca árabe/clone: pela sua regra, vender só no Facebook Marketplace.</p>':''}
   ${p.formato==='Decant'?'<p class="warnt">Decants estão fora do Mercari até o Mercari responder (regra de 11/12/2026).</p>':''}
   <form id="sf">
@@ -3703,7 +3725,7 @@ async function scanBusca(ean,my){if(!scanOn(my))return;$('#scV').hidden=true;$('
   let j,L=[];try{[j]=await Promise.all([codigoReq(ean),ledLoad()]);L=ledRank(j.titulos||[])}catch(e){if(scanOn(my)){M.textContent=e&&e.code==='limite'?tr(e.message):tr('Não consegui procurar agora. Tente de novo.')}return}
   if(!scanOn(my))return;const ml=mlDe(j.titulos||[]);SCA={ean,ml};
   M.textContent=L.length?tr('É este? Toque para cadastrar.'):tr('Não achei esse código. Tente a foto do frasco ou digite o nome.');
-  R.innerHTML=(ja?`<p class="warnt">${esc(tr('Você já tem')+' '+ja.nome)}.</p>`:'')+`<div class="scr">${L.map(r=>`<button type="button" data-scp="${r[0]}"><b>${esc(r[1])}</b><span>${esc(LED.B[r[2]])}${r[3]?' · '+r[3]:''}${ml?' · '+ml+' ml':''}</span></button>`).join('')}</div>
+  R.innerHTML=(ja?`<p class="warnt">${esc(tr('Você já tem')+' '+ja.nome)}.</p>`:'')+`<div class="scr">${L.map(r=>`<button type="button" data-scp="${r[0]}"><b><bdi>${esc(r[1])}</bdi></b><span><bdi>${esc(LED.B[r[2]])}</bdi>${r[3]?' · '+r[3]:''}${ml?' · '+ml+' ml':''}</span></button>`).join('')}</div>
   <div class="scb"><button type="button" data-a="snapagain"><b>📷</b>Foto do frasco</button><button type="button" data-scman><b>✎</b>Digitar o nome</button></div>`}
 document.addEventListener('submit',e=>{if(e.target.id!=='scF')return;e.preventDefault();const r=eanOk($('#scI').value);if(!r){$('#scM').textContent=tr('Confira os números: o código tem 12 ou 13 dígitos.');return}scanBusca(r,SCN)});
 document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.target.closest(s);
@@ -3730,7 +3752,7 @@ function useiSheet(){openSheet(`<div class="ph-head"><h2>O que você usou hoje?<
   $('#uhQ').addEventListener('input',useiLista);useiLista()}
 function useiLista(){const q=norm($('#uhQ').value).trim(),k=p=>(usouHoje(p)?'9':'0')+(lastUse(p)||'');
   const a=[...items.values()].filter(p=>p.situacao==='Ativo'&&(!q||norm(p.nome+' '+p.marca).includes(q))).sort((x,y)=>k(y).localeCompare(k(x))||norm(x.nome).localeCompare(norm(y.nome)));
-  $('#uhL').innerHTML=a.slice(0,30).map(p=>`<button type="button" data-uhoje="${esc(p.id)}" class="${usouHoje(p)?'on':''}" aria-pressed="${usouHoje(p)}">${photo(p)}<span><b>${esc(p.nome)}</b><small>${esc(p.marca)}</small></span><i>${usouHoje(p)?'✓':'+'}</i></button>`).join('')||'<p class="empty">Nada encontrado com esse nome.</p>'}
+  $('#uhL').innerHTML=a.slice(0,30).map(p=>`<button type="button" data-uhoje="${esc(p.id)}" class="${usouHoje(p)?'on':''}" aria-pressed="${usouHoje(p)}">${photo(p)}<span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small></span><i>${usouHoje(p)?'✓':'+'}</i></button>`).join('')||'<p class="empty">Nada encontrado com esse nome.</p>'}
 document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.target.closest(s);
   const b=q('[data-uhoje]');if(b){const p=items.get(b.dataset.uhoje);if(!p||b.disabled)return;b.disabled=true;await usoToggle(p);usoRefaz(p.id);return}
   if(q('[data-usei]')){useiSheet();return}
@@ -3747,7 +3769,7 @@ function usoDados(de,ate){const R={tot:0,P:new Map(),D:new Set(),B:{},F:{},M:Arr
 const anoRetro=()=>{const d=new Date();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()};
 function statsSheet(per){const d=new Date(),y=d.getFullYear(),hj=hojeISO(),R=per==='mes'?usoDados(hj.slice(0,8)+'01',hj):per==='tudo'?usoDados('0000','9999'):usoDados(y+'-01-01',y+'-12-31');
   const at=[...items.values()].filter(p=>p.situacao==='Ativo'),lim=isoD(new Date(Date.now()-180*864e5)),par=at.filter(p=>(lastUse(p)||'')<lim),pg=at.filter(p=>porUso(p)!=null).sort((a,b)=>porUso(a)-porUso(b));
-  const barra=(L,foto)=>{const mx=L[0][1];return `<div class="stb">${L.map(([o,n])=>`<${foto?`button type="button" data-det="${esc(o.id)}"`:'div'} class="stl${foto?' f':''}">${foto?photo(o):''}<span class="stt"><span><b>${esc(foto?o.nome:o)}</b><em>${n}×</em></span><i><u style="width:${Math.max(3,Math.round(n/mx*100))}%"></u></i></span></${foto?'button':'div'}>`).join('')}</div>`};
+  const barra=(L,foto)=>{const mx=L[0][1];return `<div class="stb">${L.map(([o,n])=>`<${foto?`button type="button" data-det="${esc(o.id)}"`:'div'} class="stl${foto?' f':''}">${foto?photo(o):''}<span class="stt"><span><b>${foto?`<bdi>${esc(o.nome)}</bdi>`:esc(o)}</b><em>${n}×</em></span><i><u style="width:${Math.max(3,Math.round(n/mx*100))}%"></u></i></span></${foto?'button':'div'}>`).join('')}</div>`};
   const mm=Math.max(...R.M);
   openSheet(`<div class="ph-head"><h2>Estatísticas</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   <div class="oc cseg">${[['mes','Este mês'],['ano',String(y)],['tudo','Desde o início']].map(([k,t])=>`<button type="button" data-stats="${k}" class="${k===per?'on':''}">${t}</button>`).join('')}</div>
@@ -3757,7 +3779,7 @@ function statsSheet(per){const d=new Date(),y=d.getFullYear(),hj=hojeISO(),R=per
   ${per==='ano'?`<div class="sec2">Usos por mês</div><div class="stm">${R.M.map((n,i)=>`<div title="${esc(MES[i])}: ${n}"><small>${n||''}</small><i style="height:${n?Math.max(4,Math.round(n/mm*72)):0}px"></i><span>${esc(tr(MES[i]).slice(0,3))}</span></div>`).join('')}</div>`:''}
   ${R.casas.length?`<div class="sec2">Casas</div>${barra(R.casas.slice(0,5))}`:''}${R.fams.length?`<div class="sec2">Famílias</div>${barra(R.fams.slice(0,5))}`:''}`
   :`<div class="ste"><p>Nenhum uso anotado neste período.</p><button type="button" class="stp" data-usei>✓ Usei hoje</button></div>`}
-  <div class="sec2">Custo por uso</div>${pg.length?`<div class="stc">${pg.slice(0,5).map(p=>`<button type="button" data-det="${esc(p.id)}"><span>${esc(p.nome)}</span><b>${usd(porUso(p))}</b></button>`).join('')}</div>`:'<p class="m">Preencha “Quanto paguei” na ficha do perfume para ver quanto custa cada uso.</p>'}
+  <div class="sec2">Custo por uso</div>${pg.length?`<div class="stc">${pg.slice(0,5).map(p=>`<button type="button" data-det="${esc(p.id)}"><span><bdi>${esc(p.nome)}</bdi></span><b>${usd(porUso(p))}</b></button>`).join('')}</div>`:'<p class="m">Preencha “Quanto paguei” na ficha do perfume para ver quanto custa cada uso.</p>'}
   ${par.length?`<div class="sec2">Parados há 6 meses ou mais</div><button type="button" class="stk" data-parados><b>${par.length}</b><span>Ver os menos usados</span></button>`:''}`)}
 
 // ---------- 4. Imagem para as redes ----------
@@ -3854,7 +3876,7 @@ function hoje22(per,p,wx){const n=per==='noite',t=hojeISO()+(n?'|n':''),us=[...i
   if(us)p=us; // já marcou: mostra o que está usando, sem trocar a sugestão
   if(!p)return `<section class="dsec" style="--i:0"><div class="k22"><p>Adicione um perfume seu e veja qual usar hoje.</p><button type="button" class="b22 p" data-a="new" data-foco>Adicionar perfume</button></div></section>`;
   const src=hvSrc(p);
-  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${n?'Para usar esta noite':'Para usar hoje'}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b>${esc(p.nome)}</b><small>${esc(p.marca)}</small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div><a class="b22 l" href="#hoje">Ver outras sugestões</a></section>`}
+  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${n?'Para usar esta noite':'Para usar hoje'}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div><a class="b22 l" href="#hoje">Ver outras sugestões</a></section>`}
 function pagar22(){return `<section class="dsec" style="--i:1"><div class="dhd"><h3>Quer pagar menos no próximo?</h3></div><div class="k22"><p>Escolha um perfume que você quer. Avisamos quando o preço cair.</p><a class="b22" href="#desejos">Escolher perfume</a></div></section>`}
 function extras22(){const L=[...items.values()],ret=L.filter(p=>p.situacao!=='Ativo').length,vd=L.filter(p=>p.venda&&p.venda.ativo&&p.situacao!=='Vendido').length;if(!L.length)return '';
   return `<section><h2>Sua coleção</h2><div class="acts"><button type="button" data-stats="ano">Estatísticas</button><button type="button" data-share="fav">Compartilhar</button>${ret?`<a class="btnl" href="#retirados">Ver retirados (${ret})</a>`:''}${PERFIL.admin&&vd?`<a class="btnl" href="#venda">À venda (${vd})</a>`:''}</div></section>`}
@@ -3881,7 +3903,7 @@ function curto22(p,pre){const f=$('#pf');if(!f)return;const el=f.elements,lab=k=
   el.nome.addEventListener('input',()=>{tiraAviso22();ec.hidden=true;if(editing&&editing.ledId){editing.ledId=null;el.marca.value='';editing.cls=null}})}
 function tam22(v){const f=$('#pf');if(!f)return;const k=v==null||v===''?'':+v===50||+v===100?String(+v):'o';f.querySelectorAll('[data-tam]').forEach(b=>b.classList.toggle('on',b.dataset.tam===k));const l=f.elements.ml.closest('label');l.hidden=k!=='o';l.classList.remove('need')}
 function escolhido22(){tiraAviso22();const f=$('#pf'),ec=$('#esc22'),bx=$('#sug');if(!f||!ec)return;const n=f.elements.nome.value,m=f.elements.marca.value;if(bx)bx.classList.remove('on');f.elements.marca.closest('label').hidden=true;
-  ec.innerHTML=`<i>${esc((n||'?')[0].toUpperCase())}</i><div><b>${esc(n)}</b><small>${esc(m)}</small></div><em aria-label="Escolhido">✓</em>`;ec.hidden=false;f.elements.nome.blur()}
+  ec.innerHTML=`<i>${esc((n||'?')[0].toUpperCase())}</i><div><b><bdi>${esc(n)}</bdi></b><small><bdi>${esc(m)}</bdi></small></div><em aria-label="Escolhido">✓</em>`;ec.hidden=false;f.elements.nome.blur()}
 function marca22(){const f=$('#pf');if(!f||!f.dataset.curto)return false;const l=f.elements.marca.closest('label');l.hidden=false;f.elements.marca.focus();return true}
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s),t=q('[data-tam]');
   if(t){const f=$('#pf');if(t.dataset.tam==='o'){f.elements.ml.value='';tam22('');t.classList.add('on');f.elements.ml.closest('label').hidden=false;f.elements.ml.focus()}else{f.elements.ml.value=t.dataset.tam;tam22(t.dataset.tam)}return}
@@ -3929,7 +3951,7 @@ let SEQ22=0;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-a="new"],[data-scan]')&&!$('#sheet').classList.contains('on'))SEQ22=0},true);
 function proximo22(id){const p=items.get(id);SEQ22++;$('#toast').classList.remove('on');form();const f=$('#pf'),h=$('#panel .ph-head h2');if(h)h.textContent='Adicionar outro';
   const d=document.createElement('div');d.className='ok22';d.id='ok22';d.setAttribute('role','status');
-  d.innerHTML=`<div><b>✓ Salvo na sua coleção</b><span>${esc(p.nome)}</span>${SEQ22>1?`<small>${SEQ22} perfumes adicionados agora</small>`:''}</div><div class="bt"><button type="button" data-ok22>Concluir</button><button type="button" data-ver22>Ver ficha</button></div>`;
+  d.innerHTML=`<div><b>✓ Salvo na sua coleção</b><span><bdi>${esc(p.nome)}</bdi></span>${SEQ22>1?`<small>${SEQ22} perfumes adicionados agora</small>`:''}</div><div class="bt"><button type="button" data-ok22>Concluir</button><button type="button" data-ver22>Ver ficha</button></div>`;
   d.querySelector('[data-ok22]').onclick=()=>closeSheet();d.querySelector('[data-ver22]').onclick=()=>detail(id);
   f.prepend(d);f.elements.nome.focus({preventScroll:true})}
 
@@ -4005,7 +4027,7 @@ async function promos31(){if(!window.promosLojas)return;
     try{localStorage.setItem('mc_promos',JSON.stringify(PROMO))}catch(e){}
     if(muda&&loaded&&view==='inicio')render()}catch(e){/* sem promoções o Início segue igual */}}
 function promoRow31(l){const t=l.txt[window.LANG]||l.txt.en;
-  return `<div class="pr31${l.codigo?'':' s'}"><div class="px31"><b>${esc(l.nome)}</b><span>${esc(t)}</span>${l.ate?`<small>${esc(tr('Até'))} ${md(l.ate)}</small>`:''}</div>
+  return `<div class="pr31${l.codigo?'':' s'}"><div class="px31"><b><bdi>${esc(l.nome)}</bdi></b><span>${esc(t)}</span>${l.ate?`<small>${esc(tr('Até'))} ${md(l.ate)}</small>`:''}</div>
    <div class="pb31">${l.codigo?`<button type="button" data-cpc="${esc(l.codigo)}" aria-label="${esc(tr('Copiar código'))} ${esc(l.codigo)}"><code>${esc(l.codigo)}</code><i>${esc(tr('Copiar'))}</i></button>`:''}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(tr('Ir à loja'))} ↗</a></div></div>`}
 function promoCard31(ic){const L=(PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas:[]).filter(promoVale31);if(!L.length)return '';
   const v=L.map(l=>l.visto).sort()[0];
@@ -4125,7 +4147,7 @@ route();
       if(!loaded&&s.empty&&s.metadata.fromCache)return;
       s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed'){items.delete(id);WISH.delete(id);}else{const d=ch.doc.data();if(d&&d.tipo==='desejo')WISH.set(id,limpa33(d));else if(!d||(!d.nome&&!d.tipo)){}else if(d&&d.tipo==='promo'){}else items.set(id,d)}});
       if(!s.metadata.fromCache){clearTimeout(timer);note('')}
-      unirMarcas22();loaded=true;FALHA33=false;render();
+      unirMarcas22();if(!loaded&&items.size<10)setTimeout(()=>ledTop().catch(()=>{}),800);loaded=true;FALHA33=false;render();
       
       if(!s.metadata.fromCache){setTimeout(autoFotos,1500)}
     },err=>{clearTimeout(timer);if(loaded){note('Sem conexão com o servidor. O que você vê pode estar desatualizado.');return}note('');if(!FALHA33){FALHA33=true;render()}else{const b=$('[data-tenta33]');if(b){b.disabled=false;b.textContent=tr('Tentar de novo')}}});
