@@ -3598,13 +3598,41 @@ let LED=null,LEDp=null;const LEDd={};
 const ok44=r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()};
 // prepara o texto de busca em pedaços, para a tela não travar
 async function chave44(j){for(let i=0;i<j.I.length;i++){const r=j.I[i];r.push(' '+norm(r[1]+' '+j.B[r[2]]).replace(/[^a-z0-9]+/g,' ').trim());if(i%4000===3999)await new Promise(r=>setTimeout(r))}return j}
-function ledLoad(){return LEDp||(LEDp=fetch('busca.json').then(ok44).then(chave44).then(j=>{LED=j;LTOP=false;return j}).catch(e=>{LEDp=null;throw e}))}
+// ===== Pacote 50 (12/25/2026): perfumes que a agência soma à base ficam em novos.json (arquivo pequeno) =====
+// 1) entram na busca sem mexer em busca.json nem em d/; 2) completam os campos VAZIOS de fichas já cadastradas à mão com o mesmo nome e marca
+let NOVp=null;
+function nov50(){return NOVp||(NOVp=fetch('novos.json',{cache:'no-cache'}).then(ok44).then(j=>Array.isArray(j.L)?j.L:[]).catch(()=>{NOVp=null;return []}))}
+async function soma50(j){const L=await nov50();if(!L.length)return j;const ids=new Set(j.I.map(r=>r[0])),lista=Array.isArray(j.B);
+  for(const x of L){if(ids.has(x.id))continue;let b=lista?j.B.indexOf(x.marca):Object.keys(j.B).find(k=>j.B[k]===x.marca);
+    if(b===undefined||b===-1){if(lista){j.B.push(x.marca);b=j.B.length-1}else{b=1e6+x.id;j.B[b]=x.marca}}
+    j.I.push([x.id,x.nome,lista?b:+b,x.ano||0,0])}return j}
+// mesmo perfume: marca igual (ou apelido, como YSL) e nome igual, sem contar "Eau de Parfum" quando é essa a concentração da base, nem o tamanho
+const kk50=t=>norm(t).replace(/\d+([.,]\d+)?\s*(ml|oz)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+function bate50(p,x){const m=kk50(p.marca);if(![x.marca,...(x.apelidos||[])].some(a=>kk50(a)===m))return false;
+  const c=kk50(p.concentracao),cx=kk50(x.conc),sg={'eau de parfum':'edp','eau de toilette':'edt'}[cx];if(c&&c!==cx&&c!==sg)return false;
+  let n=' '+kk50(p.nome)+' ';for(const t of [cx,sg,m])if(t)n=n.replace(' '+t+' ',' ');return n.trim()===kk50(x.nome)}
+const vz50=v=>v==null||String(v).trim()==='';
+function enche50(p,x){const n={...p,nov50:x.id};for(const k in x.campos)if(vz50(n[k])||(k==='familia'&&n[k]==='A classificar'))n[k]=x.campos[k];return n}
+let RUN50=false;
+async function completa50(){if(RUN50||readOnly||!loaded||!col)return;
+  // só ficha sem nenhuma nota e que não veio da base; nov50 marca a que já foi completada, para não encher de novo o que a pessoa apagar
+  const falta=()=>[...items.values()].filter(p=>p.nome&&p.marca&&!p.tipo&&!p.ledId&&!p.nov50&&vz50(p.topo)&&vz50(p.coracao)&&vz50(p.fundo)&&vz50(p.principais));
+  if(!falta().length)return;if(document.getElementById('pf')){setTimeout(completa50,15000);return}
+  RUN50=true;const L=await nov50(),feitos=[];
+  try{for(const p0 of falta()){const x=L.find(x=>bate50(p0,x));if(!x)continue;if(readOnly||document.getElementById('pf'))break;
+    const p=items.get(p0.id);if(!p||p.nov50)continue;const antes=JSON.parse(JSON.stringify(p));if(!await save(enche50(p,x),true))break;feitos.push(antes)}}
+  finally{RUN50=false}
+  if(!feitos.length)return;const n=feitos.length,q=feitos[0].nome;
+  const mostra=()=>document.getElementById('av45')?setTimeout(mostra,2000):toast(n===1?L40(['Completei as notas de ','Notes added to ','Completé las notas de '])+q:L40(['Completei as notas de '+n+' perfumes','Notes added to '+n+' perfumes','Completé las notas de '+n+' perfumes']),
+    async()=>{for(const a of feitos){const v=items.get(a.id);if(!v)continue;const x=L.find(x=>x.id===v.nov50),n={...v};if(x)for(const k in x.campos)if(n[k]===x.campos[k])n[k]=a[k]??'';await save(n,true)}});
+  mostra()} // espera a pessoa fechar o aviso de privacidade, que cobriria o Desfazer
+function ledLoad(){return LEDp||(LEDp=fetch('busca.json').then(ok44).then(soma50).then(chave44).then(j=>{LED=j;LTOP=false;return j}).catch(e=>{LEDp=null;throw e}))}
 let LTOP=false,TOPp=null;
-function ledTop(){if(LED)return Promise.resolve(LED);return TOPp||(TOPp=fetch('busca_top.json?v=1').then(ok44).then(chave44).then(j=>{if(!LED){LED=j;LTOP=true}return LED}).catch(()=>{TOPp=null;return ledLoad()}))}
+function ledTop(){if(LED)return Promise.resolve(LED);return TOPp||(TOPp=fetch('busca_top.json?v=1').then(ok44).then(soma50).then(chave44).then(j=>{if(!LED){LED=j;LTOP=true}return LED}).catch(()=>{TOPp=null;return ledLoad()}))}
 // lista leve com poucos resultados: procura também na completa e chama de novo quando chegar
 function mais44(r,box,igual,run){if(!LTOP||r.length>=8)return;ledLoad().then(()=>{if(box.isConnected&&igual())run()},()=>{if(box.isConnected&&igual()&&!r.length)box.innerHTML='<p>Não consegui abrir a base agora.</p>'})}
 function ledParte(p,k){const q=p+'/'+k;return LEDd[q]||(LEDd[q]=fetch(q+'.json').then(ok44).catch(e=>{delete LEDd[q];throw e}))}
-async function ledShard(id){const j=await ledParte('t',id%16).catch(()=>null);return j&&j[id]?j:ledParte('d',id%8)}
+async function ledShard(id){const x50=id>=900000&&(await nov50()).find(x=>x.id===id);if(x50)return {[id]:x50.d};const j=await ledParte('t',id%16).catch(()=>null);return j&&j[id]?j:ledParte('d',id%8)}
 const LGEN=new Set(['perfume','perfumes','parfum','parfums','profumo','eau','de','du','des','la','le','el','edp','edt','edc','extrait','toilette','cologne','colonia','spray','vaporisateur','ml','oz','fl','by','the','tester','new','nova','novo','frasco']);
 function ledSearch(q){const t=[...new Set(norm(q).replace(/\d+([.,]\d+)?\s*(ml|oz)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean))];if(!t.length||!LED)return[];
   let req=t.filter(w=>!LGEN.has(w));const gen=t.filter(w=>LGEN.has(w));if(!req.length)req=gen.splice(0);
@@ -4608,7 +4636,7 @@ route();
       if(!s.metadata.fromCache){clearTimeout(timer);note('')}
       unirMarcas22();if(!loaded&&items.size<10)setTimeout(()=>ledTop().catch(()=>{}),800);loaded=true;FALHA33=false;render();
       
-      if(!s.metadata.fromCache){setTimeout(autoFotos,1500)}
+      if(!s.metadata.fromCache){setTimeout(autoFotos,1500);setTimeout(completa50,2500)}
     },err=>{clearTimeout(timer);if(loaded){note('Sem conexão com o servidor. O que você vê pode estar desatualizado.');return}note('');if(!FALHA33){FALHA33=true;render()}else{const b=$('[data-tenta33]');if(b){b.disabled=false;b.textContent=tr('Tentar de novo')}}});
   }catch(e){await preview('Modo só leitura: não consegui conectar à sua conta.')}
 })();

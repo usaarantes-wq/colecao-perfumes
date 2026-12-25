@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "L": [
+  {
+   "id": 900001,
+   "nome": "Nu Daring Cypress",
+   "marca": "Yves Saint Laurent",
+   "apelidos": [
+    "YSL",
+    "YSL Beauty",
+    "Yves Saint Laurent Beauty"
+   ],
+   "ano": 2026,
+   "conc": "Eau de Parfum",
+   "d": [
+    [],
+    [
+     0,
+     3
+    ],
+    [
+     87,
+     49,
+     17,
+     113
+    ],
+    [
+     72,
+     21
+    ],
+    [
+     8,
+     119,
+     2
+    ],
+    [],
+    null,
+    0,
+    null,
+    0,
+    null,
+    null,
+    "u",
+    0.0,
+    0
+   ],
+   "campos": {
+    "ano": "2026",
+    "concentracao": "Eau de Parfum",
+    "familia": "Amadeirado",
+    "familiaOriginal": "Amadeirado / Aromático",
+    "principais": "Amadeirado, Aromático",
+    "topo": "Cipreste, Pimenta-do-reino, Pimenta Rosa, Elemi",
+    "coracao": "Olíbano, Açafrão",
+    "fundo": "Cedro, Camurça, Baunilha"
+   }
+  }
+ ]
+}
