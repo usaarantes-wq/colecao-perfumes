@@ -437,7 +437,7 @@ header h1,.sec,.dh h2,.pick h3,.hoje h2,main h2{color:var(--tit)!important}
 @media(min-width:1000px){#fab{right:32px}}
 
 /* refino (15/12): tipografia de sistema (SF Pro no iPhone), pesos contidos, menos caixa alta, menos cor */
-:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Roboto,"Segoe UI",system-ui,sans-serif;--ink:#1c1c1e;--mut:#8a8a8e;--cGreen:#3dbf91}
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Roboto,"Segoe UI",system-ui,sans-serif;--ink:#1c1c1e;--mut:#62626a;--cGreen:#3dbf91}
 html,body,body *{font-family:var(--sf)!important}
 body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,h5,b,strong,th{font-weight:600}
@@ -1187,6 +1187,24 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .plr small.m45{display:block;margin-top:3px}.plr{gap:14px}.plr>div:first-child{flex:1 1 0;min-width:0}.plr>.plpr{flex:none}#av45{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;max-width:460px;margin:0 auto;background:#0F2A20;color:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 34px rgba(0,0,0,.3)}#av45 p{margin:0 0 10px;font-size:15px;line-height:1.45}#av45 div{display:flex;gap:10px;align-items:center;justify-content:flex-end}#av45 a{color:#fff;padding:11px 12px}#av45 button{min-height:44px;border:0;border-radius:12px;background:#F7F1E6;color:#0F2A20;font-weight:650;padding:0 18px}
 .b45{position:relative;display:flex;justify-content:space-between;gap:10px;padding:9px 0 13px;font-size:15px}.b45 b{font-variant-numeric:tabular-nums}.b45 i{position:absolute;left:0;bottom:5px;height:4px;border-radius:2px;background:#0F6B4A;min-width:2px}.s45{display:flex;gap:8px;margin:4px 0 8px}.s45 button{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid #c9cfcb;background:#fff;color:#16211c}.s45 [aria-pressed=true]{background:#0F2A20;color:#fff}
 .plb .plc{position:sticky;top:0;right:auto;align-self:flex-end;margin-bottom:-42px;z-index:3}
+
+/* Pacote 47: contraste 4,5 ou mais, toque de 44 px, um só botão principal */
+.fbd small,.rdf{opacity:1!important}
+.dash .dhd a,nav a.on .nl{color:#b81f57!important}nav a .nl{color:#4e4e55}nav a.on{color:#c92a63!important}
+.cpb small{color:#5b625e}.rdc2 .rdh span,.rdh span{color:#4f5551;opacity:1}
+.oc button{min-height:44px!important;padding:0 14px!important}
+.dash .dhd a{min-height:44px}
+.dbback{margin:0!important}.dbback,.pcl{display:inline-flex!important;align-items:center;min-height:44px;color:#0F2A20!important}
+.pick .ic button,.hn select,.hn button,.dkadd,.rdgo,.rkup,.wxs1,.tools select{min-height:44px!important}
+.pick .ic .use{color:#fff!important;background:#0F2A20!important;border:0!important}
+.dkadd{color:#0F2A20;background:#f6f8f6;border-color:#b9c7bf}
+.btnl{border:0;background:#0F2A20;min-height:44px;justify-content:center}
+.btnl.cl47,.acts a.btnl{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important}
+.btnl.delb,.btnl.plcan{border:1px solid #e3b8bb}
+.bts47{display:flex;flex-wrap:wrap;gap:10px}.bts47 [hidden]{display:none}
+.del47{margin-top:18px;padding-top:14px;border-top:1px solid #ececf1}.btnl.delb{margin-top:0}
+.acts a.btnl{flex:1 1 140px;min-height:48px}
+@media(min-width:761px){.dash::before{left:calc(50% - 50vw);right:calc(50% - 50vw);border-radius:0}.tools,.db.dash{width:100%;max-width:760px;margin-left:auto;margin-right:auto}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1354,6 +1372,7 @@ if(L==='pt'){window.tr=s=>s;return}
 const I=L==='en'?0:1;
 // [português, inglês, espanhol]
 const D=[
+["Sua conta chegou ao limite de perfumes guardados.", "Your account reached its storage limit.", "Tu cuenta llegó al límite de perfumes guardados."],["clima indisponível, usando a época do ano", "weather unavailable, using the time of year", "clima no disponible, usando la época del año"],["(cidade não encontrada)", "(city not found)", "(ciudad no encontrada)"],["(cidade não informada)", "(no city set)", "(sin ciudad)"],
 ["Sem internet. Tente de novo quando ela voltar.","No internet. Try again when you’re back online.","Sin internet. Inténtalo de nuevo cuando vuelva."],
 ["e a", "and the", "y la"],["voce@exemplo.com", "you@example.com", "tu@ejemplo.com"],["o que fica na pele", "what stays on skin", "lo que queda en la piel"],["primeiros minutos", "first minutes", "primeros minutos"],["depois de 20 a 60 min", "after 20 to 60 min", "después de 20 a 60 min"],["Verão", "Summer", "Verano"],["Inverno", "Winter", "Invierno"],["Outono", "Fall", "Otoño"],["Primavera", "Spring", "Primavera"],["📷 Foto do meu decant", "📷 Photo of my decant", "📷 Foto de mi decant"],["Foto do meu decant", "Photo of my decant", "Foto de mi decant"],["Procurando na lista completa…", "Searching the full list…", "Buscando en la lista completa…"],["Abrindo a lista de perfumes…", "Opening the perfume list…", "Abriendo la lista de perfumes…"],["Não achei essa nota. Tente outra ou escolha abaixo.", "I couldn’t find that note. Try another or pick one below.", "No encontré esa nota. Prueba otra o elige una abajo."],["sem votos ainda", "no votes yet", "sin votos todavía"],["Almíscares", "Musks", "Almizcles"],["Pimenta-rosa", "Pink Pepper", "Pimienta rosa"],["Fava-tonka", "Tonka Bean", "Haba tonka"],["Acácia", "Acacia", "Acacia"],["Madeira de Guáiaco", "Guaiac Wood", "Madera de guayaco"],["Guáiaco", "Guaiac", "Guayaco"],["Âmbar Cristalino", "Crystal Amber", "Ámbar cristalino"],["Cisto-ládano", "Cistus Labdanum", "Jara (ládano)"],["Almíscares brancos", "White Musks", "Almizcles blancos"],["ana@exemplo.com", "ana@example.com", "ana@ejemplo.com"],
 // navegação e topo
@@ -2401,7 +2420,7 @@ const R=[
 [/^Não salvou: (.+)$/,(m,s)=>E('Not saved: ','No se guardó: ')+s],
 [/^Pro dado: (.+)$/,(m,s)=>'Pro: '+tr(s)],
 [/^(\d+) dias$/,(m,n)=>n+E(' days',' días')],
-[/^🌡️ clima indisponível, usando a época do ano(.*)$/,(m,r)=>E('🌡️ weather unavailable, using the time of year','🌡️ clima no disponible, usando la época del año')+r],
+[/^🌡️ clima indisponível, usando a época do ano(.*)$/,(m,r)=>E('🌡️ weather unavailable, using the time of year','🌡️ clima no disponible, usando la época del año')+r.replace(/\(.+\)/,x=>tr(x))],
 [/^Sugestão pela época do ano em (.+?) \(votos de estação e dia\/noite\), ocasião, projeção, rating e quanto tempo você não usa\.(.*)$/,(m,c,r)=>E('Suggested by season in '+c+' (season and day/night votes), occasion, projection, rating and how long since you wore it.','Sugerido por la época del año en '+c+' (votos de estación y día/noche), ocasión, proyección, nota y cuánto hace que no lo usas.')+(r?' '+E('Also uses the current temperature.','También usa la temperatura actual.'):'')],
 [/^📸 (\d+) fotos? colocadas? automaticamente\. Troque na ficha se quiser\.$/,(m,n)=>'📸 '+n+E(' photo'+(+n>1?'s':'')+' added automatically. Change it in the details if you want.',' foto'+(+n>1?'s':'')+' puesta'+(+n>1?'s':'')+' automáticamente. Cámbiala en la ficha si quieres.')],
 [/^Você já tem "(.+)" na coleção\. Salvar outro igual\?$/,(m,n)=>E('You already have "'+n+'" in your collection. Save another one?','Ya tienes "'+n+'" en la colección. ¿Guardar otro igual?')],
@@ -2424,13 +2443,14 @@ const R=[
 [/^(.+) (\d+) \((\d+)%\)$/,(m,a,n,p)=>tr(a)+' '+n+' ('+p+'%)'],
 [/^((?:☀️|🌤️|🍂|❄️|🧊) .+) (\d+)$/u,(m,a,n)=>{const o=tr(a);return o===a?undefined:o+' '+n}],
 [/^((?:\p{Extended_Pictographic}️? )?(?:Inverno|Primavera|Verão|Outono) \d+%(?:, )?)+$/u,m=>m.replace(/Inverno|Primavera|Verão|Outono/g,x=>tr(x))],
+[/^(\d+)% parecido$/,(m,n)=>n+E('% similar','% parecido')],
 [/^· (.+)$/,(m,r)=>{const o=tr(r);return o===r?undefined:'· '+o}],
 [/^([\d.,]+) com (.+) forte$/,(m,n,a)=>n+E(' with strong ',' con ')+tr(a[0].toUpperCase()+a.slice(1)).toLowerCase()+(I===0?'':' fuerte')],
 [/^(.+?) \((\d+)\)$/,(m,a,n)=>tr(a)+' ('+n+')'], // 20/12: nota/marca com contagem, ex. "Cítrico (117)"
 ];
 const miss=window.__i18nMiss=new Set();
 function tr(s){if(!s)return s;const t=s.trim();if(!t)return s;let o=M.get(t);
-  if(o===undefined){for(const [re,f] of R){const m=t.match(re);if(m){o=f(...m);break}}}
+  if(o===undefined){for(const [re,f] of R){const m=t.match(re);if(m){o=f(...m);if(o!==undefined)break}}}
   if(o===undefined){if((/[ãõçáéíóúâêôà]/i.test(t)||/\b(de|do|da|para|com|sem|ou|seu|sua|quanto|resta|caixa|tampa|topo|notas|marca|casa|clima|indicado|destaque|vender|classificar|anúncio|digite|toque|ainda|aqui|nenhum|nenhuma|você|lojas?|preço|todos?|todas?)\b/i.test(t))&&miss.size<800)miss.add(t);return s}
   return s.replace(t,o)}
 window.tr=tr;
@@ -2767,7 +2787,7 @@ function wishPage(){
   let h=`<div class="whd"><div><h3>Minha lista de desejos</h3><p class="dex">${L.length?L.length+' perfume'+(L.length>1?'s':'')+(tot?' · '+usd(tot)+' pelos preços que você anotou':''):''}</p></div></div>`;
   h+=readOnly?'<p class="m">Sem internet. Tente de novo quando ela voltar.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="🔎 Buscar perfume para a lista (140 mil na base)" autocomplete="off"><div id="wSug" class="sug"></div></div>`;
   if(!L.length)return h+``+radarCard();
-  return h+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque!==false))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln"><bdi>${esc(w.nome)}</bdi></span><span class="lb"><bdi>${esc(w.marca)}</bdi>${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque!==false).map(l=>+l.preco);return ps.length?'<span class="wfl"><b class="wfp">✓ achado '+usd(Math.min(...ps))+'</b>'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque!==false&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString(NL44)+' votos':''}</small></span></button>`}).join('')}</div>`+radarCard()}
+  return h+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque!==false))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln"><bdi>${esc(w.nome)}</bdi></span><span class="lb"><bdi>${esc(w.marca)}</bdi>${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque!==false).map(l=>+l.preco);return ps.length?'<span class="wfl">'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque!==false&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString(NL44)+' votos':''}</small></span></button>`}).join('')}</div>`+radarCard()}
 const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg>',dn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',wa:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>'};
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo),fora=w.mon.fora;
   const st=fora?'<span class="rkw">Fora do plano</span>':b?`<b class="rkp${al?' ok':''}">${usd(+b.preco)}</b>${b.tester?'<i class="tstb">Tester</i>':''}${b.cupom?'<i class="cpnb">🏷 '+esc(b.cupom.codigo||'%')+'</i>':''}<span class="rks"><i></i>em estoque</span>`:r.chk?'<span class="rkw">sem preço nas lojas</span>':'<span class="rkw">procurando…</span>';
@@ -3096,7 +3116,7 @@ function calHTML(){const n=new Date();if(!calM)calM=[n.getFullYear(),n.getMonth(
   const cnt={};Object.entries(um).filter(([k])=>k.startsWith(pref)).forEach(([,L])=>L.forEach(x=>{cnt[x.p.id]=(cnt[x.p.id]||0)+1}));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),tot=Object.values(cnt).reduce((a,b)=>a+b,0);
   return `<div class="sec2">📅 Diário de uso</div><div class="cal"><div class="ch"><button type="button" data-cal="-1" aria-label="Mês anterior">‹</button><b>${MES[mo]} ${y}</b><button type="button" data-cal="1" aria-label="Próximo mês">›</button></div>
-  <div class="g7">${['D','S','T','Q','Q','S','S'].map(w=>`<span class="wd">${w}</span>`).join('')}${c}</div></div>
+  <div class="g7">${(window.LANG==='en'?'SMTWTFS':window.LANG==='es'?'DLMMJVS':'DSTQQSS').split('').map(w=>`<span class="wd">${w}</span>`).join('')}${c}</div></div>
   <p class="fine" style="margin-top:6px">Toque num dia para ver, adicionar ou tirar o que usou.</p><div class="uha two"><button type="button" data-usei>✓ Usei hoje</button><button type="button" data-stats="ano">Estatísticas</button></div>
   ${top.length?`<div class="sec2">Mais usados em ${MES[mo]} <span style="color:var(--mut);font-size:14px">· ${tot} uso${tot>1?'s':''}, ${Object.keys(cnt).length} perfume${Object.keys(cnt).length>1?'s':''}</span></div><div class="top5">${top.map(([id,q])=>{const p=items.get(id);return `<button type="button" data-det="${esc(id)}">${photo(p)}<span><span class="b" style="color:var(--gold);font-size:11px;font-weight:700;text-transform:uppercase"><bdi>${esc(p.marca)}</bdi></span><br><bdi>${esc(p.nome)}</bdi></span><span class="q">${q}×</span></button>`}).join('')}</div>`:''}`}
 function daySheet(k){const L=(usoMap()[k]||[]),[y,m,d]=k.split('-');
@@ -3127,7 +3147,7 @@ async function autoTempOM(force){if(wxBusy)return;if(!force&&WX&&Date.now()-WX.t
   const cid=String((window.PERFIL&&PERFIL.cidade)||'').trim();const loc=loc22();if(!cid&&!loc){wxErr='cidade não informada';wxFail=!WX;render();return}
   wxBusy=true;wxFail=false;
   try{let g=null;if(loc)g=await localAgora22(loc);else try{g=JSON.parse(localStorage.getItem('mc_geo')||'null')}catch(_){}
-    if(!loc&&(!g||g.q!==cid)){const pt=cid.split(',').map(v=>norm(v).trim()).filter(Boolean),r=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language='+(window.LANG||'en')+'&name='+encodeURIComponent(cid.split(',')[0].trim()))).json();const R0=r.results||[],x=(pt.length>1&&R0.find(y=>pt.slice(1).every(t=>[y.admin1,y.country,y.country_code,y.admin1_code].some(v=>v&&(norm(String(v))===t||norm(String(v)).startsWith(t))))))||R0[0];if(!x)throw new Error('cidade não encontrada');g={q:cid,lat:x.latitude,lon:x.longitude};localStorage.setItem('mc_geo',JSON.stringify(g))}
+    if(!loc&&(!g||g.q!==cid||g.v!==47)){const pt=cid.split(',').map(v=>norm(v).trim()).filter(Boolean),r=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=100&language='+(pt.slice(1).some(t=>/^[a-z]{2}$/.test(t))?'en':window.LANG||'en')+'&name='+encodeURIComponent(cid.split(',')[0].trim()))).json();const x=geo47(r.results||[],pt);if(!x)throw new Error('cidade não encontrada');g={v:47,q:cid,lat:x.latitude,lon:x.longitude};localStorage.setItem('mc_geo',JSON.stringify(g))}
     const d=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2`)).json();
     if(!d.current)throw new Error('previsão indisponível');
     const hi=(d.hourly.time||[]).findIndex(t=>/T21:00$/.test(t));
@@ -3136,6 +3156,14 @@ async function autoTempOM(force){if(wxBusy)return;if(!force&&WX&&Date.now()-WX.t
     WX=w;TEMP=w.c;wxErr='';try{localStorage.setItem('mc_wx',JSON.stringify(w))}catch(_){}skip={dia:0,noite:0}}
   catch(e){wxErr=String(e&&e.message||e).slice(0,60);if(!WX){wxFail=true;TEMP=null}}
   wxBusy=false;render()}
+// "ME" → Maine. A mesma sigla pode ser de mais de um país (SC, PA): vale o primeiro que existir na lista de cidades
+const UF47={"US": "AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming,DC:District of Columbia,PR:Puerto Rico", "CA": "AB:Alberta,BC:British Columbia,MB:Manitoba,NB:New Brunswick,NL:Newfoundland and Labrador,NS:Nova Scotia,ON:Ontario,PE:Prince Edward Island,QC:Quebec,SK:Saskatchewan", "BR": "AC:Acre,AL:Alagoas,AP:Amapa,AM:Amazonas,BA:Bahia,CE:Ceara,DF:Federal District,ES:Espirito Santo,GO:Goias,MA:Maranhao,MT:Mato Grosso,MS:Mato Grosso do Sul,MG:Minas Gerais,PA:Para,PB:Paraiba,PR:Parana,PE:Pernambuco,PI:Piaui,RJ:Rio de Janeiro,RN:Rio Grande do Norte,RS:Rio Grande do Sul,RO:Rondonia,RR:Roraima,SC:Santa Catarina,SP:Sao Paulo,SE:Sergipe,TO:Tocantins"};
+function geo47(R,pt){const reg=pt.slice(1),C={eua:'us',usa:'us','u.s.':'us','u.s.a.':'us','estados unidos':'us','united states of america':'us',brasil:'br',brazil:'br',uk:'gb',inglaterra:'gb',england:'gb'};if(!reg.length)return R[0]||null;
+  const p2=reg.filter(t=>/^[a-z]{2}$/.test(t)&&t!=='us'&&t!=='uk');
+  const uf=(y,t)=>['US','CA','BR'].some(c=>{const m=(','+UF47[c]).match(new RegExp(','+t.toUpperCase()+':([^,]+)'));return m&&y.country_code===c&&norm(y.admin1||'')===norm(m[1])});
+  const txt=(y,t)=>[y.admin1,y.admin2,y.country,y.country_code].some(v=>v&&(norm(String(v))===t||t.length>2&&norm(String(v)).startsWith(t)))||C[t]===String(y.country_code||'').toLowerCase();
+  const x=R.find(y=>reg.every(t=>uf(y,t)))||R.find(y=>reg.every(t=>uf(y,t)||txt(y,t)));if(x)return x;
+  return p2.length?null:R[0]||null} // sigla que não bate com nenhuma cidade: melhor avisar do que usar outro estado
 async function autoTemp(force,tries){if(!tries)return autoTempOM(force);tries=tries||0;
   if(!sample||(wxBusy&&!tries))return;if(!force&&WX&&Date.now()-WX.ts<1.5*36e5)return;
   try{const L=await sample.limits();if(!L||!L.webSearch){wxErr='busca na web indisponível';wxFail=!WX;if(view==='hoje')render();return}}catch(e){return}
@@ -3195,8 +3223,12 @@ function pontua(p,per,E,o){
   {const m=E.t!=null?gr45(E.t):MES[new Date().getMonth()];if(es&&es.votos){const tv=Object.keys(E.w).length>2?.3:.4;why.unshift(sz>=tv?'📅 Ótimo p/ '+m:sz>=tv*.8?'📅 Bom p/ '+m:'📅 Fraco p/ '+m)}else if(p.clima&&CLIMA[p.clima])why.unshift(CLIMA[p.clima])}
   why.push(d==null?'🆕 Nunca usado':d===0?'✅ Usado hoje':'⏳ Há '+d+(d===1?' dia':' dias')+'##SU##sar');
   return {p,s,why}}
-function ranking(per){const E=epoca(per),o=OCCF[occ]||OCCF.casual;
-  return [...items.values()].filter(p=>p.situacao==='Ativo').map(p=>pontua(p,per,E,o)).sort((a,b)=>b.s-a.s)}
+let SUG47=null;const sug47=()=>{if(!SUG47)try{SUG47=JSON.parse(localStorage.getItem('mc_sug47')||'{}')||{}}catch(e){SUG47={}}return SUG47};
+function visto47(per,p){if(!p)return;const S=sug47(),h=hojeISO(),k=h+per[0],L=S[k]||(S[k]=[]);if(L.includes(p.id))return;L.push(p.id);if(L.length>6)L.shift();
+  const lim=Object.keys(S).sort().slice(0,-30);lim.forEach(x=>delete S[x]);try{localStorage.setItem('mc_sug47',JSON.stringify(S))}catch(e){}}
+function ranking(per){const E=epoca(per),o=OCCF[occ]||OCCF.casual,S=sug47(),h=hojeISO(),R=[...items.values()].filter(p=>p.situacao==='Ativo').map(p=>pontua(p,per,E,o));
+  const max=Math.min(13,R.length-1);for(const r of R){let d=99;for(const k in S){const dia=k.slice(0,10);if(dia<h&&S[k].includes(r.p.id))d=Math.min(d,Math.round((new Date(h)-new Date(dia))/864e5))}if(d<=max)r.s-=4*(1-(d-1)/(max+1))}
+  return R.sort((a,b)=>b.s-a.s)}
 function wxIco(d,per){d=norm(d||'');if(/tempest|trovo/.test(d))return '⛈️';if(/chuv|garoa|pancad/.test(d))return '🌧️';if(/neblin|nevoa|bruma/.test(d))return '🌫️';if(/parcial|poucas|algumas|entre/.test(d))return per==='noite'?'☁️':'⛅';if(/nublad|encobert|nuve/.test(d))return '☁️';if(/sol|limpo|claro|aberto/.test(d))return per==='noite'?'🌙':'☀️';return per==='noite'?'🌙':'🌡️'}
 
 function hvBtns(p,per,k){const hoje=(p.usos||[]).includes(hojeISO()+(per==='noite'?'|n':''));
@@ -3228,7 +3260,7 @@ const hvSw=()=>`<div class="hvsw" role="group" aria-label="Testar visual"><span>
 
 function wxStrip(){
   if(wxBusy&&!WX)return `<div class="wxs1">🌡️ buscando clima…</div>`;
-  if(!WX)return wxFail?`<button type="button" class="wxs1" data-wx="1">🌡️ clima indisponível, usando a época do ano${wxErr?' ('+esc(wxErr)+')':''} · 🔄</button>`:'';
+  if(!WX)return wxFail?`<button type="button" class="wxs1" data-wx="1">🌡️ clima indisponível, usando a época do ano${/^cidade/.test(wxErr)?' ('+esc(wxErr)+')':''} · 🔄</button>`:'';
   const d=x=>esc(String(x||'').replace(/^(predominantemente|parcialmente|principalmente|majoritariamente)\s+/i,'').split(/[,;]/)[0]),n=WX.noite;
   return `<button type="button" class="wxs1" data-wx="1" aria-label="Atualizar clima"><span>${wxIco(WX.desc,'dia')} <b>${gr45(WX.c)}</b> ${d(wd45(WX.desc))}${WX.max!=null?` · ↑${gr45(WX.max)} ↓${gr45(WX.min)}`:''}${WX.chuva!=null&&WX.chuva>=20?` · ☔${WX.chuva}%`:''}</span>${n?`<span class="sep">|</span><span>🌙 <b>${gr45(n.c)}</b> ${d(wd45(n.desc))}${n.chuva!=null&&n.chuva>=20?` · ☔${n.chuva}%`:''}</span>`:''}<span class="rf">${wxBusy?'…':'🔄'}</span></button>`}
 
@@ -3317,7 +3349,7 @@ function renderInicio(){
   const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>`:'<small>Sem sugestão</small>'}</a>`};
   const wx=WX&&WX.c!=null?`<span class="dwx">${gr45(WX.c)}<small>${esc(wd45(WX.desc))}</small></span>`:chipLocal22();
   let H=`<div class="db dash p${DPAL}">`;
-  H+=hoje22(per,per==='noite'?pn:pd,wx);
+  H+=hoje22(per,per==='noite'?pn:pd,wx);visto47(per,per==='noite'?pn:pd);
   {const ach=R.filter(r=>r.best).sort((a,b)=>(b.novo-a.novo));
    const row=r=>{const w=r.w,b=r.best,hs=(w.mon.hist||[]).map(h=>h.p).filter(v=>v>0),prev=hs.length>1?hs[hs.length-2]:null,dl=prev&&+b.preco<prev?prev-(+b.preco):0,alvo=w.mon.alvo&&+b.preco<=+w.mon.alvo,src=w.fotoAsset?blobSrc(w.fotoAsset):'';
      return `<button type="button" class="drow" data-wopen="${w.lid}"><span class="dthumb">${src?`<img src="${esc(src)}" alt="">`:mono(w.nome)}</span><span class="dtx"><b><bdi>${esc(w.nome)}</bdi></b><small>${esc(MNAME(b.loja))}${r.novo&&r.al?' · <em>novidade</em>':''}</small></span><span class="dpr"><b>${usd(+b.preco)}</b>${dl?`<i class="ddn">${IC.baixo}${usd(dl)}</i>`:alvo?'<i class="dok">no alvo</i>':''}</span></button>`};
@@ -3340,7 +3372,7 @@ function renderHoje(){
   if(H0){if(H0.mode==='parcial')hmsg=`Nenhum perfume seu tem ${tn} juntos. Mostrando os que têm pelo menos uma.`;else if(H0.mode==='perto')hmsg=`Você não tem nenhum perfume com ${tn}. Sugestões da mesma família de cheiro:`;else if(H0.mode==='nada')hmsg=`Você não tem nenhum perfume com ${tn}, nem da mesma família. Veja na aba Descobrir quais perfumes têm essa nota.`;else{const T=HN.filter(x=>x.trim());hmsg=H0.top?(T.length===1?`${H0.top} perfume${H0.top>1?'s':''} com ${T[0]} como nota principal`:`${H0.top} perfume${H0.top>1?'s':''} em que ${T[0]} domina e ${T[1]} está entre as principais`)+(H0.list.length>H0.top?` · depois, mais ${H0.list.length-H0.top} em que aparece${H0.list.length-H0.top>1?'m':''} menos.`:'.'):(T.length===1?`Nenhum perfume seu tem ${T[0]} como nota principal. Mostrando onde ela aparece mais forte.`:`Nenhum perfume seu tem ${T[0]} dominando com ${T[1]}. Mostrando os mais próximos.`);if(!H0.top)H0.mode='ok2'}}
   const rd=H0?H0.list:ranking('dia'),rn0=H1?H1.list:ranking('noite');
   const two=(L,per,ex)=>{L=L.filter(x=>!ex.has(x.p.id));if(!L.length)return [];const a=L[(skip[per+'0']||0)%L.length],R=L.filter(x=>x!==a);return [a]};
-  const D2=two(rd,'dia',new Set()),N2=two(rn0,'noite',new Set(D2.map(x=>x.p.id))),d=D2[0],n=N2[0];
+  const D2=two(rd,'dia',new Set()),N2=two(rn0,'noite',new Set(D2.map(x=>x.p.id))),d=D2[0],n=N2[0];if(!H0&&d)visto47('dia',d.p);if(!H1&&n)visto47('noite',n.p);
   const rec=[...items.values()].filter(p=>lastUse(p)).sort((a,b)=>lastUse(b).localeCompare(lastUse(a))).slice(0,10);
   const first=h>=17?[pickHTML('noite',N2,'🌙 Para esta noite'),pickHTML('dia',D2,'☀️ Para o dia')]:[pickHTML('dia',D2,'☀️ Para hoje de dia'),pickHTML('noite',N2,'🌙 Para a noite')];
   $('#view').innerHTML=`<div class="hoje">
@@ -3385,7 +3417,7 @@ async function save(p,quieto){
   items.set(p.id,clean);render();
   try{await col.doc(p.id).set(clean);return true}
   catch(e){ERR33=e;if(items.get(p.id)===clean){const b=col.doc(p.id).base();if(b)items.set(p.id,b);else items.delete(p.id);render();try{usoRefaz(p.id)}catch(_){}}
-    if(!quieto)toast('Não salvou. Confira a internet.',async()=>{if(await save(clean)){toast('Salvo ✓');try{usoRefaz(p.id)}catch(_){}}},'Tentar de novo');return false}
+    if(!quieto)toast(/teto_fichas|ficha_grande/.test(String(e&&e.message))?'Sua conta chegou ao limite de perfumes guardados.':'Não salvou. Confira a internet.',async()=>{if(await save(clean)){toast('Salvo ✓');try{usoRefaz(p.id)}catch(_){}}},'Tentar de novo');return false}
 }
 async function remove(id){
   if(readOnly||!col)return;
@@ -4225,7 +4257,7 @@ function promoCard31(ic){const L=(PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas:
 
 function renderTools(){
   $('#view').innerHTML=`<div class="tools">
-  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':''}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&PERFIL.assina&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?linhaAte41():''}${L40(['radar em','radar on','radar en'])} ${radarUsados('')}${planoAtual()==='pro'?' · '+L40(['ilimitado','unlimited','ilimitado']):' '+L40(['de','of','de'])+' '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${PERFIL.assina&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<button type="button" class="btnl" data-instalar${window.__dip?'':' hidden'}>📲 Instalar o app</button><button type="button" class="btnl" data-sair>Sair da conta</button>${PERFIL.admin?'':'<button type="button" class="btnl delb" data-excluir>Excluir minha conta</button>'}</section>
+  <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':''}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&PERFIL.assina&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?linhaAte41():''}${L40(['radar em','radar on','radar en'])} ${radarUsados('')}${planoAtual()==='pro'?' · '+L40(['ilimitado','unlimited','ilimitado']):' '+L40(['de','of','de'])+' '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${PERFIL.assina&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<div class="bts47"><button type="button" class="btnl" data-instalar${window.__dip?'':' hidden'}>📲 Instalar o app</button><button type="button" class="btnl cl47" data-sair>Sair da conta</button></div>${PERFIL.admin?'':'<div class="del47"><button type="button" class="btnl delb" data-excluir>Excluir minha conta</button></div>'}</section>
   ${extras22()}
   ${clima22()}
   <section><h2>Colocar na tela de início</h2><p>Passo a passo com desenhos, para iPhone e Android.</p><div class="acts"><button type="button" data-guia22>Ver passo a passo</button></div></section>
