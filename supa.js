@@ -44,7 +44,7 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg label{display:block;font-size:13px;color:#C5CFC8;margin:12px 0 5px}
 #lg input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(247,241,230,.2);background:#0F2A20;color:#F7F1E6;font-size:16px}
 #lg button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#F7F1E6;color:#0F2A20;font-weight:700;font-size:16px;cursor:pointer}
-#lg button.sec{background:transparent;color:#F7F1E6;border:1px solid rgba(247,241,230,.25);font-weight:500;font-size:14px;margin-top:10px}
+#lg button.sec{background:transparent!important;color:#F7F1E6!important;border:1px solid rgba(247,241,230,.25);font-weight:500;font-size:14px;margin-top:10px}
 #lg form{display:block;margin:0;padding:0;grid-template-columns:none}#lg label,#lg input,#lg button{display:block;width:100%;max-width:none;flex:none;grid-column:auto}
 #lg .lgl{font-size:12.5px;color:#C5CFC8;margin:14px 0 0;text-align:center}#lg .lgl a{color:#E3C98F}
 #lg .brand{display:block;width:150px;height:auto;margin:0 auto 14px}#lg .brand+p{text-align:center}
