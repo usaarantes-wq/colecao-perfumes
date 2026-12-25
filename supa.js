@@ -49,7 +49,7 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg .lgl{font-size:12.5px;color:#C5CFC8;margin:14px 0 0;text-align:center}#lg .lgl a{color:#E3C98F}
 #lg .brand{display:block;width:150px;height:auto;margin:0 auto 14px}#lg .brand+p{text-align:center}
 #lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
-function box(html){let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
+function box(html){if(window.lp45)window.lp45.fecha();let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
 function close(){const o=document.getElementById('lg');if(o)o.remove()}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
@@ -73,7 +73,7 @@ function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,data:{lang:window.LANG||'en'}}});
     if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
-    localStorage.setItem('mc_email',em);guardaCod(em);
+    if(window.medir)window.medir('codigo');localStorage.setItem('mc_email',em);guardaCod(em);
     showCode(em)}}
 function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos para <b>${esc(em)}</b> um código de 6 dígitos. Digite aqui, ou toque no link do e-mail neste mesmo aparelho. Olhe também o spam.</p>
   <form id="cdF"><label for="cdI">Código</label><input id="cdI" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required>
@@ -97,13 +97,13 @@ async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq
   PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;PERFIL.assina=false;PERFIL.pagoAte=null;PERFIL.cliente=!!(pl&&pl.stripe_customer);
   if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;const nv='pago_plano' in pl,pa=nv?pl.pago_ate:(pl.stripe_sub?pl.ate:null);PERFIL.assina=!!((nv?/^(plus|pro)$/.test(pl.pago_plano||''):pl.stripe_sub&&pl.plano!=='gratis')&&(!pa||new Date(pa)>new Date()));PERFIL.pagoAte=PERFIL.assina?pa:null;PERFIL.cancela=PERFIL.assina&&!!pl.cancela;PERFIL.anual=!!(PERFIL.assina&&pa&&new Date(pa)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
 window.relePlano=async()=>{if(!uid)return false;const r=await lePlano();dispatchEvent(new Event('perfil33'));return r.ok};
-async function entrou(session){if(started)return;started=true;uid=session.user.id;PERFIL.email=session.user.email||'';
+async function entrou(session){if(started)return;started=true;if(window.lp45)window.lp45.fecha();uid=session.user.id;PERFIL.email=session.user.email||'';
   try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
   try{localStorage.removeItem(COD)}catch(e){}
   const [pf,pl]=await Promise.all([lePerfil(),lePlano()]);
   if(pf.ok&&!PERFIL.nome)await showPerfil(); // só pergunta quando a leitura deu certo e está mesmo vazio
   if(!pf.ok||!pl.ok)(async()=>{let a=pf.ok,b=pl.ok;while(!a||!b){await espera(20000);if(!a)a=(await lePerfil()).ok;if(!b)b=(await lePlano()).ok;dispatchEvent(new Event('perfil33'))}})();
-  close();readyRes(uid);visto(session.user)}
+  close();readyRes(uid);visto(session.user);presenca45(session.user)}
 // último acesso (user_metadata.visto, 1x/dia): o radar pausa o plano Grátis após 15 dias sem abrir o app; abrir reativa
 function visto(u){try{const md=u.user_metadata||{},hoje=new Date().toISOString().slice(0,10),ant=md.visto||'';if(ant===hoje)return;
   sb.auth.updateUser({data:{visto:hoje}}).catch(()=>{});
@@ -112,6 +112,11 @@ function visto(u){try{const md=u.user_metadata||{},hoje=new Date().toISOString()
     const m={pt:'Seu radar estava pausado por falta de uso e voltou a funcionar.',es:'Tu radar estaba en pausa por falta de uso y volvió a funcionar.',en:'Your radar was paused for inactivity and is running again.'}[L]||'';
     setTimeout(()=>{try{window.toast&&window.toast(m)}catch(e){}},1500);
     if(window.radarAgora)window.radarAgora().catch(()=>{})}}catch(e){}}
+// medição própria: 1 vez por dia, marca que esta conta abriu o app. Conta criada antes da mudança na privacidade vê o aviso primeiro e só conta na próxima vez que abrir.
+function presenca45(u){try{if(PERFIL.admin)return;if(window.medir)window.medir('entrou');
+  if(Date.parse(u.created_at||0)<Date.parse('2026-12-27T05:00:00Z')&&localStorage.getItem('mc_priv45')!==uid){if(window.aviso45)window.aviso45(()=>{try{localStorage.setItem('mc_priv45',uid)}catch(e){}});return}
+  const k=uid+new Date().toISOString().slice(0,10);if(localStorage.getItem('mc_pres')===k)return;sb.rpc('presenca').then(({error})=>{if(!error)try{localStorage.setItem('mc_pres',k)}catch(e){}},()=>{})}catch(e){}}
+window.adminMedida=async d=>{const {data,error}=await sb.rpc('admin_medida',{p_dias:d});if(error)throw error;return data};
 window.adminUsuarios=async()=>{const {data,error}=await sb.rpc('admin_usuarios');if(error)throw error;return data||[]};
 window.adminDarPlano=async(alvo,novo,dias)=>{const {error}=await sb.rpc('admin_dar_plano',{alvo,novo,dias:dias==null?null:dias});if(error)throw error};
 window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao:'excluir_conta',confirmar:'EXCLUIR'})});
@@ -135,6 +140,7 @@ async function boot(){
   if(session)return entrou(session);
   if(back.err){showLogin(errPt(back.err));return}
   {const em=codAberto();if(em){showCode(em);return}} // voltou do e-mail e o app recarregou: abre direto onde digita o código
+  try{if(window.lp45)await window.lp45.espera()}catch(e){} // página de entrada: segue quando tocar em Começar ou Entrar
   try{if(window.guiaAntes)await window.guiaAntes()}catch(e){} // cliente novo no celular: ensina a pôr o ícone antes do login (no iPhone o login do Safari não passa para o ícone)
   showLogin()}
 sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESSION')alog(ev,s?'com sessão':'sem sessão');if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
@@ -248,7 +254,7 @@ window.recortarFundo=async blob=>{const bmp=await createImageBitmap(blob);const 
   const wb=await new Promise(r=>o.toBlob(r,'image/webp',.9));if(wb&&wb.type==='image/webp')return wb; // WebP mantém a transparência e pesa ~5x menos
   return await new Promise(r=>o.toBlob(r,'image/png'))}; // navegador sem WebP (ex. Safari antigo): PNG como antes
 window.stripeAcao=async acao=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('HTTP '+r.status));return j};
-window.assinar=async(acao,plano,ciclo)=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano,ciclo})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
+window.assinar=async(acao,plano,ciclo)=>{if(acao==='checkout'&&window.medir)window.medir('pagar');const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano,ciclo})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
 window.radarAgora=async id=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify(typeof id==='string'?{id}:{})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));if(COL&&COL._sync)await COL._sync();return j};
 // Promoções oficiais das lojas do radar (iguais para todos; quem grava é a tarefa das 7h/19h)
