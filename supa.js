@@ -36,6 +36,13 @@ async function provaLinks(){const L=[...FURL.values()].slice(0,2).map(x=>x[0]),a
 function guardaLinks(){clearTimeout(ftm);const d=uid;ftm=setTimeout(()=>{if(d!==uid||fdono!==d||!started)return;try{localStorage.setItem(FKEY,JSON.stringify({u:d,f:Object.fromEntries(FURL)}))}catch(e){try{localStorage.removeItem(FKEY)}catch(_){}}},300)}
 window.PERFIL={nome:'',cidade:'',email:''};
 let readyRes;const ready=new Promise(r=>readyRes=r);let uid=null,started=false;
+// ---------- sem internet (Pacote 46): última cópia da coleção, só para consulta, guardada no aparelho ----------
+let COPIA46=null;const CK46='copia46';
+const lerCopia46=async u=>{const c=await Promise.race([IDB.get(CK46),espera(1500)]);return c&&c.u===u&&Array.isArray(c.docs)&&c.docs.length?c:null};
+let ct46=null;function guardaCopia46(docs){clearTimeout(ct46);const u=uid;ct46=setTimeout(()=>{if(!started||u!==uid)return;if(!docs.size){IDB.del(CK46);return}IDB.set(CK46,{u,t:Date.now(),p:{nome:PERFIL.nome,cidade:PERFIL.cidade,plano:PERFIL.plano||'gratis',admin:!!PERFIL.admin},docs:[...docs]})},1500)}
+async function limpaCopia46(){clearTimeout(ct46);await IDB.del(CK46);try{await caches.delete('fotos46')}catch(e){}}
+function liga46(){try{if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}catch(e){}}
+let fs46=false;function fotosJa46(){if(fs46||!navigator.serviceWorker||(navigator.connection&&navigator.connection.saveData))return;fs46=true;setTimeout(()=>{navigator.serviceWorker.ready.then(r=>{const L=[...FURL.values()].map(x=>x[0]);if(r.active&&L.length)r.active.postMessage({fotos:L})}).catch(()=>{})},6000)}
 
 // ---------- telas de entrada ----------
 const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#17392c 0%,#0F2A20 55%,#0b2019 100%);color:#F7F1E6;font:15px/1.5 Figtree,system-ui,sans-serif}
@@ -97,13 +104,15 @@ async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq
   PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;PERFIL.assina=false;PERFIL.pagoAte=null;PERFIL.cliente=!!(pl&&pl.stripe_customer);
   if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;const nv='pago_plano' in pl,pa=nv?pl.pago_ate:(pl.stripe_sub?pl.ate:null);PERFIL.assina=!!((nv?/^(plus|pro)$/.test(pl.pago_plano||''):pl.stripe_sub&&pl.plano!=='gratis')&&(!pa||new Date(pa)>new Date()));PERFIL.pagoAte=PERFIL.assina?pa:null;PERFIL.cancela=PERFIL.assina&&!!pl.cancela;PERFIL.anual=!!(PERFIL.assina&&pa&&new Date(pa)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
 window.relePlano=async()=>{if(!uid)return false;const r=await lePlano();dispatchEvent(new Event('perfil33'));return r.ok};
-async function entrou(session){if(started)return;started=true;if(window.lp45)window.lp45.fecha();uid=session.user.id;PERFIL.email=session.user.email||'';
+async function entrou(session,cp){if(started)return;started=true;if(window.lp45)window.lp45.fecha();uid=session.user.id;PERFIL.email=session.user.email||'';COPIA46=cp=cp||await lerCopia46(uid);liga46();
   try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
   try{localStorage.removeItem(COD)}catch(e){}
-  const [pf,pl]=await Promise.all([lePerfil(),lePlano()]);
+  const le46=Promise.all([lePerfil(),lePlano()]),r46=await (cp?Promise.race([le46,espera(navigator.onLine?5000:300)]):le46); // com cópia no aparelho, não espera a rede ruim
+  if(cp&&!(r46&&r46[0].ok&&r46[1].ok)){if(!PERFIL.nome){PERFIL.nome=cp.p.nome||'';PERFIL.cidade=cp.p.cidade||''}if(!(r46&&r46[1].ok)){PERFIL.plano=cp.p.plano||'gratis';PERFIL.admin=!!cp.p.admin}if(!r46)le46.then(()=>dispatchEvent(new Event('perfil33')))}
+  const [pf,pl]=r46||[{ok:false},{ok:false}];
   if(pf.ok&&!PERFIL.nome)await showPerfil(); // só pergunta quando a leitura deu certo e está mesmo vazio
   if(!pf.ok||!pl.ok)(async()=>{let a=pf.ok,b=pl.ok;while(!a||!b){await espera(20000);if(!a)a=(await lePerfil()).ok;if(!b)b=(await lePlano()).ok;dispatchEvent(new Event('perfil33'))}})();
-  close();readyRes(uid);visto(session.user);presenca45(session.user)}
+  close();readyRes(uid);if(session.access_token){visto(session.user);presenca45(session.user)}}
 // último acesso (user_metadata.visto, 1x/dia): o radar pausa o plano Grátis após 15 dias sem abrir o app; abrir reativa
 function visto(u){try{const md=u.user_metadata||{},hoje=new Date().toISOString().slice(0,10),ant=md.visto||'';if(ant===hoje)return;
   sb.auth.updateUser({data:{visto:hoje}}).catch(()=>{});
@@ -121,29 +130,31 @@ window.adminUsuarios=async()=>{const {data,error}=await sb.rpc('admin_usuarios')
 window.adminDarPlano=async(alvo,novo,dias)=>{const {error}=await sb.rpc('admin_dar_plano',{alvo,novo,dias:dias==null?null:dias});if(error)throw error};
 window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao:'excluir_conta',confirmar:'EXCLUIR'})});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
-  try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
+  try{await limpaCopia46()}catch(e){}try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
 // sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
 window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',FKEY,'mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
-  try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
+  try{await limpaCopia46()}catch(e){}try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
 
 async function boot(){
   if(back.at&&back.rt){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
-  let session=null;try{({data:{session}}=await sb.auth.getSession())}catch(e){alog('getSession',e&&e.message)}
+  let session=null,us46=null,cp46=null;try{us46=JSON.parse(await STORE.getItem(SKEY)||'null')?.user;if(us46&&us46.id)cp46=await lerCopia46(us46.id)}catch(e){}
+  const sem46=()=>entrou({user:us46},cp46);if(cp46&&!navigator.onLine)return sem46();
+  try{({data:{session}}=await (cp46?Promise.race([sb.auth.getSession(),espera(8000).then(()=>({data:{session:null}}))]):sb.auth.getSession()))}catch(e){alog('getSession',e&&e.message)}
   if(!session){ // tem sessão guardada mas a renovação falhou (ex.: celular abrindo sem internet): tenta de novo antes de pedir o e-mail
     let rt=null;try{rt=JSON.parse(await STORE.getItem(SKEY)||'null')?.refresh_token}catch(e){}
     for(let i=0;rt&&!session&&i<4;i++){
       if(!navigator.onLine)await new Promise(r=>{addEventListener('online',r,{once:true});setTimeout(r,8000)});
-      const {data,error}=await sb.auth.refreshSession({refresh_token:rt});session=data&&data.session;
-      if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
+      const {data,error}=await (cp46?Promise.race([sb.auth.refreshSession({refresh_token:rt}),espera(6000).then(()=>({error:{message:'demorou'}}))]):sb.auth.refreshSession({refresh_token:rt}));session=data&&data.session;
+      if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;if(cp46)return sem46();await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
   if(session)return entrou(session);
   if(back.err){showLogin(errPt(back.err));return}
   {const em=codAberto();if(em){showCode(em);return}} // voltou do e-mail e o app recarregou: abre direto onde digita o código
   try{if(window.lp45)await window.lp45.espera()}catch(e){} // página de entrada: segue quando tocar em Começar ou Entrar
   try{if(window.guiaAntes)await window.guiaAntes()}catch(e){} // cliente novo no celular: ensina a pôr o ícone antes do login (no iPhone o login do Safari não passa para o ícone)
   showLogin()}
-sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESSION')alog(ev,s?'com sessão':'sem sessão');if(ev==='SIGNED_OUT'&&started)location.replace(location.pathname)});
+sb.auth.onAuthStateChange((ev,s)=>{if(ev!=='TOKEN_REFRESHED'&&ev!=='INITIAL_SESSION')alog(ev,s?'com sessão':'sem sessão');if(ev==='SIGNED_OUT'&&started)limpaCopia46().finally(()=>location.replace(location.pathname))});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
 // ---------- fotos ----------
@@ -174,9 +185,13 @@ function junta(base,meu,deles){const o={};base=base||{};
     else v=m; // os dois mudaram o mesmo campo: vale quem salvou por último
     if(v!==undefined)o[k]=v}
   return o}
-function makeCol(){const docs=new Map(),ver=new Map(),bas=new Map(),ger=new Map(),fila=new Map(),subs=[];let first=true,busy=null,falhas=0,tm=null;
+function makeCol(){const docs=new Map(),ver=new Map(),bas=new Map(),ger=new Map(),fila=new Map(),subs=[];let first=true,busy=null,falhas=0,tm=null,mostrada=null;const prov=new Set();
   // docs = o que o app vê; bas = cópia (texto) do que está no servidor; ver = versão dessa cópia
-  const emit=ch=>{const s={empty:docs.size===0,size:docs.size,metadata:{fromCache:false,hasPendingWrites:false},docChanges:()=>ch.map(c=>({type:c.type,doc:{id:c.id,exists:c.type!=='removed',data:()=>c.data}}))};subs.forEach(([f])=>{try{f(s)}catch(e){console.error(e)}})};
+  const emit=(ch,copia)=>{if(!copia){guardaCopia46(docs);fotosJa46()}const s={empty:docs.size===0&&!copia,size:docs.size,metadata:{fromCache:!!copia,hasPendingWrites:false},docChanges:()=>ch.map(c=>({type:c.type,doc:{id:c.id,exists:c.type!=='removed',data:()=>c.data}}))};subs.forEach(([f])=>{try{f(s)}catch(e){console.error(e)}})};
+  function mostraCopia(){const c=COPIA46;if(!first||mostrada||!c||!subs.length)return;mostrada=new Set(c.docs.map(x=>x[0]));lerLinks();
+    for(const k of fotoIds(c.docs.map(x=>x[1])))if(k&&!BLOB.has(k)){prov.add(k);BLOB.set(k,SB_URL+'/storage/v1/object/sign/fotos/'+uid+'/'+k+'?token=copia')} // o sw.js acha a foto pelo nome
+    emit(c.docs.map(([id,data])=>({type:'added',id,data})),true)}
+  const soLer=()=>{if(mostrada)throw {code:'offline',message:'sem internet'}};
   async function pages(cols){const out=[];for(let f=0;;f+=1000){const {data,error}=await com(sb.from('docs').select(cols).order('id').range(f,f+999),45);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
   async function fetchAll(){ // devolve id → linha nova, ou null quando não mudou
     const out=new Map();if(first||!docs.size){(await pages('id,data,atualizado')).forEach(r=>out.set(r.id,r));return out}
@@ -184,12 +199,12 @@ function makeCol(){const docs=new Map(),ver=new Map(),bas=new Map(),ger=new Map(
     L.forEach(r=>out.set(r.id,null));
     for(let i=0;i<muda.length;i+=100){const {data,error}=await com(sb.from('docs').select('id,data,atualizado').in('id',muda.slice(i,i+100)),45);if(error)throw error;data.forEach(r=>out.set(r.id,r))}
     return out}
-  async function sync(){if(busy)return busy;clearTimeout(tm);busy=(async()=>{try{const g0=new Map(ger),all=await fetchAll();await signIds(fotoIds([...all.values()].map(r=>r&&r.data)));const ch=[];
+  async function sync(){if(busy)return busy;clearTimeout(tm);busy=(async()=>{try{const g0=new Map(ger),all=await fetchAll();for(const k of prov)BLOB.delete(k);prov.clear();await signIds(fotoIds([...all.values()].map(r=>r&&r.data)));const ch=[];
     const mexeu=id=>fila.has(id)||ger.get(id)!==g0.get(id); // salvo neste aparelho durante a leitura: o que chegou já é velho
     all.forEach((r,id)=>{if(!r||mexeu(id))return;const o=bas.has(id)?JSON.parse(bas.get(id)):null;docs.set(id,r.data);bas.set(id,JSON.stringify(r.data));ver.set(id,r.atualizado);if(!o)ch.push({type:'added',id,data:r.data});else if(!igual(o,r.data))ch.push({type:'modified',id,data:r.data})});
     [...docs.keys()].forEach(id=>{if(!all.has(id)&&!mexeu(id)){docs.delete(id);bas.delete(id);ver.delete(id);ch.push({type:'removed',id})}});
-    const era=first||falhas;first=false;falhas=0;if(ch.length||era)emit(ch)}
-    catch(e){falhas++;subs.forEach(([,er])=>er&&er({code:e.code||e.message||'erro'}));tm=setTimeout(()=>{if(document.visibilityState==='visible')sync()},Math.min(60,5*2**falhas)*1000)}finally{busy=null}})();return busy}
+    if(mostrada){for(const id of mostrada)if(!all.has(id))ch.push({type:'removed',id});mostrada=null}COPIA46=null;const era=first||falhas;first=false;falhas=0;if(ch.length||era)emit(ch)}
+    catch(e){falhas++;mostraCopia();if(!mostrada)subs.forEach(([,er])=>er&&er({code:e.code||e.message||'erro'}));tm=setTimeout(()=>{if(document.visibilityState==='visible')sync()},Math.min(60,5*2**falhas)*1000)}finally{busy=null}})();return busy}
   const volta=()=>{if(document.visibilityState==='visible'&&subs.length)sync()};
   document.addEventListener('visibilitychange',volta);addEventListener('online',volta);
   setInterval(volta,5*60*1000);
@@ -213,14 +228,14 @@ function makeCol(){const docs=new Map(),ver=new Map(),bas=new Map(),ger=new Map(
         m=junta({},m,c.data);b=c.data;v=c.atualizado}}
     erro({code:'conflito',message:'conflito'});
     async function fim(d,at){const had=docs.has(id);grava(id,d,at);await signIds(fotoIds([d]));emit([{type:had?'modified':'added',id,data:d}])}}
-  function put(id,data){const b0=bas.get(id),ant=fila.get(id)||Promise.resolve();const p=ant.catch(()=>{}).then(()=>put1(id,data,b0));fila.set(id,p);const sai=()=>{if(fila.get(id)===p)fila.delete(id)};p.then(sai,sai);return p}
-  return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
+  function put(id,data){try{soLer()}catch(e){return Promise.reject(e)}const b0=bas.get(id),ant=fila.get(id)||Promise.resolve();const p=ant.catch(()=>{}).then(()=>put1(id,data,b0));fila.set(id,p);const sai=()=>{if(fila.get(id)===p)fila.delete(id)};p.then(sai,sai);return p}
+  return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);if(COPIA46)setTimeout(mostraCopia,navigator.onLine?5000:0);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
     doc(id){id=String(id);return {id,
       base:()=>bas.has(id)?JSON.parse(bas.get(id)):null,
       set:d=>put(id,JSON.parse(JSON.stringify(d))),
       async update(p){const o=docs.get(id);if(!o)throw {code:'not-found'};return put(id,Object.assign({},o,JSON.parse(JSON.stringify(p))))},
       async get(){const o=docs.get(id);return {id,exists:!!o,data:()=>o}},
-      async delete(){const {error}=await com(sb.from('docs').delete().eq('id',id),22);if(error)throw error;ger.set(id,(ger.get(id)||0)+1);bas.delete(id);ver.delete(id);if(docs.delete(id))emit([{type:'removed',id}])}}}}}
+      async delete(){soLer();const {error}=await com(sb.from('docs').delete().eq('id',id),22);if(error)throw error;ger.set(id,(ger.get(id)||0)+1);bas.delete(id);ver.delete(id);if(docs.delete(id))emit([{type:'removed',id}])}}}}}
 
 // ---------- fotos da internet: busca, download e recorte do fundo ----------
 async function tok(){const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Entre de novo');return session.access_token}
