@@ -1,0 +1,188 @@
+/* Visual "Herbário" (modelo 2, escolhido em 12/26). Vale só para o app, não para a página de entrada.
+   Para desfazer: tirar o <link href="herbario.css"> do index.html. */
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plexmono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plexmono-500.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/karla.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 600;font-display:swap;src:url(fonts/lorai.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/lora.woff2) format('woff2')}
+html:not(.lp45),html:not(.lp45) body{color-scheme:light;
+ --sf:'Karla',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--se:'Lora',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+ --bg:#f3efe3;--bg2:#f3efe3;--card:#f9f5ea;--bg3:#e8ebdd;--ink:#2f3d28;--mut:#5d6353;--line:#ddd9cd;--line2:#d0cfbf;
+ --gold:#556a48;--gold2:#47593c;--acc:#556a48;--accInk:#fff;--soft:rgba(101,120,88,.12);--stone:#f9f5ea;--sInk:#2f3d28;--sMut:#5d6353;--sLine:#ddd9cd;--bronze:#5d6353;
+ --cBlue:#657858;--cPink:#9a5f42;--cPurp:#556a48;--cGreen:#556a48;--tit:#2f3d28;
+ --d1:#e6eadb;--d1i:#2f3d28;--d2:#dde4cf;--d2i:#2f3d28;--v51:#556a48;--c51:#fbf8ef}
+html:not(.lp45) body{background:#f3efe3!important;color:#2f3d28;font-size:16px;letter-spacing:0}
+/* títulos em Lora */
+html:not(.lp45) body :is(h1,h2,h3,.sec,.sec2,.pick h3,.dh h2,.lr .ln,.dtx b,.dtx b *,.px31 b,.px31 b *,.h22 .tx b,.h22 .tx b *,.ca51 b,.k22 .tx53 b,.dst b,.welh+h2){font-family:var(--se)!important;font-weight:500!important;letter-spacing:-.015em!important}
+html:not(.lp45) body .lr .ln{font-size:18px}
+/* cabeçalho */
+html:not(.lp45) body header{border-bottom:0;padding:18px 19px 10px}
+html:not(.lp45) body header .top h1,html:not(.lp45) body #hi{position:relative;padding-top:18px;font-size:clamp(25px,7.6vw,32px)!important;line-height:1.15!important;font-weight:400!important}
+html:not(.lp45) body #hi em{font-style:italic;color:#5f7153;font-family:var(--se)!important}
+html:not(.lp45) body #hi small{position:absolute;top:0;left:0;font-family:var(--mono)!important;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}
+html:not(.lp45) body .hav{align-self:flex-end;background:#e9ecdd;border-color:#c9cdb9;color:#2f3d28;font-family:var(--se)!important;font-weight:500}
+html:not(.lp45) body .hav.on{background:#556a48;color:#fff}
+/* cartões */
+html:not(.lp45) body :is(.k22,.pc31,.lg,.box,.pcard,.cc,.av div,.sg button,.lm,.tc,.pr46,.pc,.est,.pf div,.tier,.card,.card.g,.pick){background:#f9f5ea!important;border:1px solid #ddd9cd!important;box-shadow:none!important}
+html:not(.lp45) body :is(.k22,.pc31,.lg,.pcard){border-radius:22px!important}
+html:not(.lp45) body :is(.lr,.pick .ft){background:transparent!important}
+html:not(.lp45) body .ph,html:not(.lp45) body .ph.pimg{background-color:#fff!important}
+html:not(.lp45) body .lr .ph{border-radius:50%!important;overflow:hidden}
+html:not(.lp45) body :is(input,select,textarea,#q){background:#faf7ee!important;border-color:#d0d2c4!important;color:#2f3d28!important}
+html:not(.lp45) body :is(input[type=search],#q){border-radius:14px 8px 14px 8px!important}
+html:not(.lp45) body .bar{background:rgba(243,239,227,.95)!important}
+html:not(.lp45) body .panel{background:#f3efe3!important}
+html:not(.lp45) body .oc button.on{background:#556a48!important;color:#fff!important}
+html:not(.lp45) body .oc button{border-radius:18px 7px 18px 7px}
+/* botões */
+html:not(.lp45) body :is(.b22,.links a,.acts button,.ps46,.tc button){background:#f6f2e5!important;border:1px solid #bfc4ad!important;color:#2f3d28!important;border-radius:22px 9px 22px 9px}
+html:not(.lp45) body :is(.b22.p,.acts .pri,#add,#fab,.big,.fbtn .pri,.ai button,.pick .ac .use,.ca51 button,.h22 .us,.pb31 a){background:#556a48!important;color:#fff!important;border:0!important;border-radius:22px 9px 22px 9px}
+html:not(.lp45) body .b22.l{background:none!important;border:0!important;font-family:var(--mono)!important;font-size:13px;text-transform:uppercase;font-weight:500}
+html:not(.lp45) body .b22.i{color:var(--mut)!important}
+html:not(.lp45) body :is(button[data-tam].on,.tam22 button.on,.bdg div,.bdg .me2,.shx){background:#556a48!important;color:#fff!important;border-color:#556a48!important}
+/* Início */
+html:not(.lp45) body .db.dash::before{display:none!important}
+html:not(.lp45) body .dhd h3{font-size:21px!important}
+html:not(.lp45) body .dhd h3 svg{display:none}
+html:not(.lp45) body .dhd a{font-family:var(--mono)!important;font-size:12.5px;text-transform:uppercase;color:var(--mut)!important}
+html:not(.lp45) body .ca51{background:#f7f1e3;color:#2f3d28;border:1px solid #ddd9cd;border-radius:22px}
+html:not(.lp45) body .ca51 small{color:var(--mut)}
+html:not(.lp45) body .ca51 ul{border-color:#ddd9cd}
+html:not(.lp45) body .ca51 li i{border-color:#a8795c!important}
+html:not(.lp45) body .ca51 svg{color:#657858;--o51:#657858}
+html:not(.lp45) body .ca51 svg [stroke="#F7F1E6"]{stroke:#657858}
+html:not(.lp45) body .ca51 .q2{background:none!important;color:#2f3d28!important;border:1px solid #bfc4ad!important}
+html:not(.lp45) body .h22{display:block;background:none;padding:0;color:#2f3d28}
+html:not(.lp45) body .h22 .im{position:relative;isolation:isolate;width:100%;height:270px;background:radial-gradient(circle at 50% 45%,#e6ebda,#d3dcc4)!important;border:1px solid #cbd4bc;border-radius:20px 20px 72px 20px}
+html:not(.lp45) body .h22 .im::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:230px;height:230px;margin:-115px;border:1px solid #b4bea3;border-radius:50%;outline:1px dashed #b4bea3;outline-offset:-18px}
+html:not(.lp45) body .h22 .im::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 70' fill='none' stroke='%2398a687' stroke-width='1'%3E%3Cpath d='M20 2C40 18 40 50 20 68C0 50 0 18 20 2zM20 8V66M20 26 8 18M20 40 33 30M20 50 9 43'/%3E%3C/svg%3E") right 20px top 18px/44px 80px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 70' fill='none' stroke='%2398a687' stroke-width='1'%3E%3Cpath d='M20 2C40 18 40 50 20 68C0 50 0 18 20 2zM20 8V66M20 26 8 18M20 40 33 30M20 50 9 43'/%3E%3C/svg%3E") left 22px bottom 16px/40px 72px no-repeat}
+html:not(.lp45) body .h22 .im img{padding:20px;mix-blend-mode:multiply}
+html:not(.lp45) body .h22 .dmono{font-family:var(--se)!important;font-size:70px;color:#556a48}
+html:not(.lp45) body .h22 .tx{padding-top:14px}
+html:not(.lp45) body .h22 .tx b{font-size:29px;line-height:1.15}
+html:not(.lp45) body .h22 .tx small{display:block;margin-top:4px;font-size:15px;color:var(--mut);opacity:1}
+html:not(.lp45) body .h22 .us{width:100%;min-height:52px;font-size:16px}
+html:not(.lp45) body .h22 .us.on{background:#dfe8d2!important;color:#2f3d28!important}
+html:not(.lp45) body .drow{background:#f9f5ea;border:1px solid #ddd9cd;box-shadow:none;border-radius:22px 9px 22px 9px}
+html:not(.lp45) body .dthumb,html:not(.lp45) body .dthumb img{border-radius:50%!important}
+html:not(.lp45) body .dpr b{font-family:var(--se)!important;color:#47593c!important;font-size:18px}
+html:not(.lp45) body .pb31 button{background:#e8ebdd!important;color:#2f3d28!important;border:1px solid #c5ccb4!important;border-radius:9px 22px 9px 22px}
+html:not(.lp45) body .pc31 summary{color:#47593c}
+html:not(.lp45) body .dst{background:#e8ebdd!important;border:1px solid #d3d9c6!important;color:#2f3d28!important;box-shadow:none!important;border-radius:7px 20px 7px 20px}
+html:not(.lp45) body .dst:nth-child(2){border-radius:20px 7px 20px 7px}
+html:not(.lp45) body .dst svg{color:#556a48!important;background:#f9f5ea!important}
+html:not(.lp45) body .dst span{color:var(--mut)!important;font-size:13px}
+/* menu de baixo */
+html:not(.lp45) body nav{background:rgba(247,243,231,.98)!important;border-top:1px solid #ddd9cd}
+html:not(.lp45) body nav a,html:not(.lp45) body nav a .nl{color:#666b5d!important}
+html:not(.lp45) body nav a.on,html:not(.lp45) body nav a.on .nl{color:#2f3d28!important;font-weight:700!important}
+html:not(.lp45) body nav a.on::after{background:#e0e5d2!important}
+html:not(.lp45) body nav .npl svg{background:#556a48!important;stroke:#fff}
+/* blocos escuros que continuam escuros, no verde do modelo */
+html:not(.lp45) body .fr51{background:radial-gradient(120% 90% at 50% 0,#718562 0,#5b6f4d 55%,#4a5c3f 100%)}
+html:not(.lp45) body .vt46{background:#556a48}
+/* entrada com código */
+html:not(.lp45) body #lg{background:#f3efe3!important}
+
+/* o verde escuro antigo passa ao verde do modelo */
+html:not(.lp45) body .welh,
+html:not(.lp45) body .welc.one i,
+html:not(.lp45) body .rkr.best,
+html:not(.lp45) body .rkf button,
+html:not(.lp45) body .rkb,
+html:not(.lp45) body .rkpl,
+html:not(.lp45) body .rkch button.on,
+html:not(.lp45) body .shx,
+html:not(.lp45) body .panel .ph-head .x,
+html:not(.lp45) body .rksp button.on,
+html:not(.lp45) body .scf button,
+html:not(.lp45) body .uhb button,
+html:not(.lp45) body .uha button:first-child,
+html:not(.lp45) body .stp,
+html:not(.lp45) body .cid22 button,
+html:not(.lp45) body .gn>b,
+html:not(.lp45) body .hav.on,
+html:not(.lp45) body .b22.p,
+html:not(.lp45) body .pb31 a,
+html:not(.lp45) body #av45,
+html:not(.lp45) body .s45 [aria-pressed=true],
+html:not(.lp45) body .pick .ic .use,
+html:not(.lp45) body .btnl,
+html:not(.lp45) body .pr51,
+html:not(.lp45) body .tq51 .pg i.a,
+html:not(.lp45) body .vt46,
+html:not(.lp45) body #av43 .p,
+html:not(.lp45) body .cx52 .m{background-color:#556a48!important;background-image:none!important}
+html:not(.lp45) body .welc.one,
+html:not(.lp45) body .welc.one span,
+html:not(.lp45) body .rdc2>.rdh b,
+html:not(.lp45) body .rdc2 .rdgo,
+html:not(.lp45) body .rdk .rkp,
+html:not(.lp45) body .rdk .rdml button,
+html:not(.lp45) body .rkb em,
+html:not(.lp45) body .rkb button,
+html:not(.lp45) body .rkt0 summary,
+html:not(.lp45) body .shf,
+html:not(.lp45) body .rksp button,
+html:not(.lp45) body .cph,
+html:not(.lp45) body .scb button,
+html:not(.lp45) body .scl,
+html:not(.lp45) body .uha button,
+html:not(.lp45) body .shd,
+html:not(.lp45) body .ok22 button,
+html:not(.lp45) body .lc22,
+html:not(.lp45) body #gui22 h2,
+html:not(.lp45) body #gui22 .gseg [aria-selected=true],
+html:not(.lp45) body .gr.on,
+html:not(.lp45) body #gui22 .gl p.on,
+html:not(.lp45) body .on2,
+html:not(.lp45) body .h22 .dmono,
+html:not(.lp45) body .hav,
+html:not(.lp45) body .b22,
+html:not(.lp45) body .h22 .us,
+html:not(.lp45) body .esc22 i,
+html:not(.lp45) body .det22>summary,
+html:not(.lp45) body .sug .nach,
+html:not(.lp45) body #pf.curto .qsave,
+html:not(.lp45) body .pb31 button,
+html:not(.lp45) body .pc31 summary,
+html:not(.lp45) body .fal33 h2,
+html:not(.lp45) body #av45 button,
+html:not(.lp45) body .dbback,
+html:not(.lp45) body .pcl,
+html:not(.lp45) body .dkadd,
+html:not(.lp45) body .plren b,
+html:not(.lp45) body .pz51 b,
+html:not(.lp45) body .sug .qd46,
+html:not(.lp45) body .ps46,
+html:not(.lp45) body .tr46,
+html:not(.lp45) body .ic54c div button{color:#3f5034!important}
+html:not(.lp45) body .rdk.nv,
+html:not(.lp45) body .rkch button.on,
+html:not(.lp45) body .rksp button.on,
+html:not(.lp45) body .scb button,
+html:not(.lp45) body .uhb button,
+html:not(.lp45) body .uha button:first-child,
+html:not(.lp45) body .shd,
+html:not(.lp45) body .ok22 button,
+html:not(.lp45) body .b22,
+html:not(.lp45) body .tam22 button.on,
+html:not(.lp45) body .pb31 a,
+html:not(.lp45) body .pb31 button,
+html:not(.lp45) body .pz51 button,
+html:not(.lp45) body .ps46,
+html:not(.lp45) body #av43 .p,
+html:not(.lp45) body .cx52 .m{border-color:#8d9a7c!important}
+/* foto da sugestão inteira dentro do arco */
+html:not(.lp45) body .h22 .im{display:flex;align-items:center;justify-content:center;overflow:hidden}
+html:not(.lp45) body .h22 .im img{width:auto;height:100%;max-width:100%;min-height:0;object-fit:contain}
+/* frasco do quiz no fundo claro */
+html:not(.lp45) body .ca51>svg path[stroke]{stroke:#657858}
+html:not(.lp45) body .ca51>svg g path[fill="#fff"]{fill:#8d9a7c}
+/* sair/excluir voltam a ser botões claros */
+html:not(.lp45) body .btnl.cl47{background:#f6f2e5!important;color:#2f3d28!important;border:1px solid #bfc4ad!important}
+html:not(.lp45) body .btnl.delb{background:#f6f2e5!important;color:#a02c2c!important;border:1px solid #d9b3a8!important}
+html:not(.lp45) body .hav.on{color:#fff!important}
+html:not(.lp45) body .rdk{background:#f9f5ea!important;border:1px solid #ddd9cd!important;box-shadow:none!important;border-radius:22px!important}
+html:not(.lp45) body :is(.rdc2 h3,.whd h3){font-family:var(--se)!important;font-weight:500!important;font-size:21px}
+html:not(.lp45) body .cx52 .m,html:not(.lp45) body .cx52 .m *{color:#fff!important}
