@@ -186,3 +186,16 @@ html:not(.lp45) body .hav.on{color:#fff!important}
 html:not(.lp45) body .rdk{background:#f9f5ea!important;border:1px solid #ddd9cd!important;box-shadow:none!important;border-radius:22px!important}
 html:not(.lp45) body :is(.rdc2 h3,.whd h3){font-family:var(--se)!important;font-weight:500!important;font-size:21px}
 html:not(.lp45) body .cx52 .m,html:not(.lp45) body .cx52 .m *{color:#fff!important}
+/* 12/26: fotos claras, sem efeito (fundo branco, sem mistura, sem roxo, sem corte redondo) */
+html:not(.lp45) body .h22 .im{background:#fff!important;border-color:#ddd9cd}
+html:not(.lp45) body .h22 .im::before,html:not(.lp45) body .h22 .im::after{display:none}
+html:not(.lp45) body .h22 .im img{mix-blend-mode:normal}
+html:not(.lp45) body .dthumb{background:#fff!important;border:1px solid #ddd9cd;color:#556a48!important;border-radius:12px!important}
+html:not(.lp45) body .dthumb img{border-radius:0!important}
+html:not(.lp45) body .lr .ph{border-radius:10px!important}
+html:not(.lp45) body .ph.pimg{background-blend-mode:normal!important}
+/* 12/26: menu de baixo preso à borda da tela (em navegador aberto dentro de outro app a altura calculada passa da tela e o menu sumia) */
+@media (max-width:760px){
+ html:not(.lp45) body:not(.shpage)>nav{position:fixed;inset:auto 0 0 0;box-shadow:none;clip-path:none}
+ html:not(.lp45) body:not(.shpage)>#rol>main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
