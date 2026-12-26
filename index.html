@@ -2456,6 +2456,7 @@ const D=[
 ["Mudar para o Pro", "Switch to Pro", "Cambiar a Pro"],
 ];
 const M=new Map();D.forEach(r=>M.set(r[0],r[1+I]));
+[['Perfumista', 'Perfumer', 'Perfumista'], ['Votos', 'Votes', 'Votos'], ['Muito fraca', 'Very weak', 'Muy débil'], ['Muito forte', 'Very strong', 'Muy fuerte'], ['Enorme', 'Huge', 'Enorme'], ['Eterna', 'Eternal', 'Eterna'], ['Chá Lapsang Souchong', 'Lapsang Souchong tea', 'Té Lapsang Souchong'], ['Semente de ambreta', 'Ambrette seed', 'Semilla de ambreta'], ['Madeira de carvalho', 'Oak wood', 'Madera de roble'], ['Sementes de Cenoura', 'Carrot seeds', 'Semillas de zanahoria'], ['Absoluto de rosa', 'Rose absolute', 'Absoluto de rosa'], ['Cera de abelha', 'Beeswax', 'Cera de abeja'], ['Folhas de hera', 'Ivy leaves', 'Hojas de hiedra'], ['Hortelã-verde', 'Spearmint', 'Hierbabuena'], ['Folhas de Mandarina', 'Mandarin leaves', 'Hojas de mandarina'], ['Folhas de Cedro', 'Cedar leaves', 'Hojas de cedro'], ['Almíscares Brancos', 'White musks', 'Almizcles blancos'], ['Camurça branca', 'White suede', 'Gamuza blanca'], ['Absoluto de baunilha', 'Vanilla absolute', 'Absoluto de vainilla'], ['Casca de canela', 'Cinnamon bark', 'Corteza de canela'], ['Coração de patchouli', 'Patchouli heart', 'Corazón de pachulí'], ['Chá preto', 'Black tea', 'Té negro'], ['Essência de cardamomo', 'Cardamom essence', 'Esencia de cardamomo'], ['Absoluto de íris', 'Iris absolute', 'Absoluto de iris'], ['Sândalo indiano', 'Indian sandalwood', 'Sándalo indio'], ['Folhas de violeta', 'Violet leaves', 'Hojas de violeta'], ['Fumaça de oud', 'Oud smoke', 'Humo de oud'], ['Acorde de figo', 'Fig accord', 'Acorde de higo']].forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[1+I])});
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES_ES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DEN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DES=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],MENL=['January','February','March','April','May','June','July','August','September','October','November','December'],MESL_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -2473,6 +2474,8 @@ const R=[
 [/^(\d+) fragrâncias?$/,(m,n)=>n+E(+n===1?' fragrance':' fragrances',+n===1?' fragancia':' fragancias')],
 [/^([\d.,]+) votos$/,(m,n)=>n.replace(/\./g,I===0?',':'.')+E(' votes',' votos')],
 [/^\(([\d.,]+) votos\)$/,(m,n)=>'('+n.replace(/\./g,I===0?',':'.')+E(' votes)',' votos)')],
+[/^(Muito fraca|Fraca|Moderada|Longa|Eterna|Íntima|Forte|Enorme) · ([\d.,]+) votos$/,(m,a,n)=>tr(a)+' · '+n+E(' votes',' votos')],
+[/^(Dia|Noite) (\d+)%$/,(m,a,n)=>(a==='Dia'?E('Day','Día'):E('Night','Noche'))+' '+n+'%'],
 [/^Longa · ([\d.,]+) votos$/,(m,n)=>E('Long','Larga')+' · '+n+E(' votes',' votos')],
 [/^Mostrar mais \((.*)\)$/,(m,n)=>E('Show more (','Mostrar más (')+n+')'],
 [/^Todas as marcas \((\d+)\)$/,(m,n)=>E('All brands (','Todas las marcas (')+n+')'],
@@ -2535,8 +2538,11 @@ const R=[
 [/^(.+?) \((\d+)\)$/,(m,a,n)=>tr(a)+' ('+n+')'], // 20/12: nota/marca com contagem, ex. "Cítrico (117)"
 ];
 const miss=window.__i18nMiss=new Set();
+const k56=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const M56=new Map();M.forEach((v,k)=>{const n=k56(k);if(n.length>4&&!M56.has(n))M56.set(n,v)});
 function tr(s){if(!s)return s;const t=s.trim();if(!t)return s;let o=M.get(t);
   if(o===undefined){for(const [re,f] of R){const m=t.match(re);if(m){o=f(...m);if(o!==undefined)break}}}
+  if(o===undefined&&t.length>4)o=M56.get(k56(t));
   if(o===undefined){if((/[ãõçáéíóúâêôà]/i.test(t)||/\b(de|do|da|para|com|sem|ou|seu|sua|quanto|resta|caixa|tampa|topo|notas|marca|casa|clima|indicado|destaque|vender|classificar|anúncio|digite|toque|ainda|aqui|nenhum|nenhuma|você|lojas?|preço|todos?|todas?)\b/i.test(t))&&miss.size<800)miss.add(t);return s}
   return s.replace(t,o)}
 window.tr=tr;
@@ -2883,7 +2889,7 @@ function wishPage(){
   const tot=L.reduce((s,x)=>s+(+x.w.preco||0),0);
   let h=`<div class="whd"><div><h3>Minha lista de desejos</h3><p class="dex">${L.length?L.length+' perfume'+(L.length>1?'s':'')+(tot?' · '+usd(tot)+' pelos preços que você anotou':''):''}</p></div></div>`;
   h+=readOnly?'<p class="m">Sem internet. Tente de novo quando ela voltar.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="🔎 Buscar perfume para a lista (140 mil na base)" autocomplete="off"><div id="wSug" class="sug"></div></div>`;
-  if(!L.length)return h+``+radarCard();
+  if(!L.length)return h+`<div class="empty"><p><b>${L40(['Sua lista de desejos está vazia','Your wishlist is empty','Tu lista de deseos está vacía'])}</b></p><p>${L40(['Busque acima um perfume que você quer comprar. Depois ligue o radar para acompanhar o preço nas lojas.','Search above for a perfume you want to buy. Then turn on the radar to track its price at stores.','Busca arriba un perfume que quieras comprar. Luego activa el radar para seguir su precio en las tiendas.'])}</p></div>`+radarCard();
   return h+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque===true))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln"><bdi>${esc(w.nome)}</bdi></span><span class="lb"><bdi>${esc(w.marca)}</bdi>${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque===true).map(l=>+l.preco);return ps.length?'<span class="wfl">'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque===true&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString(NL44)+' votos':''}</small></span></button>`}).join('')}</div>`+radarCard()}
 const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg>',dn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',wa:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>'};
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo),fora=w.mon.fora;
