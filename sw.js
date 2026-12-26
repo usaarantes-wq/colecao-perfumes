@@ -15,7 +15,7 @@ async function pagina(e){const rede=fetch(e.request);e.waitUntil(rede.then(r=>r.
   let t;try{const r=await Promise.race([rede,new Promise((_,no)=>{t=setTimeout(()=>no(new Error('lenta')),6000)})]);clearTimeout(t);if(r.status<500)return r;throw new Error('servidor')}
   catch(x){clearTimeout(t);return await (await caches.open(APP)).match(RAIZ)||rede}}
 async function fixo(req,u){const c=await caches.open(APP),v=u.search.startsWith('?v=');if(v){const m=await c.match(u.href);if(m)return m}
-  try{const r=await fetch(req);if(!v&&tipoOk(u.href,r))await c.put(u.href,r.clone());return r}catch(x){const m=await c.match(u.href);if(m)return m;throw x}}
+  try{const r=await fetch(req);if(!v&&tipoOk(u.href,r))await c.put(u.href,r.clone());return r}catch(x){const m=await c.match(u.href,{ignoreSearch:u.pathname.endsWith('.css')});if(m)return m;throw x}}
 // foto da coleção: o nome do arquivo nunca muda de conteúdo, então a cópia do aparelho vale (e poupa internet)
 const chaveF=u=>u.origin+u.pathname;let poda=0;
 async function foto(req,u){const c=await caches.open(FOTOS),m=await c.match(chaveF(u));if(m)return m;
