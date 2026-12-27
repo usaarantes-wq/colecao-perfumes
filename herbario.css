@@ -239,3 +239,13 @@ html:not(.lp45) body nav a,html:not(.lp45) body nav a .nl,html:not(.lp45) body n
 html:not(.lp45) body nav a.on,html:not(.lp45) body nav a.on .nl,html:not(.lp45) body nav a.on svg{color:#1d1c19!important}
 html:not(.lp45) body nav a.on::after{background:#c9bfa6!important}
 html:not(.lp45) body nav .npl svg{background:#34322d!important;stroke:#f0d9a8!important;color:#f0d9a8!important}
+
+/* 12/26: texto claro em todo botão verde (selecionado ou não) */
+html:not(.lp45) body :is(.rksp button.on,.uha button:first-child,.uhb button,.uhb button.on),
+html:not(.lp45) body :is(.rksp button.on,.uha button:first-child,.uhb button,.uhb button.on) *,
+html:not(.lp45) body a.btnl:not(.cl47):not(.delb),
+html:not(.lp45) body .rdk .rkb em,html:not(.lp45) body .rkb em{color:#fff!important;opacity:1}
+html:not(.lp45) body .ddn{color:#1d6b45!important}
+/* 12/26: desconto em etiqueta verde-clara, como o cupom; textos e preços brancos no verde */
+html:not(.lp45) body .px31 span em.dsc31{font-style:normal;font-weight:700;color:#0f6b45;background:#e6f4ec;border:1px solid #bfe0cd;border-radius:6px;padding:1px 7px;white-space:nowrap}
+html:not(.lp45) body :is(.rkb,.rkr.best),html:not(.lp45) body :is(.rkb,.rkr.best) :not(.cpnb):not(.cpnb *):not(.tstb){color:#fff!important;opacity:1}
