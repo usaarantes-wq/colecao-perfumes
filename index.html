@@ -1335,6 +1335,24 @@ html.lp45 body>#gui22{display:block!important}
 #lp .ic54d{display:grid;gap:30px;margin-top:32px}#lp .ic54d ol{margin-bottom:0!important}#lp h3.ic54n{font-size:22px}
 @media (min-width:600px){#lp #ic54 .z-cta{width:auto}}@media (min-width:820px){#lp #ic54{padding-block:80px}#lp .ic54d{grid-template-columns:1fr 1fr;gap:72px}}
 @media (prefers-reduced-motion:reduce){#lp .z-cta{transition:none}}
+
+/* 12/26: visual Herbário */
+#lp{color:#2f3d28;background:#f3efe3;font-family:Karla,system-ui,sans-serif}
+html.lp45,html.lp45 body{background:#f3efe3!important}
+html:not(#x) #lp h1,html:not(#x) #lp h2,html:not(#x) #lp h3,html:not(#x) #lp summary,html:not(#x) #lp .z-mk,html:not(#x) #lp .z-pr{font-family:Lora,Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+html:not(#x) #lp,html:not(#x) #lp p,html:not(#x) #lp li,html:not(#x) #lp small,html:not(#x) #lp button,html:not(#x) #lp a{font-family:Karla,system-ui,sans-serif!important}
+html:not(#x) #lp .z-mk{font-family:Lora,Georgia,serif!important}html:not(#x) #lp .z-pr{font-family:Lora,Georgia,serif!important}
+#lp .z-g{background:#e6ebda;color:#2f3d28}#lp .z-g .z-t,#lp .z-g small,#lp .z-nt,#lp .z-nx,#lp .z-pl .z-an{color:#55604a}
+#lp .z-cat{color:#556a48}
+#lp .z-t,#lp .z-ps p,#lp details p{color:#55604a}
+#lp .z-cta,#lp .z-g .z-cta{background:#556a48;color:#fff;border-radius:22px 6px 22px 6px}
+#lp .z-cz{background:#f9f6ec}
+#lp img.z-tela{box-shadow:0 0 0 1px #d5d9c6,0 24px 50px rgba(47,61,40,.18)}
+#lp .z-rec{background:#d3dcc4}#lp .z-rec img.z-tela{box-shadow:none}
+#lp .z-pl article{background:#f9f6ec;border:1px solid #d5d9c6}#lp .z-pl li:before{background:#556a48}
+#lp footer{border-color:#d5d9c6}#lp footer a,#lp .z-lg button{color:#2f3d28}#lp .z-lg [aria-pressed=true]{background:#d3dcc4}
+#lp .z-mais{display:grid;gap:14px;margin-top:32px}#lp .z-mais>div{background:#f9f6ec;border:1px solid #d5d9c6;border-radius:8px 28px 8px 28px;padding:20px}#lp .z-mais p{margin-top:6px;color:#55604a}
+@media (min-width:820px){#lp .z-mais{grid-template-columns:repeat(3,1fr)}}
 </style>
 <div class="z-g"><section class="z-ab"><header><span class="z-mk"><img src="icon-192.png" alt="" width="36" height="36">Scentavie</span><button type="button" class="z-lk" data-entrar="conta" data-k="conta">Sign in</button></header>
 <div class="z-in z-gr"><div class="z-tx"><p class="z-cat" data-k="cat">The app for people who collect perfume</p>
@@ -1356,6 +1374,13 @@ html.lp45 body>#gui22{display:block!important}
 <p class="z-t" data-k="r1">Up to twice a day, it looks for the perfumes you marked. You see who has it in stock and for how much, and you get an e-mail when the price falls.</p></div>
 <div class="z-fo"><div class="z-rec"><img class="z-tela" data-tela="desejos" width="390" height="844" loading="lazy" alt="Wishlist with prices found and stores with stock" data-ka="alt2"></div></div></div></section>
 
+<section class="z-cz"><div class="z-in"><h2 data-k="m0">More than a list of bottles</h2><div class="z-mais">
+<div><h3 data-k="m1">What your collection cost you</h3><p data-k="m1t">Note what you paid and compare it with the brand’s full price. Plus and Pro.</p></div>
+<div><h3 data-k="m2">Cost per wear</h3><p data-k="m2t">See which bottles earn their place and which ones sit on the shelf.</p></div>
+<div><h3 data-k="m3">Store sales in one place</h3><p data-k="m3t">Sales and codes published by the stores we follow.</p></div>
+<div><h3 data-k="m4">Bring your list</h3><p data-k="m4t">Import from a list or an Excel file instead of typing bottle by bottle.</p></div>
+<div><h3 data-k="m5">Layer two of your own</h3><p data-k="m5t">Ask for a pairing using perfumes you already have.</p></div>
+<div><h3 data-k="m6">No ads, no public profile</h3><p data-k="m6t">Your collection is yours. We don’t sell your data.</p></div></div></div></section>
 <section><div class="z-in"><h2 data-k="c0">How it works</h2><ol class="z-ps">
 <li><h3 data-k="c1">Add a perfume</h3><p data-k="c1t">Type the name, scan the barcode on the box or take a photo of the bottle.</p></li>
 <li><h3 data-k="c2">Tell us your city</h3><p data-k="c2t">That is how the suggestion of the day follows the weather.</p></li>
@@ -1390,6 +1415,9 @@ cta:['Empezar gratis','Começar grátis'],ctas:['Sin tarjeta. Entras con un cód
 o0:['Toda tu colección en el bolsillo','Sua coleção inteira no bolso'],o1:['Frascos y muestras con foto, tamaño y notas. En la tienda, una mirada rápida te dice lo que ya tienes.','Frascos e amostras com foto, tamanho e notas. Na loja, uma olhada rápida mostra o que você já tem.'],
 w0:['Una decisión menos antes de salir','Uma decisão a menos antes de sair'],w1:['Scentavie mira el clima de tu ciudad y sugiere uno de tus propios perfumes para el día y otro para la noche. Toca “Lo usé hoy” y lleva la cuenta.','O Scentavie olha o clima da sua cidade e sugere um dos seus próprios perfumes para o dia e outro para a noite. Toque em “Usei hoje” e ele guarda a conta.'],
 r0:['El radar vigila las tiendas por ti','O radar vigia as lojas para você'],r1:['Hasta dos veces al día, busca los perfumes que marcaste. Ves quién lo tiene en stock y a qué precio, y recibes un correo cuando baja.','Até duas vezes por dia, ele procura os perfumes que você marcou. Você vê quem tem em estoque e por quanto, e recebe um e-mail quando o preço cai.'],
+m0:['Más que una lista de frascos','Mais que uma lista de frascos'],m1:['Cuánto te costó la colección','Quanto sua coleção custou'],m1t:['Anota lo que pagaste y compáralo con el precio completo de la marca. Plus y Pro.','Anote quanto pagou e compare com o preço cheio da marca. Plus e Pro.'],
+m2:['Costo por uso','Custo por uso'],m2t:['Mira qué frascos valen su lugar y cuáles se quedan en el estante.','Veja quais frascos valem o lugar e quais ficam parados.'],m3:['Ofertas de las tiendas en un lugar','Promoções das lojas num lugar só'],m3t:['Ofertas y códigos publicados por las tiendas que seguimos.','Promoções e cupons publicados pelas lojas que acompanhamos.'],
+m4:['Trae tu lista','Traga sua lista'],m4t:['Importa de una lista o de Excel, sin escribir frasco por frasco.','Importe de uma lista ou do Excel, sem digitar frasco por frasco.'],m5:['Combina dos tuyos','Combine dois dos seus'],m5t:['Pide una combinación con perfumes que ya tienes.','Peça uma combinação com perfumes que você já tem.'],m6:['Sin anuncios ni perfil público','Sem anúncios nem perfil público'],m6t:['Tu colección es tuya. No vendemos tus datos.','Sua coleção é sua. Não vendemos seus dados.'],
 c0:['Cómo funciona','Como funciona'],c1:['Agrega un perfume','Cadastre um perfume'],c1t:['Escribe el nombre, escanea el código de la caja o toma una foto del frasco.','Digite o nome, leia o código de barras da caixa ou tire uma foto do frasco.'],
 c2:['Dinos tu ciudad','Diga sua cidade'],c2t:['Así la sugerencia del día acompaña el clima.','É assim que a sugestão do dia acompanha o clima.'],c3:['Marca lo que quieres comprar','Marque o que quer comprar'],c3t:['Activa el radar. Nosotros revisamos las tiendas y te escribimos.','Ligue o radar. Nós conferimos as lojas e avisamos você.'],
 n1:['¿Ustedes venden los perfumes del radar?','Vocês vendem os perfumes do radar?'],n1t:['No. Compras en la tienda. Confirma el precio allí, porque puede cambiar entre una revisión y otra.','Não. Você compra na loja. Confirme o preço lá, porque ele pode mudar entre uma conferida e outra.'],
@@ -1438,7 +1466,7 @@ const bt=s54.querySelector('[data-ver54]'),inst=T('Install now','Instalar ahora'
 if(bt){if(and)addEventListener('beforeinstallprompt',()=>{if(bt.isConnected)bt.textContent=inst});
  addEventListener('appinstalled',()=>{if(s54.isConnected)s54.querySelector('.z-t').textContent=T('Installed. Close this page and open Scentavie from the icon.','Instalada. Cierra esta página y abre Scentavie desde el ícono.','Instalado. Feche esta página e abra o Scentavie pelo ícone.')});
  bt.onclick=async()=>{const d=window.__dip;if(d){window.__dip=null;bt.textContent=T('See it with pictures','Ver con dibujos','Ver com desenhos');try{await d.prompt()}catch(e){}return}if(window.guia22)window.guia22('lp')}}}
-lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=1'});
+lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=2'});
 lp.querySelectorAll('[data-lpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lpl===L));
 lp.addEventListener('click',e=>{const b=e.target.closest('[data-entrar],[data-lpl]');if(!b)return;
   if(b.dataset.lpl){try{localStorage.setItem('mc_lang',b.dataset.lpl)}catch(x){}location.reload();return}
@@ -2526,7 +2554,8 @@ const R=[
 [/^📅 (Ótimo|Bom|Fraco) p\/ (.+)$/,(m,q,w)=>{const j=MESL.indexOf(w);return '📅 '+({'Ótimo':E('Great','Ideal'),'Bom':E('Good','Bueno'),'Fraco':E('Weak','Flojo')}[q])+E(' for ',' para ')+(j<0?w:I===0?MENL[j]:MESL_ES[j])}],
 [/^(☀️|🌙) (\d+)% p\/ (dia|noite)$/,(m,e,n,d)=>e+' '+n+'% '+(d==='dia'?E('day','día'):E('night','noche'))],
 [/^📡 Projeção (suave|média|forte|enorme)$/,(m,q)=>'📡 '+({suave:E('Soft','Suave'),'média':E('Medium','Media'),forte:E('Strong','Fuerte'),enorme:E('Huge','Enorme')}[q])+E(' projection',' proyección')],
-[/^⏳ Há (\d+) dias?$/,(m,n)=>'⏳ '+E(n+' day'+(+n===1?'':'s')+' ago','Hace '+n+' día'+(+n===1?'':'s'))],
+[/^⏳ Há (\d+) dias? sem usar$/,(m,n)=>'⏳ '+E('Not worn in '+n+' day'+(+n===1?'':'s'),'Sin usar hace '+n+' día'+(+n===1?'':'s'))],
+ [/^⏳ Há (\d+) dias?$/,(m,n)=>'⏳ '+E(n+' day'+(+n===1?'':'s')+' ago','Hace '+n+' día'+(+n===1?'':'s'))],
 [/^(\d{4}) · (.+)$/,(m,y,r)=>y+' · '+tr(r)],
 [/^(\p{Extended_Pictographic}️?) (.+)$/u,(m,e,r)=>{const o=tr(r);return o===r?undefined:e+' '+o}],
 [/^(\d+) perfumes adicionados agora$/,(m,n)=>E(n+' perfumes added just now',n+' perfumes agregados ahora')],
@@ -3326,7 +3355,7 @@ function pontua(p,per,E,o){
   if(p.formato!=='Frasco')s-=.3;if(p.restante!=null&&p.restante!==''&&+p.restante<=5)s-=4;
   s+=hsh(p.id+hojeISO()+occ+per)*.9;
   {const m=E.t!=null?gr45(E.t):MES[new Date().getMonth()];if(es&&es.votos){const tv=Object.keys(E.w).length>2?.3:.4;why.unshift(sz>=tv?'📅 Ótimo p/ '+m:sz>=tv*.8?'📅 Bom p/ '+m:'📅 Fraco p/ '+m)}else if(p.clima&&CLIMA[p.clima])why.unshift(CLIMA[p.clima])}
-  why.push(d==null?'🆕 Nunca usado':d===0?'✅ Usado hoje':'⏳ Há '+d+(d===1?' dia':' dias')+'##SU##sar');
+  why.push(d==null?'🆕 Nunca usado':d===0?'✅ Usado hoje':'⏳ Há '+d+(d===1?' dia':' dias')+' sem usar');
   return {p,s,why}}
 let SUG47=null;const sug47=()=>{if(!SUG47)try{SUG47=JSON.parse(localStorage.getItem('mc_sug47')||'{}')||{}}catch(e){SUG47={}}return SUG47};
 function visto47(per,p){if(!p)return;const S=sug47(),h=hojeISO(),k=h+per[0],L=S[k]||(S[k]=[]);if(L.includes(p.id))return;L.push(p.id);if(L.length>6)L.shift();
