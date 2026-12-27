@@ -239,3 +239,10 @@ html:not(.lp45) body nav a,html:not(.lp45) body nav a .nl,html:not(.lp45) body n
 html:not(.lp45) body nav a.on,html:not(.lp45) body nav a.on .nl,html:not(.lp45) body nav a.on svg{color:#1d1c19!important}
 html:not(.lp45) body nav a.on::after{background:#c9bfa6!important}
 html:not(.lp45) body nav .npl svg{background:#34322d!important;stroke:#f0d9a8!important;color:#f0d9a8!important}
+
+/* 12/26: texto claro em todo botão verde (selecionado ou não) */
+html:not(.lp45) body :is(.rksp button.on,.uha button:first-child,.uhb button,.uhb button.on),
+html:not(.lp45) body :is(.rksp button.on,.uha button:first-child,.uhb button,.uhb button.on) *,
+html:not(.lp45) body a.btnl:not(.cl47):not(.delb),
+html:not(.lp45) body .rdk .rkb em,html:not(.lp45) body .rkb em{color:#fff!important;opacity:1}
+html:not(.lp45) body .ddn{color:#1d6b45!important}
