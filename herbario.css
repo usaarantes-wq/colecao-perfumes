@@ -208,3 +208,21 @@ html:not(.lp45) body .lr{grid-template-columns:64px minmax(0,1fr) auto}
 html:not(.lp45) body .lr.dr{grid-template-columns:auto 64px minmax(0,1fr) auto}
 html:not(.lp45) body .lr .ph{width:64px!important;height:72px!important;border-radius:12px!important;clip-path:none}
 html:not(.lp45) body .sg .ph{border-radius:14px!important;clip-path:none}
+
+/* topo e menu pretos com detalhes dourados (escolhido em 12/26) */
+html:not(.lp45),html:not(.lp45) body{--bg:#eae6da;--bg2:#eae6da;--card:#fdfbf5;--stone:#fdfbf5}
+html:not(.lp45) body{background:#eae6da!important}
+html:not(.lp45) body :is(.k22,.pc31,.lg,.box,.pcard,.pick,.card,.card.g,.drow){background:#fdfbf5!important}
+html:not(.lp45) body #rol>header{background:#121211!important;border-radius:0 0 28px 28px;padding-bottom:18px!important;margin-bottom:14px}
+html:not(.lp45) body #rol>header :is(h1,#hi,.stats,.stats b){color:#f5f1e6!important}
+html:not(.lp45) body #rol>header #hi em{color:#cdb98a!important}
+html:not(.lp45) body #rol>header #hi small{color:#a9a699!important}
+html:not(.lp45) body #rol>header .hav{background:#1c1c1a!important;border-color:#cdb98a!important;color:#f5f1e6!important}
+html:not(.lp45) body #rol>header :is(#add,#snap){background:#cdb98a!important;color:#121211!important}
+html:not(.lp45) body nav{background:#121211!important;border-top:0!important}
+html:not(.lp45) body nav a,html:not(.lp45) body nav a .nl,html:not(.lp45) body nav a svg{color:#a9a699!important}
+html:not(.lp45) body nav a.on,html:not(.lp45) body nav a.on .nl,html:not(.lp45) body nav a.on svg{color:#f5f1e6!important}
+html:not(.lp45) body nav a.on::after{background:#1c1c1a!important}
+html:not(.lp45) body nav .npl svg{background:#cdb98a!important;stroke:#121211!important;color:#121211!important}
+html:not(.lp45) body .bar{background:rgba(234,230,218,.96)!important}
+html:not(.lp45) body .panel{background:#eae6da!important}
