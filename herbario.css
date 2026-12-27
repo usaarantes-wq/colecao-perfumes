@@ -226,3 +226,12 @@ html:not(.lp45) body nav a.on::after{background:#1c1c1a!important}
 html:not(.lp45) body nav .npl svg{background:#cdb98a!important;stroke:#121211!important;color:#121211!important}
 html:not(.lp45) body .bar{background:rgba(234,230,218,.96)!important}
 html:not(.lp45) body .panel{background:#eae6da!important}
+
+/* dois tons: topo grafite, menu bege médio (escolhido em 12/26 no lugar do preto) */
+html:not(.lp45) body #rol>header{background:#34322d!important}
+html:not(.lp45) body #rol>header .hav{background:transparent!important}
+html:not(.lp45) body nav{background:#d9d1bd!important}
+html:not(.lp45) body nav a,html:not(.lp45) body nav a .nl,html:not(.lp45) body nav a svg{color:#5a564b!important}
+html:not(.lp45) body nav a.on,html:not(.lp45) body nav a.on .nl,html:not(.lp45) body nav a.on svg{color:#1d1c19!important}
+html:not(.lp45) body nav a.on::after{background:#c9bfa6!important}
+html:not(.lp45) body nav .npl svg{background:#34322d!important;stroke:#f0d9a8!important;color:#f0d9a8!important}
