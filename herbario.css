@@ -196,6 +196,10 @@ html:not(.lp45) body .lr .ph{border-radius:10px!important}
 html:not(.lp45) body .ph.pimg{background-blend-mode:normal!important}
 /* 12/26: menu de baixo preso à borda da tela (em navegador aberto dentro de outro app a altura calculada passa da tela e o menu sumia) */
 @media (max-width:760px){
+ /* a página rola normal (sem área de rolagem interna nem altura calculada): o menu fixo fica sempre visível */
+ html:not(.lp45){height:auto}
+ html:not(.lp45) body:not(.shpage){display:block;height:auto!important;min-height:100svh;overflow:visible!important;overflow-x:clip!important}
+ html:not(.lp45) body:not(.shpage)>#rol{overflow:visible;overscroll-behavior:auto}
  html:not(.lp45) body:not(.shpage)>nav{position:fixed;inset:auto 0 0 0;box-shadow:none;clip-path:none}
  html:not(.lp45) body:not(.shpage)>#rol>main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 }
