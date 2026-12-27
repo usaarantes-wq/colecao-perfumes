@@ -3550,7 +3550,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__dip=e;doc
 addEventListener('appinstalled',()=>{window.__dip=null;document.querySelectorAll('[data-instalar]').forEach(b=>b.hidden=true)});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-instalar]');if(!b||!window.__dip)return;const d=window.__dip;window.__dip=null;b.hidden=true;try{await d.prompt()}catch(x){}});
 // ---------- rolagem: no celular quem rola é #rol; no computador, a página ----------
-const dentro32=()=>SHPAGE()&&!document.body.classList.contains('shpage');
+const dentro32=()=>SHPAGE()&&!document.body.classList.contains('shpage')&&!document.documentElement.classList.contains('lp45'); // na página de apresentação quem rola é a janela
 const onde32=()=>dentro32()?$('#rol').scrollTop:scrollY;
 function irPara32(y){if(dentro32()){window.scrollTo(0,0);$('#rol').scrollTop=y;volta32()}else window.scrollTo(0,y)}
 // depois do teclado o Safari pode deixar a janela deslocada: põe de volta
