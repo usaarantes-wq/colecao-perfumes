@@ -4426,7 +4426,7 @@ function marcaIgual22(m){return m&&MARCAS22.get(mk22(m))||m}
 // Aqui o menu responde ao toque em si (sem esperar o clique) e vale a posição do dedo, mesmo que o Safari entregue o toque ao que está atrás. ----------
 function topoCerto22(){const f=()=>{if(document.body.classList.contains('shpage')&&!T22mexeu&&scrollY>0)scrollTo(0,0)};T22mexeu=false;requestAnimationFrame(f);setTimeout(f,120)}
 let T22=null,T22mexeu=false;
-function itemMenu22(t,alvo){const n=document.querySelector('nav');if(!n||document.body.classList.contains('shpage')||$('#sheet').classList.contains('on')||document.getElementById('plx'))return null;
+function itemMenu22(t,alvo){if(document.getElementById('plx'))return null;const n=document.querySelector('nav');if(!n||document.body.classList.contains('shpage')||$('#sheet').classList.contains('on'))return null;
   const dentro=alvo&&alvo.closest&&alvo.closest('nav a,nav .npl');if(dentro)return dentro;
   if(alvo&&alvo.closest&&alvo.closest('#toast,#lg'))return null;
   const r=n.getBoundingClientRect();if(!r.height)return null;const solto=!(alvo&&alvo.closest&&alvo.closest('button,a,input,select,textarea,label,summary'));
