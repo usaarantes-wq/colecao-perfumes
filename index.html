@@ -3712,7 +3712,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-rada
   catch(x){const m='Radar: '+(x&&x.message||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}
   b.disabled=false;b.textContent=t0},true);
 const FNAUTO=new Set();let autoBusy=false,autoN=0;
-async function autoFoto1(p){const L=await buscarFotos([p.marca,p.nome,p.concentracao].filter(Boolean).join(' '));let first=null;
+async function autoFoto1(p){const q=[p.marca,p.nome,p.concentracao].filter(Boolean).join(' '),L=FQ70.get(q)||await buscarFotos(q);let first=null;
   for(const f of L.slice(0,5)){try{const raw=await baixarFoto(f.url),cut=await recortarFundo(raw);if(cut!==raw)return cut;if(!first)first=raw}catch(e){}}
   return first}
 async function autoFotos(){if(autoBusy||readOnly||!col||!assets||!window.buscarFotos)return;autoBusy=true;
@@ -3907,7 +3907,7 @@ function form(id,pre){WKEY='';if(readOnly){toast('Sem internet. Tente de novo qu
   ${id?'':`<div class="modo" id="modoBox"><button type="button" class="on" data-modo="tenho">✓ Tenho (coleção)</button><button type="button" data-modo="quero">♡ Quero + radar</button></div>
   <div id="queroBox" class="qbox" hidden><label>Preço alvo (US$, opcional)<input id="qAlvo" type="number" inputmode="decimal" placeholder="ex.: 190"></label><p>Avisamos por e-mail quando o preço cair.</p></div>`}
   ${field(F[0],p)}${field(F[1],p)}
-  <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero.</p><button type="button" data-a="ai" id="aiBtn">Preencher com Claude</button></div>
+  <div class="ai"><p id="aiMsg">Digite o nome: aparecem sugestões da base de perfumes. Se não achar, Claude preenche concentração, família, notas, clima e gênero.</p><button type="button" data-a="ai" id="aiBtn">${ia70()}</button></div>
   ${F.slice(2).map(f=>field(f,p)).join('')}
   <label class="w">${pendingPhoto?'Foto tirada (será salva). Trocar:':'Foto do frasco'}<input type="file" accept="image/*" id="foto"></label>
   <button type="button" class="fotob" id="fotoNet">🔎 Buscar foto do frasco na internet</button><div id="fotoGrid" class="fgrid" hidden></div>
@@ -3933,7 +3933,7 @@ function form(id,pre){WKEY='';if(readOnly){toast('Sem internet. Tente de novo qu
       try{pendingPhoto=await shrink(fs[0]);const im=$('#pasteP');im.src=URL.createObjectURL(pendingPhoto);im.hidden=false;t.value='';t.placeholder='Foto colada ✓ (será salva)';toast('Foto colada. Ela será salva junto.')}catch(e){toast('Não consegui ler essa imagem.')}});
     t.addEventListener('input',()=>{t.value=''})}}
   if(!pode53()&&!(+p.cheio>0)){const c=$('#pf').elements.cheio,l=c&&c.closest('label');if(l)l.hidden=true}
-  if(!id)curto22(p,pre);else if(pre&&!p.ml){const l=$('#pf').elements.ml.closest('label');l.classList.add('need');l.firstChild.textContent='Tamanho (ml) — falta, digite';setTimeout(()=>$('#pf').elements.ml.focus(),300)}
+  if(!id)curto70(p,pre);else edita70(p);if(id&&pre&&!p.ml){const l=$('#pf').elements.ml.closest('label');l.classList.add('need');l.firstChild.textContent='Tamanho (ml) — falta, digite';setTimeout(()=>$('#pf').elements.ml.focus(),300)}
   if(id)F33={id,campos:lerCampos33(),ficha:JSON.parse(JSON.stringify(p))};
 }
 function readForm(){if(F33)return junta33();
@@ -3950,7 +3950,7 @@ async function shrink(file){
 let salvando=false;
 async function submitForm(e){
   e.preventDefault();if(salvando)return;const sb=$('#pf button.pri');salvando=true;if(sb){sb.disabled=true;sb.textContent='Salvando…'}
-  tiraAviso22();try{await submitForm2()}catch(x){naoSalvou22(x)}finally{salvando=false;if(sb&&sb.isConnected){sb.disabled=false;sb.textContent='Salvar'}}}
+  tiraAviso22();try{await submitForm2()}catch(x){naoSalvou22(x)}finally{salvando=false;if(sb&&sb.isConnected){sb.disabled=false;sb.textContent='Salvar';rotulos70()}}}
 async function submitForm2(){const p=readForm();
   if(!p.nome||!p.marca){if(p.nome&&marca22())aviso22('Falta a marca. Escolha na lista ou digite.',[]);else aviso22('Preencha perfume e marca.',[]);return}
   if($('#pf')&&$('#pf').dataset.modo==='quero')return salvarDesejo(p);
@@ -3964,9 +3964,9 @@ async function submitForm2(){const p=readForm();
   if(blob&&assets){try{toast('Enviando foto…');const r=await prazo22(assets.upload(blob),40);p.fotoAsset=r.id;p.fotoFull=pendingPhoto!==pendingProd;pendingPhoto=null;pendingProd=null}catch(err){const m='Foto não enviada: '+(err&&(err.message||err.error)||'erro');toast(m);try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · '+m)}catch(_){}}}
   const id=p.id,antes=items.get(id);let foi=false,er=null;try{foi=await prazo22(save(p,true),30);if(!foi)er=ERR33}catch(x){er=x}if(!foi){if(!antes&&er&&er.code==='exists'){const j=items.get(id);delete p.id;if(j){repetido22(j,p);return}}if(antes)items.set(id,antes);else items.delete(id);render();naoSalvou22(er);return}{if(!antes&&!($('#pf')&&$('#pf').dataset.unico))proximo22(id);else{detail(id);toast('Salvo na sua coleção')}const wk=WKEY||(p.ledId?'w_'+p.ledId:'');WKEY='';if(wk&&WISH.has(wk)&&col){WISH.delete(wk);col.doc(wk).delete().then(()=>toast('Salvo na coleção e tirado da lista de desejos')).catch(()=>{})}}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;const f=$('#pf');if(!f)return;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-modo]');if(!b)return;const f=$('#pf');if(!f)return;
   f.dataset.modo=b.dataset.modo;f.querySelectorAll('#modoBox [data-modo]').forEach(x=>x.classList.toggle('on',x===b));
-  const q=b.dataset.modo==='quero';$('#queroBox').hidden=!q;const sb=f.querySelector('button[type=submit]');if(sb)sb.textContent=q?'♡ Salvar nos desejos':'Salvar';
+  const q=b.dataset.modo==='quero';$('#queroBox').hidden=!q;rotulos70();
   ['restante','pago','cheio','situacao','minhaNota'].forEach(k=>{const el=f.elements[k];const l=el&&el.closest('label');if(l)l.style.display=q?'none':''})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qsave]');if(!b)return;const f=$('#pf');if(!f)return;
   const qb=$('#modoBox [data-modo=quero]');if(qb&&f.dataset.modo!=='quero')qb.click();f.requestSubmit()});
@@ -4007,7 +4007,7 @@ async function aiFill(){
     editing.aiFill=true;if(r.duracao)editing.duracaoEstimada=true;if(r.projecao)editing.projecaoEstimada=true;
     $('#aiMsg').textContent=`${n} campos preenchidos (só os vazios). Confira antes de salvar.`;
   }catch(err){$('#aiMsg').textContent=err&&err.code==='limite'?err.message:'Não deu certo agora: '+(err&&err.message||'erro')}
-  finally{b.disabled=false;b.textContent='Preencher com Claude'}
+  finally{b.disabled=false;b.textContent=ia70()}
 }
 
 async function fromPhoto(file){const sn33=++SNAP33;
@@ -4137,11 +4137,12 @@ function eanOk(v){let c=String(v||'').replace(/\D/g,'');if(c.length===12)c='0'+c
 function scanBar(){return `<div class="scb"><button type="button" data-scan><b>▥</b>Código de barras</button><button type="button" data-a="snapagain"><b>📷</b>Foto do frasco</button></div>`}
 let SCN=0;
 function scanSheet(){const my=++SCN;eanLoad().catch(()=>{});ledLoad().catch(()=>{});
-  openSheet(`<div class="ph-head"><h2>Código de barras</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
+  openSheet(`<div class="ph-head"><h2>${L40(['Usar a câmera','Use the camera','Usar la cámara'])}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   <div class="scv" id="scV"><video id="scVid" playsinline muted></video><i></i></div>
-  <p class="scm" id="scM">Aponte para o código de barras da caixa.</p>
-  <form id="scF" class="scf"><input id="scI" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Ou digite os números" aria-label="Números do código de barras"><button type="submit">Buscar</button></form>
-  <button type="button" class="scl" data-scfoto>Usar uma foto do código</button><div id="scR"></div>`);
+  <p class="scm" id="scM">Aponte para o código de barras da caixa.</p><div id="scR"></div>
+  <button type="button" class="b22 cx70" data-a="snapagain">${L40(['Sem a caixa? Tirar foto do frasco','No box? Take a photo of the bottle','¿Sin caja? Tomar foto del frasco'])}</button>
+  <details class="gr70"><summary>${L40(['Digitar os números do código','Type the barcode numbers','Escribir los números del código'])}</summary><div><form id="scF" class="scf"><input id="scI" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Ou digite os números" aria-label="Números do código de barras"><button type="submit">Buscar</button></form>
+  <button type="button" class="scl" data-scfoto>Usar uma foto do código</button></div></details>`);
   scanCam(my)}
 const scanOn=my=>my===SCN&&$('#sheet').classList.contains('on')&&!!$('#scVid');
 async function scanCam(my){const msg=t=>{if(scanOn(my))$('#scM').textContent=t},semCam=t=>{if(scanOn(my)){$('#scV').hidden=true;msg(t)}};
@@ -4192,7 +4193,7 @@ async function scanBusca(ean,my){if(!scanOn(my))return;$('#scV').hidden=true;$('
   if(!scanOn(my))return;const ml=mlDe(j.titulos||[]);SCA={ean,ml};
   M.textContent=L.length?tr('É este? Toque para cadastrar.'):tr('Não achei esse código. Tente a foto do frasco ou digite o nome.');
   R.innerHTML=(ja?`<p class="warnt">${esc(tr('Você já tem')+' '+ja.nome)}.</p>`:'')+`<div class="scr">${L.map(r=>`<button type="button" data-scp="${r[0]}"><b><bdi>${esc(r[1])}</bdi></b><span><bdi>${esc(LED.B[r[2]])}</bdi>${r[3]?' · '+r[3]:''}${ml?' · '+ml+' ml':''}</span></button>`).join('')}</div>
-  <div class="scb"><button type="button" data-a="snapagain"><b>📷</b>Foto do frasco</button><button type="button" data-scman><b>✎</b>Digitar o nome</button></div>`}
+  <button type="button" class="b22 nm71" data-scman>${L.length?L40(['Não é nenhum destes','None of these','No es ninguno de estos']):tr('Digitar o nome')}</button>`}
 document.addEventListener('submit',e=>{if(e.target.id!=='scF')return;e.preventDefault();const r=eanOk($('#scI').value);if(!r){$('#scM').textContent=tr('Confira os números: o código tem 12 ou 13 dígitos.');return}scanBusca(r,SCN)});
 document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.target.closest(s);
   if(q('[data-scan]')){scanSheet();return}if(q('[data-scfoto]')){scanFoto();return}
@@ -4395,32 +4396,12 @@ function pagar22(){return `<section class="dsec" style="--i:1"><div class="dhd">
 function extras22(){const L=[...items.values()],ret=L.filter(p=>p.situacao!=='Ativo').length,vd=L.filter(p=>p.venda&&p.venda.ativo&&p.situacao!=='Vendido').length;if(!L.length)return '';
   return `<section><h2>Sua coleção</h2><div class="acts"><button type="button" data-stats="ano">Estatísticas</button><button type="button" data-valor46>${L40(['Valor da coleção','Collection value','Valor de la colección'])}${selo53()}</button><button type="button" data-imp46>${L40(['Trazer minha lista','Bring in my list','Traer mi lista'])}</button><button type="button" data-share="fav">Compartilhar</button>${ret?`<a class="btnl" href="#retirados">Ver retirados (${ret})</a>`:''}${PERFIL.admin&&vd?`<a class="btnl" href="#venda">À venda (${vd})</a>`:''}</div></section>`}
 // ---------- cadastro curto: nome e tamanho; o resto vai para "Mais detalhes" ----------
-function curto22(p,pre){const f=$('#pf');if(!f)return;const el=f.elements,lab=k=>el[k]&&el[k].closest('label');f.dataset.curto='1';f.classList.add('curto');
-  const quero=f.dataset.modo==='quero',salvar=f.querySelector('.fbtn'),qs=f.querySelector('.qsave'),mq=lab('marca'),ml=lab('ml');
-  el.nome.placeholder='Digite o nome';mq.classList.add('w');mq.hidden=!(pre&&pre.nome);
-  const ec=document.createElement('div');ec.className='esc22';ec.id='esc22';ec.hidden=true;($('#sug')||lab('nome')).after(ec);
-  const t=document.createElement('div');t.className='tam22';t.innerHTML='<b>Qual tamanho?</b><div><button type="button" data-tam="50">50 ml</button><button type="button" data-tam="100">100 ml</button><button type="button" data-tam="o">Outro</button></div>';
-  ml.hidden=true;t.append(ml);
-  const d=document.createElement('details');d.className='det22';d.innerHTML='<summary>Mais detalhes (opcional)</summary><div></div>';const g=d.lastChild;
-  const pg=pago53(lab('pago'));const fica=new Set([lab('nome'),mq,ml,pg,$('#sug'),ec,$('#modoBox'),$('#queroBox'),f.querySelector('.scb'),salvar,qs]);
-  [...f.children].forEach(x=>{if(!fica.has(x))g.append(x)});
-  // com foto, o aviso da identificação precisa ficar à vista
-  const ai=g.querySelector('.ai');if(pre&&pre.aiFill&&ai&&ai.style.display!=='none'){mq.after(ai);const ab=ai.querySelector('#aiBtn');if(ab)ab.hidden=true}
-  mq.after(...(pre&&ai&&ai.parentNode===f?[ai,t]:[t]));
-  if(pg)t.after(pg);const qb=$('#queroBox');if(qb)t.after(qb);f.append(salvar);if(qs)f.append(qs);f.append(d);
-  const c=salvar.querySelector('[data-a=close]');if(c)c.remove();
-  if(qs){qs.textContent='Ainda não tenho, quero este';qs.hidden=quero}
-  if(quero){const h=$('#panel .ph-head h2');if(h)h.textContent='Novo desejo'}
-  tam22(p.ml);
-  if(p.ledId&&p.nome&&p.marca)escolhido22();
-  if(FOCO22){FOCO22=false;el.nome.focus()}
-  el.nome.addEventListener('input',()=>{tiraAviso22();ec.hidden=true;if(editing&&editing.ledId){editing.ledId=null;el.marca.value='';editing.cls=null}})}
-function tam22(v){const f=$('#pf');if(!f)return;const k=v==null||v===''?'':+v===50||+v===100?String(+v):'o';f.querySelectorAll('[data-tam]').forEach(b=>b.classList.toggle('on',b.dataset.tam===k));const l=f.elements.ml.closest('label');l.hidden=k!=='o';l.classList.remove('need')}
+function tam22(v){const f=$('#pf');if(!f)return;const k=v==null||v===''?'':+v===50||+v===100?String(+v):'o';f.querySelectorAll('[data-tam]').forEach(b=>{b.classList.toggle('on',b.dataset.tam===k);b.setAttribute('aria-pressed',b.dataset.tam===k)});const l=f.elements.ml.closest('label');l.parentNode.hidden=k!=='o';l.classList.remove('need')}
 function escolhido22(){tiraAviso22();const f=$('#pf'),ec=$('#esc22'),bx=$('#sug');if(!f||!ec)return;const n=f.elements.nome.value,m=f.elements.marca.value;if(bx)bx.classList.remove('on');f.elements.marca.closest('label').hidden=true;
-  ec.innerHTML=`<i>${esc((n||'?')[0].toUpperCase())}</i><div><b><bdi>${esc(n)}</bdi></b><small><bdi>${esc(m)}</bdi></small></div><em aria-label="Escolhido">✓</em>`;ec.hidden=false;f.elements.nome.blur()}
-function marca22(){const f=$('#pf');if(!f||!f.dataset.curto)return false;const l=f.elements.marca.closest('label');l.hidden=false;f.elements.marca.focus();return true}
+  ec.innerHTML=`<i>${esc((n||'?')[0].toUpperCase())}</i><div><b><bdi>${esc(n)}</bdi></b><small><bdi>${esc(m)}</bdi></small></div><em aria-label="Escolhido">✓</em>`;ec.hidden=false;f.elements.nome.blur();passo70(2)}
+function marca22(){const f=$('#pf');if(!f||!f.dataset.curto)return false;const l=f.elements.marca.closest('label');l.hidden=false;f.dataset.man='1';passo70(2);f.elements.marca.focus();return true}
 document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s),t=q('[data-tam]');
-  if(t){const f=$('#pf');if(t.dataset.tam==='o'){f.elements.ml.value='';tam22('');t.classList.add('on');f.elements.ml.closest('label').hidden=false;f.elements.ml.focus()}else{f.elements.ml.value=t.dataset.tam;tam22(t.dataset.tam)}return}
+  if(t){const f=$('#pf');if(t.dataset.tam==='o'){f.elements.ml.value='';tam22('');t.classList.add('on');t.setAttribute('aria-pressed','true');f.elements.ml.closest('label').parentNode.hidden=false;f.elements.ml.focus()}else{f.elements.ml.value=t.dataset.tam;f.elements.formato.value='Frasco';tam22(t.dataset.tam)}return}
   if(q('[data-nach]')){const b=$('#sug');if(b)b.classList.remove('on');marca22()}});
 
 // ---------- perfume repetido: aviso dentro da tela (22/12). O confirm() do navegador pode não aparecer em app que abre link por dentro, e aí o Salvar parecia não fazer nada ----------
@@ -4432,7 +4413,7 @@ function prazo22(pr,s){let t;return Promise.race([pr,new Promise((_,no)=>{t=setT
 function naoSalvou22(x){if(x)try{localStorage.setItem('mc_err',new Date().toLocaleString('pt-BR')+' · Salvar: '+(x.message||x))}catch(_){}
   $('#toast').classList.remove('on');aviso22('Não deu para salvar agora. Confira a internet e tente de novo.',[['Tentar de novo',()=>$('#pf').requestSubmit()]])}
 function outro22(){REPOK=true;tiraAviso22();$('#pf').requestSubmit()}
-function repetido22(dup,p){
+function repetido22(dup,p){const h70=$('#pf.c70')&&$('#panel .ph-head h2');if(h70)h70.textContent=L40(['Você já tem este','You already have it','Ya lo tienes']);
   if(dup.situacao==='Ativo'){aviso22('Este perfume já está na sua coleção.',[['Abrir o que já tenho',()=>detail(dup.id)],['Adicionar outro frasco',outro22]]);return}
   aviso22('Você já teve este perfume. Ele está em Retirados.',[['Voltar para a coleção',async e=>{const b=e.currentTarget;b.disabled=true;const n={...dup,situacao:'Ativo'};if(p.ml)n.ml=p.ml;if(await save(n)){detail(n.id);toast('De volta à coleção',()=>save(dup))}else b.disabled=false}],['Cadastrar como outro frasco',outro22]])}
 
@@ -4463,11 +4444,67 @@ document.addEventListener('touchend',e=>{const m=T22;T22=null;if(!m||!m.it.isCon
 // ---------- cadastro em sequência (22/12): salvou, já abre limpo para o próximo ----------
 let SEQ22=0;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-a="new"],[data-scan]')&&!$('#sheet').classList.contains('on'))SEQ22=0},true);
-function proximo22(id){const p=items.get(id);SEQ22++;$('#toast').classList.remove('on');form();const f=$('#pf'),h=$('#panel .ph-head h2');if(h)h.textContent='Adicionar outro';
-  const d=document.createElement('div');d.className='ok22';d.id='ok22';d.setAttribute('role','status');
-  d.innerHTML=`<div><b>✓ Salvo na sua coleção</b><span><bdi>${esc(p.nome)}</bdi></span>${SEQ22>1?`<small>${SEQ22} perfumes adicionados agora</small>`:''}</div><div class="bt"><button type="button" data-ok22>Concluir</button><button type="button" data-ver22>Ver ficha</button></div>`;
-  d.querySelector('[data-ok22]').onclick=()=>closeSheet();d.querySelector('[data-ver22]').onclick=()=>detail(id);
-  f.prepend(d);f.elements.nome.focus({preventScroll:true})}
+function proximo22(id){const p=items.get(id);SEQ22++;$('#toast').classList.remove('on');form();const f=$('#pf'),h=$('#panel .ph-head h2');if(h)h.textContent=L40(['Guardado','Saved','Guardado']);
+  const d=document.createElement('div');d.className='ok70';d.id='ok22';d.setAttribute('role','status');
+  const c=(k,t,u,mx)=>`<label>${t}<span><input data-ok70="${k}" type="number" step="any" min="0" ${mx?`max="${mx}"`:''} inputmode="decimal" placeholder="${u}" value="${esc(p[k]??'')}"></span></label>`;
+  d.innerHTML=`<p class="ck70"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7 12.4 3.4 3.4L17.2 9"/></svg>${L40(['Guardado na sua coleção','Saved to your collection','Guardado en tu colección'])}</p><button type="button" class="ft70" data-ver22>${photo(p)}<span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi>${p.ml?' · '+esc(p.ml)+' ml':''}</small>${SEQ22>1?`<small>${SEQ22} ${L40(['adicionados agora','added now','agregados ahora'])}</small>`:''}</span></button>
+  <p>${L40(['Se quiser, complete agora:','Fill in now, if you like:','Si quieres, completa ahora:'])}</p><div>${c('pago',L40(['Paguei (US$)','I paid (US$)','Pagué (US$)']),L40(['ex.: 180','e.g. 180','ej.: 180']))}${c('restante',L40(['Resta (%)','Left (%)','Queda (%)']),L40(['ex.: 90','e.g. 90','ej.: 90']),100)}${c('minhaNota',L40(['Nota (0–10)','Score (0–10)','Nota (0–10)']),L40(['ex.: 8','e.g. 8','ej.: 8']),10)}</div>`;
+  d.querySelector('[data-ver22]').onclick=()=>detail(id);
+  d.addEventListener('change',async e=>{const i=e.target.closest('[data-ok70]');if(!i)return;const k=i.dataset.ok70,v=i.value===''?null:Number(i.value),mx=+i.max||Infinity;i.classList.remove('certo');
+    if(v!=null&&!(v>=0&&v<=mx)){i.setAttribute('aria-invalid','true');toast(L40(['Use um número de 0 a '+mx,'Use a number from 0 to '+mx,'Usa un número de 0 a '+mx]));return}
+    i.removeAttribute('aria-invalid');const q=items.get(id);if(q&&await save({...q,[k]:v}))i.classList.add('certo')});
+  f.before(d);const lb=f.elements.nome.closest('label');lb.firstChild.textContent=L40(['Adicionar outro','Add another','Agregar otro']);
+  const z=document.createElement('button');z.type='button';z.className='b22 p fim70';z.textContent=L40(['Concluir','Done','Listo']);z.onclick=()=>closeSheet();d.append(z)}
+// ===== 28/12/2026: cadastro em dois passos (o nome; o tamanho e "tenho" ou "quero") e edição com o essencial à vista =====
+// Nenhum campo saiu do formulário: os que a base preenche ficam escondidos no cadastro e aparecem em Editar.
+const ia70=()=>L40(['Buscar as notas para mim','Find the notes for me','Buscar las notas por mí']);
+function rotulos70(){const f=$('#pf');if(!f||!f.dataset.curto)return;const q=f.dataset.modo==='quero',sb=f.querySelector('.fbtn .pri'),o=f.querySelector('.fbtn .qsave');
+  const T=[L40(['Tenho este','I have it','Lo tengo']),L40(['vai para a Coleção','goes to Collection','va a Colección'])],Q=[L40(['Quero este','I want it','Lo quiero']),L40(['vai para Desejos e avisa se baixar','goes to Wishlist, with price alerts','va a Deseos y avisa si baja'])],h=x=>`<b>${x[0]}</b><small>${x[1]}</small>`;
+  sb.innerHTML=h(q?Q:T);o.innerHTML=h(q?T:Q);if(q){delete o.dataset.qsave;o.dataset.tenho70=''}else{delete o.dataset.tenho70;o.dataset.qsave=''}}
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);
+  if(q('[data-tenho70]')){const b=$('#modoBox [data-modo=tenho]'),f=$('#pf');if(b)b.click();f.requestSubmit()}
+  if(q('[data-trocar70]')){const f=$('#pf'),el=f.elements;tiraAviso22();if(editing){editing.ledId=null;editing.cls=null}delete f.dataset.man;el.marca.value='';el.marca.closest('label').hidden=true;$('#esc22').hidden=true;passo70(1);el.nome.focus();el.nome.select();el.nome.dispatchEvent(new Event('input',{bubbles:true}))}});
+// foto do frasco no cartão: a mesma busca da ficha de Descobrir; sem rede ou sem foto, fica a letra
+const FQ70=new Map();
+async function foto70(i,id,q){if(!i||readOnly||!window.buscarFotos)return;let d=DFOTO[id];
+  if(!d)try{const L=FQ70.get(q)||await buscarFotos(q);if(!L||!L[0])return;FQ70.set(q,L);d=DFOTO[id]={url:L[0].url,thumb:L[0].thumb};const ks=Object.keys(DFOTO);if(ks.length>300)delete DFOTO[ks[0]];try{localStorage.setItem('mc_dfoto',JSON.stringify(DFOTO))}catch(e){}}catch(e){return}
+  const m=new Image();m.alt='';m.referrerPolicy='no-referrer';m.onload=()=>{if(i.isConnected){i.replaceChildren(m);i.classList.add('f70')}};m.onerror=()=>{if(d.thumb&&m.src!==d.thumb){m.onerror=null;m.src=d.thumb}};m.src=d.url}
+function passo70(n){const f=$('#pf');if(!f||!f.dataset.curto)return;f.dataset.p=n;if(n===2){const d=$('#ok22');if(d)d.remove();const h=$('#panel .ph-head h2');if(h)h.textContent=f.dataset.modo==='quero'?L40(['Novo desejo','New wish','Nuevo deseo']):L40(['Novo perfume','New perfume','Nuevo perfume']);
+    const lb=f.elements.nome.closest('label');lb.firstChild.textContent=L40(['Nome do perfume','Perfume name','Nombre del perfume']);
+    const e=editing,s=$('#esc22'),ns=f.elements.principais.value;if(s&&!s.hidden){const m=s.querySelector('em');if(m)m.outerHTML=`<button type="button" data-trocar70>${L40(['Trocar','Change','Cambiar'])}</button>`;
+      if(e&&e.ledId&&ns)s.querySelector('div').insertAdjacentHTML('beforeend',`<small class="nt70">${ns.split(/,\s*/).map(x=>esc(tr(x))).join(', ')}</small>`);
+      if(e&&e.ledId)foto70(s.querySelector('i'),e.ledId,[f.elements.marca.value,f.elements.nome.value,f.elements.concentracao.value].filter(Boolean).join(' '));
+      s.tabIndex=-1;s.focus({preventScroll:true})}}
+  if($('#panel').getBoundingClientRect().top<0)$('#panel').scrollIntoView()}
+function curto70(p,pre){const f=$('#pf');if(!f)return;const el=f.elements,lab=k=>el[k]&&el[k].closest('label');f.dataset.curto='1';f.classList.add('curto','c70');
+  const fb=f.querySelector('.fbtn'),qs=f.querySelector('.qsave'),nm=lab('nome'),mq=lab('marca'),ml=lab('ml'),scb=f.querySelector('.scb'),quero=f.dataset.modo==='quero';
+  nm.firstChild.textContent=L40(['Nome do perfume','Perfume name','Nombre del perfume']);nm.classList.add('nm70');el.nome.placeholder=L40(['Digite o começo do nome','Type the start of the name','Escribe el comienzo del nombre']);el.nome.setAttribute('enterkeyhint','search');mq.classList.add('w');mq.hidden=!(pre&&pre.nome);
+  const ec=document.createElement('div');ec.className='esc22';ec.id='esc22';ec.hidden=true;$('#sug').after(ec);
+  if(scb){scb.innerHTML=`<button type="button" data-scan><b></b>${L40(['Ler com a câmera','Use the camera','Leer con la cámara'])}</button>`;$('#sug').after(scb)}
+  const t=document.createElement('div');t.className='tam22';t.innerHTML=`<b>Qual tamanho?<small>${L40(['pode pular','optional','puedes saltarlo'])}</small></b><div><button type="button" data-tam="50">50 ml</button><button type="button" data-tam="100">100 ml</button><button type="button" data-tam="o">Outro</button></div>`;
+  const out=document.createElement('div');out.className='ou70';out.append(ml,lab('formato'));ml.firstChild.textContent=L40(['Quantos ml?','How many ml?','¿Cuántos ml?']);t.append(out);
+  const res=document.createElement('div');res.hidden=true;res.className='res70';const ai=f.querySelector('.ai'),fica=new Set([nm,mq,$('#sug'),ec,scb,$('#modoBox'),fb]);[...f.children].forEach(x=>{if(!fica.has(x))res.append(x)});
+  mq.after(...(ai&&ai.style.display!=='none'?[ai,t]:[t]));f.append(fb,res);
+  if(ai){const foto=!!(pre&&pre.aiFill),b=ai.querySelector('#aiBtn');ai.classList.add(foto?'fo70':'ma70');if(foto){if(b)b.hidden=true}else ai.querySelector('#aiMsg').textContent=''}
+  if(!(pre&&pre.aiFill)){const m=document.createElement('p');m.className='fl70';m.textContent=L40(['Não achamos este perfume. Escreva a marca.','We could not find this perfume. Type the brand.','No encontramos este perfume. Escribe la marca.']);mq.before(m)}
+  const c=fb.querySelector('[data-a=close]');if(c)c.remove();qs.style.cssText='';fb.append(qs);rotulos70();
+  if(quero){const h=$('#panel .ph-head h2');if(h)h.textContent='Novo desejo'}
+  f.dataset.p=1;tam22(p.ml);
+  if(p.nome&&p.marca&&(p.ledId||pre))p.ledId?escolhido22():(f.dataset.man='1',passo70(2));else if(pre&&pre.nome){f.dataset.man='1';passo70(2)}
+  if(FOCO22||!pre&&!SEQ70){el.nome.focus({preventScroll:true})}FOCO22=false;
+  el.marca.addEventListener('input',tiraAviso22);
+  el.nome.addEventListener('input',()=>{tiraAviso22();if(f.dataset.man)return;ec.hidden=true;f.classList.toggle('dig70',!!el.nome.value.trim());if(editing&&editing.ledId){editing.ledId=null;el.marca.value='';editing.cls=null}})}
+let SEQ70=false;{const g=proximo22;proximo22=function(id){SEQ70=true;try{g(id)}finally{SEQ70=false}}}
+function edita70(p){const f=$('#pf');if(!f)return;const el=f.elements,lab=k=>el[k]&&el[k].closest('label'),fb=f.querySelector('.fbtn');f.classList.add('e70');
+  const grupo=(t,sub,aberto)=>{const d=document.createElement('details');d.className='gr70';d.open=!!aberto;d.innerHTML=`<summary><span>${t}<small>${sub}</small></span></summary><div></div>`;return d};
+  const topo=document.createElement('div');topo.className='tp70';topo.innerHTML=`${photo(p)}<div><b><bdi>${esc(p.nome||'')}</bdi></b><small><bdi>${esc(p.marca||'')}</bdi></small></div>`;f.prepend(topo);
+  const meu=['ml','restante','pago','minhaNota','formato','cheio','obs'].map(lab),fotos=[lab0('#foto'),$('#fotoNet'),$('#fotoGrid'),$('#pasteL')].filter(Boolean);
+  const gf=grupo(L40(['Trocar a foto','Change the photo','Cambiar la foto']),L40(['tirar, buscar ou colar','take, search or paste','tomar, buscar o pegar'])),gd=grupo(L40(['Corrigir dados do perfume','Fix perfume details','Corregir datos del perfume']),L40(['nome, marca, notas, família, estação','name, brand, notes, family, season','nombre, marca, notas, familia, estación']),!p.nome||!p.marca);
+  const T={ml:['Tamanho (ml)','Size (ml)','Tamaño (ml)'],restante:['Quanto resta (%)','How much is left (%)','Cuánto queda (%)'],pago:['Paguei (US$)','I paid (US$)','Pagué (US$)'],minhaNota:['Minha nota (0 a 10)','My score (0 to 10)','Mi nota (0 a 10)'],cheio:['Preço na marca (US$)','Brand price (US$)','Precio en la marca (US$)'],obs:['Anotações','Notes to self','Anotaciones']};for(const k in T)lab(k).firstChild.textContent=L40(T[k]);
+  lab('marca').classList.add('w');const s=new Set([...meu,...fotos,fb,topo]);[...f.children].forEach(x=>{if(!s.has(x))gd.lastChild.append(x)});gf.lastChild.append(...fotos);f.append(...meu,gf,gd,fb);if(!assets)gf.hidden=true;
+  const c=fb.querySelector('[data-a=close]');if(c)c.remove();
+  f.addEventListener('submit',()=>{if(!el.nome.value.trim()||!el.marca.value.trim())gd.open=true},true);
+  function lab0(q){const x=$(q);return x&&x.closest('label')}}
 
 // ===== Pacote 30 (22/12): guia "colocar na tela de início" + localização do aparelho =====
 // ---------- localização: só depois de um toque, arredondada (1 casa) e guardada só neste aparelho ----------
@@ -5035,7 +5072,7 @@ function passo(){
     if(!el.nome.value.trim())chips(fase,f);else{const h=$('#ch51');if(h)h.remove()}return}
   const tam=f.querySelector('.tam22'),out=tam.querySelector('[data-tam=o].on');
   if(!String(el.ml.value).trim())return aponta('tam'+(out?'o':'')+fase,tam,out?L40(['Escreva quantos ml','Type how many ml','Escribe cuántos ml']):fase===3?L40(['De que tamanho você quer?','What size do you want?','¿De qué tamaño lo quieres?']):L40(['Qual o tamanho do frasco?','What size is the bottle?','¿De qué tamaño es el frasco?']),'baixo',fase);
-  aponta('salva'+fase,fase===3&&!quero?f.querySelector('.qsave'):f.querySelector('.fbtn'),fase===3?L40(['Pronto! Salve o seu desejo','Done! Save your wish','¡Listo! Guarda tu deseo']):L40(['Pronto! Agora toque em <b>Salvar</b>','Done! Now tap <b>Save</b>','¡Listo! Ahora toca <b>Guardar</b>']),'baixo',fase)}
+  aponta('salva'+fase,fase===3&&!quero?f.querySelector('.qsave'):f.querySelector('.fbtn'),fase===3?L40(['Pronto! Salve o seu desejo','Done! Save your wish','¡Listo! Guarda tu deseo']):L40(['Pronto! Agora toque em <b>Tenho este</b>','Done! Now tap <b>I have it</b>','¡Listo! Ahora toca <b>Lo tengo</b>']),'baixo',fase)}
 
 // ---------- depois de salvar ----------
 const proximo=proximo22;
