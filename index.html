@@ -1269,7 +1269,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=8">
+<link rel="stylesheet" href="herbario.css?v=9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -4841,8 +4841,12 @@ function frasco(forma,cor,extra=''){const g='g51'+(++gid),d=FORMAS[forma%3];
   <path d="M38 34h14v12H38z" fill="#e8d7ae"/><rect x="33" y="8" width="24" height="28" rx="4" fill="#C9A96E"/><rect x="33" y="8" width="8" height="28" rx="4" fill="#ecd9ad"/>
   <g clip-path="url(#${g}c)"><path d="${d}" fill="#f5efe2"/><rect y="60" width="90" height="90" fill="url(#${g})"/><path d="M62 40h30v110H56q14-50 6-110z" fill="#000" opacity=".13"/><path d="M20 54q-4 40 2 74h6q-6-36-2-74z" fill="#fff" opacity=".6"/></g>
   <rect x="29" y="84" width="32" height="26" rx="3" fill="#F7F1E6"/><path d="M35 93h20M39 101h12" stroke="#0F2A20" stroke-width="2.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/></svg>`}
+// três lugares: a foto do perfume (a mesma da coleção) ou a inicial, enquanto a foto não chega
 function prateleira(novo=0){const m=meus(),w=desejo(),L=[m[0],m[1],w];
-  return `<div class="pr51"><div class="li">${L.map((p,i)=>`<div>${frasco(i,p&&corP(p),i+1===novo?'cai51':'')}</div>`).join('')}</div><div class="tb"></div><div class="lg51">${L.map((p,i)=>`<span>${p?`<bdi>${esc(p.nome)}</bdi>`:L40([['Seu 1º perfume','Your 1st perfume','Tu 1.er perfume'],['Seu 2º perfume','Your 2nd perfume','Tu 2.º perfume'],['Seu desejo','Your wish','Tu deseo']][i])}</span>`).join('')}</div></div>`}
+  return `<div class="pr51">${L.map((p,i)=>{const s=p&&hvSrc(p);return `<div class="${p?'tem':'vaga'}${i+1===novo?' cai51':''}"><span class="qd">${s?`<img src="${esc(s)}" alt="">`:p?`<b translate="no" aria-hidden="true">${esc(String(p.nome||'?').trim().charAt(0).toUpperCase())}</b>`:''}</span><span class="nm">${p?`<bdi>${esc(p.nome)}</bdi>`:L40([['Um que você tem','One you own','Uno que tienes'],['Outro que você tem','Another you own','Otro que tienes'],['Um que você quer','One you want','Uno que quieres']][i])}</span></div>`}).join('')}</div>`}
+// a foto é buscada sozinha depois de salvar: troca a inicial assim que ela chega
+function olhaFoto51(d){let n=0;const t=setInterval(()=>{const q=d.isConnected&&d.querySelector('.pr51');if(!q||++n>40){clearInterval(t);return}const x=document.createElement('div');x.innerHTML=prateleira();[...x.querySelectorAll('.qd')].forEach((y,i)=>{const v=q.querySelectorAll('.qd')[i];if(y.querySelector('img')&&!v.querySelector('img'))v.innerHTML=y.innerHTML})},1500)}
+const foto51=()=>`<div class="fo51"><img src="bv/grand-soir.webp" width="660" height="780" alt="${L40(['Frasco de Grand Soir, da Maison Francis Kurkdjian','Bottle of Grand Soir by Maison Francis Kurkdjian','Frasco de Grand Soir, de Maison Francis Kurkdjian'])}"></div>`;
 const DW={}; // acordes do desejo, lidos da base
 const acs=p=>(p.cls&&p.cls.ac)||DW[p.lid]||[],corP=p=>corDe((acs(p)[0]||[])[0]);
 async function lerDesejo(){const w=desejo();if(!w||w.lid<0||DW[w.lid])return;try{const d=(await ledShard(w.lid))[w.lid];DW[w.lid]=d[1].map((x,i)=>[LED.A[x],d[15][i]||0])}catch(e){}}
@@ -4853,17 +4857,18 @@ function vidro(de,ate,meta){const y=q=>94-94*Math.min(1,q/meta),g='g51'+(++gid),
 const enche=r=>setTimeout(()=>{const s=r.querySelector('[data-ate]');if(s)s.querySelector('.lq').style.transform=`translateY(${s.dataset.ate}px)`},reduz?0:450);
 
 // ---------- tela cheia ----------
-function tela(html,nome){fechaTela(true);T.festa=true;tira();const d=document.createElement('div');d.className='f51';d.id='f51';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',nome);d.tabIndex=-1;d.innerHTML=`<div>${html}</div>`;document.body.append(d);d.focus({preventScroll:true});return d}
+function tela(html,nome){fechaTela(true);T.festa=true;tira();const d=document.createElement('div');d.className='f51';d.id='f51';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',nome);d.tabIndex=-1;d.innerHTML=`<div>${html}</div>`;document.body.append(d);d.focus({preventScroll:true});olhaFoto51(d);return d}
 function fechaTela(troca){const d=$('#f51');if(d)d.remove();T.festa=false;if(!troca){render();passo()}}
 const irInicio=()=>{closeSheet();location.hash='#inicio'};
 const liga=(d,o)=>d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&o[b.dataset.x])o[b.dataset.x](b)});
 
 // ---------- primeira tela ----------
 const boasVindas=welcomeHTML;
-welcomeHTML=function(){if(readOnly)return boasVindas();if(T.pulou||T.on||passou()==='pulou')return T.on?`<div class="w22">${prateleira()}</div>`:boasVindas();
-  return `<div class="w22">${prateleira()}<h2>${L40(['Monte sua prateleira em 1 minuto','Build your shelf in 1 minute','Arma tu repisa en 1 minuto'])}</h2><p style="margin:0 0 6px;font-size:17px;line-height:1.45">${L40(['Dois perfumes que você tem e um que você quer. Eu mostro onde tocar.','Two perfumes you own and one you want. I’ll show you where to tap.','Dos perfumes que tienes y uno que quieres. Yo te muestro dónde tocar.'])}</p><button type="button" class="b22 p" data-c51="ir">${L40(['Vamos lá','Let’s go','Vamos'])}</button><button type="button" class="b22 l" data-c51="pular">${L40(['Pular, prefiro olhar sozinho','Skip, I’ll look around myself','Saltar, prefiero mirar por mi cuenta'])}</button></div>`};
+const semLogo=h=>h.replace(/<div class="welh">.*?<\/div>/,foto51());
+welcomeHTML=function(){if(readOnly)return boasVindas();if(T.on)return `<div class="w22">${prateleira()}</div>`;if(T.pulou||passou()==='pulou')return semLogo(boasVindas());
+  return `<div class="w22 bv51">${foto51()}<h2>${L40(['Comece pelos perfumes que você já tem','Start with the perfumes you already own','Empieza por los perfumes que ya tienes'])}</h2><p>${L40(['Coloque dois seus e um que você quer. O Scentavie diz qual usar hoje e procura o preço do que falta.','Add two of yours and one you want. Scentavie tells you which to wear today and looks for a price on the one you’re missing.','Agrega dos tuyos y uno que quieras. Scentavie te dice cuál usar hoy y busca el precio del que te falta.'])}</p><button type="button" class="b22 p" data-c51="ir" data-foco>${L40(['Adicionar o primeiro','Add the first one','Agregar el primero'])}</button><button type="button" class="b22 l" data-c51="pular">${L40(['Olhar o app antes','Look around first','Ver la app antes'])}</button></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c51]');if(!b)return;const a=b.dataset.c51;
-  if(a==='ir'){anda(true);T.pulou=false;T.feito=false;guarda('meio');ledTop().catch(()=>{});render()}
+  if(a==='ir'){anda(true);T.pulou=false;T.feito=false;guarda('meio');ledTop().catch(()=>{});render();if(!meus().length)form()}
   if(a==='pular'){anda(false);T.pulou=true;guarda('pulou');tira();render()}
   if(a==='quiz')quiz();if(a==='premio')premio51();
   if(a==='chip'){const id=+b.dataset.id;b.disabled=true;ledTop().then(()=>ledPick(id)).then(passo)}
@@ -4915,14 +4920,14 @@ function perfil0(){const s=new Map();for(const p of meus().slice(0,2))for(const 
 async function festa(n){
   if(n===3){if(T.feito)return;T.feito=true;T.festa=true;tira();await lerDesejo();anda(false);guarda('feito');if(window.medir)window.medir('passeio');tarefas51();$('#toast').classList.remove('on');
     const P=perfil(),mx=P.length?P[0][1]:1,pc=parecido(),w=desejo();
-    const d=tela(`${prateleira(3)}<h2>${L40(['Sua prateleira está pronta','Your shelf is ready','Tu repisa está lista'])}</h2>${P.length?`<p>${L40(['Pelos seus perfumes, você gosta mais de:','Going by your perfumes, you like these most:','Según tus perfumes, lo que más te gusta es:'])}</p><div class="ba51">${P.map(([a,v])=>`<div><span>${esc(tr(a))}</span><i style="width:${Math.max(12,100*v/mx)}%;background:${corDe(a)}"></i></div>`).join('')}</div>`:''}
+    const d=tela(`${prateleira(3)}<h2>${L40(['Pronto, sua coleção começou','Done, your collection has begun','Listo, tu colección ya empezó'])}</h2>${P.length?`<p>${L40(['Pelos seus perfumes, você gosta mais de:','Going by your perfumes, you like these most:','Según tus perfumes, lo que más te gusta es:'])}</p><div class="ba51">${P.map(([a,v])=>`<div><span>${esc(tr(a))}</span><i style="width:${Math.max(12,100*v/mx)}%;background:${corDe(a)}"></i></div>`).join('')}</div>`:''}
       <p>${(n=>pc==null?'':pc>=70?L40([n+' combina '+pc+'% com esse gosto. ',n+' is a '+pc+'% match for that taste. ',n+' combina '+pc+'% con ese gusto. ']):L40([n+' combina '+pc+'% com esse gosto: seria um cheiro novo para você. ',n+' is a '+pc+'% match for that taste, so it would be something new for you. ',n+' combina '+pc+'% con ese gusto: sería un olor nuevo para ti. ']))('<b><bdi>'+esc(w.nome)+'</bdi></b>')}${L40(['O radar já procura preço para o seu desejo.','The radar is already looking for a price for your wish.','El radar ya busca precio para tu deseo.'])}</p>
-      <div class="fim"><button type="button" class="b22 p" data-x="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button><button type="button" class="b22 l" data-x="fim">${L40(['Agora não, ver meu app','Not now, show me my app','Ahora no, ver mi app'])}</button></div>`,L40(['Prateleira pronta','Shelf ready','Repisa lista']));
+      <div class="fim"><button type="button" class="b22 p" data-x="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button><button type="button" class="b22 l" data-x="fim">${L40(['Agora não, ver meu app','Not now, show me my app','Ahora no, ver mi app'])}</button></div>`,L40(['Coleção começada','Collection started','Colección empezada']));
     liga(d,{quiz,fim(){irInicio();fechaTela()}});return}
   const m=meus(),p=m[n-1],a=acs(p)[0],q=m[0];let t='';
   if(n===1)t=(a?L40(['O cheiro mais forte nele é: ','Its strongest scent: ','Su olor más fuerte: '])+'<b>'+esc(mi(a[0]))+'</b>. ':'')+L40(['Seu perfil começa a aparecer com o segundo.','Your profile starts to show with the second one.','Tu perfil empieza a verse con el segundo.']);
   else{const x=nts(q),co=[...nts(p)].filter(k=>x.has(k)).slice(0,3).map(mi);t=(co.length?L40(['Os dois têm em comum: ','They share: ','Los dos tienen en común: '])+'<b>'+esc(junta(co))+'</b>. ':'')+L40(['Falta só dizer um que você quer ter.','Just one thing left: a perfume you want.','Solo falta decir uno que quieras tener.'])}
-  const d=tela(`${prateleira(n)}<h2>${n===1?L40(['O primeiro já está na prateleira','Your first one is on the shelf','El primero ya está en la repisa']):L40(['Já são dois','That makes two','Ya son dos'])}</h2><p>${t}</p><div class="fim"><button type="button" class="b22 p" data-x="ir">${n===1?L40(['Colocar o segundo','Add the second one','Poner el segundo']):L40(['Escolher meu desejo','Choose my wish','Elegir mi deseo'])}</button><button type="button" class="b22 l" data-x="pular">${L40(['Parar por aqui','Stop here','Parar aquí'])}</button></div>`,L40(['Perfume salvo','Perfume saved','Perfume guardado']));
+  const d=tela(`${prateleira(n)}<h2>${n===1?L40(['O primeiro já está na sua coleção','Your first one is in your collection','El primero ya está en tu colección']):L40(['Já são dois','That makes two','Ya son dos'])}</h2><p>${t}</p><div class="fim"><button type="button" class="b22 p" data-x="ir">${n===1?L40(['Colocar o segundo','Add the second one','Poner el segundo']):L40(['Escolher meu desejo','Choose my wish','Elegir mi deseo'])}</button><button type="button" class="b22 l" data-x="pular">${L40(['Parar por aqui','Stop here','Parar aquí'])}</button></div>`,L40(['Perfume salvo','Perfume saved','Perfume guardado']));
   liga(d,{ir(){irInicio();fechaTela()},pular(){irInicio();anda(false);T.pulou=true;guarda('pulou');fechaTela()}})}
 
 
@@ -4956,7 +4961,7 @@ function cartao(){const v=$('#view');if(!v||view!=='inicio'||!loaded)return;cons
   const vazio=!items.size;if(readOnly||(vazio&&passou()!=='pulou')||T.on||(!E51&&!volta)){if(c)c.remove();return}
   const [a,b]=E51?vaso():[0,1],ate=E51&&E51.premio_ate?new Date(E51.premio_ate):null,vale=ate&&ate>new Date(),acabou=ate&&!vale&&Date.now()-ate<3*864e5&&E51.plano==='gratis';
   let t,s,bt,ac;
-  if(volta){t=L40(['Falta pouco para a sua prateleira','Your shelf is almost ready','Falta poco para tu repisa']);s=E51&&!E51.passeio?L40(['Complete e ganhe 5 gotas.','Finish it and get 5 drops.','Complétala y gana 5 gotas.']):'';bt=L40(['Continuar','Continue','Continuar']);ac='data-c51="ir"'}
+  if(volta){t=L40(['Continue de onde parou','Pick up where you left off','Sigue donde lo dejaste']);s=E51&&!E51.passeio?L40(['Complete e ganhe 5 gotas.','Finish it and get 5 drops.','Complétala y gana 5 gotas.']):'';bt=L40(['Continuar','Continue','Continuar']);ac='data-c51="ir"'}
   else if(acabou){t=L40([`Seu teste do ${NP[E51.premio]} acabou`,`Your ${NP[E51.premio]} trial has ended`,`Tu prueba de ${NP[E51.premio]} terminó`]);s=L40(['Nada foi cobrado. Se gostou, dá para assinar.','You were not charged. If you liked it, you can subscribe.','No se te cobró nada. Si te gustó, puedes suscribirte.']);bt=L40(['Ver planos','See plans','Ver planes']);ac='data-planos'}
   else{const sg=E51.seguidos>1?L40([`${E51.seguidos} dias seguidos. `,`${E51.seguidos} days in a row. `,`${E51.seguidos} días seguidos. `]):'';
     const meta=E51.pode?(cheio()?L40([`${a} de ${b} gotas para provar o Pro.`,`${a} of ${b} drops to try Pro.`,`${a} de ${b} gotas para probar el Pro.`]):L40([`${a} de ${b} gotas para ganhar `,`${a} of ${b} drops to win `,`${a} de ${b} gotas para ganar `])+provar(E51.plano==='gratis'?'plus':'pro')+'.'):L40([`${nivel()}. ${a} de ${b} gotas para subir de nível.`,`${nivel()}. ${a} of ${b} drops to level up.`,`${nivel()}. ${a} de ${b} gotas para subir de nivel.`]);

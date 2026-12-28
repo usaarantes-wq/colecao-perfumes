@@ -266,3 +266,23 @@ html:not(.lp45) body nav .npl svg{width:48px;height:48px;border-radius:19px 8px 
  html:not(.lp45) body nav a .liq path{transform:translate(0,11px);opacity:0;transition:opacity .2s ease}
  html:not(.lp45) body nav a.on .liq path{opacity:1}
 }
+
+/* 12/27: primeira tela com foto de frasco de verdade, no lugar dos desenhos tracejados.
+   A foto tem fundo branco e soma com a cor da página, por isso não aparece recorte nem moldura. */
+html:not(.lp45) body .fo51{margin:-14px 0 -6px;text-align:center;isolation:auto}
+html:not(.lp45) body .fo51 img{display:block;height:calc(100vh - 500px);height:calc(100svh - 500px);min-height:165px;max-height:372px;width:auto;margin:0 auto;mix-blend-mode:multiply}
+html:not(.lp45) body #view .w22 h2{font-size:clamp(26px,7.6vw,31px)!important;line-height:1.14!important;margin:0;text-wrap:balance}
+html:not(.lp45) body .bv51>p{margin:0 0 6px;font-size:17px;line-height:1.45;color:#4b5243;text-wrap:pretty}
+html:not(.lp45) body :is(.w22,.f51) .b22.l{font-family:var(--sf)!important;font-size:16px;text-transform:none;font-weight:500;letter-spacing:0}
+html:not(.lp45) body .pr51{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;overflow:visible;border-radius:0;color:#2f3d28;background:none!important}
+html:not(.lp45) body .pr51 .qd{display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;border-radius:16px}
+html:not(.lp45) body .pr51 .tem .qd{background:#fff}
+html:not(.lp45) body .pr51 .vaga .qd{border:1.5px solid #c3beab}
+html:not(.lp45) body .pr51 .qd img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+html:not(.lp45) body .pr51 .qd b{font:400 52px/1 var(--se);color:#556a48}
+html:not(.lp45) body .pr51 .nm{display:block;margin-top:8px;text-align:center;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+html:not(.lp45) body .pr51 .vaga .nm{color:#5d6353}
+html:not(.lp45) body .f51:has(.pr51){background:#eae6da}
+html:not(.lp45) body .pr51 .cai51{animation:entra51 .4s cubic-bezier(.23,1,.32,1) both}
+@keyframes entra51{from{opacity:0;transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){html:not(.lp45) body .pr51 .cai51{animation:none}}

@@ -1,8 +1,8 @@
 // Scentavie, uso sem internet (Pacote 46). Regra: com internet, a página SEMPRE vem da rede; a cópia só aparece quando a rede não responde.
 // Para desligar de vez: publicar sw_desliga.js no lugar deste arquivo.
-const APP='app58',FOTOS='fotos46',MAXF=800,RAIZ=new URL('./',self.location).href;
-const FIXOS=['supabase.js','logo-login.svg','favicon.svg','icon-180.png','icon-192.png','manifest.webmanifest','herbario.css','fonts/karla.woff2','fonts/lora.woff2','fonts/lorai.woff2','fonts/plexmono-400.woff2','fonts/plexmono-500.woff2'];
-const tipoOk=(u,r)=>{const t=r.headers.get('content-type')||'';return r.ok&&!r.redirected&&!(/\.(js|svg|png|webmanifest|css|woff2)$/.test(new URL(u).pathname)&&/html/.test(t))}; // o servidor devolve o app no lugar de arquivo que falta
+const APP='app60',FOTOS='fotos46',MAXF=800,RAIZ=new URL('./',self.location).href;
+const FIXOS=['supabase.js','logo-login.svg','favicon.svg','icon-180.png','icon-192.png','manifest.webmanifest','herbario.css','bv/grand-soir.webp','fonts/karla.woff2','fonts/lora.woff2','fonts/lorai.woff2','fonts/plexmono-400.woff2','fonts/plexmono-500.woff2'];
+const tipoOk=(u,r)=>{const t=r.headers.get('content-type')||'';return r.ok&&!r.redirected&&!(/\.(js|svg|png|webp|webmanifest|css|woff2)$/.test(new URL(u).pathname)&&/html/.test(t))}; // o servidor devolve o app no lugar de arquivo que falta
 // guarda a página só depois de guardar o supa.js que ela pede: nunca mistura duas versões
 async function guarda(r){const h=await r.clone().text();if(!r.ok||!h.includes('id="rol"'))return;const m=h.match(/supa\.js\?v=[0-9a-f]+/);if(!m)return;const c=await caches.open(APP),u=new URL(m[0],RAIZ).href;
   if(!await c.match(u)){const s=await fetch(u);if(!tipoOk(u,s))return;await c.put(u,s)}
