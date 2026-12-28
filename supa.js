@@ -55,6 +55,9 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg form{display:block;margin:0;padding:0;grid-template-columns:none}#lg label,#lg input,#lg button{display:block;width:100%;max-width:none;flex:none;grid-column:auto}
 #lg .lgl{font-size:12.5px;color:#C5CFC8;margin:14px 0 0;text-align:center}#lg .lgl a{color:#E3C98F}
 #lg .brand{display:block;width:150px;height:auto;margin:0 auto 14px}#lg .brand+p{text-align:center}
+#lg label.lgk{display:flex;gap:12px;align-items:center;min-height:48px;margin:14px 0 0;font-size:14px;line-height:1.4;cursor:pointer}#lg .lgk input{flex:none;width:24px;height:24px;margin:0;padding:0;accent-color:#6c4ce0}
+#lg{overflow:auto;align-items:flex-start}#lg .bx{margin:auto;flex:none}#lg .lgk span{color:#F7F1E6}#lg .brand:has(~#lgF .lgk){width:104px}
+#lg .lgk+.er{margin-top:4px;min-height:0}#lg .lgv{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;font-size:13.5px}#lg .lgv a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 #lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
 function box(html){if(window.lp45)window.lp45.fecha();let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
 function close(){const o=document.getElementById('lg');if(o)o.remove()}
@@ -71,16 +74,38 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
 const COD='mc_cod',COD_MIN=50; // o código vale 1 hora
 function guardaCod(em){try{localStorage.setItem(COD,JSON.stringify({em,t:Date.now()}))}catch(e){}}
 function codAberto(){try{const j=JSON.parse(localStorage.getItem(COD)||'null');return j&&j.em&&Date.now()-j.t<COD_MIN*6e4?j.em:''}catch(e){return ''}}
-function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
+// ---------- aceite dos Termos e da Privacidade ----------
+// t = versão dos Termos que a pessoa precisa ter aceitado (mudar t faz o app pedir de novo a todos); p = versão da Privacidade mostrada junto.
+// Sem a caixa marcada o código não é pedido. A data e a hora são do servidor (tabela aceites, função aceitar_termos).
+const ACT={t:'2026-12-25',p:'2026-12-28'},AOK='mc_termos',APD='mc_aceite'; // no aparelho: conta que já aceitou; aceite marcado que ainda falta gravar
+const aceiteAqui=()=>{try{return (localStorage.getItem(AOK)||'').endsWith('|'+ACT.t)}catch(e){return false}};
+const marcaAceite=em=>{try{localStorage.setItem(APD,JSON.stringify({em,t:ACT.t,p:ACT.p}))}catch(e){}};
+const caixaAceite=()=>`<label class="lgk"><input type="checkbox" id="lgK" aria-describedby="lgKe"><span>Li e concordo com os Termos de Uso e a Política de Privacidade.</span></label><div class="er" id="lgKe" role="alert"></div><div class="lgv"><a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a><a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a></div>`;
+function ligaCaixa(o){const k=o.querySelector('#lgK'),er=o.querySelector('#lgKe');if(!k)return ()=>true;
+  k.onchange=()=>{if(k.checked){er.textContent='';k.removeAttribute('aria-invalid')}};
+  return ()=>{if(k.checked)return true;er.textContent='Marque a caixa para continuar.';k.setAttribute('aria-invalid','true');k.focus();return false}}
+function showAceite(){return new Promise(res=>{const o=box(`<h1>Antes de continuar</h1><p>Para usar o Scentavie, confirme que você concorda com as regras do app. Leva um toque só.</p>
+  <form id="acF" novalidate>${caixaAceite()}<button type="submit">Continuar</button></form><button class="sec" type="button" data-sair>Sair</button>`),ok=ligaCaixa(o);
+  o.querySelector('#acF').onsubmit=e=>{e.preventDefault();if(ok())res()}})}
+// Erro de rede ou do servidor nunca tranca a pessoa fora do app: fica pendente e o app tenta de novo na próxima abertura.
+async function confereAceite(){const em=PERFIL.email.toLowerCase(),feito=uid+'|'+ACT.t;let pd=null;
+  try{if(localStorage.getItem(AOK)===feito)return;pd=JSON.parse(localStorage.getItem(APD)||'null')}catch(e){}
+  const guarda=()=>{try{localStorage.setItem(AOK,feito);localStorage.removeItem(APD)}catch(e){}};
+  if(!(pd&&pd.em===em&&pd.t===ACT.t)){
+    try{const {data,error}=await com(sb.from('aceites').select('termos').eq('user_id',uid).eq('termos',ACT.t).maybeSingle(),6);if(error)return;if(data){guarda();return}}catch(e){return}
+    await showAceite();marcaAceite(em);pd={p:ACT.p}}
+  com(sb.rpc('aceitar_termos',{p_termos:ACT.t,p_privacidade:pd.p,p_idioma:window.LANG||'en'}),15).then(({error})=>{if(error)alog('aceite',error.message);else guarda()},()=>{})}
+function showLogin(msg){let ras='';try{ras=sessionStorage.getItem('mc_rasc')||''}catch(e){}const last=ras||localStorage.getItem('mc_email')||'',aceitou=aceiteAqui();
   const velho=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/(^|\.)scentavie\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
   const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
-  <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
-  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><button class="sec" id="lgC" type="button">Já tenho o código</button>${window.linha54?window.linha54():''}<p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
-  o.querySelector('#lgC').onclick=()=>{const i=o.querySelector('#lgE'),em=i.value.trim().toLowerCase();if(!em||!i.checkValidity()){o.querySelector('#lgR').textContent='Digite seu e-mail primeiro.';i.focus();return}showCode(em)};
-  o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
+  <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">${aceitou?'':caixaAceite()}
+  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><button class="sec" id="lgC" type="button">Já tenho o código</button>${window.linha54?window.linha54():''}${aceitou?`<p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`:''}`),caixaOk=ligaCaixa(o);
+  o.querySelector('#lgE').oninput=e=>{try{sessionStorage.setItem('mc_rasc',e.target.value.trim())}catch(x){}}; // abriu os Termos e o celular recarregou a página: o e-mail digitado volta
+  o.querySelector('#lgC').onclick=()=>{const i=o.querySelector('#lgE'),em=i.value.trim().toLowerCase();if(!em||!i.checkValidity()){o.querySelector('#lgR').textContent='Digite seu e-mail primeiro.';i.focus();return}const k=o.querySelector('#lgK');if(k&&k.checked)marcaAceite(em);showCode(em)};
+  o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();if(!caixaOk())return;const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('#lgF button');b.disabled=true;b.textContent='Enviando…';
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,data:{lang:window.LANG||'en'}}});
     if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
-    if(window.medir)window.medir('codigo');localStorage.setItem('mc_email',em);guardaCod(em);
+    if(window.medir)window.medir('codigo');localStorage.setItem('mc_email',em);guardaCod(em);if(!aceitou)marcaAceite(em);
     showCode(em)}}
 function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos para <b>${esc(em)}</b> um código de 6 dígitos. Digite aqui, ou toque no link do e-mail neste mesmo aparelho. Olhe também o spam.</p>
   <form id="cdF"><label for="cdI">Código</label><input id="cdI" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required>
@@ -109,7 +134,8 @@ async function entrou(session,cp){if(started)return;started=true;if(window.lp45)
   try{localStorage.removeItem(COD)}catch(e){}
   const le46=Promise.all([lePerfil(),lePlano()]),r46=await (cp?Promise.race([le46,espera(navigator.onLine?5000:300)]):le46); // com cópia no aparelho, não espera a rede ruim
   if(cp&&!(r46&&r46[0].ok&&r46[1].ok)){if(!PERFIL.nome){PERFIL.nome=cp.p.nome||'';PERFIL.cidade=cp.p.cidade||''}if(!(r46&&r46[1].ok)){PERFIL.plano=cp.p.plano||'gratis';PERFIL.admin=!!cp.p.admin}if(!r46)le46.then(()=>dispatchEvent(new Event('perfil33')))}
-  const [pf,pl]=r46||[{ok:false},{ok:false}];
+  const [pf,pl]=r46||[{ok:false},{ok:false}];try{sessionStorage.removeItem('mc_rasc')}catch(e){}
+  if(pf.ok&&session.access_token)await confereAceite();
   if(pf.ok&&!PERFIL.nome)await showPerfil(); // só pergunta quando a leitura deu certo e está mesmo vazio
   if(!pf.ok||!pl.ok)(async()=>{let a=pf.ok,b=pl.ok;while(!a||!b){await espera(20000);if(!a)a=(await lePerfil()).ok;if(!b)b=(await lePlano()).ok;dispatchEvent(new Event('perfil33'))}})();
   close();readyRes(uid);if(session.access_token){visto(session.user);presenca45(session.user)}}
@@ -132,7 +158,7 @@ window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
   try{await limpaCopia46()}catch(e){}try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
 // sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
-window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',FKEY,'mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
+window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',APD,FKEY,'mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{await limpaCopia46()}catch(e){}try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
