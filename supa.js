@@ -331,6 +331,9 @@ window.stripeAcao=async acao=>{const r=await fetch(SB_URL+'/functions/v1/stripe'
 window.assinar=async(acao,plano,ciclo,aceite)=>{if(acao==='checkout'&&window.medir)window.medir('pagar');const r=await fetch(SB_URL+'/functions/v1/stripe',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({acao,plano,ciclo,aceite})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.erro||('HTTP '+r.status));location.href=j.url};
 window.radarAgora=async id=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify(typeof id==='string'?{id}:{})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||('erro '+r.status));if(COL&&COL._sync)await COL._sync();return j};
+// conferir a lista inteira uma vez por conta (28/12): um desejo por pedido; quem conta e recusa a segunda vez é o servidor
+window.radarLista=async id=>{const r=await fetch(SB_URL+'/functions/v1/radar',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+await tok()},body:JSON.stringify({lista:id})});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erro||('erro '+r.status));e.code=j.codigo||'';throw e}const x=(j.perfumes||[])[0];if(!x||x.id!==id||!('preco' in x))throw new Error('radar');return x};
 // Promoções oficiais das lojas do radar (iguais para todos; quem grava é a tarefa das 7h/19h)
 window.promosLojas=async()=>{const r=await fetch(SB_URL+'/functions/v1/promos',{headers:{apikey:SB_KEY}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
 // IA (função "ia"): o app manda só o tipo e os dados; o texto do pedido fica no servidor
