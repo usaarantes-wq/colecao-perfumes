@@ -1269,7 +1269,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=12">
+<link rel="stylesheet" href="herbario.css?v=13">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -2783,6 +2783,7 @@ function wLinks(w){const k=(w.marca||'')+' '+(w.nome||'');return [['Mercari','ht
 function wishBlock(id){const w=WISH.get('w_'+id);if(!w)return '';
   return `<div class="wbx"><div class="sec2">Na minha lista de desejos</div>
   <div class="wrw"><span>Prioridade</span><div class="oc">${Object.entries(WPR).map(([k,[t]])=>`<button type="button" data-wpr="${k}" data-wid="${id}" class="${(w.prio||'m')===k?'on':''}">${t}</button>`).join('')}</div></div>
+  <button type="button" class="wsv fx63" data-wfix63="${id}">${PINO63()}<span>${txFixa63(w)}</span></button>
   <label class="wrw"><span>Preço que vi (US$)</span><input type="number" inputmode="decimal" step="0.01" id="wPreco" value="${esc(w.preco||'')}" placeholder="ex.: 180"></label>
   <label class="wrw"><span>Tamanho (ml)</span><input type="number" inputmode="numeric" id="wMl" value="${esc(w.ml||'')}" placeholder="ex.: 100"></label>
   <label class="wcol"><span>Minhas anotações</span><textarea id="wObs" rows="2" placeholder="Onde vi, quem indicou, decant ou frasco…">${esc(w.obs||'')}</textarea></label>
@@ -2934,12 +2935,12 @@ function radarCard(){const R=radarData();if(!R.length)return '';
 function radarDot(){const nv=[...WISH.values()].some(w=>w.mon&&w.mon.novo),d=$('#rdDot'),w=$('#wDot'),n=$('#n4');if(d)d.hidden=!nv;if(w)w.hidden=!nv;if(n)n.textContent=WISH.size?WISH.size+' ♡':'♡'}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-wel="planos"]'))planoAviso(false)});
 function wishPage(){
-  const L=[...WISH.entries()].map(([k,w])=>({k,w})).sort((a,b)=>'amb'.indexOf(a.w.prio||'m')-'amb'.indexOf(b.w.prio||'m')||(b.w.rating||0)-(a.w.rating||0));
+  const L=[...WISH.entries()].map(([k,w])=>({k,w})).sort((a,b)=>String(b.w.fixo||'').localeCompare(String(a.w.fixo||''))||'amb'.indexOf(a.w.prio||'m')-'amb'.indexOf(b.w.prio||'m')||(b.w.rating||0)-(a.w.rating||0));
   const tot=L.reduce((s,x)=>s+(+x.w.preco||0),0);
   let h=`<div class="whd"><div><h3>Minha lista de desejos</h3><p class="dex">${L.length?L.length+' perfume'+(L.length>1?'s':'')+(tot?' · '+usd(tot)+' pelos preços que você anotou':''):''}</p></div></div>`;
   h+=readOnly?'<p class="m">Sem internet. Tente de novo quando ela voltar.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="🔎 Buscar perfume para a lista (140 mil na base)" autocomplete="off"><div id="wSug" class="sug"></div></div>`;
   if(!L.length)return h+`<div class="empty"><p><b>${L40(['Sua lista de desejos está vazia','Your wishlist is empty','Tu lista de deseos está vacía'])}</b></p><p>${L40(['Busque acima um perfume que você quer comprar. Depois ligue o radar para acompanhar o preço nas lojas.','Search above for a perfume you want to buy. Then turn on the radar to track its price at stores.','Busca arriba un perfume que quieras comprar. Luego activa el radar para seguir su precio en las tiendas.'])}</p></div>`+radarCard();
-  return h+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque===true))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln"><bdi>${esc(w.nome)}</bdi></span><span class="lb"><bdi>${esc(w.marca)}</bdi>${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque===true).map(l=>+l.preco);return ps.length?'<span class="wfl">'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque===true&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString(NL44)+' votos':''}</small></span></button>`}).join('')}</div>`+radarCard()}
+  return h+dica63()+`<div class="lg">${L.map(({k,w})=>{const r=+w.rating||0,pr=WPR[w.prio||'m'];return `<div class="sw63" data-k63="${esc(k)}">${fundo63(w)}<button class="lr dr" type="button" data-wopen="${w.lid}"><span class="rk wrk" style="color:${pr[1]}">${w.fixo?PINO63(L40(['Fixado no topo','Pinned to top','Fijado arriba'])):''}♥${(w.mon&&w.mon.ativo&&(w.mon.links||[]).some(l=>l.preco&&l.estoque===true))?'<b class="wfd" title="O radar achou preço">✓</b>':''}</span><div class="ph dph${w.fotoAsset?' dphi':''}">${w.fotoAsset?`<img src="${esc(blobSrc(w.fotoAsset))}" alt="" loading="lazy">`:esc((w.nome||'?')[0])}</div><span class="lt"><span class="ln"><bdi>${esc(w.nome)}</bdi></span><span class="lb"><bdi>${esc(w.marca)}</bdi>${w.ano?' · '+esc(w.ano):''}</span><span class="wtg"><i style="background:${pr[1]}"></i>${tr(pr[0])}${w.preco?' · '+usd(+w.preco):''}${w.ml?' · '+esc(w.ml)+' ml':''}${w.mon&&w.mon.ativo?(()=>{const ps=(w.mon.links||[]).filter(l=>l.preco&&l.estoque===true).map(l=>+l.preco);return ps.length?'<span class="wfl">'+((w.mon.links||[]).some(l=>l.tester&&l.preco&&l.estoque===true&&+l.preco===Math.min(...ps))?'<i class="tstb">Tester</i>':'')+'</span>':' · 🔔 '+tr('procurando')+((w.mon.alertas||[]).length&&w.mon.novo?' · <b class="mnw">novidade</b>':'')})():''}</span></span><span class="lv on">${r?`<span class="wst ${r>=4?'bg':r>=3.5?'ba':'br'}">★ ${nf(r,2)}</span>`:''}<small>${w.votos?Number(w.votos).toLocaleString(NL44)+' votos':''}</small></span></button></div>`}).join('')}</div>`+radarCard()}
 const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg>',dn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',wa:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>'};
 function radarRows(R){return R.map(r=>{const w=r.w,b=r.best,al=(w.mon.alvo&&b&&+b.preco<=+w.mon.alvo),fora=w.mon.fora;
   const st=fora?'<span class="rkw">Fora do plano</span>':b?`<b class="rkp${al?' ok':''}">${usd(+b.preco)}</b>${b.tester?'<i class="tstb">Tester</i>':''}${b.cupom?'<i class="cpnb">🏷 '+esc(b.cupom.codigo||'%')+'</i>':''}<span class="rks"><i></i>em estoque</span>`:r.chk?'<span class="rkw">sem preço nas lojas</span>':'<span class="rkw">procurando…</span>';
@@ -3011,7 +3012,7 @@ function wishWire(){const q=$('#wQ'),box=$('#wSug');if(!q)return;let tm=null;q.a
 async function wishToggle(id){
   if(readOnly||!col){toast('Sem internet. Tente de novo quando ela voltar.');return}
   const k='w_'+id;
-  if(WISH.has(k)){const old=WISH.get(k);WISH.delete(k);try{await col.doc(k).delete();toast('Tirado da lista de desejos',async()=>{WISH.set(k,old);await col.doc(k).set(old);dscSheet(id)})}catch(e){WISH.set(k,old);toast('Não consegui tirar.')}dscSheet(id);if(view==='desejos')render();return}
+  if(WISH.has(k)){const old=WISH.get(k);WISH.delete(k);try{await fila63(k,()=>col.doc(k).delete());toast('Tirado da lista de desejos',async()=>{WISH.set(k,old);await col.doc(k).set(old);dscSheet(id)})}catch(e){WISH.set(k,old);toast('Não consegui tirar.')}dscSheet(id);if(view==='desejos')render();return}
   if(!DSC)try{await dscLoad()}catch(e){}
   let p=DSC&&DSC.P[id],d=null;try{d=(await ledShard(id))[id]}catch(e){}
   if(!p&&LED){const r=LED.I.find(x=>x[0]===id);if(r)p=[r[1],-1,r[3]||'',d?d[12]:'',d?d[13]:0,d?d[14]:0,LED.B[r[2]]]}
@@ -3028,6 +3029,53 @@ document.addEventListener('click',async e=>{
   const pr=e.target.closest('[data-wpr]');if(pr){const k='w_'+pr.dataset.wid,w=wcopia(k);if(!w||!col)return;w.prio=pr.dataset.wpr;const pinta=()=>document.querySelectorAll('[data-wpr]').forEach(x=>x.classList.toggle('on',x.dataset.wpr===(WISH.get(k)||{}).prio));const g=wsalva(k,w);pinta();try{await g}catch(x){pinta();toast('Não salvou.')}return}
   const sv=e.target.closest('[data-wsave]');if(sv){const k='w_'+sv.dataset.wsave,w=wcopia(k);if(!w||!col)return;w.preco=($('#wPreco').value||'').trim();const _ml0=String(w.ml||'');w.ml=($('#wMl').value||'').trim();if(w.ml!==_ml0&&w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};w.obs=($('#wObs').value||'').trim();try{await wsalva(k,w);toast(w.ml!==_ml0&&w.mon?'Tamanho mudou: conferindo as lojas de novo…':'Salvo ✓');if(view==='desejos')render();if(w.ml!==_ml0&&w.mon&&w.mon.ativo!==false)radarUm(k)}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
+// ---------- lista de desejos: arrastar para a direita fixa no topo (de novo, solta); para a esquerda tira da lista, com Desfazer ----------
+let MV63=false,PEN63=false;const FILA63=new Map();
+const PINO63=t=>`<svg class="pn63" viewBox="0 0 24 24" ${t?`role="img" aria-label="${t}"`:'aria-hidden="true"'}><path d="M9 3h6l-1 6 4 4v2H6v-2l4-4z"/><path d="M12 15v6"/></svg>`;
+const txFixa63=w=>w.fixo?L40(['Soltar do topo','Unpin','Quitar de arriba']):L40(['Fixar no topo','Pin to top','Fijar arriba']);
+const fundo63=w=>`<div class="fd63" aria-hidden="true"><span class="d">${PINO63()}<b>${w.fixo?L40(['Soltar','Unpin','Soltar']):L40(['Fixar','Pin','Fijar'])}</b></span><span class="e"><b>${L40(['Tirar','Remove','Quitar'])}</b><svg class="pn63" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></span></div>`;
+const usou63=()=>{try{localStorage.setItem('mc_arrasta','1')}catch(e){}};
+function dica63(){try{if(readOnly||localStorage.getItem('mc_arrasta'))return ''}catch(e){}return `<p class="dc63">${L40(['Arraste um perfume para a direita para fixar no topo, ou para a esquerda para tirar da lista.','Swipe a perfume right to pin it to the top, or left to remove it.','Desliza un perfume a la derecha para fijarlo arriba, o a la izquierda para quitarlo.'])}</p>`}
+// gravações do mesmo desejo saem uma depois da outra: sem isto, "fixar" atrasado recriava o que acabou de ser tirado
+function fila63(k,f){const p=(FILA63.get(k)||Promise.resolve()).catch(()=>{}).then(f);FILA63.set(k,p);const sai=()=>{if(FILA63.get(k)===p)FILA63.delete(k)};p.then(sai,sai);return p}
+const calmo63=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function solta63(){MV63=false;if(PEN63){PEN63=false;render()}}
+// redesenha e faz cada linha deslizar do lugar antigo para o novo
+function mexe63(muda){const L=()=>[...document.querySelectorAll('.sw63')],y=new Map(L().map(x=>[x.dataset.k63,x.getBoundingClientRect().top]));muda();MV63=PEN63=false;if(view!=='desejos')return;render();if(calmo63())return;
+  let n=0;for(const x of L()){const a=y.get(x.dataset.k63),d=a==null?0:a-x.getBoundingClientRect().top;if(Math.abs(d)<1||!x.animate)continue;n++;x.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'})}
+  if(n){MV63=true;setTimeout(solta63,310)}}
+async function fixa63(k){if(readOnly||!col){toast('Sem internet. Tente de novo quando ela voltar.');return}
+  const w=wcopia(k);if(!w)return;w.fixo=w.fixo?null:new Date().toISOString();let g;mexe63(()=>{g=wsalva(k,w,(k,w)=>fila63(k,()=>col.doc(k).set(w)))});
+  toast(w.fixo?L40(['Fixado no topo','Pinned to top','Fijado arriba']):L40(['Solto do topo','Unpinned','Ya no está fijado']));
+  try{await g}catch(e){if(view==='desejos')render();toast('Não salvou.')}}
+async function tira63(k){const old=WISH.get(k);if(!old)return;const ord=[...WISH.keys()],poe=()=>{WISH.set(k,old);const M=new Map(WISH);WISH.clear();for(const x of [...ord,...M.keys()])if(M.has(x))WISH.set(x,M.get(x))}; // volta para o mesmo lugar
+ mexe63(()=>WISH.delete(k));
+  const g=fila63(k,()=>col.doc(k).delete());
+  toast('Tirado da lista de desejos',async()=>{const v=()=>{if(view==='desejos')mexe63(poe);else{poe();radarDot()}};v();
+    try{await fila63(k,()=>col.doc(k).set(old))}catch(e){WISH.delete(k);if(view==='desejos')render();toast('Não salvou.')}});
+  try{await g}catch(e){if(!WISH.has(k)){poe();if(view==='desejos')render();else radarDot()}toast('Não consegui tirar.')}}
+{let G=null,fim=0;
+const volta=(g,ms)=>{g.b.style.transition=`transform ${ms}ms cubic-bezier(.23,1,.32,1)`;g.b.style.transform='';return new Promise(r=>setTimeout(()=>{g.b.style.transition='';g.s.classList.remove('mv','vai');delete g.s.dataset.l;r()},ms))};
+document.addEventListener('pointerdown',e=>{if(G||MV63||view!=='desejos'||!e.isPrimary||e.button||!e.target.closest)return;const s=e.target.closest('.sw63');if(!s)return;
+  if(e.pointerType!=='mouse'&&(e.clientX<24||e.clientX>innerWidth-12))return; // beirada da tela: é o gesto de voltar do iPhone
+  G={s,b:s.querySelector('.lr'),id:e.pointerId,x:e.clientX,y:e.clientY,on:false,d:0,v:0,px:e.clientX,pt:e.timeStamp}},{passive:true});
+document.addEventListener('pointermove',e=>{const g=G;if(!g||e.pointerId!==g.id)return;let d=e.clientX-g.x;const a=Math.abs(d),h=Math.abs(e.clientY-g.y);
+  if(!g.on){if(h>10&&h>=a){G=null;return}if(a<10||a<h*1.3)return;g.on=MV63=true;g.x+=Math.sign(d)*10;d=e.clientX-g.x;g.s.classList.add('mv');try{g.s.setPointerCapture(g.id)}catch(x){}}
+  const dt=e.timeStamp-g.pt;if(dt>0){g.v=.6*(e.clientX-g.px)/dt+.4*g.v;g.px=e.clientX;g.pt=e.timeStamp}
+  g.d=d;g.s.dataset.l=d>0?'d':'e';const W=g.s.offsetWidth,vai=d>0?d>Math.min(120,W*.3):-d>Math.min(170,W*.4);
+  if(vai!==g.vai){g.vai=vai;g.s.classList.toggle('vai',vai);if(vai&&navigator.vibrate&&e.pointerType!=='mouse')try{navigator.vibrate(8)}catch(x){}}
+  g.b.style.transform=`translateX(${d}px)`},{passive:true});
+const larga=async(e,ok)=>{const g=G;if(!g||e.pointerId!==g.id)return;G=null;if(!g.on)return;fim=Date.now();const k=g.s.dataset.k63,parado=e.timeStamp-g.pt>90;
+  const dir=ok&&g.d>0&&(g.vai||(g.d>48&&g.v>.5&&!parado)),esq=ok&&g.d<0&&g.vai; // tirar exige arrastar de verdade; só fixar aceita um toque rápido
+  if((dir||esq)&&(readOnly||!col)){await volta(g,240);solta63();toast('Sem internet. Tente de novo quando ela voltar.');return}
+  if(dir){usou63();await volta(g,160);return fixa63(k)}
+  if(esq){usou63();if(!calmo63()){g.b.style.transition='transform .18s cubic-bezier(.32,.72,0,1)';g.b.style.transform='translateX(-100%)';await new Promise(r=>setTimeout(r,180))}return tira63(k)}
+  await volta(g,240);solta63()};
+document.addEventListener('pointerup',e=>larga(e,true));document.addEventListener('pointercancel',e=>larga(e,false));
+// soltar o dedo depois de arrastar não abre a ficha
+document.addEventListener('click',e=>{if(Date.now()-fim<350&&e.target.closest&&e.target.closest('.sw63')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.sw63'))e.preventDefault()});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-wfix63]');if(!b)return;const k='w_'+b.dataset.wfix63,p=fixa63(k),t=()=>{const w=WISH.get(k);if(w&&b.isConnected)b.querySelector('span').textContent=txFixa63(w)};t();await p;t()})}
 const DFOTO=(()=>{try{return JSON.parse(localStorage.getItem('mc_dfoto')||'{}')}catch(e){return {}}})();
 async function dscFoto(id,q){const box=$('#dsF');if(!box||!window.buscarFotos)return;
   const show=f=>{if(!f||!box.isConnected)return;const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';
@@ -3191,6 +3239,7 @@ function clima(at){
 }
 function render(){
   if(PAUSA46)return; // importando: redesenha uma vez só no fim
+  if(MV63&&view==='desejos'){PEN63=true;return} // dedo arrastando um desejo: redesenha quando soltar
   topo22();
   fillOpts();fillNotas();radarDot();
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view||(view==='hoje'&&a.dataset.v==='inicio')||((view==='retirados'||view==='venda')&&a.dataset.v==='colecao')));

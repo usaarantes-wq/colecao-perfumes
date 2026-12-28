@@ -314,3 +314,22 @@ html:not(.lp45) body #qz62 input:focus-visible{outline:3px solid #a8795c;outline
 @media (max-width:760px){html:not(.lp45) body:not(.shpage)>#toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));box-sizing:border-box}}
 /* 12/27: nome opcional, em Sua conta */
 html:not(.lp45) body #nom62{margin:0 0 16px}
+/* 12/27: lista de desejos, arrastar para fixar ou tirar */
+.sw63{position:relative;overflow:hidden}
+html:not(.lp45) body .sw63 .lr{position:relative;z-index:1;background:#fdfbf5!important;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.sw63+.sw63 .lt{border-top:1px solid var(--line)}
+html:not(.lp45) body .sw63.mv .lr{scale:1!important;translate:none!important;box-shadow:0 0 0 1px #ddd9cd;cursor:grabbing}
+.fd63{position:absolute;inset:0;display:flex;visibility:hidden;color:#fff;font:600 16px var(--sf)}
+.sw63.mv .fd63{visibility:visible}
+.sw63[data-l=d] .fd63{background:#7b8d6d}.sw63[data-l=d].vai .fd63{background:#475b3b}
+.sw63[data-l=e] .fd63{background:#b98472}.sw63[data-l=e].vai .fd63{background:#96402c}
+.fd63{transition:background .16s ease}
+.fd63 span{display:none;align-items:center;gap:9px;padding:0 22px;transition:scale .18s cubic-bezier(.23,1,.32,1)}
+.fd63 b{font-weight:600}
+.sw63[data-l=d] .fd63 .d{display:flex;margin-right:auto;transform-origin:left}.sw63[data-l=e] .fd63 .e{display:flex;margin-left:auto;transform-origin:right}
+.sw63.vai .fd63 span{scale:1.1}
+.pn63{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrk .pn63{width:18px;height:18px;color:#475b3b;fill:#475b3b}
+html:not(.lp45) body .fx63{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent!important;border:1px solid var(--line2)!important;color:var(--ink)!important;margin:8px 0}
+.dc63{margin:0 4px 12px;font-size:15px;line-height:1.4;color:#5d6353}
+@media (prefers-reduced-motion:reduce){.fd63,.fd63 span{transition:none}.sw63.vai .fd63 span{scale:1}}
