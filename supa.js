@@ -65,6 +65,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
   const sec=m.match(/after (\d+) seconds?/i);if(sec)return 'Aguarde '+sec[1]+' segundos para pedir outro e-mail.';
   if(/rate limit|too many/i.test(m))return 'O limite de e-mails por hora foi atingido. Tente de novo mais tarde.';
+  if(/error sending|sending .*e-?mail/i.test(m)){alog('envio',m);return 'Não conseguimos mandar o código agora. Tente de novo mais tarde ou escreva para contato@scentavie.com.'}
   if(/captcha/i.test(m))return 'Não consegui confirmar que você é uma pessoa. Recarregue a página e tente de novo.';
   if(/not authorized|authorized/i.test(m))return 'Este e-mail ainda não pode receber o acesso (cadastro em teste).';
   if(/token.*(expired|invalid)|otp.*(expired|invalid)|expired.*otp/i.test(m))return 'Código errado ou vencido. Confira ou peça outro.';
@@ -177,8 +178,14 @@ const com58=p=>Promise.race([p,espera(10000).then(()=>({error:new Error('demorou
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
 
+// link de entrada: abre direto só se for do e-mail que pediu o código aqui ou da conta que já está aberta; senão pergunta antes
+async function contaDoLink(){let em='',dono='';try{em=String(JSON.parse(decodeURIComponent(escape(atob(back.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))).email||'').toLowerCase()}catch(e){}
+  try{dono=String(JSON.parse(await STORE.getItem(SKEY)||'null')?.user?.email||'').toLowerCase()}catch(e){}
+  return (em&&(em===codAberto()||em===dono))||perguntaConta(em)}
+function perguntaConta(em){return new Promise(res=>{const o=box(`<h1>Entrar nesta conta?</h1><p><b>${esc(em)}</b></p><p>O link abre essa conta neste aparelho. Se não foi você que pediu para entrar, toque em Cancelar.</p><button type="button" id="lkS">Entrar</button><button class="sec" type="button" id="lkN">Cancelar</button>`);
+  const f=v=>{o.remove();res(v)};o.querySelector('#lkS').onclick=()=>f(true);o.querySelector('#lkN').onclick=()=>f(false)})}
 async function boot(){
-  if(back.at&&back.rt){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
+  if(back.at&&back.rt&&await contaDoLink()){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
   let session=null,us46=null,cp46=null;try{us46=JSON.parse(await STORE.getItem(SKEY)||'null')?.user;if(us46&&us46.id)cp46=await lerCopia46(us46.id)}catch(e){}
   const sem46=()=>entrou({user:us46},cp46);if(cp46&&!navigator.onLine)return sem46();
   try{({data:{session}}=await (cp46?Promise.race([sb.auth.getSession(),espera(4000).then(()=>({data:{session:null}}))]):sb.auth.getSession()))}catch(e){alog('getSession',e&&e.message)}
