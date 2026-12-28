@@ -75,7 +75,7 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
 const COD='mc_cod',COD_MIN=50; // o código vale 1 hora
 function guardaCod(em){try{localStorage.setItem(COD,JSON.stringify({em,t:Date.now()}))}catch(e){}}
 function codAberto(){try{const j=JSON.parse(localStorage.getItem(COD)||'null');return j&&j.em&&Date.now()-j.t<COD_MIN*6e4?j.em:''}catch(e){return ''}}
-const TS58='';let ts58=null,tk58='';
+const TS58='0x4AAAAAAHExZ4EKFpRoy62A';let ts58=null,tk58='';
 function robo58(o){if(!TS58)return;tk58='';ts58=null;const d=document.createElement('div');d.id='lgT';d.style.marginTop='12px';o.querySelector('#lgR').before(d);
   const liga=()=>{if(d.isConnected&&window.turnstile)ts58=window.turnstile.render(d,{sitekey:TS58,theme:'dark',appearance:'interaction-only',language:window.LANG||'en',callback:t=>{tk58=t},'expired-callback':()=>{tk58=''},'error-callback':()=>{tk58=''}})};
   if(window.turnstile)return liga();const c=document.createElement('script');c.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';c.async=true;c.onload=liga;document.head.appendChild(c)}
