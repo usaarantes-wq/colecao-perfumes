@@ -249,3 +249,20 @@ html:not(.lp45) body .ddn{color:#1d6b45!important}
 /* 12/26: desconto em etiqueta verde-clara, como o cupom; textos e preços brancos no verde */
 html:not(.lp45) body .px31 span em.dsc31{font-style:normal;font-weight:700;color:#0f6b45;background:#e6f4ec;border:1px solid #bfe0cd;border-radius:6px;padding:1px 7px;white-space:nowrap}
 html:not(.lp45) body :is(.rkb,.rkr.best),html:not(.lp45) body :is(.rkb,.rkr.best) :not(.cpnb):not(.cpnb *):not(.tstb){color:#fff!important;opacity:1}
+
+/* 12/27: menu "Essência": o ícone tocado se enche de líquido âmbar e o anterior esvazia.
+   Para desfazer: apagar daqui até o fim. */
+html:not(.lp45) body nav a.on::after{display:none!important}
+html:not(.lp45) body nav a{gap:2px}
+html:not(.lp45) body nav a svg{width:28px;height:28px;stroke-width:1.5;overflow:visible;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+html:not(.lp45) body nav a.on svg{transform:none;stroke-width:1.6}
+html:not(.lp45) body nav a:active svg{transform:scale(.95)}
+html:not(.lp45) body nav a .liq{display:inline}
+html:not(.lp45) body nav a .liq path{fill:#c08a35;stroke:none;transform:translate(-14px,24px);transition:transform .18s cubic-bezier(.23,1,.32,1)}
+html:not(.lp45) body nav a.on .liq path{transform:translate(0,11px);transition-duration:.3s}
+html:not(.lp45) body nav .npl svg{width:48px;height:48px;border-radius:19px 8px 19px 8px;stroke-width:1.7}
+@media (prefers-reduced-motion:reduce){
+ html:not(.lp45) body nav a svg,html:not(.lp45) body nav .npl svg{transition:none;transform:none!important}
+ html:not(.lp45) body nav a .liq path{transform:translate(0,11px);opacity:0;transition:opacity .2s ease}
+ html:not(.lp45) body nav a.on .liq path{opacity:1}
+}
