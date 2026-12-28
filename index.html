@@ -1039,7 +1039,7 @@ nav #rdDot,nav #wDot{position:absolute;top:5px;left:calc(50% + 8px)}
 .parx .ph img{width:100%;height:100%;object-fit:contain}
 .parx button.on .ph{border-color:#e64588;box-shadow:0 0 0 3px rgba(230,69,136,.18)}
 .parx span{font-size:11px;line-height:1.2;max-width:76px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
-#parSel{margin-bottom:6px}
+.dsc #dpq{font-size:16px;min-height:50px;margin:0 0 10px}.dsc .sug{margin:-2px 0 12px}.dsc .sug button{min-height:52px;font-size:15px}.dsc .sug small{font-size:12.5px}
 .wrk{display:flex;flex-direction:column;align-items:center;gap:4px}
 .wfd{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#12a26b;color:#fff;font-size:11px;font-weight:800;line-height:1}
 .wtg{flex-wrap:wrap}.wfl{flex-basis:100%;display:block;line-height:1;margin-top:3px}.wfp{display:inline-block;white-space:nowrap;padding:3px 8px;border-radius:999px;background:#12a26b;color:#fff;font-size:11.5px;font-weight:700;line-height:1.2}
@@ -2706,28 +2706,31 @@ function bub(name){{const x=norm(name).trim();const a=ACX.find(r=>new RegExp(r[0
 let SIM=null,SIMp=null;
 function simLoad(){return SIMp||(SIMp=fetch('similares.json?v=1').then(r=>r.json()).then(j=>{SIM={An:j.A,A:j.A.map(a=>norm(a)),B:j.B,rows:j.R.map(r=>{const v=new Map();let n=0;for(let i=0;i<r[7].length;i+=2){v.set(r[7][i],r[7][i+1]);n+=r[7][i+1]**2}return [r,v,Math.sqrt(n)]})};if(view==='descobrir')render();return SIM}).catch(e=>{SIMp=null;throw e}))}
 function accVec(p){const c=(p.cls&&p.cls.ac?p.cls:null);if(!c||!c.ac||!SIM)return null;const v=new Map();let n=0;for(const [a,s] of c.ac){const i=SIM.A.indexOf(norm(a));if(i>=0&&s>=25&&!v.has(i)){v.set(i,s);n+=s*s}}return n?[v,Math.sqrt(n)]:null}
-function parHTML(own){
+const parMine=()=>[...items.values()].filter(p=>p.situacao!=='Vendido'&&p.situacao!=='Retirado'&&accVec(p));
+function parHTML(own){return `<div class="sec">${L40(['Parecido com qual perfume?','Similar to which perfume?','¿Parecido a qué perfume?'])}</div><input id="dpq" class="dq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-controls="dpS" aria-label="${L40(['Nome do perfume ou da marca','Perfume or brand name','Nombre del perfume o de la marca'])}" placeholder="${L40(['Digite o perfume ou a marca','Type a perfume or brand','Escribe el perfume o la marca'])}" value="${esc(dsc.q||'')}"><div class="sug" id="dpS"></div><div id="parR">${parRes(own)}</div>`}
+function parRes(own){
   if(!SIM){simLoad().catch(()=>{const b=$('#parLd');if(b)b.textContent='Não consegui abrir os parecidos agora. Tente de novo.'});return '<p class="m" id="parLd">Carregando perfumes parecidos… (só na 1ª vez)</p>'}
-  const mine=[...items.values()].filter(p=>p.situacao!=='Vendido'&&p.situacao!=='Retirado'&&accVec(p));
-  if(!mine.length)return '<p class="m">Cadastre perfumes na coleção para ver os parecidos.</p>';
+  const mine=parMine(),ext=dsc.ext;
+  if(!mine.length&&!ext)return `<p class="m">${L40(['Digite acima um perfume que você conhece e veja outros com cheiro parecido.','Type a perfume you know above to see others that smell similar.','Escribe arriba un perfume que conozcas y verás otros con un olor parecido.'])}</p>`;
   mine.sort((a,b)=>((b.usos||[]).length-(a.usos||[]).length)||((b.rating||0)-(a.rating||0)));
-  if(!dsc.par||!mine.some(q=>q.id===dsc.par))dsc.par=mine[0].id;
-  const p=items.get(dsc.par),[v,n]=accVec(p),hide=dsc.hide!==false;
+  if(ext?dsc.par!==ext.id&&!mine.some(q=>q.id===dsc.par):!mine.some(q=>q.id===dsc.par))dsc.par=ext?ext.id:mine[0].id;
+  const p=ext&&ext.id===dsc.par?ext:items.get(dsc.par),fila=mine.slice(0,10);if(p!==ext&&!fila.includes(p))fila.unshift(p);if(ext)fila.unshift(ext);
+  const [v,n]=accVec(p),hide=dsc.hide!==false;
   const kn=(a,b)=>norm(a+'|'+b).replace(/[^a-z0-9|]/g,''),kp=kn(p.nome,p.marca);
   const tops=[...v.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([i])=>SIM.An[i]);
-  let h=`<div class="sec">Escolha um perfume que você ama</div><div class="parx">${mine.slice(0,10).map(q=>`<button type="button" data-par="${esc(q.id)}" class="${q.id===dsc.par?'on':''}">${photo(q)}<span><bdi>${esc(q.nome)}</bdi></span></button>`).join('')}</div>`;
-  h+=`<select id="parSel" class="dq">${[...mine].sort((a,b)=>(a.marca+a.nome).localeCompare(b.marca+b.nome)).map(q=>`<option translate="no" value="${esc(q.id)}"${q.id===dsc.par?' selected':''}>${esc(q.marca+' · '+q.nome)}</option>`).join('')}</select>`;
+  let h=`${mine.length?`<div class="sec">${L40(['Ou toque em um dos seus','Or tap one of yours','O toca uno de los tuyos'])}</div>`:''}<div class="parx">${fila.map(q=>`<button type="button" data-par="${esc(q.id)}" class="${q.id===dsc.par?'on':''}">${photo(q)}<span><bdi>${esc(q.nome)}</bdi></span></button>`).join('')}</div>`;
   const res=[];for(const [r,w,m] of SIM.rows){if(dsc.g!=='a'&&r[4]!==dsc.g)continue;let d=0;for(const [i,s] of v){const t=w.get(i);if(t)d+=s*t}const sim=d/(n*m);if(r[6]<100||sim<.85||(v.get(r[7][0])||0)<60)continue;const k=kn(r[1],SIM.B[r[2]]||'');if(k===kp||(hide&&own.has(k)))continue;res.push([r,sim])}
   res.sort((a,b)=>b[0][5]-a[0][5]||b[0][6]-a[0][6]);const l=res.slice(0,30);
   l.forEach(([r])=>{if(!DSC.P[r[0]])DSC.P[r[0]]=r.slice(1,7)});
   h+=`<div class="sec">${L40(['Parecidos com','Similar to','Parecidos a'])} <bdi>${esc(p.nome)}</bdi></div>`+dSeg(DG,dsc.g,'data-dg')+dSeg([['1','Só os que não tenho'],['0','Mostrar todos']],hide?'1':'0','data-phide');
-  h+=`<p class="dex">Mesmos acordes principais, na mesma força (${esc(tops.join(', '))}). Ordem pela nota ★.</p>`;
+  h+=`<p class="dex">${(a=>L40(['Mesmos acordes principais, na mesma força ('+a+'). Ordem pela nota ★.','Same main accords, at the same strength ('+a+'). Sorted by ★ rating.','Mismos acordes principales, con la misma fuerza ('+a+'). Orden por nota ★.']))(esc(tops.map(t=>tr(t)).join(', ')))}</p>`;
   h+=l.length?`<div class="lg">${l.map(([r,s],i)=>dRow(r[0],i,own,['Parecido',Math.round(s*100)])).join('')}</div>`:'<p class="m">Nenhum perfume bem parecido com esse filtro.</p>';
   return h}
 const RSO=(a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0);
 function renderDesc(){
   if(!DSC){$('#view').innerHTML='<div class="dsc"><h2 class="dt">Descobrir</h2><p class="m">Carregando a base de perfumes… (só na 1ª vez)</p></div>';dscLoad().catch(()=>{$('#view').innerHTML='<p class="empty">Não consegui abrir a base agora. Tente de novo.</p>'});return}
-  const own=ownMap();let h='<div class="dsc">';
+  const own=ownMap(),dig=$('#dpq');if(dig&&dig===document.activeElement&&dsc.tab==='parecidos'&&!dsc.sel){$('#parR').innerHTML=parRes(own);return}
+  let h='<div class="dsc">';
   if(dsc.sel){const isN=dsc.sel.t==='n',e=(isN?DSC.notas:DSC.acordes)[dsc.sel.i],name=isN?DSC.N[e[0]]:DSC.A[e[0]];
     let l=[];const gs=dsc.g==='a'?['m','f','u']:[dsc.g];
     const PC={},acN=isN&&e[3]!=null?DSC.A[e[3]]:name,TT=DSC.T||70;gs.forEach(g=>(e[2][g]||[]).forEach(x=>{const ar=Array.isArray(x),id=ar?x[0]:x,mk=isN&&ar?x[1]:15,pc=ar?x[isN?2:1]:0;PC[id]=pc;if(!dsc.lv||mk&dsc.lv)l.push(id)}));
@@ -2749,8 +2752,30 @@ function renderDesc(){
     h+=`<div class="sec">Categorias</div><div class="lg">${DSC.acordes.map((a,i)=>`<button class="lr dc" type="button" data-da="${i}">${bub(DSC.A[a[0]])}<span class="ln">${esc(DSC.A[a[0]])}</span><span class="lv">${a[1].toLocaleString(NL44)}</span><span class="chev">›</span></button>`).join('')}</div>`;
   }
   $('#view').innerHTML=h+'</div>';
-  const ps=$('#parSel');if(ps)ps.addEventListener('change',()=>{dsc.par=ps.value;render()});const q=$('#dq');if(q)q.addEventListener('change',()=>{if(!q.value.trim())return;const x=achaNota44(q.value);if(x){dsc.sel=x;dsc.lv=0;render();irPara32(0)}else toast('Não achei essa nota. Tente outra ou escolha abaixo.')});
+  parWire();const q=$('#dq');if(q)q.addEventListener('change',()=>{if(!q.value.trim())return;const x=achaNota44(q.value);if(x){dsc.sel=x;dsc.lv=0;render();irPara32(0)}else toast('Não achei essa nota. Tente outra ou escolha abaixo.')});
 }
+
+// Parecidos: a pessoa digita o perfume; primeiro os dela, depois a base inteira (com "Você quis dizer?" para erro de digitação)
+function parWire(){const q=$('#dpq'),box=$('#dpS');if(!q)return;let tm=null;
+  const li=(at,n,m,x)=>`<button type="button" ${at}><b><bdi>${esc(n)}</bdi></b> — <bdi>${esc(m)}</bdi>${x?`<small>${x}</small>`:''}</button>`;
+  const cab=(pt,en,es)=>`<p class="qd46">${L40([pt,en,es])}</p>`;
+  const run=async()=>{const v=q.value.trim(),igual=()=>box.isConnected&&q.value.trim()===v;if(norm(v).replace(/\s/g,'').length<2){box.classList.remove('on');box.innerHTML='';return}
+    const t=tk46(v),kn=(a,b)=>norm(a+'|'+b).replace(/[^a-z0-9|]/g,''),meus=parMine().filter(p=>{const k=' '+tk46(p.nome+' '+p.marca).join(' ');return t.length&&t.every(w=>k.includes(' '+w))}).slice(0,5),ja=new Set(meus.map(p=>kn(p.nome,p.marca)));
+    const hm=meus.length?cab('Na sua coleção','In your collection','En tu colección')+meus.map(p=>li(`data-par="${esc(p.id)}"`,p.nome,p.marca,'')).join(''):'';
+    const pinta=x=>{box.innerHTML=hm+x;box.classList.add('on')};
+    if(!LED){pinta('<p>Abrindo a lista de perfumes…</p>');try{await ledTop()}catch(e){if(igual())pinta('<p>Não consegui abrir a base agora.</p>');return}if(!igual())return}
+    const r=ledSearch(v),s=quis46(v,r),f=L=>L.filter(x=>!ja.has(kn(x[1],LED.B[x[2]]))).map(x=>li(`data-parl="${x[0]}"`,x[1],LED.B[x[2]],[x[3]||'',x[4]?Number(x[4]).toLocaleString(NL44)+' votos':''].filter(Boolean).join(' · '))).join('');
+    const a=f(r),b=f(s);pinta((a&&meus.length?cab('Todos os perfumes','All perfumes','Todos los perfumes'):'')+a+(b?quer46()+b:'')||(meus.length?'':LTOP?'<p>Procurando na lista completa…</p>':'<p>Nada com esse nome na base.</p>'));
+    mais44(r,box,()=>igual()&&box.classList.contains('on'),run)};
+  q.addEventListener('focus',()=>{ledTop().catch(()=>{});if(q.value.trim())run()});
+  q.addEventListener('input',()=>{dsc.q=q.value;clearTimeout(tm);tm=setTimeout(run,180)});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=box.classList.contains('on')&&box.querySelector('button');if(b)b.click()}});
+  box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+    const fim=()=>{dsc.q='';q.blur();render();irPara32(0)};if(b.dataset.par){dsc.par=b.dataset.par;fim();return}
+    const id=+b.dataset.parl,x=LED.I.find(y=>y[0]===id);let d;b.disabled=true;try{[d]=await Promise.all([ledShard(id).then(j=>j[id]),simLoad()])}catch(er){b.disabled=false;toast('Não consegui abrir a base agora.');return}
+    if(!b.isConnected)return;const p=fichaLed46(x,d);p.id='l'+id;
+    if(!accVec(p)){b.disabled=false;toast(L40(['Ainda não sei o bastante sobre o cheiro deste perfume. Escolha outro.','Not enough scent data for this perfume yet. Pick another one.','Aún no hay datos suficientes sobre el olor de este perfume. Elige otro.']));return}
+    dsc.ext=p;dsc.par=p.id;fim()})}
 
 // ===== Lista de desejos (18/12) =====
 const WPR={a:['Alta','#e64588'],m:['Média','#e0a23a'],b:['Baixa','#8a8a92']};
