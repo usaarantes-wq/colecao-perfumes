@@ -846,3 +846,4 @@ html[data-cl]:not(.lp45) body .k73 .rkup{flex:1 1 50%;margin-top:6px}
 html[data-cl]:not(.lp45) body .k73 .rkt0{margin-top:6px}
 html[data-cl]:not(.lp45) body .k73 .rku{margin-top:0}
 html[data-cl]:not(.lp45) body .k73 .rdr{max-width:none!important}
+@media(min-width:641px){html[data-cl]:not(.lp45) body .bar select:not(#a#a#a){flex-basis:156px}}

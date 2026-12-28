@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://scentavie.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Scentavie"><meta property="og:url" content="https://scentavie.com/">
 <meta property="og:title" content="Know what you own, what to wear and when to buy"><meta property="og:description" content="The app for people who collect perfume. Free to start.">
-<meta property="og:image" content="https://scentavie.com/lp/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://scentavie.com/lp/capa.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="Scentavie">
 <meta name="application-name" content="Scentavie">
 <script>if(/\.github\.io$/.test(location.hostname))location.replace('https://scentavie.com/'+location.search+location.hash)</script>
@@ -1344,7 +1344,7 @@ html.lp45 body>#gui22{display:block!important}
 <h1 data-k="h1">Know what you own, what to wear and when to buy</h1>
 <p class="z-t" data-k="sub">Scentavie keeps your bottles in one place, picks one for today’s weather and e-mails you when a perfume you want gets cheaper.</p>
 <button type="button" class="z-cta" data-entrar="topo" data-k="cta">Start free</button><small data-k="ctas">No card needed. We send a sign-in code to your e&#8209;mail.</small></div>
-<div class="z-fo"><img class="z-tela" data-tela="inicio" width="390" height="844" alt="Scentavie home screen with a perfume suggestion and two price drops" data-ka="alt1"></div></div></section></div>
+<div class="z-fo"><img class="z-tela" data-tela="inicio" width="390" height="844" alt="Scentavie home screen with one perfume for the day and one for the night" data-ka="alt1"></div></div></section></div>
 
 <main style="all:unset;display:block">
 <section class="z-cz"><div class="z-in z-du"><div><h2 data-k="o0">Your whole collection in your pocket</h2>
@@ -1353,7 +1353,7 @@ html.lp45 body>#gui22{display:block!important}
 
 <section><div class="z-in z-du z-iv"><div><h2 data-k="w0">One less decision before you go out</h2>
 <p class="z-t" data-k="w1">Scentavie reads the weather in your city and suggests one of your own perfumes for the day and another for the night. Tap “Wore it today” and it keeps count.</p></div>
-<div class="z-fo"><div class="z-rec"><img class="z-tela" data-tela="hoje" width="390" height="844" loading="lazy" alt="Suggestions for today by weather" data-ka="alt4"></div></div></div></section>
+<div class="z-fo"><div class="z-rec"><img class="z-tela" data-tela="hoje" width="390" height="844" loading="lazy" alt="Calendar with a photo of the perfume worn each day" data-ka="alt4"></div></div></div></section>
 
 <section class="z-cz"><div class="z-in z-du"><div><h2 data-k="r0">The price radar watches the stores for you</h2>
 <p class="z-t" data-k="r1">Up to twice a day, it looks for the perfumes you marked. You see who has it in stock and for how much, and you get an e-mail when the price falls.</p></div>
@@ -1417,7 +1417,7 @@ q2:['¿Quién puede ver mi colección?','Quem pode ver minha coleção?'],q2t:['
 q4:['¿Cómo cancelo un plan de pago?','Como cancelo um plano pago?'],q4t:['En la app, en Tu cuenta. Conservas el plan hasta el final del período pagado. El primer cobro se puede reembolsar en los primeros 7 días.','No app, em Sua conta. O plano vale até o fim do período que você pagou. A primeira cobrança pode ser devolvida em até 7 dias.'],
 z0:['¿Qué perfume vas a agregar primero?','Qual perfume você vai cadastrar primeiro?'],z1:['Solo necesitas el nombre.','Você só precisa do nome.'],
 t1:['Términos','Termos'],t2:['Privacidad','Privacidade'],t3:['Reembolsos','Reembolso'],t4:['Contacto','Contato'],nx:['Las pantallas muestran la app real con frascos y precios de ejemplo. Las marcas pertenecen a sus dueños y Scentavie no tiene relación con ellas.','As telas mostram o app de verdade, com frascos e preços de exemplo. As marcas pertencem aos seus donos, e o Scentavie não tem ligação com elas.'],
-alt1:['Pantalla de inicio de Scentavie con una sugerencia y dos bajadas de precio','Tela inicial do Scentavie com uma sugestão e duas quedas de preço'],alt2:['Lista de deseos con precios encontrados y tiendas con stock','Lista de desejos com preços achados e lojas com estoque'],alt3:['Pantalla Colección con frascos de ejemplo','Tela Coleção com frascos de exemplo'],alt4:['Sugerencias de hoy según el clima','Sugestões de hoje pelo clima']};
+alt1:['Pantalla de inicio de Scentavie con un perfume para el día y otro para la noche','Tela inicial do Scentavie com um perfume para o dia e outro para a noite'],alt2:['Lista de deseos con precios encontrados y tiendas con stock','Lista de desejos com preços achados e lojas com estoque'],alt3:['Pantalla Colección con frascos de ejemplo','Tela Coleção com frascos de exemplo'],alt4:['Calendario con la foto del perfume usado cada día','Calendário com a foto do perfume usado em cada dia']};
 const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},Q=new URLSearchParams(location.search),lp=document.getElementById('lp'),R=document.documentElement;
 const s=g('mc_lang'),n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase(),L=['en','es','pt'].includes(s)?s:(['es','pt'].includes(n)?n:'en');
 // ---------- medição própria: soma passos, sem nome, sem e-mail, sem cookie. Uma vez por dia por aparelho ----------
@@ -1451,7 +1451,7 @@ const bt=s54.querySelector('[data-ver54]'),inst=T('Install now','Instalar ahora'
 if(bt){if(and)addEventListener('beforeinstallprompt',()=>{if(bt.isConnected)bt.textContent=inst});
  addEventListener('appinstalled',()=>{if(s54.isConnected)s54.querySelector('.z-t').textContent=T('Installed. Close this page and open Scentavie from the icon.','Instalada. Cierra esta página y abre Scentavie desde el ícono.','Instalado. Feche esta página e abra o Scentavie pelo ícone.')});
  bt.onclick=async()=>{const d=window.__dip;if(d){window.__dip=null;bt.textContent=T('See it with pictures','Ver con dibujos','Ver com desenhos');try{await d.prompt()}catch(e){}return}if(window.guia22)window.guia22('lp')}}}
-lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=2'});
+lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=3'});
 lp.querySelectorAll('[data-lpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lpl===L));
 lp.addEventListener('click',e=>{const b=e.target.closest('[data-entrar],[data-lpl]');if(!b)return;
   if(b.dataset.lpl){try{localStorage.setItem('mc_lang',b.dataset.lpl)}catch(x){}location.reload();return}
