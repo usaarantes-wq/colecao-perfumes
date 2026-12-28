@@ -137,10 +137,12 @@ async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq
   PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;PERFIL.assina=false;PERFIL.pagoAte=null;PERFIL.cliente=!!(pl&&pl.stripe_customer);
   if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;const nv='pago_plano' in pl,pa=nv?pl.pago_ate:(pl.stripe_sub?pl.ate:null);PERFIL.assina=!!((nv?/^(plus|pro)$/.test(pl.pago_plano||''):pl.stripe_sub&&pl.plano!=='gratis')&&(!pa||new Date(pa)>new Date()));PERFIL.pagoAte=PERFIL.assina?pa:null;PERFIL.cancela=PERFIL.assina&&!!pl.cancela;PERFIL.anual=!!(PERFIL.assina&&pa&&new Date(pa)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
 window.relePlano=async()=>{if(!uid)return false;const r=await lePlano();dispatchEvent(new Event('perfil33'));return r.ok};
+let LENTA60=false; // a rede já mostrou que está ruim: abre a cópia do aparelho sem esperar de novo
 async function entrou(session,cp){if(started)return;started=true;if(window.lp45)window.lp45.fecha();uid=session.user.id;PERFIL.email=session.user.email||'';COPIA46=cp=cp||await lerCopia46(uid);liga46();
   try{const lg=window.LANG||'en';if((session.user.user_metadata||{}).lang!==lg)sb.auth.updateUser({data:{lang:lg}}).catch(()=>{})}catch(e){}
   try{localStorage.removeItem(COD)}catch(e){}
-  const le46=Promise.all([lePerfil(),lePlano()]),r46=await (cp?Promise.race([le46,espera(navigator.onLine?5000:300)]):le46); // com cópia no aparelho, não espera a rede ruim
+  const le46=Promise.all([lePerfil(),lePlano()]),r46=await (cp?Promise.race([le46,espera(navigator.onLine&&session.access_token?3500:300)]):le46); // com cópia no aparelho, não espera a rede ruim
+  LENTA60=!!cp&&!(r46&&r46[0].ok);
   if(cp&&!(r46&&r46[0].ok&&r46[1].ok)){if(!PERFIL.nome){PERFIL.nome=cp.p.nome||'';PERFIL.cidade=cp.p.cidade||''}if(!(r46&&r46[1].ok)){PERFIL.plano=cp.p.plano||'gratis';PERFIL.admin=!!cp.p.admin}if(!r46)le46.then(()=>dispatchEvent(new Event('perfil33')))}
   const [pf,pl]=r46||[{ok:false},{ok:false}];try{sessionStorage.removeItem('mc_rasc')}catch(e){}
   if(pf.ok&&session.access_token)await confereAceite();
@@ -177,12 +179,12 @@ async function boot(){
   if(back.at&&back.rt){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
   let session=null,us46=null,cp46=null;try{us46=JSON.parse(await STORE.getItem(SKEY)||'null')?.user;if(us46&&us46.id)cp46=await lerCopia46(us46.id)}catch(e){}
   const sem46=()=>entrou({user:us46},cp46);if(cp46&&!navigator.onLine)return sem46();
-  try{({data:{session}}=await (cp46?Promise.race([sb.auth.getSession(),espera(8000).then(()=>({data:{session:null}}))]):sb.auth.getSession()))}catch(e){alog('getSession',e&&e.message)}
+  try{({data:{session}}=await (cp46?Promise.race([sb.auth.getSession(),espera(4000).then(()=>({data:{session:null}}))]):sb.auth.getSession()))}catch(e){alog('getSession',e&&e.message)}
   if(!session){ // tem sessão guardada mas a renovação falhou (ex.: celular abrindo sem internet): tenta de novo antes de pedir o e-mail
     let rt=null;try{rt=JSON.parse(await STORE.getItem(SKEY)||'null')?.refresh_token}catch(e){}
     for(let i=0;rt&&!session&&i<4;i++){
       if(!navigator.onLine)await new Promise(r=>{addEventListener('online',r,{once:true});setTimeout(r,8000)});
-      const {data,error}=await (cp46?Promise.race([sb.auth.refreshSession({refresh_token:rt}),espera(6000).then(()=>({error:{message:'demorou'}}))]):sb.auth.refreshSession({refresh_token:rt}));session=data&&data.session;
+      const {data,error}=await (cp46?Promise.race([sb.auth.refreshSession({refresh_token:rt}),espera(3000).then(()=>({error:{message:'demorou'}}))]):sb.auth.refreshSession({refresh_token:rt}));session=data&&data.session;
       if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;if(cp46)return sem46();await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
   if(session)return entrou(session);
   if(back.err){showLogin(errPt(back.err));return}
@@ -265,7 +267,7 @@ function makeCol(){const docs=new Map(),ver=new Map(),bas=new Map(),ger=new Map(
     erro({code:'conflito',message:'conflito'});
     async function fim(d,at){const had=docs.has(id);grava(id,d,at);await signIds(fotoIds([d]));emit([{type:had?'modified':'added',id,data:d}])}}
   function put(id,data){try{soLer()}catch(e){return Promise.reject(e)}const b0=bas.get(id),ant=fila.get(id)||Promise.resolve();const p=ant.catch(()=>{}).then(()=>put1(id,data,b0));fila.set(id,p);const sai=()=>{if(fila.get(id)===p)fila.delete(id)};p.then(sai,sai);return p}
-  return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);if(COPIA46)setTimeout(mostraCopia,navigator.onLine?5000:0);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
+  return {_sync:sync,onSnapshot(fn,er){subs.push([fn,er]);if(COPIA46)setTimeout(mostraCopia,navigator.onLine&&!LENTA60?5000:0);sync();return()=>{const i=subs.findIndex(x=>x[0]===fn);if(i>=0)subs.splice(i,1)}},
     doc(id){id=String(id);return {id,
       base:()=>bas.has(id)?JSON.parse(bas.get(id)):null,
       set:d=>put(id,JSON.parse(JSON.stringify(d))),
