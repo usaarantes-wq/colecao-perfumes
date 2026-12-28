@@ -882,3 +882,7 @@ html[data-cl]:not(.lp45) body .bar #fLimpa#fLimpa{min-height:48px}
 html[data-cl]:not(.lp45) body #stats .st46{display:inline-flex;align-items:baseline;justify-content:center;gap:5px;align-content:center;flex-wrap:wrap}
 html[data-cl]:not(.lp45) body #stats .st46 b{margin:0}
 @media(min-width:761px){html[data-cl]:not(.lp45) body .bar :is(#q#q,#vMode){height:48px!important;min-height:48px!important}}
+/* legenda das cores da barra */
+.lc75{display:none}
+@media(max-width:900px){.lc75{display:flex;flex-wrap:wrap;gap:3px 12px;margin:8px 0 0;font-size:14px;line-height:1.35;color:#e9dfcc}
+.lc75 span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lc75 i{width:9px;height:9px;border-radius:50%;flex:none}}

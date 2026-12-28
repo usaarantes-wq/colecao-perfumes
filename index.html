@@ -3219,7 +3219,7 @@ function clima(at){
   const ma=$('#fMarca').value;
   const fr2=ma?at:at.filter(p=>p.formato==='Frasco'),cnt={};fr2.forEach(p=>{const k=CLIMA[p.clima]?p.clima:'pendente';cnt[k]=(cnt[k]||0)+1});
   const ks=['mq','q','a','f','mf','pendente'].filter(k=>cnt[k]);
-  $('#cbar').innerHTML=fr2.length?`<div class="bar2">${ks.map(k=>`<div data-clima="${k}" title="${esc(CLIMA[k]||'Clima a conferir')} ${cnt[k]}" style="width:${cnt[k]/fr2.length*100}%;background:${CC(k)}"></div>`).join('')}</div><div class="leg">${ks.map(k=>`<button type="button" data-clima="${k}"><span class="dot" style="background:${CC(k)}"></span>${esc(CLIMA[k])} ${cnt[k]} (${Math.round(cnt[k]/fr2.length*100)}%)</button>`).join('')}</div>`:'';
+  $('#cbar').innerHTML=fr2.length?`<div class="bar2">${ks.map(k=>`<div data-clima="${k}" title="${esc(CLIMA[k]||'Clima a conferir')} ${cnt[k]}" style="width:${cnt[k]/fr2.length*100}%;background:${CC(k)}"></div>`).join('')}</div><p class="lc75">${L40(['Clima dos perfumes:','Best weather:','Clima de tus perfumes:'])} ${ks.map(k=>`<span><i style="background:${CC(k)}"></i>${({mq:L40(['muito quente','very hot','muy caluroso']),q:L40(['quente','hot','caluroso']),a:L40(['ameno','mild','templado']),f:L40(['frio','cold','frío']),mf:L40(['muito frio','very cold','muy frío'])})[k]||L40(['sem dado','no data','sin dato'])}</span>`).join(' ')}</p><div class="leg">${ks.map(k=>`<button type="button" data-clima="${k}"><span class="dot" style="background:${CC(k)}"></span>${esc(CLIMA[k])} ${cnt[k]} (${Math.round(cnt[k]/fr2.length*100)}%)</button>`).join('')}</div>`:'';
 }
 function render(){
   if(PAUSA46)return; // importando: redesenha uma vez só no fim
