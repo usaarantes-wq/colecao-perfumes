@@ -62,23 +62,31 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
   const sec=m.match(/after (\d+) seconds?/i);if(sec)return 'Aguarde '+sec[1]+' segundos para pedir outro e-mail.';
   if(/rate limit|too many/i.test(m))return 'O limite de e-mails por hora foi atingido. Tente de novo mais tarde.';
+  if(/captcha/i.test(m))return 'Não consegui confirmar que você é uma pessoa. Recarregue a página e tente de novo.';
   if(/not authorized|authorized/i.test(m))return 'Este e-mail ainda não pode receber o acesso (cadastro em teste).';
   if(/token.*(expired|invalid)|otp.*(expired|invalid)|expired.*otp/i.test(m))return 'Código errado ou vencido. Confira ou peça outro.';
   if(/link.*(expired|invalid)|(expired|invalid).*link/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
   if(/invalid.*email|email.*invalid/i.test(m))return 'Esse e-mail não parece certo.';
   if(/expired|invalid.*(link|token)|otp/i.test(m))return 'O link expirou ou já foi usado. Peça um novo.';
-  if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';if(/^Código/.test(m))return m;alog('erro',m);return 'Não deu certo agora. Tente de novo em alguns minutos.'}
+  if(/fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira sua internet.';if(m==='Código errado ou vencido.')return m;alog('erro',m);return 'Não deu certo agora. Tente de novo em alguns minutos.'}
 const COD='mc_cod',COD_MIN=50; // o código vale 1 hora
 function guardaCod(em){try{localStorage.setItem(COD,JSON.stringify({em,t:Date.now()}))}catch(e){}}
 function codAberto(){try{const j=JSON.parse(localStorage.getItem(COD)||'null');return j&&j.em&&Date.now()-j.t<COD_MIN*6e4?j.em:''}catch(e){return ''}}
+const TS58='';let ts58=null,tk58='';
+function robo58(o){if(!TS58)return;tk58='';ts58=null;const d=document.createElement('div');d.id='lgT';d.style.marginTop='12px';o.querySelector('#lgR').before(d);
+  const liga=()=>{if(d.isConnected&&window.turnstile)ts58=window.turnstile.render(d,{sitekey:TS58,theme:'dark',appearance:'interaction-only',language:window.LANG||'en',callback:t=>{tk58=t},'expired-callback':()=>{tk58=''},'error-callback':()=>{tk58=''}})};
+  if(window.turnstile)return liga();const c=document.createElement('script');c.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';c.async=true;c.onload=liga;document.head.appendChild(c)}
+// cada prova vale uma vez: depois de usar, pede outra
+async function prova58(){if(!TS58)return undefined;for(let i=0;i<60&&!tk58;i++)await espera(250);const t=tk58;tk58='';try{if(ts58!=null)window.turnstile.reset(ts58)}catch(e){}return t||undefined}
 function showLogin(msg){const last=localStorage.getItem('mc_email')||'';
   const velho=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/(^|\.)scentavie\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
   const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
   <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">
   <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><button class="sec" id="lgC" type="button">Já tenho o código</button>${window.linha54?window.linha54():''}<p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`);
   o.querySelector('#lgC').onclick=()=>{const i=o.querySelector('#lgE'),em=i.value.trim().toLowerCase();if(!em||!i.checkValidity()){o.querySelector('#lgR').textContent='Digite seu e-mail primeiro.';i.focus();return}showCode(em)};
+  robo58(o);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('button');b.disabled=true;b.textContent='Enviando…';
-    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,data:{lang:window.LANG||'en'}}});
+    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,captchaToken:await prova58(),data:{lang:window.LANG||'en'}}});
     if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
     if(window.medir)window.medir('codigo');localStorage.setItem('mc_email',em);guardaCod(em);
     showCode(em)}}
@@ -134,6 +142,8 @@ window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',
 // sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
 window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',FKEY,'mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{await limpaCopia46()}catch(e){}try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
+window.sairTodos58=async()=>{const {error}=await com58(sb.auth.signOut({scope:'global'}));if(error)throw error;await window.sairConta()};
+const com58=p=>Promise.race([p,espera(10000).then(()=>({error:new Error('demorou')}))]);
 window.salvarPerfil=async(nome,cidade)=>{const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error)throw error;PERFIL.nome=nome;PERFIL.cidade=cidade};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sair]');if(b){e.preventDefault();window.sairConta()}});
 
