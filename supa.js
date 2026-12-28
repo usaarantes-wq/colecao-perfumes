@@ -58,7 +58,7 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg label.lgk{display:flex;gap:12px;align-items:center;min-height:48px;margin:14px 0 0;font-size:14px;line-height:1.4;cursor:pointer}#lg .lgk input{flex:none;width:24px;height:24px;margin:0;padding:0;accent-color:#6c4ce0}
 #lg{overflow:auto;align-items:flex-start}#lg .bx{margin:auto;flex:none}#lg .lgk span{color:#F7F1E6}#lg .brand:has(~#lgF .lgk){width:104px}
 #lg .lgk+.er{margin-top:4px;min-height:0}#lg .lgv{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;font-size:13.5px}#lg .lgv a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
-#lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
+#lg .er.bom{color:#a5dcbc}#lg button:disabled{opacity:.6;cursor:default}#lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
 function box(html){if(window.lp45)window.lp45.fecha();let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
 function close(){const o=document.getElementById('lg');if(o)o.remove()}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -77,7 +77,7 @@ const COD='mc_cod',COD_MIN=50; // o código vale 1 hora
 function guardaCod(em){try{localStorage.setItem(COD,JSON.stringify({em,t:Date.now()}))}catch(e){}}
 function codAberto(){try{const j=JSON.parse(localStorage.getItem(COD)||'null');return j&&j.em&&Date.now()-j.t<COD_MIN*6e4?j.em:''}catch(e){return ''}}
 const TS58='0x4AAAAAAHExZ4EKFpRoy62A';let ts58=null,tk58='',cx58=false;
-function robo58(o){if(!TS58)return;tk58='';ts58=null;cx58=false;const d=document.createElement('div');d.id='lgT';d.style.marginTop='12px';o.querySelector('#lgR').before(d);
+function robo58(o){if(!TS58)return;tk58='';ts58=null;cx58=false;const d=document.createElement('div');d.id='lgT';d.style.marginTop='12px';o.querySelector('#lgR,#cdR').before(d);
   const liga=()=>{if(d.isConnected&&window.turnstile)ts58=window.turnstile.render(d,{sitekey:TS58,theme:'dark',appearance:'interaction-only',language:window.LANG||'en',callback:t=>{tk58=t},'before-interactive-callback':()=>{cx58=true;d.scrollIntoView({block:'nearest'})},'expired-callback':()=>{tk58=''},'error-callback':()=>{tk58=''}})};
   if(window.turnstile)return liga();const c=document.createElement('script');c.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';c.async=true;c.onload=liga;document.head.appendChild(c)}
 // cada prova vale uma vez: depois de usar, pede outra. Espera 15 s; se a caixinha apareceu, espera a pessoa marcar por até 2 min
@@ -103,6 +103,8 @@ async function confereAceite(){const em=PERFIL.email.toLowerCase(),feito=uid+'|'
     try{const {data,error}=await com(sb.from('aceites').select('termos').eq('user_id',uid).eq('termos',ACT.t).maybeSingle(),6);if(error)return;if(data){guarda();return}}catch(e){return}
     await showAceite();marcaAceite(em);pd={p:ACT.p}}
   com(sb.rpc('aceitar_termos',{p_termos:ACT.t,p_privacidade:pd.p,p_idioma:window.LANG||'en'}),15).then(({error})=>{if(error)alog('aceite',error.message);else guarda()},()=>{})}
+const T3=(pt,en,es)=>({pt,es})[window.LANG]||en;
+const pedeCod=(em,prova)=>sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,captchaToken:prova,data:{lang:window.LANG||'en'}}});
 function showLogin(msg){let ras='';try{ras=sessionStorage.getItem('mc_rasc')||''}catch(e){}const last=ras||localStorage.getItem('mc_email')||'',aceitou=aceiteAqui();
   const velho=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/(^|\.)scentavie\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
   const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
@@ -112,17 +114,27 @@ function showLogin(msg){let ras='';try{ras=sessionStorage.getItem('mc_rasc')||''
   o.querySelector('#lgC').onclick=()=>{const i=o.querySelector('#lgE'),em=i.value.trim().toLowerCase();if(!em||!i.checkValidity()){o.querySelector('#lgR').textContent='Digite seu e-mail primeiro.';i.focus();return}const k=o.querySelector('#lgK');if(k&&k.checked)marcaAceite(em);showCode(em)};
   robo58(o);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();if(!caixaOk())return;const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('#lgF button');b.disabled=true;b.textContent='Enviando…';
-    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,captchaToken:await prova58(),data:{lang:window.LANG||'en'}}});
+    const {error}=await pedeCod(em,await prova58());
     if(error){b.disabled=false;b.textContent='Enviar código de acesso';o.querySelector('#lgR').textContent=errPt(error);return}
     if(window.medir)window.medir('codigo');localStorage.setItem('mc_email',em);guardaCod(em);if(!aceitou)marcaAceite(em);
     showCode(em)}}
 function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu e-mail</h1><p>Mandamos para <b>${esc(em)}</b> um código de 6 dígitos. Digite aqui, ou toque no link do e-mail neste mesmo aparelho. Olhe também o spam.</p>
   <form id="cdF"><label for="cdI">Código</label><input id="cdI" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required>
-  <button type="submit">Entrar</button><div class="er" id="cdR">${esc(msg||'')}</div></form><button class="sec" id="lgB" type="button">Usar outro e-mail ou pedir de novo</button>`);
+  <button type="submit">Entrar</button><div class="er" id="cdR">${esc(msg||'')}</div></form><button class="sec" id="cdN" type="button"></button><button class="sec" id="lgB" type="button">${T3('Usar outro e-mail','Use another email','Usar otro correo')}</button>
+  <p class="lgl">${T3('Não chegou? Escreva para','Didn’t get it? Write to','¿No llegó? Escribe a')} <a href="mailto:contato@scentavie.com?subject=${encodeURIComponent(T3('Não recebi o código','I did not get my code','No recibí el código'))}">contato@scentavie.com</a></p>`);
+  // pedir outro código sem sair daqui; o servidor só aceita um pedido por minuto
+  const nv=o.querySelector('#cdN'),rN=o.querySelector('#cdR'),diz=(t,bom)=>{rN.classList.toggle('bom',!!bom);rN.textContent=t};let rodando=false;
+  const conta=()=>{if(!nv.isConnected||rodando)return;let t=0;try{const j=JSON.parse(localStorage.getItem(COD)||'null');if(j&&j.em===em)t=j.t}catch(e){}
+    const f=Math.min(60,Math.ceil((t+6e4-Date.now())/1000));nv.disabled=f>0;nv.textContent=T3('Enviar outro código','Send another code','Enviar otro código')+(f>0?` (${f} s)`:'');if(f>0)setTimeout(conta,1000)};conta();
+  nv.onclick=async()=>{let pd=null;try{pd=JSON.parse(localStorage.getItem(APD)||'null')}catch(e){}
+    if(!aceiteAqui()&&!(pd&&pd.em===em&&pd.t===ACT.t)){showLogin(T3('Marque a caixa dos Termos e peça o código.','Tick the Terms box and ask for the code.','Marca la casilla de los Términos y pide el código.'));return}
+    rodando=true;nv.disabled=true;nv.textContent=T3('Enviando…','Sending…','Enviando…');diz('');if(!o.querySelector('#lgT'))robo58(o);
+    let error;try{({error}=await pedeCod(em,await prova58()))}catch(e){error=e}rodando=false;if(!nv.isConnected)return;
+    if(!error){guardaCod(em);diz(T3('Mandamos outro código. Use o mais novo.','We sent another code. Use the newest one.','Enviamos otro código. Usa el más nuevo.'),1)}else diz(errPt(error));conta()};
   o.querySelector('#lgB').onclick=()=>{try{localStorage.removeItem(COD)}catch(e){}showLogin()};
   o.querySelector('#cdF').onsubmit=async e=>{e.preventDefault();const t=o.querySelector('#cdI').value.replace(/\D/g,''),b=o.querySelector('#cdF button');b.disabled=true;b.textContent='Entrando…';
     const {data,error}=await sb.auth.verifyOtp({email:em,token:t,type:'email'});
-    if(error||!data.session){b.disabled=false;b.textContent='Entrar';o.querySelector('#cdR').textContent=errPt(error||'Código errado ou vencido.');return}
+    if(error||!data.session){b.disabled=false;b.textContent='Entrar';diz(errPt(error||'Código errado ou vencido.'));return}
     entrou(data.session)}}
 function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋</h1><p>Se quiser, personalize o app. Nada aqui é obrigatório.</p>
   <form id="pfF"><label for="pfN">Como você quer ser chamado?</label><input id="pfN" maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}">

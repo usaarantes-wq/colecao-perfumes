@@ -941,3 +941,12 @@ html[data-cl]:not(.lp45) body #view .ch68:not(#a#a){background-color:#e6edda!imp
 html[data-cl]:not(.lp45) body #view :is(.co68,.ch68):not(#a#a){justify-content:flex-start;padding:6px 16px!important;text-align:left}
 #view :is(.co68,.ch68)::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid var(--ac,#475b3b);border-width:2px 2px 0 0;transform:rotate(45deg)}
 html:not(.lp45) body #view .dash .dsec:has(.ch68){margin-bottom:28px}
+
+/* consertos para assinar (28/12): usar os dois hoje, baixar a coleção, falar com a gente */
+.us78{grid-column:1/-1;min-height:48px;border-radius:12px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+html[data-cl]:not(.lp45) body .pr46 .us78{margin:0 14px 14px;background:var(--bt);color:#fff;border:1.5px solid var(--bt)}
+html[data-cl]:not(.lp45) body .pr46 .us78.on{background:transparent;color:var(--ik,#2f3d28)}
+html[data-cl]:not(.lp45) body .pr46:has(.us78) .ps46{background:transparent!important;color:var(--ik,#2f3d28)!important;border:1px solid var(--bt)!important}
+.ln76.bx76 i{width:9px;height:9px;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);box-shadow:none}
+html[data-cl]:not(.lp45) body #view .ls76 a.ln76{text-decoration:none;color:inherit}
+.pe78 a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
