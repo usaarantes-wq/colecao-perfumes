@@ -4,8 +4,8 @@
 const SB_URL='https://wofgxkayyqykogxnzapq.supabase.co',SB_KEY='sb_publishable_JSTrOXKkF8jSqMTH6HAX6g_nC20xTBY';
 // Lê o retorno do link do e-mail ANTES de o app mexer no endereço (#...)
 const H=new URLSearchParams(location.hash.slice(1));
-const back={at:H.get('access_token'),rt:H.get('refresh_token'),err:H.get('error_description')};
-if(back.at||back.err)history.replaceState(null,'',location.pathname+location.search);
+const back={at:H.get('access_token'),rt:H.get('refresh_token'),err:H.get('error_description'),gt:H.get('id_token'),gs:H.get('state'),ge:H.get('error')};
+if(back.at||back.err||back.gs)history.replaceState(null,'',location.pathname+location.search);
 // Sessão guardada em dois lugares (localStorage + IndexedDB): o iPhone às vezes perde um deles no app da Tela de Início
 const SKEY='sb-wofgxkayyqykogxnzapq-auth-token';
 const IDB=(()=>{let p;const db=()=>p||(p=new Promise((ok,no)=>{try{const r=indexedDB.open('scentavie',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
@@ -56,7 +56,10 @@ const css=`#lg{position:fixed;inset:0;z-index:9999;display:flex;align-items:cent
 #lg .lgl{font-size:12.5px;color:#C5CFC8;margin:14px 0 0;text-align:center}#lg .lgl a{color:#E3C98F}
 #lg .brand{display:block;width:150px;height:auto;margin:0 auto 14px}#lg .brand+p{text-align:center}
 #lg label.lgk{display:flex;gap:12px;align-items:center;min-height:48px;margin:14px 0 0;font-size:14px;line-height:1.4;cursor:pointer}#lg .lgk input{flex:none;width:24px;height:24px;margin:0;padding:0;accent-color:#6c4ce0}
-#lg{overflow:auto;align-items:flex-start}#lg .bx{margin:auto;flex:none}#lg .lgk span{color:#F7F1E6}#lg .brand:has(~#lgF .lgk){width:104px}
+#lg{overflow:auto;align-items:flex-start}#lg .bx{margin:auto;flex:none}#lg .lgk span{color:#F7F1E6}#lg .brand:has(~#lgF .lgk),#lg .brand:has(~.lgk){width:104px}
+#lg button.lgg{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:10px;padding:0 12px;background:#fff;border:1px solid #747775;color:#1F1F1F;font:500 16px/20px "Google Sans",Roboto,Figtree,system-ui,sans-serif}#lg .lgg svg{flex:none}#lg .lgg:active{background:#eceff1}#lg .lgg:focus-visible{outline:3px solid #E3C98F;outline-offset:2px}
+#lg #lgGr{margin-top:8px;min-height:0;text-align:center}#lg #lgGr:empty{display:none}
+#lg p.lgo{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:13.5px;color:#C5CFC8}#lg .lgo:before,#lg .lgo:after{content:"";flex:1;height:1px;background:rgba(247,241,230,.22)}
 #lg .lgk+.er{margin-top:4px;min-height:0}#lg .lgv{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;font-size:13.5px}#lg .lgv a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 #lg .er.bom{color:#a5dcbc}#lg button:disabled{opacity:.6;cursor:default}#lg .er{color:#ffb36b;font-size:14px;margin-top:10px;min-height:1em}#lg .ok{font-size:44px;text-align:center;margin-bottom:4px}`;
 function box(html){if(window.lp45)window.lp45.fecha();let o=document.getElementById('lg');if(!o){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);o=document.createElement('div');o.id='lg';document.body.appendChild(o)}o.innerHTML='<div class="bx">'+html+'</div>';return o}
@@ -104,14 +107,36 @@ async function confereAceite(){const em=PERFIL.email.toLowerCase(),feito=uid+'|'
     await showAceite();marcaAceite(em);pd={p:ACT.p}}
   com(sb.rpc('aceitar_termos',{p_termos:ACT.t,p_privacidade:pd.p,p_idioma:window.LANG||'en'}),15).then(({error})=>{if(error)alog('aceite',error.message);else guarda()},()=>{})}
 const T3=(pt,en,es)=>({pt,es})[window.LANG]||en;
+// ---------- Entrar com o Google (opcional; o código por e-mail continua) ----------
+// GID = identificação pública do app no Google (não é segredo). Vazio = o botão não aparece.
+// O Google devolve a pessoa direto para scentavie.com com um comprovante, que o Supabase confere. st e no provam que o pedido saiu deste aparelho.
+const GID='',GOG='mc_gog',GMIN=20;
+// o Google recusa entrar dentro do navegador de outros apps (Instagram, Facebook, TikTok): lá fica só o código
+const gTem=()=>!!GID&&/^(scentavie\.com|localhost|127\.0\.0\.1)$/.test(location.hostname)&&!!(window.crypto&&crypto.subtle)&&!/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Pinterest|Line\/|; wv\)/i.test(navigator.userAgent);
+const gSorte=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function gVai(ac){const st=gSorte(),no=gSorte(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(no)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem(GOG,JSON.stringify({st,no,t:Date.now(),ac:!!ac}));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email',state:st,nonce:h,prompt:'select_account',hl:window.LANG||'en'}))}
+// volta do Google: devolve a sessão, ou a frase que a tela de entrada mostra
+async function gVolta(){let g=null;try{g=JSON.parse(localStorage.getItem(GOG)||'null');localStorage.removeItem(GOG)}catch(e){}
+  if(!g||g.st!==back.gs||Date.now()-g.t>GMIN*6e4){alog('google','pedido que nao saiu daqui');return {msg:T3('A entrada com o Google venceu. Tente de novo.','Your Google sign-in timed out. Try again.','La entrada con Google venció. Inténtalo de nuevo.')}}
+  if(!back.gt){alog('google',back.ge);return {msg:back.ge==='access_denied'?T3('Você saiu da tela do Google sem entrar. Tente de novo ou use o código por e-mail.','You left the Google screen without signing in. Try again or use the e-mail code.','Saliste de la pantalla de Google sin entrar. Inténtalo de nuevo o usa el código por correo.'):gErro()}}
+  box(`<h1>${T3('Entrando…','Signing you in…','Entrando…')}</h1><p>${T3('O Google confirmou. Só um instante.','Google confirmed. One moment.','Google confirmó. Un momento.')}</p>`);
+  let data,error;try{({data,error}=await Promise.race([sb.auth.signInWithIdToken({provider:'google',token:back.gt,nonce:g.no}),espera(20000).then(()=>({error:{message:'network'}}))]))}catch(e){error=e}
+  if(error||!data||!data.session){const m=(error&&error.message)||'';alog('google',m);return {msg:/fetch|network/i.test(m)?errPt('network'):gErro()}}
+  const em=(data.session.user.email||'').toLowerCase();try{localStorage.setItem('mc_email',em)}catch(e){}if(g.ac)marcaAceite(em);return {s:data.session}}
+const gErro=()=>T3('O Google não confirmou agora. Tente de novo ou use o código por e-mail.','Google couldn’t confirm this time. Try again or use the e-mail code.','Google no confirmó esta vez. Inténtalo de nuevo o usa el código por correo.');
+const gBotao=msg=>`<button type="button" class="lgg" id="lgG"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>${T3('Continuar com o Google','Continue with Google','Continuar con Google')}</span></button><div class="er" id="lgGr" role="alert">${esc(msg||'')}</div><p class="lgo"><span>${T3('ou com o seu e-mail','or with your e-mail','o con tu correo')}</span></p>`;
 const pedeCod=(em,prova)=>sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,captchaToken:prova,data:{lang:window.LANG||'en'}}});
-function showLogin(msg){let ras='';try{ras=sessionStorage.getItem('mc_rasc')||''}catch(e){}const last=ras||localStorage.getItem('mc_email')||'',aceitou=aceiteAqui();
+function showLogin(msg,deG){let ras='';try{ras=sessionStorage.getItem('mc_rasc')||''}catch(e){}const last=ras||localStorage.getItem('mc_email')||'',aceitou=aceiteAqui(),gg=gTem();
   const velho=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/(^|\.)scentavie\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
-  const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>Entre com seu e-mail. Mandamos um código para você entrar, sem senha.</p>
-  <form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">${aceitou?'':caixaAceite()}
-  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(msg||'')}</div></form><button class="sec" id="lgC" type="button">Já tenho o código</button>${window.linha54?window.linha54():''}${aceitou?`<p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`:''}`),caixaOk=ligaCaixa(o);
+  const o=box(`<img class="brand" src="logo-login.svg" alt="Scentavie" width="150" height="156">${velho?'<p class="er">Este ícone é do endereço antigo. Abra scentavie.com no Safari e adicione à Tela de Início de novo, para o app lembrar do seu login.</p>':''}<p>${gg?T3('Entre com o Google ou receba um código no e-mail. Sem senha.','Sign in with Google or get a code by e-mail. No password.','Entra con Google o recibe un código en tu correo. Sin contraseña.'):'Entre com seu e-mail. Mandamos um código para você entrar, sem senha.'}</p>
+  ${gg?(aceitou?'':caixaAceite())+gBotao(deG?msg:''):''}<form id="lgF"><label for="lgE">Seu e-mail</label><input id="lgE" type="email" autocomplete="email" inputmode="email" required value="${esc(last)}" placeholder="voce@exemplo.com">${aceitou||gg?'':caixaAceite()}
+  <button type="submit">Enviar código de acesso</button><div class="er" id="lgR">${esc(deG&&gg?'':msg||'')}</div></form><button class="sec" id="lgC" type="button">Já tenho o código</button>${window.linha54?window.linha54():''}${aceitou?`<p class="lgl">Ao entrar, você concorda com os <a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`:''}`),caixaOk=ligaCaixa(o);
   o.querySelector('#lgE').oninput=e=>{try{sessionStorage.setItem('mc_rasc',e.target.value.trim())}catch(x){}}; // abriu os Termos e o celular recarregou a página: o e-mail digitado volta
   o.querySelector('#lgC').onclick=()=>{const i=o.querySelector('#lgE'),em=i.value.trim().toLowerCase();if(!em||!i.checkValidity()){o.querySelector('#lgR').textContent='Digite seu e-mail primeiro.';i.focus();return}const k=o.querySelector('#lgK');if(k&&k.checked)marcaAceite(em);showCode(em)};
+  if(gg){const b=o.querySelector('#lgG'),R=o.querySelector('#lgGr');
+    b.onclick=async()=>{if(!caixaOk())return;R.textContent='';b.disabled=true;setTimeout(()=>{b.disabled=false},6000);try{await gVai(!aceitou)}catch(e){alog('google',e&&e.message);b.disabled=false;R.textContent=gErro()}}}
   robo58(o);
   o.querySelector('#lgF').onsubmit=async e=>{e.preventDefault();if(!caixaOk())return;const em=o.querySelector('#lgE').value.trim().toLowerCase(),b=o.querySelector('#lgF button');b.disabled=true;b.textContent='Enviando…';
     const {error}=await pedeCod(em,await prova58());
@@ -149,8 +174,9 @@ function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋<
 
 async function lePerfil(){const r=await ler1(()=>sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle());if(r.ok&&r.data){PERFIL.nome=r.data.nome||'';PERFIL.cidade=r.data.cidade||''}return r}
 async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq('user_id',uid).maybeSingle()),pl=r.data;PERFIL.planoErro=!r.ok;if(!r.ok){PERFIL.plano=PERFIL.plano||'gratis';return r}
-  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;PERFIL.assina=false;PERFIL.pagoAte=null;PERFIL.cliente=!!(pl&&pl.stripe_customer);
-  if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;const nv='pago_plano' in pl,pa=nv?pl.pago_ate:(pl.stripe_sub?pl.ate:null);PERFIL.assina=!!((nv?/^(plus|pro)$/.test(pl.pago_plano||''):pl.stripe_sub&&pl.plano!=='gratis')&&(!pa||new Date(pa)>new Date()));PERFIL.pagoAte=PERFIL.assina?pa:null;PERFIL.cancela=PERFIL.assina&&!!pl.cancela;PERFIL.anual=!!(PERFIL.assina&&pa&&new Date(pa)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
+  PERFIL.plano='gratis';PERFIL.admin=false;PERFIL.ate=null;PERFIL.cancela=false;PERFIL.anual=false;PERFIL.assina=false;PERFIL.avulso=false;PERFIL.pagoAte=null;PERFIL.cliente=!!(pl&&pl.stripe_customer);
+  if(pl){PERFIL.admin=!!pl.admin;PERFIL.ate=pl.ate||null;const nv='pago_plano' in pl,pa=nv?pl.pago_ate:(pl.stripe_sub?pl.ate:null);PERFIL.assina=!!((nv?/^(plus|pro)$/.test(pl.pago_plano||''):pl.stripe_sub&&pl.plano!=='gratis')&&(!pa||new Date(pa)>new Date()));PERFIL.pagoAte=PERFIL.assina?pa:null;PERFIL.avulso=PERFIL.assina&&nv&&!pl.stripe_sub; // 1 ano pago de uma vez: acaba sozinho, não há assinatura para cancelar
+   PERFIL.cancela=PERFIL.assina&&!!pl.cancela;PERFIL.anual=!!(PERFIL.assina&&pa&&new Date(pa)-Date.now()>45*864e5);PERFIL.plano=pl.ate&&new Date(pl.ate)<new Date()?'gratis':(pl.plano||'gratis')}return r}
 window.relePlano=async()=>{if(!uid)return false;const r=await lePlano();dispatchEvent(new Event('perfil33'));return r.ok};
 let LENTA60=false; // a rede já mostrou que está ruim: abre a cópia do aparelho sem esperar de novo
 async function entrou(session,cp){if(started)return;started=true;if(window.lp45)window.lp45.fecha();uid=session.user.id;PERFIL.email=session.user.email||'';COPIA46=cp=cp||await lerCopia46(uid);liga46();
@@ -183,7 +209,7 @@ window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
   try{await limpaCopia46()}catch(e){}try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
 // sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
-window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',APD,FKEY,'mc_loc','mc_wx','mc_geo','mc_err','mc_sug47','mc_passeio','mc_pres','mc_authlog','mc_dfoto',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
+window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',APD,FKEY,'mc_loc','mc_wx','mc_geo','mc_err','mc_sug47','mc_passeio','mc_pres','mc_authlog','mc_dfoto',COD,GOG].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{await limpaCopia46()}catch(e){}try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
 window.sairTodos58=async()=>{const {error}=await com58(sb.auth.signOut({scope:'global'}));if(error)throw error;await window.sairConta()};
 const com58=p=>Promise.race([p,espera(10000).then(()=>({error:new Error('demorou')}))]);
@@ -198,6 +224,7 @@ function perguntaConta(em){return new Promise(res=>{const o=box(`<h1>Entrar nest
   const f=v=>{o.remove();res(v)};o.querySelector('#lkS').onclick=()=>f(true);o.querySelector('#lkN').onclick=()=>f(false)})}
 async function boot(){
   if(back.at&&back.rt&&await contaDoLink()){const {data,error}=await sb.auth.setSession({access_token:back.at,refresh_token:back.rt});if(error){showLogin(errPt(error));return}return entrou(data.session)}
+  let gmsg='';if(back.gs){const g=await gVolta();if(g.s)return entrou(g.s);gmsg=g.msg}
   let session=null,us46=null,cp46=null;try{us46=JSON.parse(await STORE.getItem(SKEY)||'null')?.user;if(us46&&us46.id)cp46=await lerCopia46(us46.id)}catch(e){}
   const sem46=()=>entrou({user:us46},cp46);if(cp46&&!navigator.onLine)return sem46();
   try{({data:{session}}=await (cp46?Promise.race([sb.auth.getSession(),espera(4000).then(()=>({data:{session:null}}))]):sb.auth.getSession()))}catch(e){alog('getSession',e&&e.message)}
@@ -208,6 +235,7 @@ async function boot(){
       const {data,error}=await (cp46?Promise.race([sb.auth.refreshSession({refresh_token:rt}),espera(3000).then(()=>({error:{message:'demorou'}}))]):sb.auth.refreshSession({refresh_token:rt}));session=data&&data.session;
       if(!session){alog('refresh',error&&error.message);if(error&&/invalid|not found|already used|revoked|expired/i.test(error.message||''))break;if(cp46)return sem46();await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
   if(session)return entrou(session);
+  if(gmsg){showLogin(gmsg,1);return}
   if(back.err){showLogin(errPt(back.err));return}
   {const em=codAberto();if(em){showCode(em);return}} // voltou do e-mail e o app recarregou: abre direto onde digita o código
   try{if(window.lp45)await window.lp45.espera()}catch(e){} // página de entrada: segue quando tocar em Começar ou Entrar
