@@ -585,12 +585,17 @@ html[data-cl]:not(.lp45) body #view .b22:not(.p){background-color:#fdfbf5!import
 html[data-cl]:not(.lp45) body #stats{align-items:center}
 html[data-cl]:not(.lp45) body #stats:has(.st46){margin-bottom:12px}
 html[data-cl]:not(.lp45) body #fBtn[aria-expanded=true]{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
-html[data-cl]:not(.lp45) body.fopen .bar :is(#fMore>*){order:2}
+html[data-cl]:not(.lp45) body.fopen .bar #fMore{order:2}
 html[data-cl]:not(.lp45) body .cbar:not(:has([data-clima]:not([data-clima=pendente]))){display:none!important}
 html[data-cl]:not(.lp45) body #panel .uhb button.on{background-color:#e3ebd8!important;border:1px solid #9fae8d!important;color:var(--ik)!important}
 html[data-cl]:not(.lp45) body .g68 b{min-height:2.4em}
 html[data-cl]:not(.lp45) body .us68 .fi68{gap:4px}
 html[data-cl]:not(.lp45) body .fi68 span:not(.ph){letter-spacing:-.02em}
+@keyframes fmisto{from{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:no-preference){html[data-cl]:not(.lp45) body.fopen .bar #fMore>*{animation:fmisto .22s cubic-bezier(.23,1,.32,1)}}
+html[data-cl]:not(.lp45) body .bar :is(#fBtn,#vMode){border-radius:14px 6px 14px 6px!important}
+html[data-cl]:not(.lp45) body #panel .uhb button{border-radius:22px 9px 22px 9px!important}
+html[data-cl]:not(.lp45) body .bar select:not(#a#a#a){appearance:none;-webkit-appearance:none;padding-right:30px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333291f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/17px!important}
 /* 28/12: cadastro em dois passos (c70) e edição com o essencial à vista (e70) */
 #panel:has(>:is(#pf,.scv))>.shf{display:none}
 #pf.c70{gap:12px}
