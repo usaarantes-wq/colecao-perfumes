@@ -3552,7 +3552,6 @@ function renderInicio(){
     seta:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
     baixo:'<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'};
   const mono=t=>`<span class="dmono">${esc(String(t||'?').trim().charAt(0).toUpperCase())}</span>`;
-  let pd=null,pn=null;try{const a=ranking('dia')||[];pd=a.length?a[(skip.dia0||0)%a.length].p:null}catch(e){}try{const a=ranking('noite')||[];pn=a.length?a[(skip.noite0||0)%a.length].p:null}catch(e){}
   const tile=(p,k)=>{const src=p?hvSrc(p):'';return `<a class="dtile ${k}" href="#hoje"><span class="dtl">${k==='dia'?IC.sol:IC.lua}${k==='dia'?'Dia':'Noite'}</span>${p?`<span class="dimg">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:mono(p.nome)}</span><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>`:'<small>Sem sugestão</small>'}</a>`};
   const wx=WX&&WX.c!=null?`<span class="dwx">${gr45(WX.c)}<small>${esc(wd45(WX.desc))}</small></span>`:chipLocal22();
   let H=`<div class="db dash p${DPAL}">`;
@@ -3569,7 +3568,7 @@ function renderInicio(){
    </div>
    </section>`;
   H+=`</div>`;
-  $('#view').innerHTML=H;if(HV==='3')hvTint()}
+  $('#view').innerHTML=H;{const o=$('#view .occ .on');if(o){const c=o.parentNode,r=o.getBoundingClientRect(),f=c.getBoundingClientRect();if(r.right>f.right-16)c.scrollLeft+=r.right-f.right+40}}if(HV==='3')hvTint()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='radar'||g.dataset.go==='promo'){e.preventDefault();const r=$(g.dataset.go==='promo'?'#dbPromo':'#dbRadar');if(r)r.scrollIntoView({behavior:'smooth'})}return}
   const m=e.target.closest('[data-gomarca]');if(m){$('#fMarca').value=m.dataset.gomarca;location.hash='#colecao';shown=60;render()}});
 function renderHoje(){
