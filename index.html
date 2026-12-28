@@ -5256,16 +5256,16 @@ const an=(e,k,d,o)=>{try{return e&&e.animate(k,{duration:d,easing:EO,...o})}catc
 const tema=()=>{const m=$('meta[name=theme-color]');if(m)m.content=ok()?getComputedStyle(R).getPropertyValue('--hd').trim():'#34322d'};
 new MutationObserver(tema).observe(R,{attributes:true,attributeFilter:['data-cl']});tema();
 const ORD=['inicio','colecao','desejos','descobrir','mais'];let vista=location.hash.slice(1)||'inicio';
-const frasco=()=>an($('.h22 .im img')||$('.h22 .im .dmono'),[{opacity:0,transform:'translateY(26px) scale(.94)'},{opacity:1,transform:'none'}],420,{delay:50,fill:'backwards'});
-// os blocos da tela chegam em sequência, do lado para onde se foi, e o botão principal se abre
-const entra=s=>{let c=$('#view');while(c&&c.children.length===1)c=c.firstElementChild;if(!c)return;let k=0;for(const x of c.children){if(!x.offsetHeight||x.matches('style,script'))continue;if(k>5||x.getBoundingClientRect().top>innerHeight)break;an(x,[{opacity:.12,translate:s*40+'px 0'},{opacity:1,translate:'0 0'}],300,{delay:[0,45,80,110,135,155][k],fill:'backwards'});k++}
-  [...document.querySelectorAll('#view :is(.h22 .us,.c68 .us,.b22.p,.v3 .use):not(.on)')].filter(x=>x.offsetWidth&&x.getBoundingClientRect().top<innerHeight).slice(0,2).forEach((b,k)=>an(b,[{clipPath:'inset(0 100% 0 0 round 22px 9px)'},{clipPath:'inset(0 0 0 0 round 22px 9px)'}],420,{delay:120+k*70,fill:'backwards',easing:'cubic-bezier(.77,0,.175,1)'}))};
-addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'inicio',s=ORD.indexOf(v)>=ORD.indexOf(vista)?1:-1;if(v===vista)return;vista=v;if(!ok())return;setTimeout(tema);if(calmo.matches){an($('#view'),[{opacity:0},{opacity:1}],160);return}
+const frasco=()=>an($('.h22 .im img')||$('.h22 .im .dmono'),[{opacity:0,transform:'translateY(26px) scale(.94)'},{opacity:1,transform:'none'}],300,{delay:40,fill:'backwards'});
+// os blocos da tela chegam em sequência, do lado para onde se foi
+const entra=s=>{let c=$('#view');while(c&&c.children.length===1)c=c.firstElementChild;if(!c)return;let k=0;for(const x of c.children){if(!x.offsetHeight||x.matches('style,script'))continue;if(k>5||x.getBoundingClientRect().top>innerHeight)break;an(x,[{opacity:.3,translate:s*28+'px 0'},{opacity:1,translate:'0 0'}],240,{delay:[0,30,55,75,90,105][k],fill:'backwards'});k++}};
+let voo=null,tocou=-1e4;addEventListener('touchmove',()=>{if(voo)voo.cancel()},{passive:true,capture:true});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'inicio',s=ORD.indexOf(v)>=ORD.indexOf(vista)?1:-1;if(voo)voo.cancel();if(v===vista)return;vista=v;if(!ok()||performance.now()-tocou>700)return;setTimeout(tema);if(calmo.matches){an($('#view'),[{opacity:0},{opacity:1}],160);return}
   entra(s);an($('#hi'),[{opacity:0,translate:s*24+'px 0'},{opacity:1,translate:'0 0'}],300);if(v==='inicio')frasco()});
 // a foto de um elemento: endereço e lugar na tela
 const foto=e=>{const i=e&&(e.matches('.ph,img')?e:e.querySelector('.ph.pimg,.dthumb img,img'));if(!i)return null;const q=i.getBoundingClientRect(),cs=getComputedStyle(i),im=i.tagName==='IMG',m=k=>(im||/^content/.test(cs.backgroundOrigin)?parseFloat(cs['padding'+k])||0:0)+(parseFloat(cs['border'+k+'Width'])||0),z=im?1:(/^(\d+)%/.exec(cs.backgroundSize)||[,100])[1]/100,w=(q.width-m('Left')-m('Right'))*z,h=(q.height-m('Top')-m('Bottom'))*z,r=new DOMRect(q.left+(q.width-w)/2,q.top+(q.height-h)/2,w,h);if(!r.width||r.bottom<0||r.top>innerHeight)return null;const u=i.tagName==='IMG'?i.src:(getComputedStyle(i).backgroundImage.match(/url\("(.*?)"\)/)||[])[1];return u?{i,r,u}:null};
 // voa uma cópia da foto; quem recebe só aparece quando ela chega
-let voo=null;const voa=(de,para,ms)=>{if(voo){voo.cancel();voo=null}const g=new Image();g.src=de.u;g.alt='';const h=para.r;g.style.cssText=`position:fixed;z-index:60;pointer-events:none;left:${h.left}px;top:${h.top}px;width:${h.width}px;height:${h.height}px;object-fit:contain;transform-origin:0 0;mix-blend-mode:multiply`;document.documentElement.append(g);
+const voa=(de,para,ms)=>{if(voo){voo.cancel();voo=null}const g=new Image();g.src=de.u;g.alt='';const h=para.r;g.style.cssText=`position:fixed;z-index:60;pointer-events:none;left:${h.left}px;top:${h.top}px;width:${h.width}px;height:${h.height}px;object-fit:contain;transform-origin:0 0;background:#fff;border-radius:14px`;document.documentElement.append(g);
   const e=Math.min(de.r.width/h.width,de.r.height/h.height),x=de.r.left+(de.r.width-h.width*e)/2-h.left,y=de.r.top+(de.r.height-h.height*e)/2-h.top,a=an(g,[{transform:`translate(${x}px,${y}px) scale(${e})`},{transform:'none'}],ms,{easing:'cubic-bezier(.32,.72,0,1)'});
   const some=an(para.i,[{opacity:0},{opacity:0}],ms);const fim=()=>{g.remove();some&&some.cancel()};if(!a)return fim();a.onfinish=a.oncancel=fim;voo=a};
 const pares=()=>((document.querySelector('#par46 .lp46')||document.createElement('i')).querySelectorAll('.pf46')).forEach((p,k)=>{if(k>3)return;const [a,b]=p.querySelectorAll('button'),o={delay:70+k*60,fill:'backwards'};an(a,[{opacity:0,transform:'translateX(-46px) rotate(-5deg)'},{opacity:1,transform:'none'}],420,o);an(b,[{opacity:0,transform:'translateX(46px) rotate(5deg)'},{opacity:1,transform:'none'}],420,o);an(p.querySelector('i'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],200,{delay:o.delay+260,fill:'backwards'})});
@@ -5280,7 +5280,7 @@ const grandes=()=>[...document.querySelectorAll('#view .h22 .im,#view .c68 .im,#
 const sai=(o)=>{const g=new Image();g.src=o.u;g.alt='';g.style.cssText=`position:fixed;z-index:59;pointer-events:none;left:${o.r.left}px;top:${o.r.top}px;width:${o.r.width}px;height:${o.r.height}px;object-fit:contain;mix-blend-mode:multiply`;R.append(g);const a=an(g,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-34px) rotate(-4deg)'}],240);if(a)a.onfinish=a.oncancel=()=>g.remove();else g.remove()};
 const troca=(A,B,de)=>B.forEach((n,k)=>{const v=A[k];if(!n||!v||v.u===n.u)return;sai(v);const tx=n.i.closest('.h22,.v3,.c68');if(de)voa(de,n,340);else an(n.i,[{opacity:0,transform:'translateX(38px) rotate(4deg)'},{opacity:1,transform:'none'}],320,{delay:60,fill:'backwards'});
   if(tx)tx.querySelectorAll('.tx>b,.tx>small,.v3tx b,.v3tx small,:scope>b,:scope>small').forEach((t,j)=>an(t,[{opacity:0,translate:'18px 0'},{opacity:1,translate:'0 0'}],260,{delay:70+j*35,fill:'backwards'}))});
-addEventListener('click',e=>{if(!ok()||!e.target.closest)return;const t=e.target,on=aberta(),h0=$('#panel').firstElementChild,mais=t.closest('[data-mais46]');
+addEventListener('click',e=>{tocou=performance.now();if(!ok()||!e.target.closest)return;const t=e.target,on=aberta(),h0=$('#panel').firstElementChild,mais=t.closest('[data-mais46]');
   const tt0=($('.tt67')||{}).textContent;const G=on?[]:grandes(),mini=t.closest('[data-troca67]'),usa=t.closest(':is(.h22,.c68) [data-a=usar]'),mes=t.closest('[data-cal]'),daqui=usa&&foto(usa.closest('.h22,.c68').querySelector('.im')),vis=location.hash;const el=t.closest('.lr,.drow,.im,.sg button,.pf46 button,.rdr,[data-det],[data-open]'),de=on?grande():null,org=foto(el&&el.closest('#panel,#view')?el:null);
   const at=el&&[...el.attributes].find(a=>/^data-(id|det|wopen|open|dp)$/.test(a.name));
   const depois=()=>{const o2=aberta(),mudou=$('#panel').firstElementChild!==h0;if(calmo.matches){if(o2!==on)an(o2?$('#panel'):$('#rol'),[{opacity:0},{opacity:1}],160);return}
@@ -5288,7 +5288,7 @@ addEventListener('click',e=>{if(!ok()||!e.target.closest)return;const t=e.target
     else if(!o2&&!on&&location.hash===vis&&($('.tt67')||{}).textContent!==tt0)entra($('.tt67')?1:-1);
     else if(!o2&&!on&&location.hash===vis){const N=grandes();troca(G,N,MI);
       if(mes)document.querySelectorAll('.cal .g7').forEach(g=>an(g,[{opacity:.1,translate:(+mes.dataset.cal)*34+'px 0'},{opacity:1,translate:'0 0'}],280));
-      if(daqui){const d=document.querySelector('#view .dd.today'),f=d&&foto([...d.querySelectorAll('.ph')].pop());if(!f){const c=document.querySelector(`#view [data-c68="${usa.dataset.per}"] .im`);an(c,[{scale:1},{scale:1.09,offset:.4},{scale:1}],380)}if(f){voa(daqui,f,460);an(d,[{scale:1},{scale:1.08},{scale:1}],340,{delay:380})}}}setTimeout(tema)};
+      if(daqui){const d=document.querySelector('#view .dd.today'),f=d&&foto([...d.querySelectorAll('.ph')].pop());if(!f){const c=document.querySelector(`#view [data-c68="${usa.dataset.per}"] .im`);an(c,[{scale:1},{scale:1.09,offset:.4},{scale:1}],380)}if(f){voa(daqui,f,380);an(d,[{scale:1},{scale:1.08},{scale:1}],340,{delay:320})}}}setTimeout(tema)};
   const MI=foto(mini);requestAnimationFrame(depois)},true);
 // voltar pelo gesto do iPhone já tem o movimento do próprio aparelho: aqui não se repete
 addEventListener('load',()=>{if(ok()&&!calmo.matches){entra(1);frasco()}});
@@ -5299,22 +5299,25 @@ const R=document.documentElement,ok=()=>R.dataset.cl&&!R.classList.contains('lp4
 const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),claro=c=>{cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);const [r,g,b,a]=cv.getImageData(0,0,1,1).data;return a<90||r*.3+g*.59+b*.11>140};
 const acha=t=>{const e=t.closest&&t.closest(ALVO);if(!e||e.disabled||!e.closest('#rol,#panel,#gui22,#plx,#toast')||e.closest('nav,.oc,.lp46 .pf46')||(e.tagName==='A'&&getComputedStyle(e).display==='inline')||(!e.classList.contains('tt')&&/url\(/.test(getComputedStyle(e).backgroundImage)))return null;return e};
 const tipo=e=>e.offsetHeight>84||e.matches('.lr,.drow,.rdr,.pn,[data-day],[data-det],[data-troca67]')?'t-l':claro(getComputedStyle(e).backgroundColor)?'t-c':'t-e';
-const limpa=e=>{clearTimeout(e.tt);e.classList.remove('tt','ap','sai','t-l','t-c','t-e');for(const v of ['--tx','--ty','--tr'])e.style.removeProperty(v)};
-const some=e=>{e.classList.remove('ap');e.style.removeProperty('background-color');e.classList.add('sai');e.tt=setTimeout(()=>limpa(e),360)};
+const limpa=e=>{clearTimeout(e.tt);e.classList.remove('tt','ap','sai','t-l','t-c','t-e');for(const v of ['--tx','--ty','--tr','background-color'])e.style.removeProperty(v)};
+const some=e=>{clearTimeout(e.tt);e.classList.remove('ap');e.style.removeProperty('background-color');e.classList.add('sai');e.tt=setTimeout(()=>limpa(e),280)};
 const alcance=(r,x,y)=>Math.ceil(Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y)))+2+'px';
 let P=null;
-const pinta=p=>{const e=p.e,r=e.getBoundingClientRect(),x=p.x-r.left,y=p.y-r.top;p.q=performance.now();limpa(e);p.k=tipo(e);p.c=(e.closest('[data-c68]')||{dataset:{}}).dataset.c68;p.bg=getComputedStyle(e).backgroundColor;e.style.setProperty('--tx',x+'px');e.style.setProperty('--ty',y+'px');e.classList.add('tt',p.k);void e.offsetWidth;e.classList.add('ap');p.dx=x;p.dy=y;p.tr=0;e.style.setProperty('--tr',alcance(r,x,y));p.v=()=>{if(P===p||p.e===e&&e.isConnected){p.tr=parseFloat(getComputedStyle(e).getPropertyValue('--tr'))||p.tr;if(P===p)requestAnimationFrame(p.v)}};requestAnimationFrame(p.v)};
-addEventListener('pointerdown',ev=>{if(!ok()||!ev.isPrimary)return;const e=acha(ev.target);if(!e)return;const p=P={e,x:ev.clientX,y:ev.clientY,q:0};p.t=setTimeout(()=>pinta(p),45)},{passive:true,capture:true});
-addEventListener('pointercancel',()=>{const p=P;P=null;if(p){clearTimeout(p.t);if(p.q)some(p.e)}},true);
+const pinta=p=>{const e=p.e,r=e.getBoundingClientRect(),x=p.x-r.left,y=p.y-r.top;p.q=performance.now();limpa(e);e.dono=p;p.r=r;p.k=tipo(e);p.c=(e.closest('[data-c68]')||{dataset:{}}).dataset.c68;p.bg=getComputedStyle(e).backgroundColor;e.style.setProperty('--tx',x+'px');e.style.setProperty('--ty',y+'px');e.classList.add('tt',p.k);void e.offsetWidth;e.classList.add('ap');p.dx=x;p.dy=y;p.tr=0;e.style.setProperty('--tr',alcance(r,x,y));p.v=()=>{if(P===p||p.e===e&&e.isConnected){p.tr=parseFloat(getComputedStyle(e).getPropertyValue('--tr'))||p.tr;if(P===p)requestAnimationFrame(p.v)}};requestAnimationFrame(p.v)};
+const larga=()=>{const p=P;P=null;if(p){clearTimeout(p.t);if(p.q)some(p.e)}};
+addEventListener('pointerdown',ev=>{larga();if(!ok()||!ev.isPrimary)return;const e=acha(ev.target);if(!e)return;const p=P={e,x:ev.clientX,y:ev.clientY,q:0};p.t=setTimeout(()=>pinta(p),60)},{passive:true,capture:true});
+addEventListener('pointercancel',larga,true);
+// arrastar para rolar a página não é toque
+addEventListener('pointermove',ev=>{if(P&&Math.hypot(ev.clientX-P.x,ev.clientY-P.y)>9)larga()},{passive:true,capture:true});
 // o mesmo botão depois de redesenhado: igual em tudo, menos no que muda com o estado
-const igual=(e,c)=>{if(e.classList.contains('us'))return document.querySelector(c?`[data-c68="${c}"] .us`:'.h22 .us');const d=[...e.attributes].filter(a=>/^data-/.test(a.name)),q=d.map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('');
-  if(q){const L=[...document.querySelectorAll(e.tagName+q)].filter(x=>x.offsetWidth);if(L.length)return L[0]}
+const igual=(e,c,r)=>{if(e.classList.contains('us'))return document.querySelector(c?`[data-c68="${c}"] .us`:'.h22 .us');const d=[...e.attributes].filter(a=>/^data-/.test(a.name)),q=d.map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('');
+  if(q){const L=[...document.querySelectorAll(e.tagName+q)].filter(x=>x.offsetWidth),d=x=>{const q=x.getBoundingClientRect();return Math.hypot(q.left-r.left,q.top-r.top)};if(L.length)return L.sort((a,b)=>d(a)-d(b))[0]}
   return null};
 addEventListener('pointerup',()=>{const p=P;P=null;if(!p)return;clearTimeout(p.t);if(!p.q)pinta(p);
   // enquanto o app não troca o botão, ele segue pintado; se trocar, o novo nasce na mesma cor e clareia
-  let n=0;const passa=()=>{if(!p.e.isConnected){const s=igual(p.e,p.c);if(!s||s===p.e)return;p.e=s;const r=s.getBoundingClientRect(),x=p.dx,y=p.dy;s.style.setProperty('--tx',x+'px');s.style.setProperty('--ty',y+'px');s.style.setProperty('--tr',p.tr+'px');if(p.k!=='t-l')s.style.setProperty('background-color',p.bg,'important');s.style.transition='none';s.classList.add('tt',p.k);void s.offsetWidth;s.style.transition='';s.style.setProperty('--tr',alcance(r,x,y))}
+  let n=0;const passa=()=>{if(p.e.dono!==p)return;if(!p.e.isConnected){const s=igual(p.e,p.c,p.r);if(!s||s===p.e)return;limpa(s);s.dono=p;p.e=s;const r=s.getBoundingClientRect(),x=p.dx,y=p.dy;s.style.setProperty('--tx',x+'px');s.style.setProperty('--ty',y+'px');s.style.setProperty('--tr',p.tr+'px');if(p.k==='t-e')s.style.setProperty('background-color',p.bg,'important');s.style.transition='none';s.classList.add('tt',p.k);void s.offsetWidth;s.style.transition='';s.style.setProperty('--tr',alcance(r,x,y))}
     p.tr=parseFloat(getComputedStyle(p.e).getPropertyValue('--tr'))||0;
-    const f=performance.now()-p.q;if(f<380||n++<2)return requestAnimationFrame(passa);some(p.e)};requestAnimationFrame(passa)},true);
+    const f=performance.now()-p.q;if(f<320||n++<2)return requestAnimationFrame(passa);some(p.e)};requestAnimationFrame(passa)},true);
 })();
 // Sem emoji nos textos do app (28/12): tira o desenho e deixa a palavra; onde o desenho era a informação, entra a palavra. Não mexe em nome de perfume (bdi), em campo que a pessoa escreve nem em texto só com símbolo.
 (()=>{

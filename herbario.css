@@ -552,14 +552,14 @@ html[data-cl]:not(.lp45) body #view .ca51 li:not(.ok) i{border-color:var(--ac)}
 /* 28/12: o botão muda de cor a partir do dedo. Anda junto com "Tinta no toque", no fim do index.html. */
 @property --tr{syntax:'<length>';inherits:false;initial-value:0px}
 @property --tk{syntax:'<color>';inherits:false;initial-value:transparent}
-html[data-cl]:not(.lp45) body .tt:not(#a#a#a){background-image:radial-gradient(circle at var(--tx) var(--ty),var(--tk) var(--tr),transparent calc(var(--tr) + 1px))!important;-webkit-tap-highlight-color:transparent;transition:--tr .3s cubic-bezier(.23,1,.32,1),--tk .12s ease,color .12s ease,scale .16s cubic-bezier(.23,1,.32,1),border-radius .24s cubic-bezier(.23,1,.32,1)}
+html[data-cl]:not(.lp45) body .tt:not(#a#a#a){background-image:radial-gradient(circle at var(--tx) var(--ty),var(--tk) var(--tr),transparent calc(var(--tr) + 1px))!important;-webkit-tap-highlight-color:transparent;transition:--tr .24s cubic-bezier(.23,1,.32,1),--tk .1s ease,color .08s linear .07s,scale .16s cubic-bezier(.23,1,.32,1),border-radius .24s cubic-bezier(.23,1,.32,1)}
 html[data-cl]:not(.lp45) body .tt.ap:not(#a#a#a){scale:.96}
 html[data-cl]:not(.lp45) body .tt.t-l.ap:not(#a#a#a){scale:.985}
 html[data-cl]:not(.lp45) body .tt.t-e:not(#a#a#a){--tk:var(--ou)}
 html[data-cl]:not(.lp45) body .tt.t-c:not(#a#a#a){--tk:var(--ac)}
 html[data-cl]:not(.lp45) body .tt.t-l:not(#a#a#a){--tk:var(--tn)}
 html[data-cl]:not(.lp45) body .tt:is(.t-e,.t-c):not(.sai):not(#a#a#a),html[data-cl]:not(.lp45) body .tt:is(.t-e,.t-c):not(.sai):not(#a#a#a) :not(option){color:#fff!important}
-html[data-cl]:not(.lp45) body .tt.sai:not(#a#a#a){--tk:transparent;transition:--tk .34s ease,color .1s linear .15s,scale .2s cubic-bezier(.23,1,.32,1),border-radius .24s cubic-bezier(.23,1,.32,1)}
+html[data-cl]:not(.lp45) body .tt.sai:not(#a#a#a){--tk:transparent;transition:--tk .26s ease,color .08s linear .11s,scale .2s cubic-bezier(.23,1,.32,1),border-radius .24s cubic-bezier(.23,1,.32,1)}
 @media (prefers-reduced-motion:reduce){html[data-cl]:not(.lp45) body .tt:not(#a#a#a){scale:1!important;transition:--tk .16s ease,color .16s ease}}
 @media (hover:hover) and (pointer:fine){html[data-cl]:not(.lp45) body :is(#view,#panel) button:not(.lr,.drow):hover{filter:brightness(.96)}}
 /* o que era só palavra sublinhada passa a ser botão */
@@ -577,3 +577,9 @@ html[data-cl]:not(.lp45) body .mc67{display:block;width:100%;grid-column:1/-1}
 html[data-cl]:not(.lp45) body #rol header .st46.st46.st46.st46{min-height:34px!important;margin:-7px 0 -7px;vertical-align:middle;padding:0 13px!important;background-color:transparent!important;border-color:#cdb98a!important;color:#f5f1e6!important;font-size:14px!important}
 html[data-cl]:not(.lp45) body .fi68 button{border-radius:14px}
 html[data-cl]:not(.lp45) body #rol header :has(>.st46){overflow:visible!important}
+html[data-cl]:not(.lp45) body #view .dash .occ button{border-radius:16px 7px 16px 7px}
+html[data-cl]:not(.lp45) body :is(#q,#view input[type=search],#view input[type=text],.bar input,.bar select){background-color:#fff!important}
+html[data-cl]:not(.lp45) body .bar select{padding-left:11px!important;padding-right:20px!important;letter-spacing:-.02em}
+html[data-cl]:not(.lp45) body #view .b22:not(.p){background-color:#fdfbf5!important;border-color:var(--tb)!important;color:var(--ik)!important}
+html[data-cl]:not(.lp45) body #stats{align-items:center}
+html[data-cl]:not(.lp45) body #stats:has(.st46){margin-bottom:12px}
