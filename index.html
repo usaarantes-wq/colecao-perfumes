@@ -1269,7 +1269,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=13">
+<link rel="stylesheet" href="herbario.css?v=14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -2687,95 +2687,95 @@ try{const c=localStorage.getItem('mc_tit');if(c&&/^#[0-9a-f]{6}$/i.test(c))docum
 
 
 // ===== Descobrir (notas, acordes e ranking da base Fragrantica/Kaggle) =====
-let DSC=null,DSCp=null;const dsc={tab:'notas',sel:null,g:'a',lv:0,per:'all',so:'forca'};const WISH=new Map();
+let DSC=null,DSCp=null;const dsc={sel:null,g:'a',lv:0,per:'all'};const WISH=new Map();
 // nota no idioma da tela; "leather" também acha o acorde Couro
 const nota44=t=>{const o=tr(t);return I44?o.toLowerCase():o};const I44=window.LANG!=='pt';
-function achaNota44(v){const q=norm(v).trim();if(!q)return null;const L=[...DSC.notas.map((n,i)=>['n',i,DSC.N[n[0]]]),...DSC.acordes.map((a,i)=>['a',i,DSC.A[a[0]]])].map(x=>[x[0],x[1],[norm(x[2]),norm(tr(x[2]))]]);
-  const x=L.find(x=>x[2].includes(q))||(q.length>2&&(L.find(x=>x[2].some(n=>n.startsWith(q)))||L.find(x=>x[2].some(n=>(' '+n).includes(' '+q)))));return x?{t:x[0],i:x[1]}:null}
+// até 4 cheiros (notas e categorias) que combinam com o que a pessoa digitou, na língua da tela ou em português
+function achaCheiros67(v){const q=norm(v).trim(),ja=new Set(),R=[];if(!q||!DSC)return R;
+  const L=[...DSC.acordes.map((a,i)=>['a',i,DSC.A[a[0]]]),...DSC.notas.map((n,i)=>['n',i,DSC.N[n[0]]])].map(x=>[...x,[norm(x[2]),norm(tr(x[2]))]]);
+  for(const f of [n=>n===q,n=>n.startsWith(q),n=>(' '+n).includes(' '+q)])for(const x of L)if(x[3].some(f)&&!ja.has(x[3][0])){ja.add(x[3][0]);R.push(x)}
+  return R.slice(0,4)}
 function dscLoad(){return DSCp||(DSCp=fetch('descobrir.json?v=2').then(r=>r.json()).then(j=>{DSC=j;if(view==='descobrir')render();return j}).catch(e=>{DSCp=null;throw e}))}
 const dScore=p=>{const ra=p[4],rv=p[5];return ra&&rv?(rv*ra+300*4.011)/(rv+300):0};
 const GX={m:['♂','#2f7be6'],f:['♀','#e64588'],u:['⚥','#1fae78']};
 function ownMap(){const m=new Map();for(const p of items.values())m.set(norm(p.nome+'|'+p.marca).replace(/[^a-z0-9|]/g,''),p.id);return m}
-function dRow(id,i,own,pc){const p=DSC.P[id];if(!p)return '';const k=norm(p[0]+'|'+DSC.B[p[1]]).replace(/[^a-z0-9|]/g,''),oid=own.get(k),q=oid&&items.get(oid),gx=GX[p[3]];
-  const th=q?photo(q):`<div class="ph dph">${esc((p[0]||'?')[0])}</div>`;
-  return `<button class="lr dr" type="button" ${oid?`data-id="${esc(oid)}"`:`data-dp="${id}"`}><span class="rk">${i+1}.</span>${th}<span class="lt"><span class="ln"><bdi>${esc(p[0])}</bdi>${gx?` <i class="gx" style="color:${gx[1]}">${gx[0]}</i>`:''}</span><span class="lb"><bdi>${esc(DSC.B[p[1]])}</bdi>${p[2]?' · '+p[2]:''}</span>${pc?`<span class="dpc"><i style="width:${pc[1]}%"></i><em>${esc(pc[0])} ${pc[1]}%</em></span>`:''}</span><span class="lv on">${p[4]?'★ '+nf(p[4],2):''}<small>${p[5]?Number(p[5]).toLocaleString(NL44)+' votos':''}</small>${oid?'<span class="own">✓ na coleção</span>':WISH.has('w_'+id)?'<span class="own wsh">♥ desejo</span>':''}</span></button>`}
+function dRow(id,own){const p=DSC.P[id];if(!p)return '';const oid=own.get(norm(p[0]+'|'+DSC.B[p[1]]).replace(/[^a-z0-9|]/g,''));
+  const ja=oid?L40(['Na sua coleção','In your collection','En tu colección']):WISH.has('w_'+id)?L40(['Nos seus desejos','On your wishlist','En tus deseos']):'';
+  return `<button class="lr d67" type="button" ${oid?`data-id="${esc(oid)}"`:`data-dp="${id}"`}><span class="lt"><span class="ln"><bdi>${esc(p[0])}</bdi></span><span class="lb"><bdi>${esc(DSC.B[p[1]])}</bdi>${p[2]?' · '+p[2]:''}</span>${ja?`<span class="own">${ja}</span>`:''}</span><span class="lv on">${p[4]?'★ '+nf(Math.floor(p[4]*10+1e-6)/10,1):''}</span></button>`}
 function dSeg(items2,cur,attr){return `<div class="oc">${items2.map(([k,t])=>`<button type="button" ${attr}="${k}" class="${String(k)===String(cur)?'on':''}">${t}</button>`).join('')}</div>`}
 const DG=[['a','Tudo'],['f','Feminino'],['m','Masculino'],['u','Unissex']];
-const ACX=[['^doce','🍬','#ff8fb1'],['aromatic','🌿','#5cb85c'],['atalcad|talco','🫧','#b9a7ff'],['especiado quente','🌶️','#ff6b4a'],['especiado fresco','🫚','#e0b25a'],['almiscar','☁️','#a99bff'],['verde','🌱','#4caf50'],['terros','🪨','#a1887f'],['animal','🐾','#b07a50'],['fumad|defumad','💨','#90a4ae'],['balsam','🍯','#e09b3d'],['resin','🪵','#a0522d'],['amadeirad','🌲','#8d6e63'],['cremos','🥛','#f2d6a2'],['metalic','🔩','#9eaab8'],['salgad|salin','🧂','#7fb3d5'],['aquatic|marinh','🌊','#4fb3ff'],['ozon','💨','#7ec8e3'],['tropical','🍍','#ffc233'],['frutad','🍑','#ff9e7a'],['citric','🍋','#ffd54f'],['floral','🌸','#ff7eb6'],['rosa$|^rosa','🌹','#e75480'],['couro','🧳','#b5653a'],['tabaco','🍂','#c08a4b'],['oud','🪵','#9a5f3a'],['baunilh','🍮','#f0b35a'],['ambar|âmbar','🔶','#ff9f43'],['cafe|café','☕','#8d6e63'],['vinho|alcool|bebida|rum|whisk','🍷','#a4243b'],['mel$|^mel','🍯','#e0a030'],['iris|íris|violet','🪻','#9b7fd4'],['lavanda','🪻','#8e7cc3'],['nuts|noz|amendo','🌰','#b07a50'],['cacau|chocol','🍫','#7b4a2e']];
-function bub(name){{const x=norm(name).trim();const a=ACX.find(r=>new RegExp(r[0]).test(x));if(a&&noteCat(name)[1]==='✨')return `<i style="--n:${a[2]}">${a[1]}</i>`}const c=noteCat(name);return `<i style="--n:${c[2]}">${c[1]}</i>`}
 let SIM=null,SIMp=null;
 function simLoad(){return SIMp||(SIMp=fetch('similares.json?v=1').then(r=>r.json()).then(j=>{SIM={An:j.A,A:j.A.map(a=>norm(a)),B:j.B,rows:j.R.map(r=>{const v=new Map();let n=0;for(let i=0;i<r[7].length;i+=2){v.set(r[7][i],r[7][i+1]);n+=r[7][i+1]**2}return [r,v,Math.sqrt(n)]})};if(view==='descobrir')render();return SIM}).catch(e=>{SIMp=null;throw e}))}
 function accVec(p){const c=(p.cls&&p.cls.ac?p.cls:null);if(!c||!c.ac||!SIM)return null;const v=new Map();let n=0;for(const [a,s] of c.ac){const i=SIM.A.indexOf(norm(a));if(i>=0&&s>=25&&!v.has(i)){v.set(i,s);n+=s*s}}return n?[v,Math.sqrt(n)]:null}
 const parMine=()=>[...items.values()].filter(p=>p.situacao!=='Vendido'&&p.situacao!=='Retirado'&&accVec(p));
-function parHTML(own){return `<div class="sec">${L40(['Parecido com qual perfume?','Similar to which perfume?','¿Parecido a qué perfume?'])}</div><input id="dpq" class="dq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-controls="dpS" aria-label="${L40(['Nome do perfume ou da marca','Perfume or brand name','Nombre del perfume o de la marca'])}" placeholder="${L40(['Digite o perfume ou a marca','Type a perfume or brand','Escribe el perfume o la marca'])}" value="${esc(dsc.q||'')}"><div class="sug" id="dpS"></div><div id="parR">${parRes(own)}</div>`}
-function parRes(own){
+// Descobrir em uma página só: um campo de busca, os perfumes da pessoa, os cheiros e os mais votados. Os filtros ficam guardados em "Filtrar".
+const CH67=['Amadeirado','Cítrico','Doce','Floral','Baunilha','Fresco','Âmbar','Oud'];
+const parMeus=()=>[...items.values()].filter(p=>p.situacao==='Ativo'&&p.cls&&p.cls.ac&&p.cls.ac.length).sort((a,b)=>((b.usos||[]).length-(a.usos||[]).length)||((b.rating||0)-(a.rating||0)));
+const par67=()=>dsc.ext&&dsc.ext.id===dsc.par?dsc.ext:items.get(dsc.par);
+function filtro67(...G){if(G.length===1)return `<div class="fl67 so">${dSeg(G[0][0],G[0][1],G[0][2])}</div>`; // um filtro só: opções à vista
+const on=G.map(([L,c])=>L.findIndex(x=>String(x[0])===String(c))>0?L.find(x=>String(x[0])===String(c))[1]:'').filter(Boolean);
+  return `<details class="fl67"${dsc.fa?' open':''}><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>${L40(['Filtrar','Filter','Filtrar'])}</span>${on.length?`<b>${on.map(x=>`<span>${x}</span>`).join(' · ')}</b>`:''}</summary>${G.map(([L,c,a,t])=>`<h4>${t}</h4>${dSeg(L,c,a)}`).join('')}</details>`}
+const FG67=()=>[DG,dsc.g,'data-dg',L40(['Para quem','For whom','Para quién'])];
+function parLista(p){
   if(!SIM){simLoad().catch(()=>{const b=$('#parLd');if(b)b.textContent='Não consegui abrir os parecidos agora. Tente de novo.'});return '<p class="m" id="parLd">Carregando perfumes parecidos… (só na 1ª vez)</p>'}
-  const mine=parMine(),ext=dsc.ext;
-  if(!mine.length&&!ext)return `<p class="m">${L40(['Digite acima um perfume que você conhece e veja outros com cheiro parecido.','Type a perfume you know above to see others that smell similar.','Escribe arriba un perfume que conozcas y verás otros con un olor parecido.'])}</p>`;
-  mine.sort((a,b)=>((b.usos||[]).length-(a.usos||[]).length)||((b.rating||0)-(a.rating||0)));
-  if(ext?dsc.par!==ext.id&&!mine.some(q=>q.id===dsc.par):!mine.some(q=>q.id===dsc.par))dsc.par=ext?ext.id:mine[0].id;
-  const p=ext&&ext.id===dsc.par?ext:items.get(dsc.par),fila=mine.slice(0,10);if(p!==ext&&!fila.includes(p))fila.unshift(p);if(ext)fila.unshift(ext);
-  const [v,n]=accVec(p),hide=dsc.hide!==false;
-  const kn=(a,b)=>norm(a+'|'+b).replace(/[^a-z0-9|]/g,''),kp=kn(p.nome,p.marca);
-  const tops=[...v.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([i])=>SIM.An[i]);
-  let h=`${mine.length?`<div class="sec">${L40(['Ou toque em um dos seus','Or tap one of yours','O toca uno de los tuyos'])}</div>`:''}<div class="parx">${fila.map(q=>`<button type="button" data-par="${esc(q.id)}" class="${q.id===dsc.par?'on':''}">${photo(q)}<span><bdi>${esc(q.nome)}</bdi></span></button>`).join('')}</div>`;
-  const res=[];for(const [r,w,m] of SIM.rows){if(dsc.g!=='a'&&r[4]!==dsc.g)continue;let d=0;for(const [i,s] of v){const t=w.get(i);if(t)d+=s*t}const sim=d/(n*m);if(r[6]<100||sim<.85||(v.get(r[7][0])||0)<60)continue;const k=kn(r[1],SIM.B[r[2]]||'');if(k===kp||(hide&&own.has(k)))continue;res.push([r,sim])}
-  res.sort((a,b)=>b[0][5]-a[0][5]||b[0][6]-a[0][6]);const l=res.slice(0,30);
-  l.forEach(([r])=>{if(!DSC.P[r[0]])DSC.P[r[0]]=r.slice(1,7)});
-  h+=`<div class="sec">${L40(['Parecidos com','Similar to','Parecidos a'])} <bdi>${esc(p.nome)}</bdi></div>`+dSeg(DG,dsc.g,'data-dg')+dSeg([['1','Só os que não tenho'],['0','Mostrar todos']],hide?'1':'0','data-phide');
-  h+=`<p class="dex">${(a=>L40(['Mesmos acordes principais, na mesma força ('+a+'). Ordem pela nota ★.','Same main accords, at the same strength ('+a+'). Sorted by ★ rating.','Mismos acordes principales, con la misma fuerza ('+a+'). Orden por nota ★.']))(esc(tops.map(t=>tr(t)).join(', ')))}</p>`;
-  h+=l.length?`<div class="lg">${l.map(([r,s],i)=>dRow(r[0],i,own,['Parecido',Math.round(s*100)])).join('')}</div>`:'<p class="m">Nenhum perfume bem parecido com esse filtro.</p>';
-  return h}
+  const V=accVec(p);if(!V)return `<p class="m">${L40(['Ainda não sei o bastante sobre o cheiro deste perfume. Escolha outro.','Not enough scent data for this perfume yet. Pick another one.','Aún no hay datos suficientes sobre el olor de este perfume. Elige otro.'])}</p>`;
+  const [v,n]=V,own=ownMap(),hide=dsc.hide!==false,kn=(a,b)=>norm(a+'|'+b).replace(/[^a-z0-9|]/g,''),kp=kn(p.nome,p.marca);
+  const res=[];for(const [r,w,m] of SIM.rows){if(dsc.g!=='a'&&r[4]!==dsc.g)continue;let d=0;for(const [i,s] of v){const t=w.get(i);if(t)d+=s*t}const sim=d/(n*m);if(r[6]<100||sim<.85||(v.get(r[7][0])||0)<60)continue;const k=kn(r[1],SIM.B[r[2]]||'');if(k===kp||(hide&&own.has(k)))continue;res.push(r)}
+  res.sort((a,b)=>b[5]-a[5]||b[6]-a[6]);const l=res.slice(0,30);
+  l.forEach(r=>{if(!DSC.P[r[0]])DSC.P[r[0]]=r.slice(1,7)});
+  return l.length?`<div class="lg">${l.map(r=>dRow(r[0],own)).join('')}</div>`:'<p class="m">Nenhum perfume bem parecido com esse filtro.</p>'}
 const RSO=(a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0);
 function renderDesc(){
   if(!DSC){$('#view').innerHTML='<div class="dsc"><h2 class="dt">Descobrir</h2><p class="m">Carregando a base de perfumes… (só na 1ª vez)</p></div>';dscLoad().catch(()=>{$('#view').innerHTML='<p class="empty">Não consegui abrir a base agora. Tente de novo.</p>'});return}
-  const own=ownMap(),dig=$('#dpq');if(dig&&dig===document.activeElement&&dsc.tab==='parecidos'&&!dsc.sel){$('#parR').innerHTML=parRes(own);return}
-  let h='<div class="dsc">';
-  if(dsc.sel){const isN=dsc.sel.t==='n',e=(isN?DSC.notas:DSC.acordes)[dsc.sel.i],name=isN?DSC.N[e[0]]:DSC.A[e[0]];
-    let l=[];const gs=dsc.g==='a'?['m','f','u']:[dsc.g];
-    const PC={},acN=isN&&e[3]!=null?DSC.A[e[3]]:name,TT=DSC.T||70;gs.forEach(g=>(e[2][g]||[]).forEach(x=>{const ar=Array.isArray(x),id=ar?x[0]:x,mk=isN&&ar?x[1]:15,pc=ar?x[isN?2:1]:0;PC[id]=pc;if(!dsc.lv||mk&dsc.lv)l.push(id)}));
-    const fz=id=>dScore(DSC.P[id])*(0.5+(PC[id]||0)/200);l=[...new Set(l)].filter(id=>((DSC.P[id]||[])[5]||0)>=100).sort(RSO).slice(0,30);if(dsc.so==='nota')l.sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
-    h+=`<button class="dbk" type="button" data-dback="1">‹ Descobrir</button><div class="dhd"><div><h2 class="dt">${esc(name)}</h2><div class="dpl"><span>${isN?'Nota':'Acorde'}</span><span>${e[1].toLocaleString(NL44)} com ${esc(acN.toLowerCase())} forte</span></div></div><div class="dbb">${bub(name)}</div></div>`;
-    h+=dSeg(DG,dsc.g,'data-dg')+(isN?dSeg([[0,'Tudo'],[1,'Saída'],[2,'Coração'],[4,'Fundo']],dsc.lv,'data-dl'):'');
-    h+=`<div class="sec">${isN&&acN!==name?`${esc(name)} com acorde ${esc(acN.toLowerCase())} forte`:`${esc(name)} como acorde principal`}</div><p class="dex">Ordem pela nota ★ · mín. 100 votos</p>`;
-    h+=l.length?`<div class="lg">${l.map((id,i)=>dRow(id,i,own,PC[id]?[acN,PC[id]]:null)).join('')}</div>`:'<p class="m">Nenhum perfume bem votado com esse filtro.</p>';
-    $('#view').innerHTML=h+'</div>';return}
-  h+=`<h2 class="dt">Descobrir</h2>`+dSeg([['notas','Notas'],['parecidos','Parecidos'],['ranking','Ranking']],dsc.tab==='desejos'?(dsc.tab='notas'):dsc.tab,'data-dt');
-  if(dsc.tab==='parecidos'){h+=parHTML(own);}else if(dsc.tab==='ranking'){
-    const yrs=[['all','Todos']];for(let y=2026;y>=2016;y--)yrs.push([String(y),String(y)]);
-    let l=[...((DSC.rank[dsc.g]||{})[dsc.per]||[])].sort(RSO);if(0)l=[...l].sort((a,b)=>((DSC.P[b]||[])[4]||0)-((DSC.P[a]||[])[4]||0)||((DSC.P[b]||[])[5]||0)-((DSC.P[a]||[])[5]||0));
-    h+=`<div class="sec">Os mais bem avaliados</div>`+dSeg(DG,dsc.g,'data-dg')+dSeg(yrs,dsc.per,'data-dpr')+`<p class="dex">Ordem pela nota ★ · mín. 100 votos</p>`;
-    h+=l.length?`<div class="lg">${l.map((id,i)=>dRow(id,i,own)).join('')}</div>`:'<p class="m">Sem perfumes bem votados nesse ano.</p>';
-  }else{
-    h+=`<input id="dq" class="dq" list="dqL" type="search" placeholder="Buscar nota (ex.: oud, figo, café)" autocomplete="off"><datalist id="dqL">${DSC.notas.map(n=>`<option value="${esc(tr(DSC.N[n[0]]))}">`).join('')}</datalist>`;
-    h+=`<div class="sec">Notas populares</div><div class="pn">${DSC.notas.slice(0,16).map((n,i)=>`<button type="button" data-dn="${i}">${bub(DSC.N[n[0]])}<span>${esc(DSC.N[n[0]])}</span></button>`).join('')}</div>`;
-    h+=`<div class="sec">Categorias</div><div class="lg">${DSC.acordes.map((a,i)=>`<button class="lr dc" type="button" data-da="${i}">${bub(DSC.A[a[0]])}<span class="ln">${esc(DSC.A[a[0]])}</span><span class="lv">${a[1].toLocaleString(NL44)}</span><span class="chev">›</span></button>`).join('')}</div>`;
-  }
-  $('#view').innerHTML=h+'</div>';
-  parWire();const q=$('#dq');if(q)q.addEventListener('change',()=>{if(!q.value.trim())return;const x=achaNota44(q.value);if(x){dsc.sel=x;dsc.lv=0;render();irPara32(0)}else toast('Não achei essa nota. Tente outra ou escolha abaixo.')});
-}
+  const own=ownMap(),S=dsc.sel,dig=$('#dpq');if(!S&&dig&&dig===document.activeElement)return; // digitando: não apaga o que está no campo
+  if(S&&S.t==='p'&&!par67())dsc.sel=null;
+  if(dsc.sel){let tit,sub,fil,lista;
+    if(S.t==='p'){const p=par67();tit=L40(['Parecidos com','Similar to','Parecidos a'])+` <bdi>${esc(p.nome)}</bdi>`;sub=L40(['Têm um cheiro parecido com o dele.','They smell similar to it.','Tienen un olor parecido al suyo.']);
+      fil=filtro67(FG67(),[[['1','Só os que não tenho'],['0','Mostrar todos']],dsc.hide!==false?'1':'0','data-phide',L40(['Sua coleção','Your collection','Tu colección'])]);lista=parLista(p)}
+    else if(S.t==='r'){const yrs=[['all','Todos']];for(let y=2026;y>=2016;y--)yrs.push([String(y),String(y)]);
+      const l=[...((DSC.rank[dsc.g]||{})[dsc.per]||[])].sort(RSO);tit=L40(['Ranking completo','Full ranking','Ranking completo']);sub='Ordem pela nota ★ · mín. 100 votos';
+      fil=filtro67(FG67(),[yrs,dsc.per,'data-dpr',L40(['Ano de lançamento','Release year','Año de lanzamiento'])]);
+      lista=l.length?`<div class="lg">${l.map(id=>dRow(id,own)).join('')}</div>`:'<p class="m">Sem perfumes bem votados nesse ano.</p>'}
+    else{const isN=S.t==='n',e=(isN?DSC.notas:DSC.acordes)[S.i],name=isN?DSC.N[e[0]]:DSC.A[e[0]],l=new Set();
+      (dsc.g==='a'?['m','f','u']:[dsc.g]).forEach(g=>(e[2][g]||[]).forEach(x=>{const ar=Array.isArray(x);if(!dsc.lv||(isN&&ar?x[1]:15)&dsc.lv)l.add(ar?x[0]:x)}));
+      const L=[...l].filter(id=>((DSC.P[id]||[])[5]||0)>=100).sort(RSO).slice(0,30);tit=esc(name);sub=L40(['Os mais bem avaliados com esse cheiro.','The top rated with this scent.','Los mejor valorados con este olor.']);
+      fil=isN?filtro67(FG67(),[[[0,'Tudo'],[1,'Saída'],[2,'Coração'],[4,'Fundo']],dsc.lv,'data-dl',L40(['Quando a nota aparece','When the note shows up','Cuándo aparece la nota'])]):filtro67(FG67());
+      lista=L.length?`<div class="lg">${L.map(id=>dRow(id,own)).join('')}</div>`:'<p class="m">Nenhum perfume bem votado com esse filtro.</p>'}
+    $('#view').innerHTML=`<div class="dsc"><button class="dbk" type="button" data-dback="1">‹ Descobrir</button><h2 class="tt67">${tit}</h2><p class="st67">${sub}</p>${fil}${lista}</div>`;return}
+  const meus=parMeus().slice(0,10),ch=(a,i)=>`<button type="button" data-da="${i}">${esc(DSC.A[a[0]])}</button>`,AC=DSC.acordes.map((a,i)=>[a,i]),pr=CH67.map(n=>AC.find(([a])=>DSC.A[a[0]]===n)).filter(Boolean),fama=[...new Set(['m','f','u'].flatMap(g=>(DSC.rank[g]||{}).all||[]))].sort((a,b)=>DSC.P[b][5]-DSC.P[a][5]).slice(0,5);
+  $('#view').innerHTML=`<div class="dsc"><input id="dpq" class="dq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" aria-controls="dpS" aria-label="${L40(['Buscar perfume, marca ou cheiro','Search a perfume, brand or scent','Buscar perfume, marca u olor'])}" placeholder="${L40(['Perfume, marca ou cheiro','Perfume, brand or scent','Perfume, marca u olor'])}" value="${esc(dsc.q||'')}"><div class="sug" id="dpS"></div>
+  ${meus.length?`<h3 class="hh67">${L40(['Parecidos com os seus','Similar to yours','Parecidos a los tuyos'])}</h3><p class="st67">${L40(['Toque em um que você gosta.','Tap one you like.','Toca uno que te guste.'])}</p><div class="parx">${meus.map(q=>`<button type="button" data-par="${esc(q.id)}">${photo(q)}<span><bdi>${esc(q.nome)}</bdi></span></button>`).join('')}</div>`:''}
+  <h3 class="hh67">${L40(['Escolha um cheiro','Pick a scent','Elige un olor'])}</h3><div class="ch67">${pr.map(([a,i])=>ch(a,i)).join('')}</div><details class="mc67"${dsc.mc?' open':''}><summary>${L40(['Ver todos os cheiros','See all scents','Ver todos los olores'])}</summary><div class="ch67">${AC.filter(x=>!pr.includes(x)).map(([a,i])=>ch(a,i)).join('')}</div></details>
+  <h3 class="hh67">${L40(['Famosos e bem avaliados','Popular and top rated','Famosos y bien valorados'])}</h3><div class="lg">${fama.map(id=>dRow(id,own)).join('')}</div><button type="button" class="b22" data-rank67>${L40(['Ver ranking completo','See full ranking','Ver ranking completo'])}</button></div>`;
+  parWire()}
+const abre67=x=>{Object.assign(dsc,{sel:x,lv:0,g:'a',per:'all',hide:true,fa:false});render();irPara32(0)};
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);if(q('[data-rank67]')){abre67({t:'r'});return}
+  if(q('nav a[data-v="descobrir"]')&&view==='descobrir'&&dsc.sel){dsc.sel=null;render();irPara32(0)}}); // já está em Descobrir: o menu volta ao começo da página
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('.fl67'))dsc.fa=d.open;else if(d.matches&&d.matches('.mc67'))dsc.mc=d.open},true);
 
-// Parecidos: a pessoa digita o perfume; primeiro os dela, depois a base inteira (com "Você quis dizer?" para erro de digitação)
+// Busca de Descobrir: a pessoa digita um perfume, uma marca ou um cheiro; primeiro os cheiros, depois os perfumes dela, depois a base inteira (com "Você quis dizer?" para erro de digitação)
 function parWire(){const q=$('#dpq'),box=$('#dpS');if(!q)return;let tm=null;
   const li=(at,n,m,x)=>`<button type="button" ${at}><b><bdi>${esc(n)}</bdi></b> — <bdi>${esc(m)}</bdi>${x?`<small>${x}</small>`:''}</button>`;
   const cab=(pt,en,es)=>`<p class="qd46">${L40([pt,en,es])}</p>`;
   const run=async()=>{const v=q.value.trim(),igual=()=>box.isConnected&&q.value.trim()===v;if(norm(v).replace(/\s/g,'').length<2){box.classList.remove('on');box.innerHTML='';return}
     const t=tk46(v),kn=(a,b)=>norm(a+'|'+b).replace(/[^a-z0-9|]/g,''),meus=parMine().filter(p=>{const k=' '+tk46(p.nome+' '+p.marca).join(' ');return t.length&&t.every(w=>k.includes(' '+w))}).slice(0,5),ja=new Set(meus.map(p=>kn(p.nome,p.marca)));
     const hm=meus.length?cab('Na sua coleção','In your collection','En tu colección')+meus.map(p=>li(`data-par="${esc(p.id)}"`,p.nome,p.marca,'')).join(''):'';
-    const pinta=x=>{box.innerHTML=hm+x;box.classList.add('on')};
+    const cs=achaCheiros67(v),hc=cs.length?cab('Cheiros','Scents','Olores')+cs.map(([t,i,n])=>`<button type="button" data-ds67="${t}${i}"><b>${esc(n)}</b></button>`).join(''):'',temos=meus.length+cs.length;
+    const pinta=x=>{box.innerHTML=hc+hm+x;box.classList.add('on')};
     if(!LED){pinta('<p>Abrindo a lista de perfumes…</p>');try{await ledTop()}catch(e){if(igual())pinta('<p>Não consegui abrir a base agora.</p>');return}if(!igual())return}
     const r=ledSearch(v),s=quis46(v,r),f=L=>L.filter(x=>!ja.has(kn(x[1],LED.B[x[2]]))).map(x=>li(`data-parl="${x[0]}"`,x[1],LED.B[x[2]],[x[3]||'',x[4]?Number(x[4]).toLocaleString(NL44)+' votos':''].filter(Boolean).join(' · '))).join('');
-    const a=f(r),b=f(s);pinta((a&&meus.length?cab('Todos os perfumes','All perfumes','Todos los perfumes'):'')+a+(b?quer46()+b:'')||(meus.length?'':LTOP?'<p>Procurando na lista completa…</p>':'<p>Nada com esse nome na base.</p>'));
+    const a=f(r),b=f(s);pinta((a&&temos?cab('Todos os perfumes','All perfumes','Todos los perfumes'):'')+a+(b?quer46()+b:'')||(temos?'':LTOP?'<p>Procurando na lista completa…</p>':'<p>Nada com esse nome na base.</p>'));
     mais44(r,box,()=>igual()&&box.classList.contains('on'),run)};
   q.addEventListener('focus',()=>{ledTop().catch(()=>{});if(q.value.trim())run()});
   q.addEventListener('input',()=>{dsc.q=q.value;clearTimeout(tm);tm=setTimeout(run,180)});
   q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=box.classList.contains('on')&&box.querySelector('button');if(b)b.click()}});
   box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
-    const fim=()=>{dsc.q='';q.blur();render();irPara32(0)};if(b.dataset.par){dsc.par=b.dataset.par;fim();return}
+    const fim=x=>{dsc.q='';q.blur();abre67(x)};if(b.dataset.ds67){fim({t:b.dataset.ds67[0],i:+b.dataset.ds67.slice(1)});return}
+    if(b.dataset.par){dsc.par=b.dataset.par;fim({t:'p'});return}
     const id=+b.dataset.parl,x=LED.I.find(y=>y[0]===id);let d;b.disabled=true;try{[d]=await Promise.all([ledShard(id).then(j=>j[id]),simLoad()])}catch(er){b.disabled=false;toast('Não consegui abrir a base agora.');return}
     if(!b.isConnected)return;const p=fichaLed46(x,d);p.id='l'+id;
     if(!accVec(p)){b.disabled=false;toast(L40(['Ainda não sei o bastante sobre o cheiro deste perfume. Escolha outro.','Not enough scent data for this perfume yet. Pick another one.','Aún no hay datos suficientes sobre el olor de este perfume. Elige otro.']));return}
-    dsc.ext=p;dsc.par=p.id;fim()})}
+    dsc.ext=p;dsc.par=p.id;fim({t:'p'})})}
 
 // ===== Lista de desejos (18/12) =====
 const WPR={a:['Alta','#e64588'],m:['Média','#e0a23a'],b:['Baixa','#8a8a92']};
@@ -3567,7 +3567,7 @@ function renderInicio(){
    ${mu[0]?`<p class="dnote">Mais usado em 30 dias: <b><bdi>${esc(mu[0][0].nome)}</bdi></b> · ${mu[0][1]}×</p>`:''}</section>`;
   H+=`</div>`;
   $('#view').innerHTML=H;if(HV==='3')hvTint()}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='desejos')dsc.tab='desejos';if(g.dataset.go==='radar'||g.dataset.go==='promo'){e.preventDefault();const r=$(g.dataset.go==='promo'?'#dbPromo':'#dbRadar');if(r)r.scrollIntoView({behavior:'smooth'})}return}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='radar'||g.dataset.go==='promo'){e.preventDefault();const r=$(g.dataset.go==='promo'?'#dbPromo':'#dbRadar');if(r)r.scrollIntoView({behavior:'smooth'})}return}
   const m=e.target.closest('[data-gomarca]');if(m){$('#fMarca').value=m.dataset.gomarca;location.hash='#colecao';shown=60;render()}});
 function renderHoje(){
   const h=new Date().getHours(),sau=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',E=epoca();
@@ -4350,8 +4350,19 @@ let FOCO22=false;document.addEventListener('click',e=>{FOCO22=!!(e.target.closes
 function hoje22(per,p,wx){const n=per==='noite',t=hojeISO()+(n?'|n':''),us=[...items.values()].find(x=>x.situacao==='Ativo'&&(x.usos||[]).includes(t));
   if(us)p=us; // já marcou: mostra o que está usando, sem trocar a sugestão
   if(!p)return `<section class="dsec" style="--i:0"><div class="k22"><p>Adicione um perfume seu e veja qual usar hoje.</p><button type="button" class="b22 p" data-a="new" data-foco>Adicionar perfume</button></div></section>`;
-  const src=hvSrc(p);
-  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${n?'Para usar esta noite':'Para usar hoje'}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div><a class="b22 l" href="#hoje">Ver outras sugestões</a></section>`}
+  const src=hvSrc(p),tit=us?L40(['Usando hoje','Wearing today','Usando hoy']):n?'Para usar esta noite':'Para usar hoje';
+  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${tit}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div>${readOnly?'':us?`<button type="button" class="b22" data-usei>${L40(['Usei mais um hoje','I wore another one today','Usé otro más hoy'])}</button>`:troca67(per,p)}<a class="b22 l" href="#hoje">${L40(['Escolher por ocasião ou cheiro','Choose by occasion or scent','Elegir por ocasión u olor'])}</a></section>${ultimos67()}`}
+// ===== 28/12/2026: trocar a sugestão com um toque, e os últimos usos sempre no Início =====
+// a fila não muda de ordem ao tocar: são sempre as 4 primeiras sugestões, com a escolhida marcada
+function troca67(per,p){const R=ranking(per),L=R.slice(0,4).map(x=>x.p);if(R.length<2)return '';if(!L.includes(p))L[3]=p;
+  return `<div class="tr67"><h4>${L40(['Prefere outro?','Prefer another one?','¿Prefieres otro?'])}</h4><div>${L.map(q=>`<button type="button" data-troca67="${esc(q.id)}" data-per="${per}" aria-pressed="${q===p}">${photo(q)}<span><bdi>${esc(q.nome)}</bdi></span></button>`).join('')}<button type="button" data-usei><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></i><span>${L40(['Buscar','Search','Buscar'])}</span></button></div></div>`}
+function ultimos67(){const um=usoMap(),h=hojeISO(),on=isoD(new Date(Date.now()-864e5)),L=[];
+  for(const k of Object.keys(um).filter(k=>k<=h).sort().reverse()){L.push(...um[k].sort((a,b)=>b.u.localeCompare(a.u)).map(x=>[k,x]));if(L.length>=4)break}
+  if(!L.length)return '';const dia=k=>k===h?L40(['Hoje','Today','Hoy']):k===on?L40(['Ontem','Yesterday','Ayer']):dataL(new Date(k+'T12:00'),{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(' de ',' ');
+  return `<section class="dsec ult67" style="--i:0"><div class="dhd"><h3>${L40(['Últimos usos','Recently worn','Últimos usos'])}</h3><a href="#hoje" data-cal67>${L40(['Calendário','Calendar','Calendario'])}</a></div><div class="dlist">${L.slice(0,4).map(([k,x])=>`<button type="button" class="drow" data-day="${k}"><span class="dthumb">${photo(x.p)}</span><span class="dtx"><b><bdi>${esc(x.p.nome)}</bdi></b><small><bdi>${esc(x.p.marca)}</bdi></small></span><span class="qd67${k===h?' h':''}">${dia(k)}</span></button>`).join('')}</div></section>`}
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);
+  const t=q('[data-troca67]');if(t){const i=ranking(t.dataset.per).findIndex(x=>x.p.id===t.dataset.troca67);if(i>=0){skip[t.dataset.per+'0']=i;render()}return}
+  if(q('[data-cal67]'))setTimeout(()=>{const c=$('.cal');if(c)irPara32(c.getBoundingClientRect().top+scrollY-120)},60)});
 function pagar22(){return `<section class="dsec" style="--i:1"><div class="dhd"><h3>Quer pagar menos no próximo?</h3></div><div class="k22"><p>Escolha um perfume que você quer. Avisamos quando o preço cair.</p><a class="b22" href="#desejos">Escolher perfume</a></div></section>`}
 function extras22(){const L=[...items.values()],ret=L.filter(p=>p.situacao!=='Ativo').length,vd=L.filter(p=>p.venda&&p.venda.ativo&&p.situacao!=='Vendido').length;if(!L.length)return '';
   return `<section><h2>Sua coleção</h2><div class="acts"><button type="button" data-stats="ano">Estatísticas</button><button type="button" data-valor46>${L40(['Valor da coleção','Collection value','Valor de la colección'])}${selo53()}</button><button type="button" data-imp46>${L40(['Trazer minha lista','Bring in my list','Traer mi lista'])}</button><button type="button" data-share="fav">Compartilhar</button>${ret?`<a class="btnl" href="#retirados">Ver retirados (${ret})</a>`:''}${PERFIL.admin&&vd?`<a class="btnl" href="#venda">À venda (${vd})</a>`:''}</div></section>`}
@@ -4556,16 +4567,12 @@ document.addEventListener('click',async e=>{
   const hb=e.target.closest('[data-hn]');if(hb){HN=[hb.dataset.hn,''];skip={dia:0,noite:0};render();return}
   const hx=e.target.closest('[data-hnx]');if(hx){HN=['',''];skip={dia:0,noite:0};render();return}
   const oc=e.target.closest('[data-occ]');if(oc){occ=oc.dataset.occ;lsSet('mc_occ',occ);skip={dia:0,noite:0};render();return}
-  const dtb=e.target.closest('[data-dt]');if(dtb){dsc.tab=dtb.dataset.dt;dsc.g='a';render();return}
-  const dn=e.target.closest('[data-dn]');if(dn){dsc.sel={t:'n',i:+dn.dataset.dn};dsc.lv=0;render();irPara32(0);return}
-  const da=e.target.closest('[data-da]');if(da){dsc.sel={t:'a',i:+da.dataset.da};dsc.lv=0;render();irPara32(0);return}
+  const da=e.target.closest('[data-da]');if(da){abre67({t:'a',i:+da.dataset.da});return}
   const dbk=e.target.closest('[data-dback]');if(dbk){dsc.sel=null;render();irPara32(0);return}
   const dg=e.target.closest('[data-dg]');if(dg){dsc.g=dg.dataset.dg;render();return}
   const dl=e.target.closest('[data-dl]');if(dl){dsc.lv=+dl.dataset.dl;render();return}
   const dpr=e.target.closest('[data-dpr]');if(dpr){dsc.per=dpr.dataset.dpr;render();return}
-  const dso=e.target.closest('[data-dso]');if(dso){dsc.so=dso.dataset.dso;render();return}
-  const sm=e.target.closest('[data-sm]');if(sm){dscSheet(+sm.dataset.sm,sm.dataset.smn,sm.dataset.smb);return}
-  const pr=e.target.closest('[data-par]');if(pr){dsc.par=pr.dataset.par;render();return}const ph=e.target.closest('[data-phide]');if(ph){dsc.hide=ph.dataset.phide==='1';render();return}const dpp=e.target.closest('[data-dp]');if(dpp){dscSheet(+dpp.dataset.dp);return}
+  const pr=e.target.closest('[data-par]');if(pr){dsc.par=pr.dataset.par;abre67({t:'p'});return}const ph=e.target.closest('[data-phide]');if(ph){dsc.hide=ph.dataset.phide==='1';render();return}const dpp=e.target.closest('[data-dp]');if(dpp){dscSheet(+dpp.dataset.dp);return}
   const dad=e.target.closest('[data-dadd]');if(dad){const id=+dad.dataset.dadd;closeSheet();try{await ledLoad()}catch(x){toast('Não consegui abrir a base agora.');return}const W=WISH.get('w_'+id);if(id>0){form();$('#pf').dataset.unico='1';ledPick(id)}else{form(null,{nome:(W&&W.nome)||'',marca:(W&&W.marca)||'',ml:(W&&W.ml)||''});$('#pf').dataset.unico='1'}
     {const tb=$('#modoBox [data-modo=tenho]');if(tb)tb.click()}if(W)WKEY='w_'+id;return}
   const ct=e.target.closest('[data-ct]');if(ct){clsTab=ct.dataset.ct;const p=items.get(ct.dataset.cid),bx=$('#clsWrap');if(p&&bx)bx.outerHTML=classif(p);return}
@@ -5076,7 +5083,7 @@ function cartao(){const v=$('#view');sinc62();if(!v||view!=='inicio'||!loaded)re
   const ja=E51&&!volta&&!acabou,pt=(ok,x)=>`<li class="${ok?'ok':''}">${ok?'✓':'<i></i>'}<span>${x}</span></li>`;
   const h=vidro(a,a,b)+`<div><b>${t}</b><small>${s}</small></div>${bt?`<button type="button" ${ac}>${bt}</button>`:''}${(ja&&cheio()||E51&&(acabou||volta))&&!E51.quiz?`<button type="button" class="q2" data-c51="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button>`:''}${ja?`<ul>${pt(E51.quiz,L40(['Quiz: até 3','Quiz: up to 3','Quiz: hasta 3']))}${pt(E51.uso,L40(['Marcar “Usei hoje”: 1','Tap “Wore it today”: 1','Marcar “Lo usé hoy”: 1']))}${pt(E51.novo,L40(['Cadastrar um perfume: 1','Add a perfume: 1','Agregar un perfume: 1']))}</ul>`:''}<button type="button" class="nq62" data-c51="semquiz">${volta?L40(['Não mostrar mais','Don’t show again','No mostrar más']):L40(['Não quero mais ver o quiz','I don’t want to see the quiz','No quiero ver más el quiz'])}</button>`;
   const k=[t,s,bt,E51&&[E51.uso,E51.novo,E51.quiz]].join('|');if(c&&c.dataset.k===k)return;if(c)c.remove();
-  const d=document.createElement('section');d.className='ca51';d.id='ca51';d.dataset.k=k;d.innerHTML=h;vazio?v.append(d):v.prepend(d);const y=d.querySelector('[data-ate]');y.querySelector('.lq').style.transform=`translateY(${y.dataset.ate}px)`}
+  const d=document.createElement('section');d.className='ca51';d.id='ca51';d.dataset.k=k;d.innerHTML=h;const ult=v.querySelector('.ult67')||v.querySelector('.dsec');vazio||!ult?v.append(d):ult.after(d);const y=d.querySelector('[data-ate]');y.querySelector('.lq').style.transform=`translateY(${y.dataset.ate}px)`}
 
 // ---------- prêmio: o nível seguinte para provar, uma vez só ----------
 function premio51(){if(!E51||!cheio()){le51(true);return}const g=E51.gotas,m=E51.meta,gr=E51.plano==='gratis',pro=g>=topoPro(),falta=topoPro()-g;
@@ -5190,7 +5197,7 @@ route();
 // Toque "Folha" (12/27): responde ao dedo nos botões, abas e listas. Só anima o que o app redesenha; não muda nenhuma função.
 (()=>{
 const calmo=matchMedia('(prefers-reduced-motion:reduce)'),EO='cubic-bezier(.23,1,.32,1)',fora=()=>document.documentElement.classList.contains('lp45');
-const TOCA='.us,.uhb button,.pri,.ai button,.scf button,.b22,.acts button,.links a,.lr,.drow,.dst,.btnl,.pn button,.tam22 button,.lc22,.qsave,.shf,.dbk';
+const TOCA='.us,.uhb button,.pri,.ai button,.scf button,.b22,.acts button,.links a,.lr,.drow,.dst,.btnl,.ch67 button,.tr67 button,.tam22 button,.lc22,.qsave,.shf,.dbk';
 const anima=(el,k,ms,px,ea)=>{try{el.animate(k,{duration:ms,easing:ea||EO,...(px?{pseudoElement:'::before'}:{})})}catch(e){}};
 // 1) o que se aperta responde na hora; se a pessoa estiver rolando a página, não acende
 let P=null;const acende=p=>{p.q=performance.now();p.el.classList.add('pz')};
