@@ -286,3 +286,15 @@ html:not(.lp45) body .f51:has(.pr51){background:#eae6da}
 html:not(.lp45) body .pr51 .cai51{animation:entra51 .4s cubic-bezier(.23,1,.32,1) both}
 @keyframes entra51{from{opacity:0;transform:scale(.94)}}
 @media (prefers-reduced-motion:reduce){html:not(.lp45) body .pr51 .cai51{animation:none}}
+
+/* 12/27: quiz opcional. Saída discreta no cartão e chave em Sua conta. */
+html:not(.lp45) body #ca51 .nq62{grid-column:1/-1;justify-self:center;background:none!important;color:#5d6353!important;border:0!important;font:500 16px var(--sf)!important;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;margin:0 0 -8px}
+html:not(.lp45) body #qz62 .lgq{min-height:52px;border-color:#ddd9cd;font-size:17px;color:#2f3d28;box-sizing:border-box;cursor:pointer}
+html:not(.lp45) body #qz62 input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:16px;background:#8b8a7c!important;border:0!important;cursor:pointer;transition:background .2s ease}
+html:not(.lp45) body #qz62 input::before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+html:not(.lp45) body #qz62 input:checked{background:#556a48!important}
+html:not(.lp45) body #qz62 input:checked::before{transform:translateX(20px)}
+html:not(.lp45) body #qz62 input:focus-visible{outline:3px solid #a8795c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html:not(.lp45) body #qz62 input,html:not(.lp45) body #qz62 input::before{transition:none}}
+/* 12/27: os avisos ("Salvo", "Desfazer") ficavam no fim da página, fora da vista, desde que o menu virou fixo. */
+@media (max-width:760px){html:not(.lp45) body:not(.shpage)>#toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));box-sizing:border-box}}

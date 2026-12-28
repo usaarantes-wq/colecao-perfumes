@@ -1269,7 +1269,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=9">
+<link rel="stylesheet" href="herbario.css?v=10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -4436,6 +4436,7 @@ function renderTools(){
   $('#view').innerHTML=`<div class="tools">
   <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':''}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&PERFIL.assina&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'?linhaAte41():''}${L40(['radar em','radar on','radar en'])} ${radarUsados('')}${PERFIL.admin?' · '+L40(['ilimitado','unlimited','ilimitado']):' '+L40(['de','of','de'])+' '+radarLim()}</small></div><span class="plbt"><button type="button" class="btnl" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${PERFIL.assina&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: usuários e planos</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}<div class="bts47"><button type="button" class="btnl" data-instalar${window.__dip?'':' hidden'}>📲 Instalar o app</button><button type="button" class="btnl cl47" data-sair>Sair da conta</button><button type="button" class="btnl" data-todos58>${L40(['Sair de todos os aparelhos','Sign out on all devices','Cerrar sesión en todos los dispositivos'])}</button></div>${PERFIL.admin?'':'<div class="del47"><button type="button" class="btnl delb" data-excluir>Excluir minha conta</button></div>'}</section>
   ${extras22()}
+  ${window.quiz62?quiz62():''}
   ${clima22()}
   <section><h2>Colocar na tela de início</h2><p>Passo a passo com desenhos, para iPhone e Android.</p><div class="acts"><button type="button" data-guia22>Ver passo a passo</button></div></section>
   <section><h2>Backup</h2><p>Copia toda a coleção em CSV (cole no Excel) ou JSON.</p><div class="acts"><button data-a="csv">Copiar CSV</button><button data-a="json">Copiar JSON</button></div><p id="bk"></p></section>
@@ -4872,6 +4873,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='ir'){anda(true);T.pulou=false;T.feito=false;guarda('meio');ledTop().catch(()=>{});render();if(!meus().length)form()}
   if(a==='pular'){anda(false);T.pulou=true;guarda('pulou');tira();render()}
   if(a==='quiz')quiz();if(a==='premio')premio51();
+  if(a==='semquiz'){liga62(false);toast(L40(['Pronto, não aparece mais. Para voltar: Sua conta, Quiz do dia.','Done, it won’t show again. To bring it back: Your account, Daily quiz.','Listo, ya no aparece. Para que vuelva: Tu cuenta, Quiz del día.']))}
   if(a==='chip'){const id=+b.dataset.id;b.disabled=true;ledTop().then(()=>ledPick(id)).then(passo)}
   setTimeout(passo,60)});
 
@@ -4923,7 +4925,7 @@ async function festa(n){
     const P=perfil(),mx=P.length?P[0][1]:1,pc=parecido(),w=desejo();
     const d=tela(`${prateleira(3)}<h2>${L40(['Pronto, sua coleção começou','Done, your collection has begun','Listo, tu colección ya empezó'])}</h2>${P.length?`<p>${L40(['Pelos seus perfumes, você gosta mais de:','Going by your perfumes, you like these most:','Según tus perfumes, lo que más te gusta es:'])}</p><div class="ba51">${P.map(([a,v])=>`<div><span>${esc(tr(a))}</span><i style="width:${Math.max(12,100*v/mx)}%;background:${corDe(a)}"></i></div>`).join('')}</div>`:''}
       <p>${(n=>pc==null?'':pc>=70?L40([n+' combina '+pc+'% com esse gosto. ',n+' is a '+pc+'% match for that taste. ',n+' combina '+pc+'% con ese gusto. ']):L40([n+' combina '+pc+'% com esse gosto: seria um cheiro novo para você. ',n+' is a '+pc+'% match for that taste, so it would be something new for you. ',n+' combina '+pc+'% con ese gusto: sería un olor nuevo para ti. ']))('<b><bdi>'+esc(w.nome)+'</bdi></b>')}${L40(['O radar já procura preço para o seu desejo.','The radar is already looking for a price for your wish.','El radar ya busca precio para tu deseo.'])}</p>
-      <div class="fim"><button type="button" class="b22 p" data-x="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button><button type="button" class="b22 l" data-x="fim">${L40(['Agora não, ver meu app','Not now, show me my app','Ahora no, ver mi app'])}</button></div>`,L40(['Coleção começada','Collection started','Colección empezada']));
+      <div class="fim">${semQuiz()?`<button type="button" class="b22 p" data-x="fim">${L40(['Ver meu app','Show me my app','Ver mi app'])}</button>`:`<button type="button" class="b22 p" data-x="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button><button type="button" class="b22 l" data-x="fim">${L40(['Agora não, ver meu app','Not now, show me my app','Ahora no, ver mi app'])}</button>`}</div>`,L40(['Coleção começada','Collection started','Colección empezada']));
     liga(d,{quiz,fim(){irInicio();fechaTela()}});return}
   const m=meus(),p=m[n-1],a=acs(p)[0],q=m[0];let t='';
   if(n===1)t=(a?L40(['O cheiro mais forte nele é: ','Its strongest scent: ','Su olor más fuerte: '])+'<b>'+esc(mi(a[0]))+'</b>. ':'')+L40(['Seu perfil começa a aparecer com o segundo.','Your profile starts to show with the second one.','Tu perfil empieza a verse con el segundo.']);
@@ -4940,11 +4942,11 @@ function le51(ja){if(LENDO51)return LENDO51;if(readOnly||!loaded||!window.SB||(!
   return LENDO51=(async()=>{try{E51=await rpc51('quiz_estado');E51.dia=diaET();FALHA51=0}catch(e){FALHA51=Date.now()}finally{LENDO51=null}cartao()})()}
 window.provando51=()=>!!(E51&&E51.premio_ate&&new Date(E51.premio_ate)>new Date());
 // tarefas do dia que o app percebe sozinho; o servidor confere na coleção antes de somar
-async function tarefas51(){if(!E51||readOnly||!loaded)return;const d=diaET(),h=hojeISO(),n=meus().length,F=[];
+async function tarefas51(){if(!E51||readOnly||!loaded||semQuiz())return;const d=diaET(),h=hojeISO(),n=meus().length,F=[];
   if(!E51.passeio&&n>=2&&WISH.size)F.push(['passeio','p'+d+n]);
   if(!E51.uso&&[...items.values()].some(p=>(p.usos||[]).some(u=>u===h||u===h+'|n')))F.push(['uso','u'+d]);
   if(!E51.novo&&n)F.push(['novo','n'+d+'|'+n]);
-  for(const [t,k] of F){const v=TENTOU.get(k)||0;if(v>=3)continue;if(v<0)continue;TENTOU.set(k,-1);setTimeout(async()=>{let foi=false;try{const g=E51.gotas,e=await rpc51('quiz_soma',{p_tipo:t});foi=!!e[t]||t==='novo';recebe(e);if(E51.gotas>g&&!T.on&&!T.festa)toast(L40(['Mais ','You got ','Sumaste '])+gt(E51.gotas-g))}catch(e){}
+  for(const [t,k] of F){const v=TENTOU.get(k)||0;if(v>=3)continue;if(v<0)continue;TENTOU.set(k,-1);setTimeout(async()=>{if(semQuiz()){TENTOU.delete(k);return}let foi=false;try{const g=E51.gotas,e=await rpc51('quiz_soma',{p_tipo:t});foi=!!e[t]||t==='novo';recebe(e);if(E51.gotas>g&&!T.on&&!T.festa)toast(L40(['Mais ','You got ','Sumaste '])+gt(E51.gotas-g))}catch(e){}
     TENTOU.set(k,foi?3:v+1);if(foi)cartao();else if(v<2)setTimeout(tarefas51,6000)},v||t!=='passeio'?2500:600)}} // o salvamento pode ainda não ter chegado ao servidor: tenta até 3 vezes
 const gt=n=>n+' '+(n===1?L40(['gota','drop','gota']):L40(['gotas','drops','gotas']));
 const NIVEL=[['Nariz curioso','Curious nose','Nariz curiosa'],['Nariz atento','Keen nose','Nariz atenta'],['Nariz treinado','Trained nose','Nariz entrenada'],['Nariz de ouro','Golden nose','Nariz de oro'],['Perfumista','Perfumer','Perfumista']];
@@ -4955,8 +4957,20 @@ function vaso(g=E51.gotas){const m=E51.meta;if(!E51.pode)return [g%m,m];if(E51.p
 const NP={plus:'Plus',pro:'Pro'},dUS=x=>{const d=new Date(x);return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear()};
 const provar=p=>L40([`${E51.dias} dias de ${NP[p]}`,`${E51.dias} days of ${NP[p]}`,`${E51.dias} días de ${NP[p]}`]);
 
+// ---------- quiz opcional (12/27): quem não quer, desliga no próprio cartão ou em Sua conta ----------
+// Fica no aparelho e na conta (user_metadata.quiz_off), para valer nos outros aparelhos. p=1: ainda não chegou à conta.
+const QK='mc_quiz_off';let SYNC62=null;
+const le62=()=>{try{const j=JSON.parse(localStorage.getItem(QK)||'null');return j&&j.u===(PERFIL.email||'')?j:null}catch(e){return null}},poe62=(v,p)=>{MEM62={u:PERFIL.email||'',v,p};try{localStorage.setItem(QK,JSON.stringify(MEM62))}catch(e){}};
+let MEM62=null;const pref62=()=>MEM62&&MEM62.u===(PERFIL.email||'')?MEM62:(MEM62=le62()),semQuiz=()=>!!(pref62()||{}).v;
+function envia62(){const m=pref62();if(!m||!m.p||!window.SB)return;prazo22(SB.auth.updateUser({data:{quiz_off:m.v}}),12).then(({error})=>{if(!error&&MEM62===m)poe62(m.v,0)}).catch(()=>{})} // sem internet: tenta de novo na próxima abertura
+function sinc62(){if(SYNC62||readOnly||!loaded||!window.SB)return;SYNC62=(async()=>{try{if((pref62()||{}).p)return envia62();const {data}=await SB.auth.getSession(),v=data&&data.session&&(data.session.user.user_metadata||{}).quiz_off,m=pref62();
+  if(typeof v!=='boolean'||m&&(m.p||m.v===v))return;poe62(v,0);cartao();const x=$('#qz62 input');if(x)x.checked=!v}catch(e){}})()}
+function liga62(on){poe62(!on,1);envia62();if(on)tarefas51();cartao();const x=$('#qz62 input');if(x)x.checked=on}
+window.quiz62=()=>readOnly?'':`<section id="qz62"><h2>${L40(['Quiz do dia','Daily quiz','Quiz del día'])}</h2><label class="lgq"><span>${L40(['Mostrar o quiz no Início','Show the quiz on Home','Mostrar el quiz en Inicio'])}</span><input type="checkbox" role="switch" data-quiz62${semQuiz()?'':' checked'}></label><p>${L40(['É opcional. Desligado, o quiz e as gotas não aparecem mais. As gotas que você já tem ficam guardadas.','It’s optional. When off, the quiz and drops no longer appear. The drops you already have are kept.','Es opcional. Apagado, el quiz y las gotas ya no aparecen. Las gotas que ya tienes se guardan.'])}</p>${E51&&cheio()?`<div class="acts"><button type="button" data-c51="premio">${L40(['Ver meu prêmio','See my prize','Ver mi premio'])}</button></div>`:''}</section>`;
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-quiz62]'))liga62(e.target.checked)});
+
 // ---------- cartão no Início ----------
-function cartao(){const v=$('#view');if(!v||view!=='inicio'||!loaded)return;const c=$('#ca51');
+function cartao(){const v=$('#view');sinc62();if(!v||view!=='inicio'||!loaded)return;const c=$('#ca51');if(semQuiz()){if(c)c.remove();return}
   if(E51&&E51.dia!==diaET())le51();else tarefas51();
   const falta=meus().length<2||!WISH.size,volta=!readOnly&&items.size&&!T.on&&falta&&/pulou|meio/.test(passou());
   const vazio=!items.size;if(readOnly||(vazio&&passou()!=='pulou')||T.on||(!E51&&!volta)){if(c)c.remove();return}
@@ -4970,7 +4984,7 @@ function cartao(){const v=$('#view');if(!v||view!=='inicio'||!loaded)return;cons
     s=(vale?L40([`${NP[E51.premio]} até ${dUS(ate)}. `,`${NP[E51.premio]} until ${dUS(ate)}. `,`${NP[E51.premio]} hasta ${dUS(ate)}. `]):sg)+meta;
     bt=cheio()?L40(['Ver meu prêmio','See my prize','Ver mi premio']):E51.quiz?'':L40(['Jogar','Play','Jugar']);ac=cheio()?'data-c51="premio"':'data-c51="quiz"'}
   const ja=E51&&!volta&&!acabou,pt=(ok,x)=>`<li class="${ok?'ok':''}">${ok?'✓':'<i></i>'}<span>${x}</span></li>`;
-  const h=vidro(a,a,b)+`<div><b>${t}</b><small>${s}</small></div>${bt?`<button type="button" ${ac}>${bt}</button>`:''}${(ja&&cheio()||E51&&(acabou||volta))&&!E51.quiz?`<button type="button" class="q2" data-c51="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button>`:''}${ja?`<ul>${pt(E51.quiz,L40(['Quiz: até 3','Quiz: up to 3','Quiz: hasta 3']))}${pt(E51.uso,L40(['Marcar “Usei hoje”: 1','Tap “Wore it today”: 1','Marcar “Lo usé hoy”: 1']))}${pt(E51.novo,L40(['Cadastrar um perfume: 1','Add a perfume: 1','Agregar un perfume: 1']))}</ul>`:''}`;
+  const h=vidro(a,a,b)+`<div><b>${t}</b><small>${s}</small></div>${bt?`<button type="button" ${ac}>${bt}</button>`:''}${(ja&&cheio()||E51&&(acabou||volta))&&!E51.quiz?`<button type="button" class="q2" data-c51="quiz">${L40(['Jogar o quiz de hoje','Play today’s quiz','Jugar el quiz de hoy'])}</button>`:''}${ja?`<ul>${pt(E51.quiz,L40(['Quiz: até 3','Quiz: up to 3','Quiz: hasta 3']))}${pt(E51.uso,L40(['Marcar “Usei hoje”: 1','Tap “Wore it today”: 1','Marcar “Lo usé hoy”: 1']))}${pt(E51.novo,L40(['Cadastrar um perfume: 1','Add a perfume: 1','Agregar un perfume: 1']))}</ul>`:''}<button type="button" class="nq62" data-c51="semquiz">${volta?L40(['Não mostrar mais','Don’t show again','No mostrar más']):L40(['Não quero mais ver o quiz','I don’t want to see the quiz','No quiero ver más el quiz'])}</button>`;
   const k=[t,s,bt,E51&&[E51.uso,E51.novo,E51.quiz]].join('|');if(c&&c.dataset.k===k)return;if(c)c.remove();
   const d=document.createElement('section');d.className='ca51';d.id='ca51';d.dataset.k=k;d.innerHTML=h;vazio?v.append(d):v.prepend(d);const y=d.querySelector('[data-ate]');y.querySelector('.lq').style.transform=`translateY(${y.dataset.ate}px)`}
 
