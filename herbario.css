@@ -312,3 +312,5 @@ html:not(.lp45) body #qz62 input:focus-visible{outline:3px solid #a8795c;outline
 @media (prefers-reduced-motion:reduce){html:not(.lp45) body #qz62 input,html:not(.lp45) body #qz62 input::before{transition:none}}
 /* 12/27: os avisos ("Salvo", "Desfazer") ficavam no fim da página, fora da vista, desde que o menu virou fixo. */
 @media (max-width:760px){html:not(.lp45) body:not(.shpage)>#toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));box-sizing:border-box}}
+/* 12/27: nome opcional, em Sua conta */
+html:not(.lp45) body #nom62{margin:0 0 16px}

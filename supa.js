@@ -123,14 +123,16 @@ function showCode(em,msg){const o=box(`<div class="ok">📬</div><h1>Confira seu
     const {data,error}=await sb.auth.verifyOtp({email:em,token:t,type:'email'});
     if(error||!data.session){b.disabled=false;b.textContent='Entrar';o.querySelector('#cdR').textContent=errPt(error||'Código errado ou vencido.');return}
     entrou(data.session)}}
-function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋</h1><p>Só duas coisas para personalizar o app.</p>
-  <form id="pfF"><label for="pfN">Como você quer ser chamado?</label><input id="pfN" required maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}">
+function showPerfil(){return new Promise(res=>{const o=box(`<h1>Bem-vindo! 👋</h1><p>Se quiser, personalize o app. Nada aqui é obrigatório.</p>
+  <form id="pfF"><label for="pfN">Como você quer ser chamado?</label><input id="pfN" maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}">
   <label for="pfC">Onde você está? É para a sugestão do dia combinar com o clima.</label>${window.pedirLocal22&&navigator.geolocation?'<button class="sec" id="pfG" type="button" style="margin-top:2px">📍 Usar minha localização</button>':''}<input id="pfC" maxlength="60" autocomplete="address-level2" value="${esc(PERFIL.cidade)}" placeholder="Ou digite a cidade" style="margin-top:10px">
-  <button type="submit">Começar</button><div class="er" id="pfR"></div></form>`);
+  <button type="submit">Começar</button><button class="sec" id="pfP" type="button">Pular</button><div class="er" id="pfR"></div></form>`);
   const gb=o.querySelector('#pfG');if(gb)gb.onclick=async()=>{const R=o.querySelector('#pfR');R.textContent='';gb.disabled=true;gb.textContent='Procurando…';try{await window.pedirLocal22();gb.textContent='✓ Localização pronta'}catch(e){gb.textContent='📍 Usar minha localização';gb.disabled=false;R.textContent=e.message}};
-  o.querySelector('#pfF').onsubmit=async e=>{e.preventDefault();const nome=o.querySelector('#pfN').value.trim(),cidade=o.querySelector('#pfC').value.trim();if(!nome){o.querySelector('#pfR').textContent='Digite seu nome.';return}
+  o.querySelector('#pfF').onsubmit=async e=>{e.preventDefault();const nome=o.querySelector('#pfN').value.trim(),cidade=o.querySelector('#pfC').value.trim();
     const {error}=await sb.from('profiles').upsert({id:uid,nome,cidade});if(error){o.querySelector('#pfR').textContent=errPt(error);return}
-    PERFIL.nome=nome;PERFIL.cidade=cidade;res()}})}
+    PERFIL.nome=nome;PERFIL.cidade=cidade;res()};
+  // Pular: entra na hora; o perfil em branco fica gravado e a pergunta não volta (se a gravação falhar, pergunta na próxima entrada)
+  o.querySelector('#pfP').onclick=()=>{sb.from('profiles').upsert({id:uid,nome:'',cidade:''}).then(({error})=>{if(error)console.warn(error)},()=>{});res()}})}
 
 async function lePerfil(){const r=await ler1(()=>sb.from('profiles').select('nome,cidade').eq('id',uid).maybeSingle());if(r.ok&&r.data){PERFIL.nome=r.data.nome||'';PERFIL.cidade=r.data.cidade||''}return r}
 async function lePlano(){const r=await ler1(()=>sb.from('planos').select('*').eq('user_id',uid).maybeSingle()),pl=r.data;PERFIL.planoErro=!r.ok;if(!r.ok){PERFIL.plano=PERFIL.plano||'gratis';return r}
@@ -146,7 +148,7 @@ async function entrou(session,cp){if(started)return;started=true;if(window.lp45)
   if(cp&&!(r46&&r46[0].ok&&r46[1].ok)){if(!PERFIL.nome){PERFIL.nome=cp.p.nome||'';PERFIL.cidade=cp.p.cidade||''}if(!(r46&&r46[1].ok)){PERFIL.plano=cp.p.plano||'gratis';PERFIL.admin=!!cp.p.admin}if(!r46)le46.then(()=>dispatchEvent(new Event('perfil33')))}
   const [pf,pl]=r46||[{ok:false},{ok:false}];try{sessionStorage.removeItem('mc_rasc')}catch(e){}
   if(pf.ok&&session.access_token)await confereAceite();
-  if(pf.ok&&!PERFIL.nome)await showPerfil(); // só pergunta quando a leitura deu certo e está mesmo vazio
+  if(pf.ok&&!pf.data)await showPerfil(); // só pergunta uma vez: quando a leitura deu certo e o perfil ainda não existe
   if(!pf.ok||!pl.ok)(async()=>{let a=pf.ok,b=pl.ok;while(!a||!b){await espera(20000);if(!a)a=(await lePerfil()).ok;if(!b)b=(await lePlano()).ok;dispatchEvent(new Event('perfil33'))}})();
   close();readyRes(uid);if(session.access_token){visto(session.user);presenca45(session.user)}}
 // último acesso (user_metadata.visto, 1x/dia): o radar pausa o plano Grátis após 15 dias sem abrir o app; abrir reativa
