@@ -170,7 +170,7 @@ window.excluirConta=async()=>{const r=await fetch(SB_URL+'/functions/v1/stripe',
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.erro||('erro '+r.status));
   try{await limpaCopia46()}catch(e){}try{await sb.auth.signOut({scope:'local'})}catch(e){}try{Object.keys(localStorage).filter(k=>/^(mc_|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('scentavie')}catch(e){}return true};
 // sai deste aparelho mesmo sem internet; os outros aparelhos continuam conectados
-window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',APD,FKEY,'mc_loc','mc_wx','mc_geo',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
+window.sairConta=async()=>{try{if(localStorage.getItem('mc_email'))localStorage.setItem('mc_guia','1');clearTimeout(ftm);['mc_email',APD,FKEY,'mc_loc','mc_wx','mc_geo','mc_err','mc_sug47','mc_passeio','mc_pres','mc_authlog','mc_dfoto',COD].forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{await limpaCopia46()}catch(e){}try{await Promise.race([sb.auth.signOut({scope:'local'}),espera(4000)])}catch(e){}try{await STORE.removeItem(SKEY)}catch(e){}location.replace(location.pathname)};
 window.sairTodos58=async()=>{const {error}=await com58(sb.auth.signOut({scope:'global'}));if(error)throw error;await window.sairConta()};
 const com58=p=>Promise.race([p,espera(10000).then(()=>({error:new Error('demorou')}))]);
