@@ -773,3 +773,76 @@ html[data-cl]:not(.lp45) body #panel .acts .ex71{color:#8f2d22!important;border-
 #panel .fh .fph .ph{height:152px!important}
 #panel .fh{grid-template-columns:38% minmax(0,1fr)}
 html[data-cl]:not(.lp45) body #panel .ts p{font-size:15.5px}
+/* 28/12: Desejos com um cartão por perfume */
+html[data-cl]:not(.lp45) body .rdc2{margin:14px 0 12px}
+html[data-cl]:not(.lp45) body .rdc2>.rdh{margin:0 2px}
+html[data-cl]:not(.lp45) body .l73 .sw63{margin:0 0 14px;border-radius:20px 8px 20px 8px;overflow:hidden}
+html[data-cl]:not(.lp45) body .rdk.k73{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:0 12px;margin:0;padding:14px;border-radius:20px 8px 20px 8px!important;background:#fdfcf6!important;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html[data-cl]:not(.lp45) body .k73>*,html[data-cl]:not(.lp45) body .k73 .rksz>*{flex:1 1 100%;min-width:0;box-sizing:border-box}
+html[data-cl]:not(.lp45) body .k73 .rksz{display:contents}
+html[data-cl]:not(.lp45) body .k73 .rdr{align-items:flex-start;margin:0}
+html[data-cl]:not(.lp45) body .k73 .rdr .ph{width:64px!important;height:72px!important;min-width:64px}
+html[data-cl]:not(.lp45) body .k73 .rdt b{font:500 19px/1.22 var(--se);overflow-wrap:anywhere}
+html[data-cl]:not(.lp45) body .k73 .rdt b .pn63{width:17px;height:17px;margin-right:4px;vertical-align:-2px;color:var(--ac);fill:var(--ac)}
+html[data-cl]:not(.lp45) body .k73 .rdt small{font-size:15px;line-height:1.35}
+html[data-cl]:not(.lp45) body .k73 .rdt small span{white-space:nowrap}
+html[data-cl]:not(.lp45) body .k73 .rdp :is(small,.rks,.rkw){font-size:14px!important}
+html[data-cl]:not(.lp45) body .k73 .rkw{max-width:92px}
+.i73{display:flex;flex-wrap:wrap;gap:3px 14px;margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--mt,#5d6353)}
+.i73 span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.p73{width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:2px solid var(--ac,#475b3b)}
+.p73.a{background:var(--ac,#475b3b)}.p73.m{background:linear-gradient(90deg,var(--ac,#475b3b) 50%,transparent 50%)}
+html[data-cl]:not(.lp45) body .k73 .rda{margin:10px 0 0;padding:7px 11px;border-radius:12px 5px 12px 5px;font-size:15px;line-height:1.35}
+html[data-cl]:not(.lp45) body .k73 .rdhs{border:0;padding:8px 0 0;font-size:14px;line-height:1.4}
+html[data-cl]:not(.lp45) body .k73 .hesg{font-size:14px;margin-top:1px}
+html[data-cl]:not(.lp45) body .k73 .rkr{min-height:48px;font-size:16px}
+html[data-cl]:not(.lp45) body .k73 .rkm{font-size:14px}
+html[data-cl]:not(.lp45) body .k73 .rkl{margin-top:12px}
+html[data-cl]:not(.lp45) body .k73 .rdml button{min-height:44px}
+html[data-cl]:not(.lp45) body .k73 .rkch button{min-height:44px}
+html[data-cl]:not(.lp45) body .k73 .rdml{font-size:15px}
+html[data-cl]:not(.lp45) body .k73 .rko{order:1;margin-top:8px;border:0}
+html[data-cl]:not(.lp45) body .k73 .rko summary{min-height:44px;box-sizing:border-box}
+/* tamanho e eBay/Mercari lado a lado; aberto, ocupa a linha toda */
+html[data-cl]:not(.lp45) body .k73 .rkt0{order:2;flex:1 1 40%;margin:8px 0 0;padding:0;border:0}
+html[data-cl]:not(.lp45) body .k73 .rkt0[open]{flex-basis:100%}
+html[data-cl]:not(.lp45) body .k73 .rkt0 summary{display:flex;width:100%;min-height:48px;padding:0 4px;font-size:15px;line-height:1.2;justify-content:space-between;background:none!important;border:0!important;box-shadow:none!important}
+html[data-cl]:not(.lp45) body .k73 .rkup{order:2;flex:1 1 40%;width:auto;min-height:48px;margin:8px 0 0;padding:0 4px;border:0;font-size:15px;line-height:1.2}
+html[data-cl]:not(.lp45) body .k73 .rku{order:3}
+html[data-cl]:not(.lp45) body .k73 .rdq{order:4;margin:6px 4px 0;font-size:14px}
+html[data-cl]:not(.lp45) body .sw63.mv .k73{scale:1!important;translate:none!important;cursor:grabbing}
+.l73 .fd63{align-items:flex-start;border-radius:20px 8px 20px 8px}
+.l73 .fd63 span{margin-top:var(--fy,40px);font-size:17px}
+html[data-cl]:not(.lp45) body .wbx .wsv[data-wsave]{background:var(--ac)!important}
+/* letra mínima 13 e toque de 44 dentro do cartão */
+html[data-cl]:not(.lp45) body .k73 :is(.rksp small,.rksp em,.rkv small,.rko summary small,.rko summary b,.rkpl,.rkth,.rko p){font-size:13px!important}
+html[data-cl]:not(.lp45) body .k73 :is(.tstb,.cpnb,.rknv,.rkbc){font-size:13px!important;line-height:18px;letter-spacing:0;text-transform:none}
+html[data-cl]:not(.lp45) body :is(.k73 .rkf,.rkb) button{min-height:44px}
+html[data-cl]:not(.lp45) body .k73 .rkn{white-space:normal;overflow:visible}
+html[data-cl]:not(.lp45) body .rdc2>.rdh div{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+html[data-cl]:not(.lp45) body .rdc2>.rdh b{font-size:18px}
+html[data-cl]:not(.lp45) body .rdc2>.rdh span{font-size:15px}
+html[data-cl]:not(.lp45) body .rdc2+.rkb{margin:0 0 12px}
+html[data-cl]:not(.lp45) body .rkb button{background:#fff!important;color:#2b2a24!important}
+html[data-cl]:not(.lp45) body .k73 .rkf{margin-top:10px;font-size:14px}
+html[data-cl]:not(.lp45) body #view .k73 .rkt0 summary{padding:0 4px;background:none!important;border:0!important;box-shadow:none!important;border-radius:8px}
+html[data-cl]:not(.lp45) body .k73 .rkup{color:var(--ik)!important}
+html[data-cl]:not(.lp45) body .k73 .rkt0:not([open])+.rkup>svg,html[data-cl]:not(.lp45) body .k73 .rksz+.rkup>svg{display:none}
+html[data-cl]:not(.lp45) body .rdc2+.rkb.rkb.rkb button[data-wel][data-wel]{color:#2b2a24!important}
+html[data-cl]:not(.lp45) body #view .l73 .k73 .rkt0>summary{padding:0 4px!important}
+@media(max-width:350px){html[data-cl]:not(.lp45) body .k73 .rdr{flex-wrap:wrap}html[data-cl]:not(.lp45) body .k73 .rdp{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 12px}html[data-cl]:not(.lp45) body .k73 .rkw{max-width:none}html[data-cl]:not(.lp45) body .k73 .rkn em{display:block}}
+html[data-cl]:not(.lp45) body .k73 .rkr{padding-top:7px;padding-bottom:7px}
+/* verde cheio só no Comprar; tamanho escolhido fica com contorno */
+html[data-cl]:not(.lp45) body .l73 .k73 .rksp button.on{background:color-mix(in srgb,var(--tn) 45%,#fff)!important;border:2px solid var(--ac)!important}
+html[data-cl]:not(.lp45) body .l73 .k73 .rksp button.on :is(b,small,em){color:#2f4a2e!important}
+html[data-cl]:not(.lp45) body .l73 .k73 :is(.rksp button:not(.on) small,.rko summary small,.rkm,.rkw){color:#555b4c!important}
+html[data-cl]:not(.lp45) body .l73 .k73 .rkr.best .rkm{color:#fff!important}
+html[data-cl]:not(.lp45) body .k73 .rdhs>span{display:block}
+html[data-cl]:not(.lp45) body .k73 .rkr{gap:7px}
+html[data-cl]:not(.lp45) body .k73 .rkr.best .rkn em{margin-right:3px}
+html[data-cl]:not(.lp45) body #view :is(.whd .dex,.rdc2>.rdh,.dc63){margin-left:2px;margin-right:2px;padding-left:0;padding-right:0}
+html[data-cl]:not(.lp45) body .k73 .rkt0:not([open]){flex:0 0 auto}
+html[data-cl]:not(.lp45) body .k73 .rkup{flex:1 1 50%;margin-top:6px}
+html[data-cl]:not(.lp45) body .k73 .rkt0{margin-top:6px}
+html[data-cl]:not(.lp45) body .k73 .rku{margin-top:0}
+html[data-cl]:not(.lp45) body .k73 .rdr{max-width:none!important}
