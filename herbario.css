@@ -903,3 +903,31 @@ html[data-cl]:not(.lp45) body #stats .st46 b{margin:0}
 .lc75{display:none}
 @media(max-width:900px){.lc75{display:flex;flex-wrap:wrap;gap:3px 12px;margin:8px 0 0;font-size:14px;line-height:1.35;color:#e9dfcc}
 .lc75 span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lc75 i{width:9px;height:9px;border-radius:50%;flex:none}}
+
+/* ===== Sua conta: linhas no lugar de botões grandes (28/12/2026) ===== */
+.t76 .aj76>section{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:14px 0 0!important;margin:14px 0 0;border-top:1px solid #dcdccb!important}
+.t76 .aj76>.lgq{margin-bottom:0}
+html[data-cl]:not(.lp45) body .t76 .lgq{border:0!important;padding:4px 0!important;min-height:52px;background:none!important;font-size:17px;color:var(--ik)}
+.t76 .aj76>section h2{font-size:17px!important;margin-bottom:2px}
+.t76 .aj76>#qz62 h2{display:none}.t76 .aj76>#qz62{padding-top:6px!important;margin-top:8px}.t76 .aj76>#qz62 p{margin:0}
+html[data-cl]:not(.lp45) body #view .ls76 .ln76{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;min-height:54px;padding:9px 0!important;margin:0!important;border:0!important;border-top:1px solid #dcdccb!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ik)!important;text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+html[data-cl]:not(.lp45) body #view .ls76 h2+.ln76{border-top:0!important}
+html[data-cl]:not(.lp45) body #view .ls76 .ln76[hidden]{display:none}
+.ln76 span{display:block;min-width:0}.ln76 b{display:block;font-weight:500!important;font-size:17px;line-height:1.3}
+.ln76 small{display:block;font-weight:400!important;font-size:14px;line-height:1.35;color:var(--mt)}
+.ln76 i{flex:none;width:8px;height:8px;border:solid var(--mt);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+.ln76.cp76 i{width:11px;height:13px;border-width:1.5px;border-radius:2px;transform:none;box-shadow:-4px 4px 0 -1px #fdfcf6,-4px 4px 0 .5px var(--mt)}
+html[data-cl]:not(.lp45) body #view .ls76 .ln76.ex76{color:#8f2d22!important}
+.ls76 #bk:empty{display:none}.ls76 #bk{color:var(--ac);font-weight:500}
+.ls76 .fine{padding-top:12px;border-top:1px solid #dcdccb}
+html[data-cl]:not(.lp45) body #view .t76 section>h2{font-size:21px!important}
+html[data-cl]:not(.lp45) body #view .t76 .aj76>section h2{font-size:17px!important}
+.t76 section>:last-child{margin-bottom:0!important}.t76 #nom62 label{margin-top:8px}
+html[data-cl]:not(.lp45) body #view .ls76 .ln76.ex76{margin-top:18px!important}
+.t76 .plq small{color:var(--mt)!important;font-size:14px}
+html[data-cl]:not(.lp45) body #view .t76 .btnl.cl76{background:#f6f2e5!important;color:var(--ik)!important;border:1px solid #bfc4ad!important}
+.t76 .lgq select{padding-right:12px!important}
+.t76 .aj76>#qz62 p{margin-top:-4px!important;font-size:15px}
+.t76 #cid22 label{margin-top:10px}
+.lg76{display:flex;flex-wrap:wrap;gap:0 16px;margin:2px 0 6px}
+html[data-cl]:not(.lp45) body #view .lg76 a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
