@@ -1269,7 +1269,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=9">
+<link rel="stylesheet" href="herbario.css?v=10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -5082,5 +5082,31 @@ route();
 }
 </script>
 <button id="fab" type="button" data-a="new" hidden>＋ Adicionar perfume</button>
+<script>
+// Toque "Folha" (12/27): responde ao dedo nos botões, abas e listas. Só anima o que o app redesenha; não muda nenhuma função.
+(()=>{
+const calmo=matchMedia('(prefers-reduced-motion:reduce)'),EO='cubic-bezier(.23,1,.32,1)',fora=()=>document.documentElement.classList.contains('lp45');
+const TOCA='.us,.uhb button,.pri,.ai button,.scf button,.b22,.acts button,.links a,.lr,.drow,.dst,.btnl,.pn button,.tam22 button,.lc22,.qsave,.shf,.dbk';
+const anima=(el,k,ms,px,ea)=>{try{el.animate(k,{duration:ms,easing:ea||EO,...(px?{pseudoElement:'::before'}:{})})}catch(e){}};
+// 1) o que se aperta responde na hora; se a pessoa estiver rolando a página, não acende
+let P=null;const acende=p=>{p.q=performance.now();p.el.classList.add('pz')};
+addEventListener('pointerdown',e=>{if(fora()||!e.isPrimary||!e.target.closest)return;const aba=e.target.closest('.oc button'),el=aba||e.target.closest(TOCA);if(!el||el.disabled||el.closest('nav'))return;
+  if(!aba){el.classList.add('tq');void el.offsetWidth}const p=P={el,q:0};p.t=setTimeout(()=>acende(p),50)},{passive:true,capture:true});
+addEventListener('pointerup',()=>{const p=P;P=null;if(!p)return;clearTimeout(p.t);if(!p.q)acende(p);setTimeout(()=>p.el.classList.remove('pz'),Math.max(0,260-(performance.now()-p.q)))},true);
+addEventListener('pointercancel',()=>{const p=P;P=null;if(p){clearTimeout(p.t);p.el.classList.remove('pz')}},true);
+// 2) abas: a folha sai da aba antiga e chega na tocada, e o conteúdo entra do mesmo lado
+addEventListener('click',e=>{const b=!fora()&&e.target.closest&&e.target.closest('.oc button');if(!b)return;const g=b.closest('.oc'),L=[...g.querySelectorAll('button')],an=L.findIndex(x=>x.classList.contains('on')),nv=L.indexOf(b),sl=g.scrollLeft;
+  const a=[...b.attributes].find(a=>a.name.startsWith('data-'));if(!a)return;const k=`.oc [${a.name}="${CSS.escape(a.value)}"]`;
+  requestAnimationFrame(()=>{const n=[...document.querySelectorAll(k)].find(x=>x.offsetWidth);if(!n)return;const G=n.closest('.oc'),o=G.querySelectorAll('button')[an],f=calmo.matches;
+    // o app redesenha a fila; ela continua onde estava, com a aba tocada à vista
+    if(G!==g)G.scrollLeft=sl;const r=G.getBoundingClientRect(),c=n.getBoundingClientRect(),d=c.left<r.left+24?c.left-r.left-56:c.right>r.right-24?c.right-r.right+56:0;if(d)G.scrollBy({left:d,behavior:f?'auto':'smooth'});
+    if(f||nv===an||!n.classList.contains('on'))return;
+    if(o){const q=o.getBoundingClientRect(),m=n.getBoundingClientRect();anima(n,[{transform:`translateX(${q.left+q.width/2-m.left-m.width/2}px) scaleX(${q.width/m.width})`},{transform:'none'}],280,1,'cubic-bezier(.32,.72,0,1)');anima(n,[{color:'#4d4a40'},{color:'#fff'}],200)}
+    let x=G.nextElementSibling;for(let i=0;x&&i<4;i++,x=x.nextElementSibling)if(!x.matches('.oc'))anima(x,[{opacity:.25,translate:(nv>an?14:-14)+'px 0'},{opacity:1,translate:'0 0'}],240)})},true);
+// 3) a ficha sobe de leve ao abrir, e as seções que abrem mostram o conteúdo com calma
+const S=document.getElementById('sheet');let ab=false;if(S)new MutationObserver(()=>{const on=S.classList.contains('on'),p=document.getElementById('panel');if(on&&!ab&&p&&!fora()&&!calmo.matches)anima(p,[{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],280);ab=on}).observe(S,{attributes:true,attributeFilter:['class']});
+addEventListener('toggle',e=>{const d=e.target;if(fora()||calmo.matches||!d.open||d.tagName!=='DETAILS')return;[...d.children].slice(1,5).forEach(c=>anima(c,[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}],220))},true);
+})();
+</script>
 </body>
 </html>
