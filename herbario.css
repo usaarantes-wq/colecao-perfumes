@@ -947,7 +947,7 @@ html:not(.lp45) body #view .dash .dsec:has(.ch68){margin-bottom:28px}
 html[data-cl]:not(.lp45) body .pr46 .us78{margin:0 14px 14px;background:var(--bt);color:#fff;border:1.5px solid var(--bt)}
 html[data-cl]:not(.lp45) body .pr46 .us78.on{background:transparent;color:var(--ik,#2f3d28)}
 html[data-cl]:not(.lp45) body .pr46:has(.us78) .ps46{background:transparent!important;color:var(--ik,#2f3d28)!important;border:1px solid var(--bt)!important}
-.ln76.bx76 i{width:9px;height:9px;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);box-shadow:none}
+.ln76.bx76 i{width:16px;height:18px;border:0;transform:none;box-shadow:none;background:linear-gradient(currentColor,currentColor) 50% 0/2px 12px no-repeat,linear-gradient(currentColor,currentColor) 50% 100%/16px 2px no-repeat;position:relative}.ln76.bx76 i::after{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 html[data-cl]:not(.lp45) body #view .ls76 a.ln76{text-decoration:none;color:inherit}
 .pe78 a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* conferir a lista inteira uma vez */
@@ -957,3 +957,7 @@ html[data-cl]:not(.lp45) body #view .ls76 a.ln76{text-decoration:none;color:inhe
 .nu78{font-size:18px;margin:4px 0 2px}.nu78 b{font:500 44px/1 var(--se);margin-right:4px}
 .lt78{display:grid;margin:12px 0}.lt78>div{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--tb)}
 .lt78 .ph{width:48px;height:54px}.lt78 b{display:block;font-weight:600;font-size:16px;overflow-wrap:anywhere}.lt78 small{display:block;font-size:14px;color:var(--mt)}.lt78 em{font-style:normal;text-align:right;max-width:34vw}
+/* tela do código: os três botões com a mesma letra e o mesmo alinhamento */
+html:not(.lp45) body #lg button.sec{font-family:inherit!important;font-size:16px!important;letter-spacing:0!important;margin:12px 0 0!important}#lg button.sec:disabled{opacity:.85!important}
+/* planos: benefícios legíveis */
+html[data-cl]:not(.lp45) body .plr small{color:#3d4336;font-size:15px;line-height:1.4}
