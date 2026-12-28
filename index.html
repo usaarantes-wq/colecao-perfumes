@@ -2617,20 +2617,20 @@ button.st46{border:0;background:none;padding:0;font:inherit;color:inherit;cursor
 <div id="av43" role="status" hidden></div>
 <div class="bar"><div>
   <input id="q" type="search" placeholder="Buscar nome, marca ou nota" aria-label="Buscar">
+  <label class="or75"><span>Ordem</span><select id="fOrd" aria-label="Ordem"></select></label>
   <button id="fBtn" type="button" aria-expanded="false" aria-controls="fMore">⚙︎ Filtros</button>
   <div id="fMore">
   <select id="fFormato" aria-label="Formato"><option value="">Formato</option><option value="Frasco">Frasco</option><option value="Amostra">Amostra</option><option value="Decant">Decant</option></select>
   <select id="fClima" aria-label="Clima"><option value="">Todo clima</option></select>
   <select id="fFam" aria-label="Família"><option value="">Toda família</option></select>
   <select id="fMarca" aria-label="Marca"><option value="">Todas as marcas</option></select>
-  <select id="fN1" aria-label="Nota 1"><option value="">🔎 Nota 1…</option></select>
-  <select id="fN2" aria-label="Nota 2"><option value="">+ Nota 2…</option></select>
+  <select id="fN1" aria-label="Nota 1"><option value="">Nota olfativa</option></select>
+  <select id="fN2" aria-label="Nota 2"><option value="">Segunda nota</option></select>
   <select id="fGen" aria-label="Gênero"><option value="">Todo gênero</option><option value="m">Masculino</option><option value="f">Feminino</option><option value="u">Unissex</option></select>
   <datalist id="dlNotas"></datalist>
-  <select id="fOrd" aria-label="Ordem"><option value="nome">A–Z perfume</option><option value="marca">A–Z marca</option><option value="rating">Maior nota</option><option value="minha">Maior nota minha</option><option value="recente">Recentes</option><option value="uso">Menos usados</option><option value="restante">Menos restante</option></select>
-  <button id="fLimpa" type="button" hidden>✕ Limpar filtros</button>
   </div>
   <button id="vMode" type="button" aria-label="Mudar visual da lista"></button>
+  <div class="at75" id="fAt" hidden><span id="fTx" role="status"></span><button id="fLimpa" type="button">Limpar</button></div>
 </div></div>
 <main>
   <div id="note"></div>
@@ -3172,7 +3172,7 @@ const NT44c=new Map();
 function notas44(p){if(!I44)return '';const t=[p.principais,p.topo,p.coracao,p.fundo,p.familiaOriginal,p.familia].filter(Boolean).join(',');let o=NT44c.get(t);if(o===undefined){o=t.split(/\s*[,;/]\s*/).map(x=>tr(x)).join(' ');if(NT44c.size>4000)NT44c.clear();NT44c.set(t,o)}return o}
 function filtra46(){
   const q=norm($('#q').value),fo=$('#fFormato').value,cl=$('#fClima').value,fa=$('#fFam').value,ord=$('#fOrd').value,ma=$('#fMarca').value,ge=$('#fGen').value,n1=$('#fN1').value,n2=$('#fN2').value;
-  {const na=[fo,cl,fa,ma,ge,n1,n2].filter(Boolean).length;$('#fLimpa').hidden=!(q||na);document.body.classList.toggle('flt',!!(q||na));const b=$('#fBtn');b.textContent=na?'⚙︎ Filtros ('+na+')':'⚙︎ Filtros';b.classList.toggle('on',na>0)}
+  {const na=[fo,cl,fa,ma,ge,n1,n2].filter(Boolean).length;$('#fAt').hidden=!(q||na);document.body.classList.toggle('flt',!!(q||na));const b=$('#fBtn');b.textContent=na?'⚙︎ Filtros ('+na+')':'⚙︎ Filtros';b.classList.toggle('on',na>0)}
   let a=[...items.values()].filter(p=>{
     if(view==='colecao'&&p.situacao!=='Ativo')return false;
     if(view==='venda'&&!(p.venda&&p.venda.ativo&&p.situacao!=='Vendido'))return false;
@@ -3187,6 +3187,7 @@ function filtra46(){
     return true});
   const c={nome:(x,y)=>norm(x.nome).localeCompare(norm(y.nome)),marca:(x,y)=>norm(x.marca+x.nome).localeCompare(norm(y.marca+y.nome)),
     rating:(x,y)=>(r5(y)||0)-(r5(x)||0),minha:(x,y)=>(+y.minhaNota||-1)-(+x.minhaNota||-1)||(r5(y)||0)-(r5(x)||0),recente:(x,y)=>(y.atualizado||'').localeCompare(x.atualizado||''),uso:(x,y)=>(lastUse(x)||'').localeCompare(lastUse(y)||'')||norm(x.nome).localeCompare(norm(y.nome)),restante:(x,y)=>(x.restante===''||x.restante==null?999:+x.restante)-(y.restante===''||y.restante==null?999:+y.restante)||norm(x.nome).localeCompare(norm(y.nome))};
+  if(!$('#fAt').hidden)$('#fTx').innerHTML='<b>'+a.length+' '+L40([a.length===1?'perfume':'perfumes',a.length===1?'perfume':'perfumes',a.length===1?'perfume':'perfumes'])+'</b>'+['fFormato','fClima','fFam','fMarca','fN1','fN2','fGen'].map(i=>$('#'+i)).filter(e=>e.value).map(e=>' · '+esc((e.selectedOptions[0]||{}).textContent||'').replace(/ \(\d+\)$/,'')).join('')+($('#q').value?' · “<bdi>'+esc($('#q').value)+'</bdi>”':'');
   return a.sort(c[ord]||c.nome);
 }
 const EST=[['inv','❄️ Inverno'],['pri','🌸 Primavera'],['ver','☀️ Verão'],['out','🍂 Outono']];
@@ -3241,20 +3242,21 @@ function render(){
   if(view==='hoje'){renderHoje();$('#more').style.display='none';return}
   if(view==='inicio'){renderInicio();$('#more').style.display='none';return}
   const a=filtered();
-  if(grade){$('#view').innerHTML=(a.length?'':`<p class="empty">Nada encontrado com esses filtros.</p>`)+'<div id="list" class="grid">'+a.slice(0,shown).map(gCard).join('')+'</div>';
+  if(grade){$('#view').innerHTML=(a.length?'':`<p class="empty">${vazio75()}</p>`)+'<div id="list" class="grid">'+a.slice(0,shown).map(gCard).join('')+'</div>';
     $('#more').style.display=a.length>shown?'block':'none';$('#more').textContent=`Mostrar mais (${a.length-shown})`;return}
   const ord=$('#fOrd').value||'nome';
   const val=p=>{const fmt=d=>md(d.split('|')[0]);
-    if(ord==='rating')return r5(p)?'★ '+nf(r5(p),1):'–';
+    if(ord==='rating')return r5(p)?'★ '+nf(r5(p),2):'–';
     if(ord==='minha')return p.minhaNota!=null&&p.minhaNota!==''?nf(p.minhaNota,p.minhaNota%1?1:0)+'/10':'–';
     if(ord==='restante')return p.restante!=null&&p.restante!==''?p.restante+'%':'–';
     if(ord==='uso')return lastUse(p)?fmt(lastUse(p)):'nunca';
     return p.ml?p.ml+' ml':(p.formato!=='Frasco'?p.formato:'')};
   const lab=(ORDS.find(o=>o[0]===ord)||ORDS[0])[1];
-  $('#view').innerHTML=`<div class="oc oco">${ORDS.map(([k,t])=>`<button type="button" data-ord="${k}" class="${k===ord?'on':''}">${t}</button>`).join('')}</div>`+(a.length?`<div class="lg"><div class="lh"><b>${esc(lab.toUpperCase())}</b><span>${a.length} fragrância${a.length>1?'s':''}</span></div>${a.slice(0,shown).map(p=>`<button class="lr" type="button" data-id="${esc(p.id)}">${photo(p)}<span class="lt"><span class="ln"><bdi>${esc(p.nome)}</bdi></span><span class="lb"><bdi>${esc(p.marca)}</bdi>${p.formato&&p.formato!=='Frasco'?' · '+esc(p.formato):''}</span></span><span class="lv${ord!=='nome'&&ord!=='marca'&&ord!=='recente'?' on':''}">${esc(val(p))}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?'<span class="sale">À VENDA</span>':''}</span></button>`).join('')}</div>`:`<p class="empty">${view==='venda'&&!$('#q').value&&!document.body.classList.contains('flt')?'Nenhum perfume à venda agora. Abra a ficha de um perfume e toque em “Vender / anunciar”.':'Nada encontrado com esses filtros.'}</p>`);
+  $('#view').innerHTML=``+(a.length?`<div class="lg"><div class="lh"><b>${esc(lab.toUpperCase())}</b><span>${a.length} fragrância${a.length>1?'s':''}</span></div>${a.slice(0,shown).map(p=>`<button class="lr" type="button" data-id="${esc(p.id)}">${photo(p)}<span class="lt"><span class="ln"><bdi>${esc(p.nome)}</bdi></span><span class="lb"><bdi>${esc(p.marca)}</bdi>${p.formato&&p.formato!=='Frasco'?' · '+esc(p.formato):''}</span></span><span class="lv${ord!=='nome'&&ord!=='marca'&&ord!=='recente'?' on':''}">${esc(val(p))}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?'<span class="sale">À VENDA</span>':''}</span></button>`).join('')}</div>`:`<p class="empty">${view==='venda'&&!$('#q').value&&!document.body.classList.contains('flt')?'Nenhum perfume à venda agora. Abra a ficha de um perfume e toque em “Vender / anunciar”.':vazio75()}</p>`);
   $('#more').style.display=a.length>shown?'block':'none';
   $('#more').textContent=`Mostrar mais (${a.length-shown})`;
 }
+function vazio75(){return view==='retirados'&&!document.body.classList.contains('flt')?L40(['Nenhum perfume retirado. Quando você vender ou acabar um perfume, ele aparece aqui.','No removed perfumes. When you sell or finish a perfume, it shows up here.','Ningún perfume retirado. Cuando vendas o termines un perfume, aparecerá aquí.']):'Nada encontrado com esses filtros.'}
 function route(){view=(location.hash||'#inicio').slice(1);if(!['inicio','hoje','colecao','descobrir','desejos','venda','retirados','mais'].includes(view))view='inicio';if(view==='venda'&&!PERFIL.admin)view='colecao';shown=60;render();irPara32(0)}
 addEventListener('hashchange',route);
 ['q','fFormato','fClima','fFam','fOrd','fMarca','fGen','fN1','fN2'].forEach(id=>$('#'+id).addEventListener('input',()=>{shown=60;render()}));
@@ -3269,7 +3271,7 @@ let notaSig='';
 function fillNotas(force){try{const at=[...items.values()].filter(p=>p.situacao==='Ativo');const sig=at.map(p=>p.id+(p.atualizado||'')).join('|');
   if(!force&&sig===notaSig&&$('#fN1').options.length>1)return;
   const cnt=hnCount(at).filter(x=>x[1]>0).sort((a,b)=>a[0].localeCompare(b[0],'pt'));if(!cnt.length)return;
-  [['fN1','🔎 Nota 1…'],['fN2','+ Nota 2…']].forEach(([id,ph])=>{const e=$('#'+id),c=e.value;e.innerHTML=`<option value="">${ph}</option>`+cnt.map(([l,k])=>`<option value="${esc(l)}">${esc(l)} (${k})</option>`).join('');e.value=c});notaSig=sig}catch(e){notaSig=''}}
+  [['fN1',L40(['Nota olfativa','Scent note','Nota olfativa'])],['fN2',L40(['Segunda nota','Second note','Segunda nota'])]].forEach(([id,ph])=>{const e=$('#'+id),c=e.value;e.innerHTML=`<option value="">${ph}</option>`+cnt.map(([l,k])=>`<option value="${esc(l)}">${esc(l)} (${k})</option>`).join('');e.value=c});notaSig=sig}catch(e){notaSig=''}}
 ['fN1','fN2'].forEach(id=>['focus','pointerdown','touchstart'].forEach(ev=>$('#'+id).addEventListener(ev,()=>fillNotas(),{passive:true})));
 $('#fBtn').addEventListener('click',()=>fillNotas());
 function fillOpts(){
@@ -3288,7 +3290,8 @@ $('#more').onclick=()=>{shown+=60;render()};
 $('#vMode').onclick=()=>{grade=!grade;lsSet('mc_grade',grade?'1':'0');render()};
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-const ORDS=[['nome','Nome'],['marca','Marca'],['rating','Nota'],['minha','Minha nota'],['restante','Restante'],['uso','Menos usados'],['recente','Recentes']];
+const ORDS=[['nome',L40(['Nome, A a Z','Name, A to Z','Nombre, A a Z'])],['marca',L40(['Marca, A a Z','Brand, A to Z','Marca, A a Z'])],['rating',L40(['Nota do público','Public score','Nota del público'])],['minha',L40(['Minha nota','My score','Mi nota'])],['restante',L40(['Acabando','Running low','Por acabarse'])],['uso',L40(['Menos usados','Least worn','Menos usados'])],['recente',L40(['Recentes','Recent','Recientes'])]];
+$('#fOrd').innerHTML=ORDS.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');$('#fFormato').options[0].textContent=L40(['Todo formato','Any type','Todo formato']);$('#fLimpa').textContent=L40(['Limpar','Clear','Quitar']);
 let grade=lsGet('mc_grade')==='1',occ=lsGet('mc_occ')||'casual',skip={dia:0,noite:0};
 function hojeISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function lastUse(p){return ((p.usos&&p.usos[0])||'').slice(0,10)}
@@ -3316,9 +3319,10 @@ function diasSem(p){const u=lastUse(p);if(!u)return null;return Math.round((new 
 function restBar(p){if(p.restante==null||p.restante==='')return '';const r=Math.max(0,Math.min(100,+p.restante));const c=r>50?'var(--ok)':r>20?'var(--gold2)':'var(--gold)';
   return `<span class="rest">Resta ${r}%${p.ml?' · ~'+Math.round(p.ml*r/100)+' de '+esc(p.ml)+' ml':''}<span class="rb"><i style="width:${r}%;background:${c}"></i></span></span>`}
 function notasHTML(p){const a=rating(p),b=minha(p);if(!a&&!b)return '';return `<span class="nts">${b?`<span class="nt me">${esc(b)}</span>`:''}${a?`<span class="nt fr">${esc(a)}</span>`:''}</span>`}
+function resta75(p){if(p.restante==null||p.restante==='')return '';const v=Math.max(0,Math.min(100,+p.restante));return `<span class="rest">${L40(['Resta','Left:','Queda'])} ${v}%${p.ml?' · '+Math.round(p.ml*v/100)+' ml':''}<span class="rb"><i style="width:${v}%;background:${v>50?'var(--ok)':v>20?'var(--gold2)':'var(--gold)'}"></i></span></span>`}
 function gCard(p){
   const sub=[p.concentracao&&p.concentracao.length<18?p.concentracao:'',p.formato!=='Frasco'?p.formato:''].filter(Boolean).join(' · ');
-  return `<button class="card g" type="button" data-id="${esc(p.id)}" style="--c:${CC(p.clima)}">${photo(p)}<span class="t"><span class="b"><bdi>${esc(p.marca)}</bdi></span><span class="n"><bdi>${esc(p.nome)}</bdi></span>${sub?`<span class="m">${esc(sub)}</span>`:''}${notasHTML(p)}${restBar(p)}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?`<span class="tags"><span class="tag sale">À venda ${p.venda.preco?usd(+p.venda.preco):''}</span></span>`:''}</span></button>`}
+  return `<button class="card g" type="button" data-id="${esc(p.id)}" style="--c:${CC(p.clima)}">${photo(p)}<span class="t"><span class="b"><bdi>${esc(p.marca)}</bdi></span><span class="n"><bdi>${esc(p.nome)}</bdi></span>${sub?`<span class="m">${esc(sub)}</span>`:''}${notasHTML(p)}${resta75(p)}${p.venda&&p.venda.ativo&&p.situacao!=='Vendido'?`<span class="tags"><span class="tag sale">À venda ${p.venda.preco?usd(+p.venda.preco):''}</span></span>`:''}</span></button>`}
 /* ---------- Tela Hoje ---------- */
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const wxN=x=>(x===null||x===undefined||x===''||typeof x==='boolean')?NaN:+String(x).replace(/[^\d.\-]/g,'');
@@ -4614,7 +4618,6 @@ document.addEventListener('click',async e=>{
   const pr=e.target.closest('[data-par]');if(pr){dsc.par=pr.dataset.par;abre67({t:'p'});return}const ph=e.target.closest('[data-phide]');if(ph){dsc.hide=ph.dataset.phide==='1';render();return}const dpp=e.target.closest('[data-dp]');if(dpp){dscSheet(+dpp.dataset.dp);return}
   const dad=e.target.closest('[data-dadd]');if(dad){const id=+dad.dataset.dadd;closeSheet();try{await ledLoad()}catch(x){toast('Não consegui abrir a base agora.');return}const W=WISH.get('w_'+id);if(id>0){form();$('#pf').dataset.unico='1';ledPick(id)}else{form(null,{nome:(W&&W.nome)||'',marca:(W&&W.marca)||'',ml:(W&&W.ml)||''});$('#pf').dataset.unico='1'}
     {const tb=$('#modoBox [data-modo=tenho]');if(tb)tb.click()}if(W)WKEY='w_'+id;return}
-  const od=e.target.closest('[data-ord]');if(od){$('#fOrd').value=od.dataset.ord;shown=60;render();return}
   const tc=e.target.closest('[data-tit]');if(tc){titSet(tc.dataset.tit);document.querySelectorAll('[data-tit]').forEach(x=>x.classList.toggle('on',x===tc));return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,p=id&&items.get(id);

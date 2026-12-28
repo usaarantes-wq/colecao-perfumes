@@ -846,3 +846,39 @@ html[data-cl]:not(.lp45) body .k73 .rkup{flex:1 1 50%;margin-top:6px}
 html[data-cl]:not(.lp45) body .k73 .rkt0{margin-top:6px}
 html[data-cl]:not(.lp45) body .k73 .rku{margin-top:0}
 html[data-cl]:not(.lp45) body .k73 .rdr{max-width:none!important}
+/* 28/12: Coleção com a ordem num lugar só */
+.or75{display:flex;flex-direction:column;justify-content:center;position:relative;min-width:0}
+.or75 span{position:absolute;left:13px;top:5px;font-size:13px;line-height:1;color:var(--mt,#5d6353);pointer-events:none;z-index:1}
+.at75{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;color:var(--ik,#33291f)}
+.at75[hidden]{display:none}.at75 span{min-width:0;overflow-wrap:anywhere}
+html[data-cl]:not(.lp45) body .bar #fLimpa{flex:none;min-height:44px;margin:0;padding:0 14px;border-radius:14px 6px 14px 6px;font-size:15px;font-weight:600}
+html[data-cl]:not(.lp45) body .bar .or75 select#fOrd#fOrd#fOrd{width:100%;height:48px!important;min-height:48px!important;margin:0;padding:17px 28px 1px 12px!important;border-radius:14px 6px 14px 6px!important;font-size:16px!important;font-weight:600;background-position:right 8px center!important}
+body.pouco .bar .or75{display:none}
+@media(max-width:760px){
+ html[data-cl]:not(.lp45) body .bar>div{flex-wrap:wrap}
+ html[data-cl]:not(.lp45) body .bar #q{flex:1 1 100%}
+ html[data-cl]:not(.lp45) body .bar .or75{flex:1 1 0}
+ html[data-cl]:not(.lp45) body .bar :is(#fBtn,#vMode){height:48px!important;min-height:48px!important;font-size:15px!important;padding:0 13px!important}
+ html[data-cl]:not(.lp45) body .bar .at75{order:3;flex:1 1 100%}
+}
+html[data-cl]:not(.lp45) body.pouco .bar #q{flex:1 1 100%}
+/* o valor pago não encosta mais no círculo da conta */
+html[data-cl]:not(.lp45) body #stats:has(.st46){margin-top:12px}
+html[data-cl]:not(.lp45) body.flt #view .lh{display:none!important}
+html[data-cl]:not(.lp45) body .bar #fLimpa#fLimpa{background:#fff!important;color:var(--ac)!important;border:1px solid var(--ac)!important}
+/* grade: foto quadrada, mais perfumes por tela */
+html[data-cl]:not(.lp45) body #list.grid .card.g .ph{aspect-ratio:1/1!important;height:auto!important}
+html[data-cl]:not(.lp45) body .bar #q#q{height:44px!important;min-height:44px!important;box-sizing:border-box}
+@media(max-width:350px){html[data-cl]:not(.lp45) body .bar .or75{flex:1 1 100%}html[data-cl]:not(.lp45) body .bar :is(#fBtn,#vMode){flex:1 1 40%}
+ html[data-cl]:not(.lp45) body #stats{flex-wrap:wrap;gap:6px 12px;overflow:visible}html[data-cl]:not(.lp45) body #stats>*{flex:none}}
+@media(min-width:761px){html[data-cl]:not(.lp45) body .bar>div{align-items:center}html[data-cl]:not(.lp45) body .bar .or75{flex:0 0 190px}html[data-cl]:not(.lp45) body .bar #vMode{height:46px!important;min-height:46px!important}html[data-cl]:not(.lp45) body .bar .at75{flex:1 1 100%;order:3;justify-content:flex-start}}
+html[data-cl]:not(.lp45) body .bar .or75 select{flex:none!important;min-width:0!important}
+html[data-cl]:not(.lp45) body #rol>header .leg button{color:#e9dfcc!important}
+html[data-cl]:not(.lp45) body #view :is(.lr[data-id],.card) .ph:not(.pimg){background:color-mix(in srgb,var(--tn) 45%,#fff)!important;color:var(--mt)!important}
+@media(max-width:760px){html[data-cl]:not(.lp45) body .bar{padding-left:16px!important;padding-right:16px!important}}
+@media(min-width:761px){html[data-cl]:not(.lp45) body .bar #q#q{flex:1 1 calc(100% - 330px)}html[data-cl]:not(.lp45) body .bar #fMore>*{order:1}}
+html[data-cl]:not(.lp45) body .bar #fLimpa#fLimpa{min-height:48px}
+@media(max-width:350px){html[data-cl]:not(.lp45) body .bar #fMore select{letter-spacing:-.03em!important;padding-right:24px!important}}
+html[data-cl]:not(.lp45) body #stats .st46{display:inline-flex;align-items:baseline;justify-content:center;gap:5px;align-content:center;flex-wrap:wrap}
+html[data-cl]:not(.lp45) body #stats .st46 b{margin:0}
+@media(min-width:761px){html[data-cl]:not(.lp45) body .bar :is(#q#q,#vMode){height:48px!important;min-height:48px!important}}
