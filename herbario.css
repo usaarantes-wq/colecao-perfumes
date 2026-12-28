@@ -352,8 +352,6 @@ html:not(.lp45) body .tr67 [aria-pressed=true] .ph{border:2px solid #475b3b}
 html:not(.lp45) body #view .tr67 i{background-color:#475b3b!important;border-color:#475b3b}
 .tr67 i svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
 html:not(.lp45) body .h22+.b22{margin-top:10px}
-.qd67{font:500 14px var(--sf);color:var(--mut);white-space:nowrap}.qd67.h{color:#3d5130;font-weight:700}
-.ult67 .dthumb .ph{width:100%!important;height:100%!important;border:0}
 .ca51{margin-top:0}
 html:not(.lp45) body .dsc .hh67{margin:30px 2px 12px;font-size:21px!important}
 html:not(.lp45) body .dsc .hh67:has(+.st67){margin-bottom:2px}
@@ -385,3 +383,17 @@ html:not(.lp45) body .fl67 .oc button:not(.on){border:1px solid var(--line2)!imp
 html:not(.lp45) body .fl67.so{padding:0;border:0;background:none}
 html:not(.lp45) body .lr.d67::after{content:none}
 .fl67.so .oc{margin:0!important}
+/* 28/12: calendário de uso no Início, com a foto grande no dia */
+html:not(.lp45) body .ult67 .cal{background:#fff;border:1px solid var(--line2);padding:8px 8px 10px;border-radius:20px}
+.ult67 .g7{gap:4px}
+.ult67 .wd{font-size:13px}
+html:not(.lp45) body .ult67 .dd{box-sizing:border-box;min-width:0;min-height:32px;padding:4px 2px;gap:2px;justify-content:flex-start;background:#f1f2ea;border:0;border-radius:10px;font:500 13px/1.1 var(--sf);color:var(--mut)}
+html:not(.lp45) body .ult67 .dd.has{min-height:74px;background:#dbe5cd;color:#2f3d28;font-weight:700}
+html:not(.lp45) body .ult67 .dd.today{outline:2px solid #475b3b;outline-offset:-1px;color:#2f3d28}
+html:not(.lp45) body .ult67 .dd.ft{background:none;opacity:.75}
+.ult67 .th{width:100%;flex-wrap:nowrap!important}
+html:not(.lp45) body .ult67 .dd .ph{width:42px!important;height:50px!important;border:0!important;border-radius:7px!important;padding:1px!important;box-sizing:border-box;font-size:17px!important}
+html:not(.lp45) body .ult67 .dd .v .ph{width:21px!important;height:50px!important;font-size:12px!important}
+.ult67 .st67{margin:10px 4px 2px}
+.tr67{margin-top:0}
+html:not(.lp45) body .ult67 .dhd a{text-decoration:underline;text-underline-offset:4px;font:600 15px var(--sf)!important;text-transform:none;color:#475b3b!important}
