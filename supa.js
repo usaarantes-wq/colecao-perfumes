@@ -75,12 +75,12 @@ function errPt(e){const m=(e&&(e.message||e.error_description||e))+'';
 const COD='mc_cod',COD_MIN=50; // o código vale 1 hora
 function guardaCod(em){try{localStorage.setItem(COD,JSON.stringify({em,t:Date.now()}))}catch(e){}}
 function codAberto(){try{const j=JSON.parse(localStorage.getItem(COD)||'null');return j&&j.em&&Date.now()-j.t<COD_MIN*6e4?j.em:''}catch(e){return ''}}
-const TS58='0x4AAAAAAHExZ4EKFpRoy62A';let ts58=null,tk58='';
-function robo58(o){if(!TS58)return;tk58='';ts58=null;const d=document.createElement('div');d.id='lgT';d.style.marginTop='12px';o.querySelector('#lgR').before(d);
-  const liga=()=>{if(d.isConnected&&window.turnstile)ts58=window.turnstile.render(d,{sitekey:TS58,theme:'dark',appearance:'interaction-only',language:window.LANG||'en',callback:t=>{tk58=t},'expired-callback':()=>{tk58=''},'error-callback':()=>{tk58=''}})};
+const TS58='0x4AAAAAAHExZ4EKFpRoy62A';let ts58=null,tk58='',cx58=false;
+function robo58(o){if(!TS58)return;tk58='';ts58=null;cx58=false;const d=document.createElement('div');d.id='lgT';d.style.marginTop='12px';o.querySelector('#lgR').before(d);
+  const liga=()=>{if(d.isConnected&&window.turnstile)ts58=window.turnstile.render(d,{sitekey:TS58,theme:'dark',appearance:'interaction-only',language:window.LANG||'en',callback:t=>{tk58=t},'before-interactive-callback':()=>{cx58=true;d.scrollIntoView({block:'nearest'})},'expired-callback':()=>{tk58=''},'error-callback':()=>{tk58=''}})};
   if(window.turnstile)return liga();const c=document.createElement('script');c.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';c.async=true;c.onload=liga;document.head.appendChild(c)}
-// cada prova vale uma vez: depois de usar, pede outra
-async function prova58(){if(!TS58)return undefined;for(let i=0;i<60&&!tk58;i++)await espera(250);const t=tk58;tk58='';try{if(ts58!=null)window.turnstile.reset(ts58)}catch(e){}return t||undefined}
+// cada prova vale uma vez: depois de usar, pede outra. Espera 15 s; se a caixinha apareceu, espera a pessoa marcar por até 2 min
+async function prova58(){if(!TS58)return undefined;for(let i=0;i<(cx58?480:60)&&!tk58;i++)await espera(250);const t=tk58;tk58='';cx58=false;try{if(ts58!=null)window.turnstile.reset(ts58)}catch(e){}return t||undefined}
 // ---------- aceite dos Termos e da Privacidade ----------
 // t = versão dos Termos que a pessoa precisa ter aceitado (mudar t faz o app pedir de novo a todos); p = versão da Privacidade mostrada junto.
 // Sem a caixa marcada o código não é pedido. A data e a hora são do servidor (tabela aceites, função aceitar_termos).
