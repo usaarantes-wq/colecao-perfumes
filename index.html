@@ -168,7 +168,7 @@ form textarea{min-height:70px;resize:vertical}
 .card.g .m{font-size:11.5px;display:block;margin-top:2px}
 .card.g .rt{float:none;margin:0;font-size:12px}
 .rest{margin-top:7px;font-size:11px;color:var(--mut)}
-.rest .rb{height:6px;border-radius:4px;background:var(--bg3);overflow:hidden;margin-top:3px}
+.rest .rb{display:block;height:6px;border-radius:4px;background:var(--bg3);overflow:hidden;margin-top:3px}
 .rest .rb i{display:block;height:100%;border-radius:4px}
 .hoje{max-width:760px;margin:0 auto}
 .hoje .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
@@ -1276,7 +1276,7 @@ body:not(.shpage)>nav{position:relative;inset:auto;flex:none;box-shadow:0 120px 
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="supabase.js"></script>
-<script src="supa.js?v=fd681a39"></script>
+<script src="supa.js?v=7dc4a201"></script>
 </head>
 <body><!-- Pacote 45: página de entrada (só para quem ainda não entrou neste aparelho). Inglês no HTML; espanhol e português no dicionário abaixo. -->
 <div id="lp" hidden>
@@ -1486,7 +1486,7 @@ const D=[
 ['Clima a conferir','Weather to check','Clima por revisar'],['Toda família','Any family','Toda familia'],['🔎 Nota 1…','🔎 Note 1…','🔎 Nota 1…'],['+ Nota 2…','+ Note 2…','+ Nota 2…'],
 ['Todo gênero','Any gender','Todo género'],['Masculino','Masculine','Masculino'],['Feminino','Feminine','Femenino'],['Unissex','Unisex','Unisex'],
 ['A–Z perfume','A–Z perfume','A–Z perfume'],['A–Z marca','A–Z brand','A–Z marca'],['Maior nota','Highest rating','Mayor nota'],['Maior nota minha','My highest rating','Mi mayor nota'],['Recentes','Recent','Recientes'],['Menos usados','Least worn','Menos usados'],['Menos restante','Least left','Menos restante'],
-['✕ Limpar filtros','✕ Clear filters','✕ Limpiar filtros'],['▦ Grade','▦ Grid','▦ Cuadrícula'],['Buscar nome, marca ou nota','Search name, brand or note','Buscar nombre, marca o nota'],['Buscar','Search','Buscar'],
+['✕ Limpar filtros','✕ Clear filters','✕ Limpiar filtros'],['▦ Grade','▦ Grid','▦ Cuadrícula'],['☰ Lista','☰ List','☰ Lista'],['Buscar nome, marca ou nota','Search name, brand or note','Buscar nombre, marca o nota'],['Buscar','Search','Buscar'],
 ['Formato','Type','Formato'],['Clima','Weather','Clima'],['Família','Family','Familia'],['Marca','Brand','Marca'],['Nota 1','Note 1','Nota 1'],['Nota 2','Note 2','Nota 2'],['Gênero','Gender','Género'],['Ordem','Sort','Orden'],
 ['Mudar visual da lista','Change list view','Cambiar vista'],['Nome','Name','Nombre'],['Minha nota','My rating','Mi nota'],['Restante','Left','Restante'],['NOME','NAME','NOMBRE'],
 ['Nada encontrado com esses filtros.','Nothing found with these filters.','No se encontró nada con esos filtros.'],
@@ -2549,6 +2549,9 @@ const R=[
 [/^(.+) (\d+) \((\d+)%\)$/,(m,a,n,p)=>tr(a)+' '+n+' ('+p+'%)'],
 [/^((?:☀️|🌤️|🍂|❄️|🧊) .+) (\d+)$/u,(m,a,n)=>{const o=tr(a);return o===a?undefined:o+' '+n}],
 [/^((?:\p{Extended_Pictographic}️? )?(?:Inverno|Primavera|Verão|Outono) \d+%(?:, )?)+$/u,m=>m.replace(/Inverno|Primavera|Verão|Outono/g,x=>tr(x))],
+[/^Minha nota ([\d.,]+)\/10$/,(m,n)=>E('My rating ','Mi nota ')+n+'/10'],
+[/^Resta (\d+)%(?: · ~(\d+) de (.+) ml)?$/,(m,r,a,b)=>E(r+'% left','Queda '+r+'%')+(a?' · ~'+a+E(' of ',' de ')+b+' ml':'')],
+[/^(\d+) perfumes? · (.+) pelos preços que você anotou$/,(m,n,v)=>n+' perfume'+(+n===1?'':'s')+' · '+v+E(' at the prices you entered',' según los precios que anotaste')],
 [/^(\d+)% parecido$/,(m,n)=>n+E('% similar','% parecido')],
 [/^· (.+)$/,(m,r)=>{const o=tr(r);return o===r?undefined:'· '+o}],
 [/^([\d.,]+) com (.+) forte$/,(m,n,a)=>n+E(' with strong ',' con ')+tr(a[0].toUpperCase()+a.slice(1)).toLowerCase()+(I===0?'':' fuerte')],

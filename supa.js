@@ -84,7 +84,7 @@ async function prova58(){if(!TS58)return undefined;for(let i=0;i<(cx58?480:60)&&
 // ---------- aceite dos Termos e da Privacidade ----------
 // t = versão dos Termos que a pessoa precisa ter aceitado (mudar t faz o app pedir de novo a todos); p = versão da Privacidade mostrada junto.
 // Sem a caixa marcada o código não é pedido. A data e a hora são do servidor (tabela aceites, função aceitar_termos).
-const ACT={t:'2026-12-25',p:'2026-12-27'},AOK='mc_termos',APD='mc_aceite'; // no aparelho: conta que já aceitou; aceite marcado que ainda falta gravar
+const ACT={t:'2026-12-25',p:'2026-12-28'},AOK='mc_termos',APD='mc_aceite'; // no aparelho: conta que já aceitou; aceite marcado que ainda falta gravar
 const aceiteAqui=()=>{try{return (localStorage.getItem(AOK)||'').endsWith('|'+ACT.t)}catch(e){return false}};
 const marcaAceite=em=>{try{localStorage.setItem(APD,JSON.stringify({em,t:ACT.t,p:ACT.p}))}catch(e){}};
 const caixaAceite=()=>`<label class="lgk"><input type="checkbox" id="lgK" aria-describedby="lgKe"><span>Li e concordo com os Termos de Uso e a Política de Privacidade.</span></label><div class="er" id="lgKe" role="alert"></div><div class="lgv"><a href="terms.html" target="_blank" rel="noopener">Termos de Uso</a><a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a></div>`;
