@@ -862,3 +862,4 @@ html body #gui22 footer{position:sticky;bottom:0;z-index:2;background:#f0f0f4;pa
 html:not(.lp45) body .lr .ln{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 html:not(.lp45) body .panel h2{overflow-wrap:anywhere}
 html:not(.lp45) body .panel .wsv[data-radar]{margin:8px 0 12px 8px!important}
+@media(min-width:641px){html[data-cl]:not(.lp45) body .bar select:not(#a#a#a){flex-basis:156px}}
