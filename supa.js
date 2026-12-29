@@ -110,7 +110,7 @@ const T3=(pt,en,es)=>({pt,es})[window.LANG]||en;
 // ---------- Entrar com o Google (opcional; o código por e-mail continua) ----------
 // GID = identificação pública do app no Google (não é segredo). Vazio = o botão não aparece.
 // O Google devolve a pessoa direto para scentavie.com com um comprovante, que o Supabase confere. st e no provam que o pedido saiu deste aparelho.
-const GID='',GOG='mc_gog',GMIN=20;
+const GID='400906671016-0ff746n0m76kdgrvktko3d63a1tpb74u.apps.googleusercontent.com',GOG='mc_gog',GMIN=20;
 // o Google recusa entrar dentro do navegador de outros apps (Instagram, Facebook, TikTok): lá fica só o código
 const gTem=()=>!!GID&&/^(scentavie\.com|localhost|127\.0\.0\.1)$/.test(location.hostname)&&!!(window.crypto&&crypto.subtle)&&!/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Pinterest|Line\/|; wv\)/i.test(navigator.userAgent);
 const gSorte=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');
