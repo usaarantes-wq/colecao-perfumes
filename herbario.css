@@ -961,3 +961,17 @@ html[data-cl]:not(.lp45) body #view .ls76 a.ln76{text-decoration:none;color:inhe
 html:not(.lp45) body #lg button.sec{font-family:inherit!important;font-size:16px!important;letter-spacing:0!important;margin:12px 0 0!important}#lg button.sec:disabled{opacity:.85!important}
 /* planos: benefícios legíveis */
 html[data-cl]:not(.lp45) body .plr small{color:#3d4336;font-size:15px;line-height:1.4}
+
+/* letra branca nos botões verdes: a creme ficava em 4,26 de contraste, abaixo do mínimo de 4,5 (29/12/2026) */
+html[data-cl]:not(.lp45) body :is(.rkpl,.stp,.rkch button.on,.cid22 button){color:#fff!important}
+html[data-cl]:not(.lp45) body #nom62 button{color:#fff!important}
+/* Estatísticas com dois anos: os quatro botões cabem sem cortar */
+html[data-cl]:not(.lp45) body .cs4.cs4{gap:2px!important;justify-content:space-between}
+html[data-cl]:not(.lp45) body .cs4.cs4 button{padding-left:9px!important;padding-right:9px!important;flex:0 0 auto!important;min-width:0!important}
+@media(max-width:350px){html[data-cl]:not(.lp45) body .cs4.cs4 button{padding-left:7px!important;padding-right:7px!important;font-size:13px!important}}
+/* aviso com Desfazer: baixo, colado no menu, sem cobrir os botões do Início */
+@media(max-width:760px){html[data-cl]:not(.lp45) body>#toast#toast{bottom:calc(80px + env(safe-area-inset-bottom))!important;width:calc(100% - 24px);max-width:460px;padding:6px 8px 6px 16px;justify-content:space-between;min-height:52px}}
+/* Estatísticas: segundo botão só com contorno; números 2 a 2 em tela estreita */
+html[data-cl]:not(.lp45) body .ste .stp.ct84{background:transparent!important;color:var(--ik)!important;border:1.5px solid #9fae8d!important}
+.stg span{color:#55584f}
+@media(max-width:350px){.stg{grid-template-columns:1fr 1fr}.stg span{font-size:14px}}
