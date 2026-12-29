@@ -1277,7 +1277,7 @@ html[data-cl] body #plx .plr:not(.cur){border-color:#cfd3c2}#plx .plren{text-ali
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=24">
+<link rel="stylesheet" href="herbario.css?v=25">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -4392,8 +4392,8 @@ let FOCO22=false;document.addEventListener('click',e=>{FOCO22=!!(e.target.closes
 function hoje22(per,p,wx){const n=per==='noite',t=hojeISO()+(n?'|n':''),us=[...items.values()].find(x=>x.situacao==='Ativo'&&(x.usos||[]).includes(t));
   if(us)p=us; // já marcou: mostra o que está usando, sem trocar a sugestão
   if(!p)return `<section class="dsec" style="--i:0"><div class="k22"><p>Adicione um perfume seu e veja qual usar hoje.</p><button type="button" class="b22 p" data-a="new" data-foco>Adicionar perfume</button></div></section>`;
-  const src=hvSrc(p),tit=us?L40(['Usando hoje','Wearing today','Usando hoy']):n?'Para usar esta noite':'Para usar hoje';
-  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${tit}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div>${readOnly?'':us?`<button type="button" class="b22" data-usei>${L40(['Usei mais um hoje','I wore another one today','Usé otro más hoy'])}</button>`:''}</section>${ultimos67()}${usos68()}`}
+  const C=cor80(p),src=hvSrc(p),tit=us?L40(['Usando hoje','Wearing today','Usando hoy']):n?'Para usar esta noite':'Para usar hoje';
+  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${tit}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"${C.at}><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx">${C.nm}<b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div>${readOnly?'':us?`<button type="button" class="b22" data-usei>${L40(['Usei mais um hoje','I wore another one today','Usé otro más hoy'])}</button>`:''}</section>${ultimos67()}${usos68()}`}
 // ===== 28/12/2026: trocar a sugestão com um toque, e o calendário de uso sempre no Início =====
 // Início em uma página só: ocasião, a sugestão do dia e a da noite, "Prefere outro?" com a lupa, o calendário e a combinação
 // PER68: qual das duas sugestões a fila "Prefere outro?" troca. ESC68: o perfume escolhido em cada uma
@@ -4403,10 +4403,13 @@ function usado68(k){const t=hojeISO()+(k==='noite'?'|n':'');return [...items.val
 function dupla68(){const ud=usado68('dia'),un=usado68('noite'),pega=(k,u,fora)=>{if(u)return u;const L=sug68(k,fora);return L.find(p=>p.id===ESC68[k])||L[(skip[k+'0']||0)%(L.length||1)]||null};
   const d=pega('dia',ud,un);return {dia:d,noite:pega('noite',un,d),ud,un}}
 const SOL68='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',LUA68='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z"/></svg>';
+// cor do cheiro no cartão do dia (28/12): sai da família do perfume. Sem família, o cartão fica branco
+const COR80={'Floral':'#e9bda8','Cítrico':'#dadb9f','Âmbar':'#e3b373','Amadeirado':'#cca284','Frutado':'#f0b088','Aromático':'#b7cf9f','Couro':'#d2ae96','Gourmand':'#deb58c','Chipre':'#bcc48f','Oud':'#cbb6aa','Baunilha':'#eed79b','Aquático':'#a8ccd2','Tabaco':'#d1ae73','Almiscarado':'#dcd7c5'};
+function cor80(p){const f=String(p&&p.familia||''),c=COR80[f.split(' / ')[0]];return c?{at:` style="--ch80:${c}" data-ch80`,nm:`<em class="ch80">${esc(tr(f).split(' / ')[0])}</em>`}:{at:'',nm:''}}
 function inicio68(per,wx){if([...items.values()].filter(p=>p.situacao==='Ativo').length<2){const p=(ranking(per)[0]||{}).p;visto47(per,p);return hoje22(per,p,wx)}
   const D=dupla68(),nm=k=>k==='dia'?L40(['Dia','Day','Día']):L40(['Noite','Night','Noche']);visto47('dia',D.dia);visto47('noite',D.noite);
-  const card=k=>{const p=D[k],u=k==='dia'?D.ud:D.un,at=`data-id="${esc(p.id)}" data-per="${k}"`;
-    return `<article class="c68" data-c68="${k}"><h4>${k==='dia'?SOL68:LUA68}${nm(k)}</h4><button type="button" class="im" data-det="${esc(p.id)}" aria-label="${L40(['Ver ficha','See details','Ver ficha'])}: ${esc(p.nome)}">${photo(p)}</button><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':`<button type="button" class="us${u?' on':''}" data-a="${u?'desusar':'usar'}" ${at}>${u?'✓ Usado hoje':'Usei hoje'}</button>`}</article>`};
+  const card=k=>{const p=D[k],C=cor80(p),u=k==='dia'?D.ud:D.un,at=`data-id="${esc(p.id)}" data-per="${k}"`;
+    return `<article class="c68" data-c68="${k}"${C.at}><h4>${k==='dia'?SOL68:LUA68}${nm(k)}</h4><button type="button" class="im" data-det="${esc(p.id)}" aria-label="${L40(['Ver ficha','See details','Ver ficha'])}: ${esc(p.nome)}">${photo(p)}</button>${C.nm}<b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':`<button type="button" class="us${u?' on':''}" data-a="${u?'desusar':'usar'}" ${at}>${u?'✓ Usado hoje':'Usei hoje'}</button>`}</article>`};
   return `<h4 class="oc68">${L40(['Qual a ocasião?','What’s the occasion?','¿Cuál es la ocasión?'])}</h4><div class="occ" role="group" aria-label="${L40(['Ocasião','Occasion','Ocasión'])}">${OCC.map(([k,t])=>`<button type="button" data-occ="${k}" aria-pressed="${k===occ}" class="${k===occ?'on':''}">${esc(tr(t).replace(/^[^\p{L}]+/u,''))}</button>`).join('')}</div>
   <section class="dsec" style="--i:0"><div class="dhd"><h3>Para usar hoje</h3>${wx}</div><div class="g68">${card('dia')}${card('noite')}</div>${readOnly?'':troca68(per,D,nm)}${mais68(D)}${cheiro68()}</section>${ultimos67()}${usos68()}`}
 // a fila não muda de ordem ao tocar: são sempre as 4 primeiras sugestões, com a escolhida marcada
