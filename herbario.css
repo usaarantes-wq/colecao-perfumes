@@ -365,7 +365,7 @@ html:not(.lp45) body .fl67 h4{margin:8px 0 2px;font:500 14px var(--sf);color:var
 html:not(.lp45) body .lr.d67{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:13px 16px}
 html:not(.lp45) body .lr.d67 .ln{white-space:normal;overflow-wrap:anywhere}
 .lr.d67 .own{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--ac,#3d5130)}
-html:not(.lp45) body .lr.d67 .lv{font-size:16px;white-space:nowrap}
+html:not(.lp45) body .lr.d67 .lv{font-size:16px;white-space:nowrap;min-width:84px}html:not(.lp45) body .lr.d67 .lv small{font-size:13px}
 .dsc>.lg+.b22{margin-top:14px}
 html:not(.lp45) body #view .h22 .us.on{background:#e3ebd8!important;color:var(--ik,#2f3d28)!important;border:1px solid #9fae8d!important}
 html:not(.lp45) body .fl67 .oc button:not(.on){border:1px solid var(--line2)!important}
