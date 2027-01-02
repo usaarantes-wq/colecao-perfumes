@@ -1054,11 +1054,15 @@ html[data-cl]:not(.lp45) body .lg .lr+.lr:has(.ph):not(#z#z#z)::after{left:92px}
 .ic86{width:19px;height:19px;flex:none;vertical-align:-4px}
 :is(#vMode,.rdgo):has(.ic86){display:inline-flex;align-items:center;justify-content:center;gap:6px}
 /* coleção e desejos vazios */
-.vz86{display:grid;justify-items:center;gap:12px;max-width:420px;margin:0 auto;padding:10px 4px 30px;text-align:center}
+.vz86{display:grid;gap:12px;max-width:420px;margin:0 auto;padding:10px 4px 30px}
 .vz86 .fo51{margin:0 auto}.vz86 .fo51 img{display:block;width:auto;height:230px;margin:0 auto}
 .vz86 h2{margin:0;text-wrap:balance}.vz86 p{margin:0 0 6px;font-size:16px;line-height:1.5;color:var(--mt);text-wrap:pretty}
 html[data-cl]:not(.lp45) body .vz86 h2:not(#z#z#z){font:500 26px/1.2 var(--se)!important;color:var(--ik)}
 html[data-cl]:not(.lp45) body .vz86 .b22:not(#z#z#z){width:100%;margin:0;min-height:54px;display:flex;align-items:center;justify-content:center;text-decoration:none;font:500 16.5px/1.2 var(--sf)!important;text-transform:none}
+html[data-cl]:not(.lp45) body :is(.w22,.vz86) .b22.l:not(#z#z#z){text-decoration:none!important}
+/* selos e quadrado da letra com as cores do app */
+html[data-cl]:not(.lp45) body .tstb:not(#z#z#z){background:#f3e3d2!important;border-color:#dcc3a6!important;color:#6b3d17!important}
+html[data-cl]:not(.lp45) body .esc22 i:not(:has(img)):not(#z#z#z){background:#e9efdc!important;color:var(--ac)!important;font-family:var(--se)!important;font-weight:500!important}
 /* montar a combinação digitando */
 .pk86{position:relative;display:block}.pk86>input{width:100%;box-sizing:border-box;min-height:50px;font-size:16px;padding:0 14px}
 .pk86>div{display:none;margin-top:6px;overflow:hidden;background:#fff;border:1px solid var(--tb);border-radius:14px}
