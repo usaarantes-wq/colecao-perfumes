@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://scentavie.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Scentavie"><meta property="og:url" content="https://scentavie.com/">
 <meta property="og:title" content="Know what you own, what to wear and when to buy"><meta property="og:description" content="The app for people who collect perfume. Free to start.">
-<meta property="og:image" content="https://scentavie.com/lp/capa.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://scentavie.com/lp/capa.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="Scentavie">
 <meta name="application-name" content="Scentavie">
 <script>if(/\.github\.io$/.test(location.hostname))location.replace('https://scentavie.com/'+location.search+location.hash)</script>
@@ -1277,7 +1277,7 @@ html[data-cl] body #plx .plr:not(.cur){border-color:#cfd3c2}#plx .plren{text-ali
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=28">
+<link rel="stylesheet" href="herbario.css?v=29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -1464,7 +1464,7 @@ const bt=s54.querySelector('[data-ver54]'),inst=T('Install now','Instalar ahora'
 if(bt){if(and)addEventListener('beforeinstallprompt',()=>{if(bt.isConnected)bt.textContent=inst});
  addEventListener('appinstalled',()=>{if(s54.isConnected)s54.querySelector('.z-t').textContent=T('Installed. Close this page and open Scentavie from the icon.','Instalada. Cierra esta página y abre Scentavie desde el ícono.','Instalado. Feche esta página e abra o Scentavie pelo ícone.')});
  bt.onclick=async()=>{const d=window.__dip;if(d){window.__dip=null;bt.textContent=T('See it with pictures','Ver con dibujos','Ver com desenhos');try{await d.prompt()}catch(e){}return}if(window.guia22)window.guia22('lp')}}}
-lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=3'});
+lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=4'});
 lp.querySelectorAll('[data-lpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lpl===L));
 lp.addEventListener('click',e=>{const b=e.target.closest('[data-entrar],[data-lpl]');if(!b)return;
   if(b.dataset.lpl){try{localStorage.setItem('mc_lang',b.dataset.lpl)}catch(x){}location.reload();return}
@@ -2804,13 +2804,13 @@ function parWire(){const q=$('#dpq'),box=$('#dpS');if(!q)return;let tm=null;
 const WPR={a:['Alta','#e64588'],m:['Média','#e0a23a'],b:['Baixa','#8a8a92']};
 function wLinks(w){const k=(w.marca||'')+' '+(w.nome||'');return [['Mercari','https://www.mercari.com/search/?keyword='+enc(k)],['eBay vendidos','https://www.ebay.com/sch/i.html?LH_Sold=1&LH_Complete=1&_nkw='+enc(k)],['Google Shopping','https://www.google.com/search?tbm=shop&q='+enc(k)],['FragranceNet','https://www.fragrancenet.com/search?q='+enc(k)]].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}
 function wishBlock(id){const w=WISH.get('w_'+id);if(!w)return '';
-  return `<div class="wbx"><div class="sec2">Na minha lista de desejos</div>
+  return `<div class="wbx" data-wb86="${id}"><div class="sec2">Na minha lista de desejos</div><p class="as86">${L40(['O que você mudar aqui é salvo sozinho.','Changes here save on their own.','Lo que cambies aquí se guarda solo.'])}</p>
   <div class="wrw"><span>Prioridade</span><div class="oc">${Object.entries(WPR).map(([k,[t]])=>`<button type="button" data-wpr="${k}" data-wid="${id}" class="${(w.prio||'m')===k?'on':''}">${t}</button>`).join('')}</div></div>
   <button type="button" class="wsv fx63" data-wfix63="${id}">${PINO63()}<span>${txFixa63(w)}</span></button>
   <label class="wrw"><span>Preço que vi (US$)</span><input type="number" inputmode="decimal" step="0.01" id="wPreco" value="${esc(w.preco||'')}" placeholder="ex.: 180"></label>
   <label class="wrw"><span>Tamanho (ml)</span><input type="number" inputmode="numeric" id="wMl" value="${esc(w.ml||'')}" placeholder="ex.: 100"></label>
   <label class="wcol"><span>Minhas anotações</span><textarea id="wObs" rows="2" placeholder="Onde vi, quem indicou, decant ou frasco…">${esc(w.obs||'')}</textarea></label>
-  <button type="button" class="wsv" data-wsave="${id}">Salvar</button>
+  <button type="button" data-wsave="${id}" hidden></button>
   ${monBlock(id,w)}
   <div class="sec2">Preço médio</div><p class="dex">Não tenho uma base de preços confiável, então não invento média. Veja o preço de hoje aqui:</p><div class="wln">${wLinks(w)}</div>
   ${mdy(w.criado)?`<p class="dex">${L40(['Na lista desde','On the list since','En la lista desde'])} ${esc(mdy(w.criado))}</p>`:''}</div>`}
@@ -2833,7 +2833,7 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
     return `<div class="mnl">${hid(d)}<div><b>${n}</b><small>achei a página, mas não li o preço · ${dt(l)}</small>${url?`<a href="${url}" target="_blank" rel="noopener" class="mver">conferir na loja ↗</a>`:''}</div></div>`};
   const al=(m.alertas||[]).slice(0,5);
   return `<div class="sec2">🔔 Monitorar preço e estoque</div>
-  <div class="mnb"><label class="wrw"><span>Monitoramento ligado</span><input type="checkbox" id="mAt" ${m.ativo!==false?'checked':''}></label>
+  <div class="mnb"><label class="wrw"><span>Monitoramento ligado</span><input type="checkbox" id="mAt" ${w.mon&&m.ativo!==false?'checked':''}></label>
   ${al.length?`<div class="mal">${al.map(a=>`<div>🔔 ${esc(a.txt)} <small>${esc(mdy(a.data))}</small></div>`).join('')}</div>`:''}
   ${histBlock(w)}
   <div class="sec3">Lojas de confiança (procuro o perfume em todas)</div>
@@ -2842,9 +2842,15 @@ function monBlock(id,w){const m=w.mon||{},L=m.links||[],sel=new Set(m.lojas||[])
   <label class="wrw"><span>Voltar ao estoque</span><input type="checkbox" id="mEs" ${m.estoque!==false?'checked':''}></label>
   <label class="wrw"><span>Baixar de preço</span><input type="checkbox" id="mQd" ${m.queda!==false?'checked':''}></label>
   <label class="wrw"><span>Chegar a (US$)</span><input type="number" inputmode="decimal" id="mAl" value="${esc(m.alvo||'')}" placeholder="ex.: 90"></label>
-  <button type="button" class="wsv" data-msave="${id}">Salvar monitoramento</button><button type="button" class="wsv" data-radar style="margin-top:8px;background:transparent;border:1px solid var(--line2);color:var(--ink)">🔄 Conferir agora</button>
+  <button type="button" data-msave="${id}" hidden></button><button type="button" class="wsv" data-radar><svg class="ic86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5"/></svg>${L40(['Conferir agora','Check now','Revisar ahora'])}</button>
   <p class="dex">${L40(['Confiro 2 vezes por dia, às 7h e às 19h, e aviso por e-mail.','I check twice a day, at 7am and 7pm, and email you.','Reviso 2 veces al día, a las 7 y a las 19, y aviso por correo.'])} ${m.checado?L40(['Última conferência:','Last check:','Última revisión:'])+' '+esc(tr(hhmm(m.checado))):L40(['Ainda não conferido.','Not checked yet.','Aún sin revisar.'])}</p></div>`}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='mAt')e.target.dataset.touched='1'});
+// 02/01/2027: a ficha do desejo salva sozinha. Mudou um campo, aciona o mesmo salvar de antes; tocar fora do campo fecha a digitação e salva
+document.addEventListener('change',e=>{const t=e.target,c=t&&t.closest&&t.closest('[data-wb86]');if(!c)return;const a=['wPreco','wMl','wObs'].includes(t.id)?'[data-wsave]':['mAt','mEs','mQd','mAl'].includes(t.id)?'[data-msave]':'';if(!a)return;SUJO69=false;tira69();if(!col||readOnly){SUJO69=true;toast('Sem internet. Tente de novo quando ela voltar.');return}const b=c.querySelector(a);if(b)b.click()});
+// não salvou: as chaves voltam ao que está guardado, e o texto digitado fica na tela (fechar volta a perguntar)
+function falha86(k){const w=WISH.get(k),m=(w&&w.mon)||{},c=$('[data-wb86]');if(!c||!w||'w_'+c.dataset.wb86!==k)return;const p=(i,v)=>{const e=$(i);if(e)e.checked=v};p('#mAt',!!w.mon&&m.ativo!==false);p('#mEs',m.estoque!==false);p('#mQd',m.queda!==false);
+  SUJO69=[['#wPreco',w.preco],['#wMl',w.ml],['#wObs',w.obs],['#mAl',m.alvo]].some(([i,v])=>$(i)&&$(i).value.trim()!==String(v||''))}
+document.addEventListener('pointerdown',e=>{const a=document.activeElement;if(a&&a!==e.target&&['wPreco','wMl','wObs','mAl'].includes(a.id)&&!(e.target.closest&&e.target.closest('label')===a.closest('label')))a.blur()},true);
 // muda o desejo na tela e grava; se a gravação falhar, a tela volta ao último que foi salvo (vale também para dois toques seguidos)
 const wcopia=k=>{const w=WISH.get(k);return w?JSON.parse(JSON.stringify(w)):null},WPEND=new Map();
 async function wsalva(k,w,grava){const p=WPEND.get(k)||{ok:WISH.get(k),n:0};p.n++;WPEND.set(k,p);WISH.set(k,w);
@@ -2932,7 +2938,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(e.target.closest&&e.target.closest('[data-admin]'))adminPainel()});
 function monRead(w){const m=w.mon||(w.mon={links:[]});m.ativo=!!($('#mAt')&&$('#mAt').checked);m.estoque=!!($('#mEs')&&$('#mEs').checked);m.queda=!!($('#mQd')&&$('#mQd').checked);m.alvo=(($('#mAl')||{}).value||'').trim();m.links=m.links||[];m.lojas=[...document.querySelectorAll('.mLj:checked')].map(x=>x.value);return m}
 document.addEventListener('click',async e=>{
-  const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=wcopia(k);if(!w||!col)return;const was=!!(w.mon&&w.mon.ativo);monRead(w);if($('#wPreco'))w.preco=$('#wPreco').value.trim();if($('#wObs'))w.obs=$('#wObs').value.trim();const bloq=!radarGate(k,w,was);if(bloq&&$('#mAt'))$('#mAt').checked=false;try{await wsalva(k,w,wput);SUJO69=false;tira69();if(bloq){planoAviso();return}toast(w.mon.ativo?(w.mon.lojas.length?L40(['🔔 Monitorando em ','🔔 Watching ','🔔 Siguiendo '])+w.mon.lojas.length+L40([' loja',' store',' tienda'])+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
+  const sv=e.target.closest('[data-msave]');if(sv){const k='w_'+sv.dataset.msave,w=wcopia(k);if(!w||!col)return;const was=!!(w.mon&&w.mon.ativo);monRead(w);if($('#wPreco'))w.preco=$('#wPreco').value.trim();if($('#wObs'))w.obs=$('#wObs').value.trim();const bloq=!radarGate(k,w,was);if(bloq&&$('#mAt'))$('#mAt').checked=false;try{await wsalva(k,w,wput);SUJO69=false;tira69();if(bloq){planoAviso();return}toast(w.mon.ativo?(w.mon.lojas.length?L40(['🔔 Monitorando em ','🔔 Watching ','🔔 Siguiendo '])+w.mon.lojas.length+L40([' loja',' store',' tienda'])+(w.mon.lojas.length>1?'s':''):'Marque pelo menos uma loja'):'Monitoramento desligado');if(view==='desejos')render()}catch(x){falha86(k);toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
 
 // ===== Meu Radar (18/12) =====
@@ -2968,7 +2974,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   w.ml=n;if(w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};try{await wsalva(k,w);toast('Tamanho mudou: conferindo as lojas de novo…');render();radarUm(k)}catch(x){toast('Não salvou.')}},true);
 
 function radarTopo73(){const R=radarData();if(!R.length)return '';
-  return `<div class="rdc rdc2"><div class="rdh"><div><b>Radar de preços</b>${(()=>{const M=R.filter(r=>!(r.w.mon&&r.w.mon.fora)).length;return `<span>${M} perfume${M>1?'s':''} monitorado${M>1?'s':''}</span>`})()}</div><button type="button" data-radar class="rdgo">↻ Conferir</button></div></div>${(()=>{const nf=R.filter(r=>r.w.mon&&r.w.mon.fora).length;return nf?`<div class="rkb"><div><b>Seu radar está cheio</b><span>Os perfumes com “Fora do plano” estão salvos, mas o preço não está sendo conferido.</span></div><em>${nf}</em><button type="button" data-wel="planos">Ver planos</button></div>`:''})()}`}
+  return `<div class="rdc rdc2"><div class="rdh"><div><b>Radar de preços</b>${(()=>{const M=R.filter(r=>!(r.w.mon&&r.w.mon.fora)).length;return `<span>${M} perfume${M>1?'s':''} monitorado${M>1?'s':''}</span>`})()}</div><button type="button" data-radar class="rdgo"><svg class="ic86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5"/></svg>${L40(['Conferir','Check','Revisar'])}</button></div></div>${(()=>{const nf=R.filter(r=>r.w.mon&&r.w.mon.fora).length;return nf?`<div class="rkb"><div><b>Seu radar está cheio</b><span>Os perfumes com “Fora do plano” estão salvos, mas o preço não está sendo conferido.</span></div><em>${nf}</em><button type="button" data-wel="planos">Ver planos</button></div>`:''})()}`}
 // ---------- conferir a lista inteira uma vez, grátis, antes de pagar (28/12) ----------
 let LISTA78=null,ROD78=null;
 const fora78=()=>[...WISH.entries()].filter(([,w])=>w.nome&&w.marca&&!(w.mon&&w.mon.ativo&&!w.mon.fora)).slice(0,30);
@@ -2998,7 +3004,7 @@ function wishPage(){
   const tot=L.reduce((s,x)=>s+(+x.w.preco||0),0);
   let h=`<div class="whd"><div><h3>Minha lista de desejos</h3><p class="dex">${L.length?L.length+' perfume'+(L.length>1?'s':'')+(tot?' · '+usd(tot)+' '+(n=>L40([n>1?`em ${n} preços anotados`:'em 1 preço anotado',n>1?`in ${n} prices you noted`:'in 1 price you noted',n>1?`en ${n} precios anotados`:'en 1 precio anotado']))(L.filter(x=>+x.w.preco>0).length):''):''}</p></div></div>`;
   h+=readOnly?'<p class="m">Sem internet. Tente de novo quando ela voltar.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="${L40(["Buscar perfume","Search a perfume","Buscar perfume"])}" autocomplete="off"><div id="wSug" class="sug"></div></div>`;
-  if(!L.length)return h+`<div class="empty"><p><b>${L40(['Sua lista de desejos está vazia','Your wishlist is empty','Tu lista de deseos está vacía'])}</b></p><p>${L40(['Busque acima um perfume que você quer comprar. Depois ligue o radar para acompanhar o preço nas lojas.','Search above for a perfume you want to buy. Then turn on the radar to track its price at stores.','Busca arriba un perfume que quieras comprar. Luego activa el radar para seguir su precio en las tiendas.'])}</p></div>`;
+  if(!L.length)return h+`<div class="vz86"><h2>${L40(['Sua lista de desejos está vazia','Your wishlist is empty','Tu lista de deseos está vacía'])}</h2><p>${L40(['Busque acima um perfume que você quer comprar. Depois ligue o radar para acompanhar o preço nas lojas.','Search above for a perfume you want to buy. Then turn on the radar to track its price at stores.','Busca arriba un perfume que quieras comprar. Luego activa el radar para seguir su precio en las tiendas.'])}</p><a class="b22" href="#descobrir">${L40(['Ver ideias em Descobrir','See ideas in Discover','Ver ideas en Descubrir'])}</a></div>`;
   const rd=new Map(radarData().map(r=>[r.w,r]));return h+radarTopo73()+lista78()+dica63()+`<div class="l73">${L.map(({k,w})=>`<div class="sw63" data-k63="${esc(k)}">${fundo63(w)}${cart73(w,rd.get(w))}</div>`).join('')}</div>`}
 const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg>',dn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',wa:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>'};
 // ===== 28/12: um cartão por perfume (antes: uma linha na lista e outro cartão no radar) =====
@@ -3091,7 +3097,7 @@ document.addEventListener('click',async e=>{
   const wo=e.target.closest('[data-wopen]');if(wo){wishOpen(+wo.dataset.wopen);return}
   const wp=e.target.closest('[data-wpick]');if(wp){const id=+wp.dataset.wpick,r=LED&&LED.I.find(x=>x[0]===id);wishOpen(id,r&&r[1],r&&LED.B[r[2]]);return}
   const pr=e.target.closest('[data-wpr]');if(pr){const k='w_'+pr.dataset.wid,w=wcopia(k);if(!w||!col)return;w.prio=pr.dataset.wpr;const pinta=()=>document.querySelectorAll('[data-wpr]').forEach(x=>x.classList.toggle('on',x.dataset.wpr===(WISH.get(k)||{}).prio));const g=wsalva(k,w);pinta();try{await g}catch(x){pinta();toast('Não salvou.')}return}
-  const sv=e.target.closest('[data-wsave]');if(sv){const k='w_'+sv.dataset.wsave,w=wcopia(k);if(!w||!col)return;w.preco=($('#wPreco').value||'').trim();const _ml0=String(w.ml||'');w.ml=($('#wMl').value||'').trim();if(w.ml!==_ml0&&w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};w.obs=($('#wObs').value||'').trim();try{await wsalva(k,w);SUJO69=false;tira69();toast(w.ml!==_ml0&&w.mon?'Tamanho mudou: conferindo as lojas de novo…':L40(['Salvo ✓','Saved ✓','Guardado ✓']));if(view==='desejos')render();if(w.ml!==_ml0&&w.mon&&w.mon.ativo!==false)radarUm(k)}catch(x){toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
+  const sv=e.target.closest('[data-wsave]');if(sv){const k='w_'+sv.dataset.wsave,w=wcopia(k);if(!w||!col)return;w.preco=($('#wPreco').value||'').trim();const _ml0=String(w.ml||'');w.ml=($('#wMl').value||'').trim();if(w.ml!==_ml0&&w.mon)w.mon={...w.mon,links:[],hist:[],outras:[],alertas:[],novo:false,checado:null};w.obs=($('#wObs').value||'').trim();try{await wsalva(k,w);SUJO69=false;tira69();toast(w.ml!==_ml0&&w.mon?'Tamanho mudou: conferindo as lojas de novo…':L40(['Salvo ✓','Saved ✓','Guardado ✓']));if(view==='desejos')render();if(w.ml!==_ml0&&w.mon&&w.mon.ativo!==false)radarUm(k)}catch(x){falha86(k);toast('Não salvou: '+(x&&(x.code||x.message)||'erro'))}return}
 });
 // ---------- lista de desejos: arrastar para a direita fixa no topo (de novo, solta); para a esquerda tira da lista, com Desfazer ----------
 let MV63=false,PEN63=false;const FILA63=new Map();
@@ -3285,7 +3291,7 @@ function render(){
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view||(view==='hoje'&&a.dataset.v==='inicio')||((view==='retirados'||view==='venda')&&a.dataset.v==='colecao')));
   $('.bar').style.display=view==='mais'||view==='hoje'||view==='inicio'||view==='descobrir'||view==='desejos'?'none':'';
   $('#stats').style.display=$('#cbar').style.display=view==='colecao'?'':'none';
-  $('#vMode').textContent=grade?'☰ Lista':'▦ Grade';
+  $('#vMode').innerHTML=grade?`<svg class="ic86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>${L40(['Lista','List','Lista'])}`:`<svg class="ic86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.2"/></svg>${L40(['Grade','Grid','Cuadrícula'])}`;
   {const fb=$('#fab');if(fb)fb.hidden=true}
   {const v0=view==='venda'&&![...items.values()].some(p=>p.venda&&p.venda.ativo&&p.situacao!=='Vendido');document.body.classList.toggle('vend0',v0);if(v0)$('.bar').style.display='none'}
   if(!loaded){$('#view').innerHTML=FALHA33?falha33():'<p class="empty">Carregando…</p>';if(FALHA33)$('.bar').style.display=$('#more').style.display='none';return}
@@ -4401,7 +4407,7 @@ function welcomeHTML(){return `<div class="w22"><div class="welh"><img src="logo
   ${window.codigoReq?'<button type="button" class="b22" data-scan>Ler o código da caixa</button>':''}
   <button type="button" class="b22 l" data-imp46>${L40(['Já tenho uma lista ou planilha','I already have a list or spreadsheet','Ya tengo una lista u hoja de cálculo'])}</button>
   <a class="b22 l" href="#descobrir">Ainda não tenho nenhum</a></div>`}
-function vazia22(){return `<div class="v22"><p>${view==='retirados'?'Nenhum perfume retirado.':'Sua coleção está vazia.'}</p>${view==='retirados'?'':'<button type="button" class="b22 p" data-a="new" data-foco>Adicionar perfume</button>'}</div>`}
+function vazia22(){return view==='retirados'?'<div class="v22"><p>Nenhum perfume retirado.</p></div>':`<div class="vz86">${foto51()}<h2>${L40(['Sua coleção começa com um frasco','Your collection starts with one bottle','Tu colección empieza con un frasco'])}</h2><p>${L40(['Digite o nome ou aponte a câmera para o código da caixa.','Type the name or point the camera at the barcode on the box.','Escribe el nombre o apunta la cámara al código de la caja.'])}</p><button type="button" class="b22 p" data-a="new" data-foco>Adicionar perfume</button><button type="button" class="b22" data-imp46>${L40(['Já tenho uma lista ou planilha','I already have a list or spreadsheet','Ya tengo una lista u hoja de cálculo'])}</button></div>`}
 let FOCO22=false;document.addEventListener('click',e=>{FOCO22=!!(e.target.closest&&e.target.closest('[data-foco]'))},true); // o cadastro aberto por "Digite o nome" já abre com o teclado
 function hoje22(per,p,wx){const n=per==='noite',t=hojeISO()+(n?'|n':''),us=[...items.values()].find(x=>x.situacao==='Ativo'&&(x.usos||[]).includes(t));
   if(us)p=us; // já marcou: mostra o que está usando, sem trocar a sugestão
@@ -4846,12 +4852,12 @@ function paresSheet(foco){par46.foco=foco||'';par46.n=0;par46.a=foco||'';par46.b
 function pintaPares46(){const o=$('#par46');if(!o)return;const f=par46.foco&&items.get(par46.foco),at=[...items.values()].filter(p=>p.situacao==='Ativo').sort((a,b)=>norm(a.marca+a.nome).localeCompare(norm(b.marca+b.nome)));
   const L=sug46(f?f.id:''),por=f?3:4;if(par46.n>=L.length)par46.n=0;const V=L.slice(par46.n,par46.n+por);
   const S=Object.values(PARES46).sort((a,b)=>(b.em||'').localeCompare(a.em||'')).filter(x=>x&&items.get(x.a)&&items.get(x.b)&&(!f||x.a===f.id||x.b===f.id));
-  const op=(sel)=>`<option value="">${L40(['Escolha…','Choose…','Elige…'])}</option>`+at.map(p=>`<option translate="no" value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.marca+' · '+p.nome)}</option>`).join('');
+  const op=(k,sel,r)=>{const p=items.get(sel);return `<div class="pk86"><input type="text" id="${k}" data-pk86="${k==='pA46'?'a':'b'}" autocomplete="off" autocorrect="off" spellcheck="false" translate="no" placeholder="${r}" aria-label="${r}" value="${p?esc(p.nome):''}"><div></div></div>`};
   o.innerHTML=`<div class="ph-head"><h2>${f?L40(['Combinar com','Pair with','Combinar con'])+` <bdi>${esc(f.nome)}</bdi>`:L40(['Combinar dois perfumes','Pair two perfumes','Combinar dos perfumes'])}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   <p class="dex">${L40(['Para usar os dois ao mesmo tempo. Sugestão pelas notas em comum: teste na pele antes de sair.','To wear both at once. Suggested from the notes they share, so test it on your skin before going out.','Para usar los dos a la vez. Sugerencia por las notas en común: pruébalo en la piel antes de salir.'])}</p>
   ${V.length?`<div class="lp46">${V.map(r=>linhaPar46(r.a,r.b,r.sh)).join('')}</div>${L.length>por?`<button type="button" class="b22" data-mais46>${L40(['Ver outras sugestões','See other suggestions','Ver otras sugerencias'])}</button>`:''}`:`<p class="m">${at.length<2?L40(['Cadastre pelo menos dois perfumes para ver sugestões.','Add at least two perfumes to see suggestions.','Agrega al menos dos perfumes para ver sugerencias.']):L40(['Não achei um bom par pelas notas. Monte o seu abaixo.','I found no good match by notes. Build your own below.','No encontré un buen par por las notas. Arma el tuyo abajo.'])}</p>`}
   ${S.length?`<div class="sec2">${L40(['Minhas combinações','My pairs','Mis combinaciones'])}</div><div class="lp46">${S.map(x=>linhaPar46(items.get(x.a),items.get(x.b),null,1)).join('')}</div>`:''}
-  ${readOnly||at.length<2?'':`<div class="sec2">${L40(['Montar a minha','Build my own','Armar la mía'])}</div><div class="mp46"><select id="pA46" aria-label="${L40(['Primeiro perfume','First perfume','Primer perfume'])}">${op(par46.a)}</select><select id="pB46" aria-label="${L40(['Segundo perfume','Second perfume','Segundo perfume'])}">${op(par46.b)}</select><button type="button" class="b22 p" data-monta46>${L40(['Salvar combinação','Save pair','Guardar combinación'])}</button></div>`}`}
+  ${readOnly||at.length<2?'':`<div class="sec2">${L40(['Montar a minha','Build my own','Armar la mía'])}</div><div class="mp46">${op('pA46',par46.a,L40(['Digite o primeiro perfume','Type the first perfume','Escribe el primer perfume']))}${op('pB46',par46.b,L40(['Digite o segundo perfume','Type the second perfume','Escribe el segundo perfume']))}<button type="button" class="b22 p" data-monta46>${L40(['Salvar combinação','Save pair','Guardar combinación'])}</button></div>`}`}
 async function grava46(a,b,tira){if(readOnly||!col){toast('Sem internet. Tente de novo quando ela voltar.');return false}
   const k=id46(a,b),ant=PARES46,n={...PARES46};if(tira)delete n[k];else n[k]={a,b,em:new Date().toISOString()};PARES46=n;pintaPares46();
   try{await col.doc('pares46').set({pares:n});return true}catch(e){PARES46=ant;pintaPares46();toast('Não salvou. Confira a internet.');return false}}
@@ -4860,10 +4866,15 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.targe
   if(q('[data-mais46]')){par46.n+=par46.foco?3:4;pintaPares46();$('#panel').scrollTop=0;return}
   if(b=q('[data-par46]')){const x=b.dataset.par46,y=b.dataset.par46b,tem=!!PARES46[id46(x,y)];if(b.disabled)return;b.disabled=true;await grava46(x,y,tem);return}
   if(b=q('[data-dois78]')){if(b.disabled)return;b.disabled=true;await usa78(b.dataset.dois78,b.dataset.dois78b);if(b.isConnected)b.disabled=false;return}
-  if(q('[data-monta46]')){const x=$('#pA46').value,y=$('#pB46').value;if(!x||!y||x===y){toast(L40(['Escolha dois perfumes diferentes.','Choose two different perfumes.','Elige dos perfumes distintos.']));return}
+  if(q('[data-monta46]')){const x=par46.a,y=par46.b;if(!x||!y||x===y){toast(L40(['Escolha dois perfumes diferentes.','Choose two different perfumes.','Elige dos perfumes distintos.']));return}
     if(PARES46[id46(x,y)]){toast(L40(['Essa combinação já está salva.','That pair is already saved.','Esa combinación ya está guardada.']));return}
     par46.a=par46.foco||'';par46.b='';if(await grava46(x,y))toast(L40(['Combinação salva ✓','Pair saved ✓','Combinación guardada ✓']))}});
-document.addEventListener('change',e=>{if(e.target.id==='pA46')par46.a=e.target.value;if(e.target.id==='pB46')par46.b=e.target.value});
+const lista86=i=>{const v=norm(i.value.trim()),b=i.nextElementSibling;if(!v){b.innerHTML='';return}
+  const o=i.dataset.pk86==='a'?par46.b:par46.a,w=v.split(/\s+/),L=[...items.values()].filter(p=>p.situacao==='Ativo'&&p.id!==o&&w.every(x=>norm(p.nome+' '+p.marca).includes(x))).sort((a,c)=>norm(c.nome).startsWith(v)-norm(a.nome).startsWith(v)||norm(a.nome).localeCompare(norm(c.nome))).slice(0,6);
+  b.innerHTML=L.length?L.map(p=>`<button type="button" translate="no" data-pe86="${esc(p.id)}">${esc(p.nome)}<small>${esc(p.marca)}</small></button>`).join(''):`<p>${L40(['Nenhum perfume da sua coleção com esse nome.','No perfume in your collection with that name.','Ningún perfume de tu colección con ese nombre.'])}</p>`};
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset&&i.dataset.pk86){par46[i.dataset.pk86]='';lista86(i)}});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i.dataset&&i.dataset.pk86){e.preventDefault();const b=i.nextElementSibling.querySelector('button');if(b)b.click()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pe86]');if(!b)return;const c=b.closest('.pk86'),i=c.querySelector('input'),p=items.get(b.dataset.pe86);if(!p)return;par46[i.dataset.pk86]=p.id;i.value=p.nome;c.lastElementChild.innerHTML='';if(i.dataset.pk86==='a'&&!par46.b)$('#pB46').focus()});
 
 // ---------- 3. Total pago ----------
 const din46=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});

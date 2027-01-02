@@ -975,3 +975,107 @@ html[data-cl]:not(.lp45) body .cs4.cs4 button{padding-left:9px!important;padding
 html[data-cl]:not(.lp45) body .ste .stp.ct84{background:transparent!important;color:var(--ik)!important;border:1.5px solid #9fae8d!important}
 .stg span{color:#55584f}
 @media(max-width:350px){.stg{grid-template-columns:1fr 1fr}.stg span{font-size:14px}}
+/* ===== 02/01/2027: guia único do Scentavie. Uma regra para cada coisa, em todas as telas =====
+   Botão = formato de folha, sempre virado para o mesmo lado. Cartão = canto redondo, fundo branco, linha clara.
+   Título de parte = Lora 21. Campo = branco, canto 12. Liga e desliga = chave. Para desfazer: apagar daqui até o fim. */
+html[data-cl]:not(.lp45) body{--ln:#d3d6c2;--fl:20px 8px 20px 8px;--fp:16px 7px 16px 7px}
+/* títulos */
+html[data-cl]:not(.lp45) body :is(#view .dhd h3,#view .rdc2>.rdh b,#view h4.oc68,#view .hd68 h4,#panel .sec,#panel .sec2,#panel .hoje .sec2,#view .sec2,#view .sec,#view section>h2,#view .aj76 section h2):not(#z#z#z){font-family:var(--se)!important;font-size:21px!important;font-weight:500!important;letter-spacing:-.01em!important;line-height:1.25!important;text-transform:none!important;color:var(--ik)!important;opacity:1}
+html[data-cl]:not(.lp45) body :is(#view .aj76 section h2,#view h4.oc68,#view .hd68 h4):not(#z#z#z){font-size:18px!important}
+html[data-cl]:not(.lp45) body #panel :is(.sec,.sec2):not(#z#z#z){margin:28px 2px 10px!important;padding:0}
+html[data-cl]:not(.lp45) body #panel .ph-head+:is(.sec,.sec2):not(#z#z#z){margin-top:4px!important}
+html[data-cl]:not(.lp45) body #panel .wbx>.sec2:first-child:not(#z#z#z){margin-top:0!important}
+html[data-cl]:not(.lp45) body #panel .sec3:not(#z#z#z){margin:20px 0 6px;font:600 16px/1.3 var(--sf)!important;color:var(--ik)!important;text-transform:none;letter-spacing:0}
+html[data-cl]:not(.lp45) body :is(.rkth,.hsh b):not(#z#z#z){font-size:16px!important;color:var(--ik)!important}
+/* cartões */
+html[data-cl]:not(.lp45) body :is(#view .lg,#view .c68,#view .cal,#view .cx68,#view .drow,#view .rdk.k73,#view .card.g,#view section:has(>h2):not(section section),#panel .sts>*,#panel .stb,#panel .stm,#panel .stc,#panel .stk,#panel .sg button,#panel .cc,#panel .abar2,#panel .rbox,#panel .m71,#panel .q71,#panel .ok70,#panel .pr46,#panel .wbx,#panel .ft71,#panel #rf,#panel .stats>div,#panel .stg>div):not(#z#z#z):not(.pz){background-color:#fff!important;border:1px solid var(--ln)!important;border-radius:20px!important}
+html[data-cl]:not(.lp45) body :is(#panel .mnb,#panel .hsb,#panel .spb):not(#z#z#z){background:transparent!important;border:0!important;padding:0!important}
+html[data-cl]:not(.lp45) body #view .plq:not(#z#z#z){border:0!important;border-top:1px solid var(--ln)!important;border-radius:0!important;padding:14px 0!important}
+html[data-cl]:not(.lp45) body #panel .wbx:not(#z#z#z){padding:18px 16px!important}
+html[data-cl]:not(.lp45) body :is(.sw63,.fd63):not(#z#z#z){border-radius:20px!important}
+html[data-cl]:not(.lp45) body #view .dst:not(#z#z#z):not(.pz){border-radius:16px!important}
+/* aviso de preço: a mesma cor em toda tela */
+html[data-cl]:not(.lp45) body :is(.mal,.rda):not(#z#z#z){background:#e3e9d8!important;color:#33502a!important;border-radius:12px!important;padding:10px 12px!important;font-size:15px}
+html[data-cl]:not(.lp45) body .mal small:not(#z#z#z){color:#45603a!important;font-size:13px}
+/* botões */
+html[data-cl]:not(.lp45) body :is(.b22,.links a,.stp,.shd,.shf,.comprei,.wsv,.btnl,.mbuy,.mvolta,.ghost,.wbt,.plgo,.rdgo,.ps46,.us78,.trocafoto,.dkadd,#fBtn,#vMode,#fLimpa,.pri,.qsave,.uhb>button,.h22 .us,.c68 .us,.cid22 button,.nm62 button,#view section form button,#view .acts>button,#panel .acts>button,#sai69 button,.ca51 button,.wln a,.q71 button):not(#z#z#z):not(.pz):not(.x):not(.sk){border-radius:var(--fl)!important}
+html[data-cl]:not(.lp45) body :is(.rkch button,.rksp button,.rdml button,.oc button,.occ button,.seg button,[data-tam],.ge22 button,.tam22 button):not(#z#z#z):not(.pz){border-radius:var(--fp)!important}
+html[data-cl]:not(.lp45) body .oc button.on:not(#z#z#z)::before{border-radius:var(--fp)}
+html[data-cl]:not(.lp45) body #panel :is(.comprei,.stp,.shd,.shf,.wsv,.mbuy,.mvolta,.ghost,.wbt,.links a,.wln a,.b22:not(.n71 .b22)):not(#z#z#z){box-sizing:border-box;min-height:48px;font-size:16px!important;font-weight:600;text-align:center;justify-content:center;align-items:center}
+html[data-cl]:not(.lp45) body :is(.shf,.ghost,.wbt,.shd,.wln a,.links a,.wsv[data-radar],.fx63,.rdgo,.b22:not(.p),.btnl.cl76,.acts>button:not(.pri):not(.ex71),.trocafoto,.dkadd):not(#z#z#z):not(.tt){background:#fff!important;color:var(--ik)!important;border:1px solid var(--tb)!important}
+html[data-cl]:not(.lp45) body :is(.shf,.ghost,.wbt,.shd,.wln a,.links a,.wsv[data-radar],.fx63,.rdgo,.b22:not(.p),.btnl.cl76,.acts>button:not(.pri):not(.ex71),.trocafoto,.dkadd):not(#z#z#z).tt{background-color:#fff!important;border:1px solid var(--tb)!important}
+html[data-cl]:not(.lp45) body #panel .wln:not(#z#z#z){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-cl]:not(.lp45) body #panel .wln a:not(#z#z#z){display:flex;padding:4px 8px;text-decoration:none}
+html[data-cl]:not(.lp45) body #panel .acts:has(>.wbt):not(#z#z#z){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-cl]:not(.lp45) body #panel .acts:has(>.wbt)>*:not(#z#z#z){display:flex;width:100%;margin:0;padding:6px 8px;text-decoration:none}
+html[data-cl]:not(.lp45) body #panel .acts:has(>.wbt)>:only-child{grid-column:1/-1}
+html[data-cl]:not(.lp45) body #panel .wsv[data-radar]:not(#z#z#z){display:flex!important;width:100%;margin:14px 0 10px!important}
+html[data-cl]:not(.lp45) body #panel .mbuy:not(#z#z#z){display:flex;width:100%;margin-top:8px;padding:6px 12px}
+html[data-cl]:not(.lp45) body #panel .mvolta:not(#z#z#z){padding:6px 14px;font-size:15px!important}
+html[data-cl]:not(.lp45) body #panel .mver:not(#z#z#z){display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+html[data-cl]:not(.lp45) body #panel .rkch button:not(#z#z#z){min-height:44px;font-size:15px}
+html[data-cl]:not(.lp45) body :is(#fBtn,#vMode):not(#z#z#z):not([aria-expanded=true]):not(.on){background:#fff!important;border:1px solid var(--tb)!important;color:var(--ik)!important}
+/* campos */
+html[data-cl]:not(.lp45) body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea):not(#z#z#z){background-color:#fff!important;border-radius:12px!important}
+html[data-cl]:not(.lp45) body #panel :is(#wPreco,#wMl,#mAl):not(#z#z#z){min-height:46px;font-size:16px;width:132px}
+html[data-cl]:not(.lp45) body #panel #wObs:not(#z#z#z){font-size:16px;font-weight:400;min-height:84px}
+html[data-cl]:not(.lp45) body #panel .wrw:not(#z#z#z){min-height:50px;font-size:16px;color:var(--ik);margin:0}
+html[data-cl]:not(.lp45) body #panel .wcol:not(#z#z#z){font-size:16px;color:var(--ik);margin-top:10px}
+html[data-cl]:not(.lp45) body :is(#view,#panel) select:not(#z#z#z):not(.bar select){appearance:none;-webkit-appearance:none;padding-right:34px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333291f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/18px!important}
+/* lupa em todo campo de busca */
+html[data-cl]:not(.lp45) body :is(#q,#wQ,#dpq):not(#z#z#z){min-height:50px!important;padding-left:42px!important;font-size:16px!important;border-radius:14px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b4a3c' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l4.5 4.5'/%3E%3C/svg%3E") no-repeat 12px center/22px!important}
+/* chave de liga e desliga, igual à de Sua conta */
+html[data-cl]:not(.lp45) body #panel :is(#mAt,#mEs,#mQd):not(#z#z#z){appearance:none;-webkit-appearance:none;position:relative;flex:none;width:52px;height:32px;margin:0;border:0!important;border-radius:16px!important;background:#8b917c!important;cursor:pointer;transition:background-color .18s ease}
+html[data-cl]:not(.lp45) body #panel :is(#mAt,#mEs,#mQd):not(#z#z#z)::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.23,1,.32,1)}
+html[data-cl]:not(.lp45) body #panel :is(#mAt,#mEs,#mQd):not(#z#z#z):checked{background:var(--bt)!important}
+html[data-cl]:not(.lp45) body #panel :is(#mAt,#mEs,#mQd):not(#z#z#z):checked::after{transform:translateX(20px)}
+/* nota da comunidade: igual em toda tela */
+html[data-cl]:not(.lp45) body #panel :is(.fbd,.bdg .b5):not(#z#z#z){background:#eef2e4!important;color:var(--ik)!important;border:0!important;border-radius:10px!important;padding:5px 10px!important;font-size:15px!important;font-weight:600}
+html[data-cl]:not(.lp45) body #panel .fbd small:not(#z#z#z){display:inline!important;color:var(--mt)!important}
+/* sem foto: a mesma letra e o mesmo fundo em toda tela; com foto, fundo branco */
+html[data-cl]:not(.lp45) body :is(.ph:not(.pimg),.dthumb:not(:has(img))):not(:has(img)):not(#z#z#z){background:#e9efdc!important;color:var(--ac)!important;font-family:var(--se)!important;font-weight:500!important}
+html[data-cl]:not(.lp45) body #view .co68 .ph:not(:has(img)):not(#z#z#z#z){background:#fff!important}
+/* notas do perfume: o triângulo lilás sai */
+html[data-cl]:not(.lp45) body #panel .cr>svg:not(#z#z#z){display:none}
+html[data-cl]:not(.lp45) body #panel .cr:not(#z#z#z){display:block}
+html[data-cl]:not(.lp45) body .dthumb:not(:has(img)) *:not(#z#z#z){font-family:inherit!important;font-weight:inherit!important}
+html[data-cl]:not(.lp45) body #panel .ph-head .tag:not(#z#z#z){font:500 21px/1.25 var(--se)!important}
+html[data-cl]:not(.lp45) body #panel .cc+.dex:not(#z#z#z){margin:8px 2px 18px!important}
+html[data-cl]:not(.lp45) body #panel .wrw:has(.oc):not(#z#z#z){align-items:center}html[data-cl]:not(.lp45) body #panel .wrw .oc:not(#z#z#z){margin:0;padding:0}
+html[data-cl]:not(.lp45) body #panel .bl2>span:not(.yr):not(#z#z#z){color:var(--mt)!important}
+html[data-cl]:not(.lp45) body .ddn:not(#z#z#z){background:#e3e9d8!important;color:#33502a!important}
+html[data-cl]:not(.lp45) body #panel .shv:not(#z#z#z){background:none!important;padding:0!important;margin-bottom:14px}
+/* listas: a linha vai da letra até o fim do cartão */
+html[data-cl]:not(.lp45) body .lg .lr+.lr:not(#z#z#z){position:relative}
+html[data-cl]:not(.lp45) body .lg .lr+.lr .lt:not(#z#z#z){border-top-color:transparent!important}
+html[data-cl]:not(.lp45) body .lg .lr+.lr:not(#z#z#z)::after{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--ln);pointer-events:none}
+html[data-cl]:not(.lp45) body .lg .lr+.lr:has(.ph):not(#z#z#z)::after{left:92px}
+/* ícones desenhados no lugar de símbolos de teclado */
+.ic86{width:19px;height:19px;flex:none;vertical-align:-4px}
+:is(#vMode,.rdgo):has(.ic86){display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* coleção e desejos vazios */
+.vz86{display:grid;justify-items:center;gap:12px;max-width:420px;margin:0 auto;padding:10px 4px 30px;text-align:center}
+.vz86 .fo51{margin:0 auto}.vz86 .fo51 img{display:block;width:auto;height:230px;margin:0 auto}
+.vz86 h2{margin:0;text-wrap:balance}.vz86 p{margin:0 0 6px;font-size:16px;line-height:1.5;color:var(--mt);text-wrap:pretty}
+html[data-cl]:not(.lp45) body .vz86 h2:not(#z#z#z){font:500 26px/1.2 var(--se)!important;color:var(--ik)}
+html[data-cl]:not(.lp45) body .vz86 .b22:not(#z#z#z){width:100%;margin:0;min-height:54px;display:flex;align-items:center;justify-content:center;text-decoration:none;font:500 16.5px/1.2 var(--sf)!important;text-transform:none}
+/* montar a combinação digitando */
+.pk86{position:relative;display:block}.pk86>input{width:100%;box-sizing:border-box;min-height:50px;font-size:16px;padding:0 14px}
+.pk86>div{display:none;margin-top:6px;overflow:hidden;background:#fff;border:1px solid var(--tb);border-radius:14px}
+.pk86>div:not(:empty){display:block}
+.pk86>div>button{display:block;width:100%;min-height:50px;padding:8px 14px;border:0;border-bottom:1px solid var(--ln);background:none;text-align:left;font:500 16px/1.25 var(--sf);color:var(--ik)}
+.pk86>div>button:last-child{border-bottom:0}.pk86>div small{display:block;font-size:14px;font-weight:400;color:var(--mt)}
+.pk86>div>p{margin:0;padding:13px 14px;font-size:15px;color:var(--mt)}
+.as86{margin:0 0 6px!important;font-size:15px;color:var(--mt)}
+/* página de entrada com a mesma letra e o mesmo verde do app */
+html.lp45,html.lp45 body{background:#2f4128!important}
+#lp#lp,#lp#lp *{font-family:Karla,-apple-system,system-ui,sans-serif!important}#lp#lp{color:#33291f;background:#fdfcf7}
+#lp#lp :is(h1,h2){font-family:Lora,Georgia,serif!important;font-weight:500;letter-spacing:-.018em}
+#lp#lp h1{font-size:clamp(38px,6.4vw,62px);line-height:1.08}#lp#lp h2{line-height:1.16}
+#lp#lp .z-g{background:#2f4128;color:#fbf8ef}#lp#lp#lp .z-g :is(.z-t,small,.z-an,.z-nt,.z-nx){color:#dbe2cf}
+#lp#lp .z-cz{background:#eef2e4}#lp#lp .z-mais>div{background:#f4f4ea;border-color:#d3d6c2;border-radius:20px}#lp#lp :is(.z-t,.z-ps p,details p,#ic54 li p){color:#4b4a3c}
+#lp#lp .z-cta{background:#5f7a4e;color:#fff;border-radius:22px 9px 22px 9px;font-weight:600;transition:transform .16s cubic-bezier(.23,1,.32,1)}#lp#lp .z-g .z-cta{background:#fbf8ef;color:#33291f}#lp#lp .z-cta:active{transform:scale(.97)}
+#lp#lp .z-pl article{background:#3d5234;border-radius:20px}#lp#lp #ic54 li>b{background:#4a2e20;color:#fbf8ef}
+#lp#lp .z-lg [aria-pressed=true]{background:#3d5234}#lp#lp footer{border-color:#4d6344}
+#lp#lp .z-pl .z-pr{font-family:Lora,Georgia,serif!important;font-weight:500}
+@media (prefers-reduced-motion:reduce){#lp#lp .z-cta:active{transform:none}html[data-cl]:not(.lp45) body #panel :is(#mAt,#mEs,#mQd):not(#z#z#z)::after{transition:none}}
