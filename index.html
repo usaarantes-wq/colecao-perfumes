@@ -1504,7 +1504,7 @@ const D=[
 ['Mudar visual da lista','Change list view','Cambiar vista'],['Nome','Name','Nombre'],['Minha nota','My rating','Mi nota'],['Restante','Left','Restante'],['NOME','NAME','NOMBRE'],
 ['Nada encontrado com esses filtros.','Nothing found with these filters.','No se encontró nada con esos filtros.'],
 // hoje
-['😎 Casual','😎 Casual','😎 Casual'],['💼 Trabalho','💼 Work','💼 Trabajo'],['⛪ Igreja','⛪ Church','⛪ Iglesia'],['💘 Encontro','💘 Date','💘 Cita'],['🎉 Festa / noite','🎉 Party / night','🎉 Fiesta / noche'],['🏋️ Academia','🏋️ Gym','🏋️ Gimnasio'],
+['😎 Casual','😎 Casual','😎 Casual'],['💼 Trabalho','💼 Work','💼 Trabajo'],['⛪ Igreja','⛪ Church','⛪ Iglesia'],['💘 Encontro','💘 Date','💘 Cita'],['🎉 Festa / noite','🎉 Party / night','🎉 Fiesta / noche'],['🏋️ Academia','🏋️ Gym','🏋️ Gimnasio'],['🤫 Discreto','🤫 Discreet','🤫 Discreto'],['🌙 Dormir','🌙 Bedtime','🌙 Dormir'],
 ['🔎 Com uma nota…','🔎 With a note…','🔎 Con una nota…'],['☀️ Para o dia','☀️ For the day','☀️ Para el día'],['🆕 Nunca usado','🆕 Never worn','🆕 Nunca usado'],['✓ Usar hoje','✓ Wear today','✓ Usar hoy'],['📅 Diário de uso','📅 Wear diary','📅 Diario de uso'],
 ['Toque num dia para ver, adicionar ou tirar o que usou.','Tap a day to see, add or remove what you wore.','Toca un día para ver, añadir o quitar lo que usaste.'],
 ['Ocasião','Occasion','Ocasión'],['Nota','Rating','Nota'],['Ver ficha','View details','Ver ficha'],['Outra sugestão','Another suggestion','Otra sugerencia'],['Mês anterior','Previous month','Mes anterior'],['Próximo mês','Next month','Mes siguiente'],
@@ -3002,10 +3002,10 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.clos
 function radarDot(){const nv=[...WISH.values()].some(w=>w.mon&&w.mon.novo),d=$('#rdDot'),w=$('#wDot'),n=$('#n4');if(d)d.hidden=!nv;if(w)w.hidden=!nv;if(n)n.textContent=WISH.size?WISH.size+' ♡':'♡'}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-wel="planos"]'))planoAviso(false)});
 function wishPage(){
-  const L=[...WISH.entries()].map(([k,w])=>({k,w})).sort((a,b)=>String(b.w.fixo||'').localeCompare(String(a.w.fixo||''))||'amb'.indexOf(a.w.prio||'m')-'amb'.indexOf(b.w.prio||'m')||(b.w.rating||0)-(a.w.rating||0));
+  const L=[...WISH.entries()].map(([k,w])=>({k,w})).sort((a,b)=>(b.w.semNome||0)-(a.w.semNome||0)||String(b.w.fixo||'').localeCompare(String(a.w.fixo||''))||'amb'.indexOf(a.w.prio||'m')-'amb'.indexOf(b.w.prio||'m')||(b.w.rating||0)-(a.w.rating||0));
   const tot=L.reduce((s,x)=>s+(+x.w.preco||0),0);
   let h=`<div class="whd"><div><h3>Minha lista de desejos</h3><p class="dex">${L.length?L.length+' perfume'+(L.length>1?'s':'')+(tot?' · '+usd(tot)+' '+(n=>L40([n>1?`em ${n} preços anotados`:'em 1 preço anotado',n>1?`in ${n} prices you noted`:'in 1 price you noted',n>1?`en ${n} precios anotados`:'en 1 precio anotado']))(L.filter(x=>+x.w.preco>0).length):''):''}</p></div></div>`;
-  h+=readOnly?'<p class="m">Sem internet. Tente de novo quando ela voltar.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="${L40(["Buscar perfume","Search a perfume","Buscar perfume"])}" autocomplete="off"><div id="wSug" class="sug"></div></div>`;
+  h+=readOnly?'<p class="m">Sem internet. Tente de novo quando ela voltar.</p>':`<div class="wsr"><input id="wQ" type="search" placeholder="${L40(["Buscar perfume","Search a perfume","Buscar perfume"])}" autocomplete="off"><div id="wSug" class="sug"></div></div>${btC86()}`;
   if(!L.length)return h+`<div class="vz86"><h2>${L40(['Sua lista de desejos está vazia','Your wishlist is empty','Tu lista de deseos está vacía'])}</h2><p>${L40(['Busque acima um perfume que você quer comprar. Depois ligue o radar para acompanhar o preço nas lojas.','Search above for a perfume you want to buy. Then turn on the radar to track its price at stores.','Busca arriba un perfume que quieras comprar. Luego activa el radar para seguir su precio en las tiendas.'])}</p><a class="b22 p" href="#descobrir">${L40(['Ver ideias em Descobrir','See ideas in Discover','Ver ideas en Descubrir'])}</a></div>`;
   const rd=new Map(radarData().map(r=>[r.w,r]));return h+radarTopo73()+lista78()+dica63()+`<div class="l73">${L.map(({k,w})=>`<div class="sw63" data-k63="${esc(k)}">${fundo63(w)}${cart73(w,rd.get(w))}</div>`).join('')}</div>`}
 const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg>',dn:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',wa:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/></svg>'};
@@ -3013,7 +3013,7 @@ const RDI={ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13
 // aviso do radar e histórico em frases curtas, sem repetir o preço e a loja que já estão no botão de comprar
 function hist73(w,b,al){const H=histPts(w),lo=H.length?histMin(H):null,ja=b&&lo&&+b.preco<=lo.p,E=histEsg(w).filter(l=>!b||+l.preco<+b.preco),M=L40(['Menor preço em 30 dias','Lowest price in 30 days','Precio más bajo en 30 días']);
   return (al?`<p class="rda"><span>${esc(al.txt)}</span>${ja?`<span> · ${M.toLowerCase()}</span>`:''}</p>`:'')+((lo&&!(al&&ja))||E.length?`<div class="rdhs">${ja?(al?'':`<span>${M}</span>`):lo?`<span>${M}: <b>${usd(lo.p)}</b>, ${esc(MNAME(lo.l))}, ${dm(lo.t)}</span>`:''}${E.map(l=>`<span>${L40(['Esgotado na','Sold out at','Agotado en'])} ${esc(MNAME(l.loja))}: ${usd(+l.preco)}</span>`).join('')}</div>`:'')}
-function cart73(w,r){const b=r&&r.best,m=w.mon||{},fora=r&&m.fora,al=m.alvo&&b&&+b.preco<=+m.alvo,pr=WPR[w.prio||'m'],nt=+w.rating||0;
+function cart73(w,r){if(w.semNome)return cartC86(w);const b=r&&r.best,m=w.mon||{},fora=r&&m.fora,al=m.alvo&&b&&+b.preco<=+m.alvo,pr=WPR[w.prio||'m'],nt=+w.rating||0;
   const st=!r?`<span class="rkw">${L40(['radar desligado','radar off','radar apagado'])}</span>`:fora?'<span class="rkw">Fora do plano</span>':b?`<b class="rkp${al?' ok':''}">${usd(+b.preco)}</b>${b.tester?'<i class="tstb">Tester</i>':''}${b.cupom?'<i class="cpnb">🏷 '+esc(b.cupom.codigo||'%')+'</i>':''}<span class="rks"><i></i>em estoque</span>`:r.chk?'<span class="rkw">sem preço nas lojas</span>':'<span class="rkw">procurando…</span>';
   return `<section class="rdk k73${r&&r.novo?' nv':''}${fora?' fo':''}"><button type="button" class="rdr" data-wopen="${esc(w.lid)}">${photo(w,'')}<div class="rdt"><b>${w.fixo?PINO63(L40(['Fixado no topo','Pinned to top','Fijado arriba'])):''}<bdi>${esc(w.nome)}</bdi></b><small><bdi>${esc(w.marca)}</bdi></small>${w.ano||w.ml?`<small>${[w.ano&&esc(w.ano),w.ml&&esc(w.ml)+' ml'].filter(Boolean).join(' · ')}</small>`:''}${nt?`<small>★ ${nf(nt,2)}${w.votos?` · <span>${Number(w.votos).toLocaleString(NL44)} ${L40(['votos','votes','votos'])}</span>`:''}</small>`:''}</div>${st||(r&&m.alvo)?`<div class="rdp">${st}${m.alvo?`<small>${L40(['alvo','target','objetivo'])} ${usd(+m.alvo)}</small>`:''}</div>`:''}</button>
   <p class="i73"><span><i class="p73 ${w.prio||'m'}"></i>${L40([['Prioridade alta','High priority','Prioridad alta'],['Prioridade média','Medium priority','Prioridad media'],['Prioridade baixa','Low priority','Prioridad baja']]['amb'.indexOf(w.prio||'m')]||[pr[0],pr[0],pr[0]])}</span>${w.preco?`<span>${L40(['Você anotou','You noted','Anotaste'])} ${usd(+w.preco)}</span>`:''}</p>
@@ -3092,7 +3092,7 @@ async function wishToggle(id){
   const w={tipo:'desejo',lid:id,nome:p[0],marca:p[6]||DSC.B[p[1]]||'',ano:p[2]||'',genero:p[3]||'',rating:p[4]||null,votos:p[5]||0,prio:'m',preco:'',ml:'',obs:'',criado:new Date().toISOString(),fonte:'Base de perfumes (Kaggle)',mon:{ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:''}};
   const ok=radarGate(k,w,!!(WISH.get(k)&&WISH.get(k).mon&&WISH.get(k).mon.ativo));WISH.set(k,w);try{await col.doc(k).set(w);if(ok){toast('♥ Na lista de desejos · radar ligado');radarUm(k)}else planoAviso()}catch(e){WISH.delete(k);toast('Não salvou: '+(e&&e.message||'erro'));return}
   dscSheet(id);if(view==='descobrir')render()}
-async function wishOpen(id,nm,mb){{const w=WISH.get('w_'+id);if(w&&w.mon&&w.mon.novo&&col){w.mon.novo=false;col.doc('w_'+id).set(w).catch(()=>{})}}if(!DSC)try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}
+async function wishOpen(id,nm,mb){if((WISH.get('w_'+id)||{}).semNome){cheirou86('w_'+id);return}{const w=WISH.get('w_'+id);if(w&&w.mon&&w.mon.novo&&col){w.mon.novo=false;col.doc('w_'+id).set(w).catch(()=>{})}}if(!DSC)try{await dscLoad()}catch(e){toast('Não consegui abrir a base agora.');return}
   if(!DSC.P[id]){const w=WISH.get('w_'+id);await dscSheet(id,nm||(w&&w.nome),mb||(w&&w.marca))}else await dscSheet(id)}
 document.addEventListener('click',async e=>{
   const wb=e.target.closest('[data-wish]');if(wb){wishToggle(+wb.dataset.wish);return}
@@ -3165,10 +3165,10 @@ async function dscSheet(id,fn,fb){
   ${WISH.has('w_'+id)?`<button class="pri comprei cbtop" type="button" data-dadd="${id}">✓ Comprei → mover para a Coleção</button>`+wishBlock(id):''}<div class="acts">${readOnly?'':`<button class="wbt${WISH.has('w_'+id)?' on':''}" type="button" data-wish="${id}">${WISH.has('w_'+id)?'♥ Na lista de desejos':'♡ Quero + radar'}</button>${WISH.has('w_'+id)?'':`<button class="pri" type="button" data-dadd="${id}">＋ Adicionar à coleção</button>`}`}<a class="ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 140px;min-height:44px;border-radius:12px;border:1px solid var(--line2);color:var(--ink)" target="_blank" rel="noopener" href="https://www.fragrantica.com/search/?query=${enc(DSC.B[p[1]]+' '+p[0])}">Ver mais detalhes ↗</a></div>`);
   dscFoto(id,DSC.B[p[1]]+' '+p[0]);
   let d;try{d=(await ledShard(id))[id]}catch(e){}
-  const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<p class="m">Notas indisponíveis.</p>';return}
+  const box=$('#dsN');if(!box)return;if(!d){box.innerHTML='<div id="dsC"></div><p class="m">Notas indisponíveis.</p><div id="dsX"></div>';extra86(id,null);return}
   const N=i=>DSC.N[i],tiers=[['Saída',d[2]],['Coração',d[3]],['Fundo',d[4]]];
   const pseudo={topo:d[2].map(N).join(', '),coracao:(d[3].length?d[3]:d[5]).map(N).join(', '),fundo:d[4].map(N).join(', ')};
-  box.innerHTML=`${d[1].length?`<div class="acc">${d[1].slice(0,6).map(a=>`<span><i style="--n:${noteCat(DSC.A[a])[2]}"></i>${esc(DSC.A[a])}</span>`).join('')}</div>`:''}<div class="sec">Como cheira</div>${pyramid(pseudo)}<p class="dex">${p[5]?Number(p[5]).toLocaleString(NL44)+' votos':''}</p>`;
+  box.innerHTML=`<div id="dsC"></div><div data-av86="${esc(notas86(pseudo).join(','))}">${av86(pseudo)}</div>${d[1].length?`<div class="acc">${d[1].slice(0,6).map(a=>`<span><i style="--n:${noteCat(DSC.A[a])[2]}"></i>${esc(DSC.A[a])}</span>`).join('')}</div>`:''}<div class="sec">Como cheira</div>${pyramid(pseudo)}<p class="dex">${p[5]?Number(p[5]).toLocaleString(NL44)+' votos':''}</p>${liga86()}<div id="dsX"></div>`;extra86(id,d);
 }
 
 // ===== 28/12: "Quando e para quem", com os votos da comunidade todos à vista (antes eram três abas) =====
@@ -3186,7 +3186,7 @@ function pyrIco(k){const c=n=>n===k?'var(--ink)':'#d6d6e0';
 function pyramid(p){
   const tiers=[['Saída','primeiros minutos',p.topo],['Coração','depois de 20 a 60 min',p.coracao],['Fundo','o que fica na pele',p.fundo]];
   if(!tiers.some(t=>t[2]))return '<p class="m">Notas não cadastradas.</p>';
-  return `<div class="cc">${tiers.map(([t,sub,v],k)=>v?`<div class="cr">${pyrIco(k)}<div><h4>${t} <span>· ${sub}</span></h4><div class="cn">${v.split(/,\s*/).filter(Boolean).map(n=>{const c=noteCat(n);return `<span title="${esc(c[3])}"><i style="--n:${c[2]}">${c[1]}</i>${esc(n)}</span>`}).join('')}</div></div></div>`:'').join('')}</div>`;
+  return `<div class="cc">${tiers.map(([t,sub,v],k)=>v?`<div class="cr">${pyrIco(k)}<div><h4>${t} <span>· ${sub}</span></h4><div class="cn">${v.split(/,\s*/).filter(Boolean).map(n=>{const c=noteCat(n);return `<span data-n86="${esc(n)}"${mk86(n)} title="${esc(c[3])}"><i style="--n:${c[2]}">${c[1]}</i>${esc(n)}</span>`}).join('')}</div></div></div>`:'').join('')}</div>`;
 }
 function avalia(p){
   const r=r5(p),to10=(n,e)=>n!=null&&n!==''&&e?n/e*10:null;
@@ -3454,13 +3454,15 @@ function epocaMes(){const m=new Date().getMonth()+1;
   if(m===3||m===11)return {w:{pri:.5,ver:.3,out:.2},cl:['q','a'],txt:'quente e agradável'};
   if(m===4||m===10)return {w:{pri:.3,ver:.5,out:.2},cl:['q','mq','a'],txt:'quente'};
   return {w:{ver:.8,pri:.2},cl:['mq','q'],txt:'muito quente e úmido'}}
-const OCC=[['casual','😎 Casual'],['trabalho','💼 Trabalho'],['igreja','⛪ Igreja'],['encontro','💘 Encontro'],['festa','🎉 Festa / noite'],['academia','🏋️ Academia']];
+const OCC=[['casual','😎 Casual'],['trabalho','💼 Trabalho'],['igreja','⛪ Igreja'],['discreto','🤫 Discreto'],['encontro','💘 Encontro'],['festa','🎉 Festa / noite'],['academia','🏋️ Academia'],['dormir','🌙 Dormir']];
 const OCCF={casual:{bom:['Cítrico','Aromático / Fougère','Aquático','Frutado','Amadeirado'],ruim:['Oud','Couro'],pj:.5},
   trabalho:{bom:['Cítrico','Aromático / Fougère','Almiscarado / Aldeídico','Amadeirado','Aquático'],ruim:['Oud','Gourmand','Baunilha','Tabaco'],pj:.35},
   igreja:{bom:['Floral','Almiscarado / Aldeídico','Amadeirado','Cítrico','Chipre'],ruim:['Oud','Couro','Tabaco','Gourmand'],pj:.3},
   encontro:{bom:['Âmbar / Oriental','Gourmand','Baunilha','Floral','Amadeirado','Couro'],ruim:['Aquático'],pj:.65},
   festa:{bom:['Âmbar / Oriental','Oud','Couro','Tabaco','Gourmand','Baunilha'],ruim:['Aquático','Cítrico'],pj:.85},
-  academia:{bom:['Cítrico','Aquático','Aromático / Fougère'],ruim:['Oud','Âmbar / Oriental','Gourmand','Baunilha','Tabaco','Couro'],pj:.25}};
+  academia:{bom:['Cítrico','Aquático','Aromático / Fougère'],ruim:['Oud','Âmbar / Oriental','Gourmand','Baunilha','Tabaco','Couro'],pj:.25},
+  discreto:{bom:['Almiscarado / Aldeídico','Cítrico','Aquático','Floral','Aromático / Fougère'],ruim:['Oud','Couro','Tabaco','Gourmand','Âmbar / Oriental','Baunilha'],pj:0,pk:9},
+  dormir:{bom:['Almiscarado / Aldeídico','Floral','Baunilha'],ruim:['Oud','Couro','Tabaco'],pj:.1,pk:6,sono:1}};
 function r5(p){const r=+p.rating;if(!r)return null;return p.ratingEscala&&p.ratingEscala!=5?r/p.ratingEscala*5:r>5?r/2:r}
 function projV(p){if(p.projecaoNota!=null&&p.projecaoEscala)return p.projecaoEscala<=5?(p.projecaoNota-1)/(p.projecaoEscala-1):p.projecaoNota/p.projecaoEscala;
   const t=norm(p.projecao||'');if(!t)return null;if(/intim|suave|leve/.test(t))return .15;if(/moder/.test(t))return .45;if(/enorme|bomba/.test(t))return .95;if(/forte/.test(t))return .75;return null}
@@ -3472,7 +3474,7 @@ function pontua(p,per,E,o){
   else{sz=E.cl.indexOf(p.clima);sz=sz===0?.36:sz>0?.28:p.clima&&p.clima!=='pendente'?.1:.22;s+=sz*6}
   if(es&&es.dia!=null){const f=per==='dia'?es.dia/100:1-es.dia/100;s+=f*2;why.push((per==='dia'?'☀️ ':'🌙 ')+Math.round(f*100)+'% '+(per==='dia'?'p/ dia':'p/ noite'))}else s+=1;
   if(E.frio&&['Cítrico','Aquático'].includes(p.familia))s-=E.frio;if(E.calor&&['Oud','Âmbar / Oriental','Gourmand','Baunilha','Tabaco','Couro'].includes(p.familia))s-=E.calor;if(o.bom.includes(p.familia))s+=1.3;if(o.ruim.includes(p.familia))s-=1.5;
-  const pv=projV(p);if(pv!=null){s-=Math.abs(pv-o.pj)*1.6;why.push('📡 Projeção '+(pv<.3?'suave':pv<.6?'média':pv<.85?'forte':'enorme'))}
+  const pv=projV(p);if(o.pk&&pv==null)s-=o.pk*.5;if(o.sono)s+=sono86(p);if(pv!=null){s-=Math.abs(pv-o.pj)*(o.pk||1.6);why.push('📡 Projeção '+(pv<.3?'suave':pv<.6?'média':pv<.85?'forte':'enorme'))}
   const rr=r5(p);if(rr)s+=(rr-3.9)*1.2;
   const d=diasSem(p);if(d!=null&&d<=2)s-=3;else if(d!=null&&d<7)s-=1.5;else if(d==null||d>30)s+=.4;
   if(p.formato!=='Frasco')s-=.3;if(p.restante!=null&&p.restante!==''&&+p.restante<=5)s-=4;
@@ -3812,7 +3814,7 @@ function fichaTop(p){const v=p.venda||{},r=r5(p),cls=(p.cls&&p.cls.ac?p.cls:null
   if(cls&&cls.ac&&cls.ac.length){const a=cls.ac.slice(0,6),mx=Math.max(...a.map(x=>x[1]))||100;
     acc=`<div class="sec2">Acordes</div><div class="abar2">${a.map(([n,f])=>`<div class="ar"><span class="an">${esc(n)}</span><span class="at"><i style="width:${Math.max(4,Math.round(f/mx*100))}%;--n:${noteCat(n)[2]}"></i></span></div>`).join('')}</div>`}
   const T=[['Saída','primeiros minutos',p.topo],['Coração','depois de 20 a 60 min',p.coracao],['Fundo','o que fica na pele',p.fundo]].filter(t=>t[2]);
-  const tl=T.length?`<div class="sec2">Como evolui</div><div class="tl">${T.map(([t,sub,v])=>`<div class="ts"><h4>${t} <span>${sub}</span></h4><p>${v.split(/,\s*/).filter(Boolean).map((n,i,a)=>`<span>${esc(tr(n))}${i<a.length-1?',':''}</span>`).join(' ')}</p></div>`).join('')}</div>`:'<p class="m">Notas não cadastradas.</p>';
+  const tl=T.length?`<div class="sec2">Como evolui</div><div class="tl">${T.map(([t,sub,v])=>`<div class="ts"><h4>${t} <span>${sub}</span></h4><p>${v.split(/,\s*/).filter(Boolean).map((n,i,a)=>`<span data-n86="${esc(n)}"${mk86(n)}>${esc(tr(n))}${i<a.length-1?',':''}</span>`).join(' ')}</p></div>`).join('')}</div>${liga86()}`:'<p class="m">Notas não cadastradas.</p>';
   const to10=(n,e)=>n!=null&&n!==''&&e?n/e*10:null,du=to10(p.duracaoNota,p.duracaoEscala),pj=to10(p.projecaoNota,p.projecaoEscala);
   const ru=(a,b,val,txt,src)=>`<div class="ru"><div class="rl"><span>${a}</span><b>${b}</b></div><div class="rtr" style="--p:${Math.min(97,Math.max(3,val*10))}%"><i style="left:${Math.min(97,Math.max(3,val*10))}%"></i></div><div class="rs">${esc([txt,src].filter(Boolean).join(' · '))}</div></div>`;
   const ruN=(a,b,txt,ev)=>!txt&&ev==null?`<p class="s71">${a==='Some rápido'?L40(['Duração: sem dado','Longevity: no data','Duración: sin datos']):L40(['Rastro: sem dado','Trail: no data','Estela: sin datos'])}</p>`:`<div class="ru"><div class="rl"><span>${a}</span><b>${b}</b></div><div class="rtr${ev==null?' na':''}">${ev!=null?`<i class="es" style="left:${Math.min(97,Math.max(3,ev*10))}%"></i>`:''}</div><div class="rs">${esc(txt||'sem dado')}</div></div>`;
@@ -3822,7 +3824,7 @@ function fichaTop(p){const v=p.venda||{},r=r5(p),cls=(p.cls&&p.cls.ac?p.cls:null
 </div>`;
   const perf86=du==null&&pj==null&&!p.duracao&&!p.projecao&&projV(p)==null?'':perf;
   return `<div class="fh"><div class="fph">${photo(p)}</div><div class="fhx"><div class="fb"><bdi>${esc(p.marca)}</bdi></div><h2><bdi>${esc(p.nome)}</bdi></h2>${pills?`<div class="fpl">${pills}</div>`:''}${badge}${p.perfumista?`<div class="fpf">por ${esc(p.perfumista)}</div>`:''}</div></div>
-  ${usoBox(p)}${acoes71(p)}${foto2(p)}
+  <div data-av86="${esc(notas86(p).join(','))}">${av86(p)}</div>${usoBox(p)}${acoes71(p)}${foto2(p)}
   ${meu71(p,mn)}${nota71(p)}
   ${acc}${tl}${perf86}`}
 function nota71(p){return readOnly||p.rating?'':`<div class="sec">${L40(['Nota da comunidade','Community rating','Nota de la comunidad'])}</div><form id="rf" class="ai" data-id="${esc(p.id)}"><p>${L40(['Este perfume ainda não tem. Consulte e digite aqui, se quiser.','This perfume has none yet. Look it up and enter it here, if you like.','Este perfume aún no tiene. Consúltala y escríbela aquí, si quieres.'])}</p><a class="b22" target="_blank" rel="noopener" href="${esc(fragUrl(p))}">${L40(['Consultar a nota','Look up the rating','Consultar la nota'])} ↗</a><label>${L40(['Nota (0 a 5)','Rating (0 to 5)','Nota (0 a 5)'])}<input name="r" type="number" step="0.01" min="0" max="5" inputmode="decimal"></label><label>${L40(['Votos','Votes','Votos'])}<input name="v" type="number" inputmode="numeric" value="${esc(p.votos??'')}"></label><button type="submit">${L40(['Salvar a nota','Save the rating','Guardar la nota'])}</button></form>`}
@@ -3834,6 +3836,7 @@ function detail(id){
   const p=items.get(id);if(!p)return;
   openSheet(`<div class="ph-head"><span class="tag">${esc(p.formato||'Frasco')}${p.situacao!=='Ativo'?' · '+esc(p.situacao):''}</span><button class="x" data-a="close" aria-label="Fechar">×</button></div>
   ${fichaTop(p)}
+  ${pele86(p)}
   ${quando71(p)}
   ${parece(p)}
   ${p.obs?`<div class="sec">${L40(['Minhas anotações','My notes','Mis notas'])}</div><div class="box">${esc(p.obs)}</div>`:''}
@@ -4416,7 +4419,7 @@ function hoje22(per,p,wx){const n=per==='noite',t=hojeISO()+(n?'|n':''),us=[...i
   if(us)p=us; // já marcou: mostra o que está usando, sem trocar a sugestão
   if(!p)return `<section class="dsec" style="--i:0"><div class="k22"><p>Adicione um perfume seu e veja qual usar hoje.</p><button type="button" class="b22 p" data-a="new" data-foco>Adicionar perfume</button></div></section>`;
   const src=hvSrc(p),tit=us?L40(['Usando hoje','Wearing today','Usando hoy']):n?'Para usar esta noite':'Para usar hoje';
-  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${tit}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div>${readOnly?'':us?`<button type="button" class="b22" data-usei>${L40(['Usei mais um hoje','I wore another one today','Usé otro más hoy'])}</button>`:''}</section>${ultimos67()}${usos68()}`}
+  return `<section class="dsec" style="--i:0"><div class="dhd"><h3>${tit}</h3>${wx}</div><div class="h22 ${n?'noite':'dia'}"><button type="button" class="im" data-det="${esc(p.id)}" aria-label="Ver ficha">${src?`<img src="${esc(src)}" alt="">`:`<span class="dmono">${esc((p.nome||'?')[0])}</span>`}</button><div class="tx"><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':us?`<button type="button" class="us on" data-a="desusar" data-id="${esc(p.id)}" data-per="${per}">✓ Usado hoje</button>`:`<button type="button" class="us" data-a="usar" data-id="${esc(p.id)}" data-per="${per}">Usei hoje</button>`}</div></div>${readOnly?'':us?`<button type="button" class="b22" data-usei>${L40(['Usei mais um hoje','I wore another one today','Usé otro más hoy'])}</button>`:''}</section>${pergunta86()}${ultimos67()}${usos68()}`}
 // ===== 28/12/2026: trocar a sugestão com um toque, e o calendário de uso sempre no Início =====
 // Início em uma página só: ocasião, a sugestão do dia e a da noite, "Prefere outro?" com a lupa, o calendário e a combinação
 // PER68: qual das duas sugestões a fila "Prefere outro?" troca. ESC68: o perfume escolhido em cada uma
@@ -4430,8 +4433,8 @@ function inicio68(per,wx){if([...items.values()].filter(p=>p.situacao==='Ativo')
   const D=dupla68(),nm=k=>k==='dia'?L40(['Dia','Day','Día']):L40(['Noite','Night','Noche']);visto47('dia',D.dia);visto47('noite',D.noite);
   const card=k=>{const p=D[k],u=k==='dia'?D.ud:D.un,at=`data-id="${esc(p.id)}" data-per="${k}"`;
     return `<article class="c68" data-c68="${k}"><h4>${k==='dia'?SOL68:LUA68}${nm(k)}</h4><button type="button" class="im" data-det="${esc(p.id)}" aria-label="${L40(['Ver ficha','See details','Ver ficha'])}: ${esc(p.nome)}">${photo(p)}</button><b><bdi>${esc(p.nome)}</bdi></b><small><bdi>${esc(p.marca)}</bdi></small>${readOnly?'':`<button type="button" class="us${u?' on':''}" data-a="${u?'desusar':'usar'}" ${at}>${u?'✓ Usado hoje':'Usei hoje'}</button>`}</article>`};
-  return `<h4 class="oc68">${L40(['Qual a ocasião?','What’s the occasion?','¿Cuál es la ocasión?'])}</h4><div class="occ" role="group" aria-label="${L40(['Ocasião','Occasion','Ocasión'])}">${OCC.map(([k,t])=>`<button type="button" data-occ="${k}" aria-pressed="${k===occ}" class="${k===occ?'on':''}">${esc(tr(t).replace(/^[^\p{L}]+/u,''))}</button>`).join('')}</div>
-  <section class="dsec" style="--i:0"><div class="dhd"><h3>Para usar hoje</h3>${wx}</div><div class="g68">${card('dia')}${card('noite')}</div>${readOnly?'':troca68(per,D,nm)}${mais68(D)}${cheiro68()}</section>${ultimos67()}${usos68()}`}
+  return `<h4 class="oc68">${L40(['Qual a ocasião?','What’s the occasion?','¿Cuál es la ocasión?'])}</h4><div class="occ" role="group" aria-label="${L40(['Ocasião','Occasion','Ocasión'])}">${OCC.map(([k,t])=>`<button type="button" data-occ="${k}" aria-pressed="${k===occ}" class="${k===occ?'on':''}">${esc(rot86(t))}</button>`).join('')}</div>${frase86([D.dia,D.noite])}
+  <section class="dsec" style="--i:0"><div class="dhd"><h3>Para usar hoje</h3>${wx}</div><div class="g68">${card('dia')}${card('noite')}</div>${readOnly?'':troca68(per,D,nm)}${mais68(D)}${cheiro68()}</section>${pergunta86()}${ultimos67()}${usos68()}`}
 // a fila não muda de ordem ao tocar: são sempre as 4 primeiras sugestões, com a escolhida marcada
 function troca68(per,D,nm){const lupa=`<button type="button" data-usei><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></i><span>${L40(['Buscar','Search','Buscar'])}</span></button>`;
   if(D.ud&&D.un)return `<button type="button" class="b22" data-usei>${L40(['Usei mais um hoje','I wore another one today','Usé otro más hoy'])}</button>`;
@@ -4676,11 +4679,173 @@ function promoCard31(ic){const L=(PROMO&&Array.isArray(PROMO.lojas)?PROMO.lojas:
   return `<section class="dsec" id="dbPromo" style="--i:2"><div class="dhd"><h3>${ic}${esc(tr('Promoções das lojas'))}</h3></div><div class="pc31">${L.slice(0,3).map(promoRow31).join('')}${L.length>3?`<details><summary>${esc(tr('Ver todas'))} (${L.length})</summary>${L.slice(3).map(promoRow31).join('')}</details>`:''}</div>
   <p class="dnote">${esc(tr('Publicadas no site da loja. Podem não valer para todos os perfumes.'))} ${esc(tr('Conferidas em'))} ${md(v)}.</p></section>`}
 
+// ===== 02/01/2027: seis ideias novas (notas que evito, dia discreto e dormir, provar antes, cheirei e gostei, na minha pele, parecido mais barato) =====
+const IC86={olho:'<path d="M12 4.5 20.5 19h-17z"/><path d="M12 10v4.5M12 16.8v.2"/>',foto:'<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/>',fora:'<path d="M9 6h9v9M18 6 7 17"/>',x:'<path d="M7 7l10 10M17 7 7 17"/>'};
+const ic86=k=>`<svg class="ic86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC86[k]}</svg>`;
+const min86=s=>{s=String(s||'');return s.charAt(0).toLowerCase()+s.slice(1)};
+const lista86e=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+L40([' e ',' and ',' y '])+L[L.length-1];
+const dia86=s=>mdy(s);
+
+// ---------- 1. notas que eu evito. Mesma guarda do quiz: aparelho + conta (user_metadata.evito); p=1 ainda não chegou à conta ----------
+const EK86='mc_evito';let EV86=null,EVS86=null,EVA86=false;
+const u86=()=>PERFIL.email||'';
+function pref86(){if(EV86&&EV86.u===u86())return EV86;try{const j=JSON.parse(localStorage.getItem(EK86)||'null');EV86=j&&j.u===u86()&&Array.isArray(j.v)?j:null}catch(e){EV86=null}return EV86}
+const evita86=()=>(pref86()||{}).v||[];
+function poe86(v,p){EV86={u:u86(),v,p};try{localStorage.setItem(EK86,JSON.stringify(EV86))}catch(e){}}
+function envia86(){const m=pref86();if(!m||!m.p||!window.SB)return;prazo22(SB.auth.updateUser({data:{evito:m.v}}),12).then(({error})=>{if(!error&&EV86===m)poe86(m.v,0)}).catch(()=>{})}
+function sincEv86(){if(EVS86||readOnly||!loaded||!window.SB)return;EVS86=(async()=>{try{if((pref86()||{}).p)return envia86();const {data}=await SB.auth.getSession(),v=data&&data.session&&(data.session.user.user_metadata||{}).evito,m=pref86();
+  if(!Array.isArray(v)||m&&(m.p||JSON.stringify(m.v)===JSON.stringify(v)))return;poe86(v.filter(x=>typeof x==='string').slice(0,20),0);pintaEv86()}catch(e){}})()}
+// a base tem a mesma nota em português e em inglês, e com origem ("Indonesian Oud"): as mais evitadas valem por família
+const FAM86={patchouli:/\bpatchouli\b/,oud:/\b(oud|agarwood|agar)\b/,almiscar:/\balmiscar\b|\bmusk\b(?! mallow)/,baunilha:/\b(baunilha|vanilla|vanille|vainilla)\b/,couro:/\b(couro|leather|cuero)\b/,coco:/\b(coco|coconut)\b/,tuberosa:/\b(tuberosa|tuberose|nardo)\b/,jasmim:/\b(jasmim|jasmine|jazmin)\b/,rosa:/^(?!pimenta|pink|pau).*\b(rosa|rose)\b(?! pepper)/,lavanda:/\b(lavanda|lavender)\b/,canela:/\b(canela|cinnamon)\b/,tabaco:/\b(tabaco|tobacco)\b/,incenso:/\b(incenso|olibano|incense|frankincense|incienso)\b/,civeta:/\b(civeta|civet)\b/,cominho:/\b(cominho|cumin|comino)\b/};
+let VOLTA86=null; // nota escrita no idioma da tela -> nome em português da base
+function pt86(n){const x=norm(n).trim();if(!I44||!DSC||!DSC.N)return x;if(!VOLTA86){VOLTA86=new Map();for(const a of DSC.N){const t=norm(tr(a));if(!VOLTA86.has(t))VOLTA86.set(t,norm(a))}}return VOLTA86.get(x)||x}
+const limpa86=x=>x.replace(/^(absoluto|folhas?|raiz|oleo|essencia|petalas|madeira|resina|acorde) d[eo] /,'');
+function bate86(nota,ev){const a=pt86(nota),b=pt86(ev),f=FAM86[b];if(!a||!b)return false;if(f)return f.test(a);const y=limpa86(a);return a===b||y===b||(y+' ').startsWith(b+' ')}
+const notas86=p=>[...new Set([p.topo,p.coracao,p.fundo,p.principais].filter(Boolean).join(',').split(/\s*,\s*/).filter(Boolean))];
+const acha86=p=>{const E=evita86();return E.length?notas86(p).filter(n=>E.some(e=>bate86(n,e))):[]};
+const mk86=n=>evita86().some(e=>bate86(n,e))?' class="ev86n"':'';
+const nome86=n=>I44?nota44(n):min86(n);
+function av86(p){const E=evita86();if(!E.length||!notas86(p).length)return '';const A=acha86(p);
+  if(!A.length)return `<p class="ev86ok">${L40(['Sem notas que você evita.','No notes you avoid.','Sin notas que evitas.'])}</p>`;
+  const U=[...new Map(A.map(n=>[norm(nome86(n)),nome86(n)])).values()],t=esc(lista86e(U));
+  return `<div class="ev86" role="note">${ic86('olho')}<p>${L40([`Tem <b>${t}</b>, que você evita.`,`Has <b>${t}</b>, which you avoid.`,`Tiene <b>${t}</b>, que evitas.`])}</p></div>`}
+const POP86=['Patchouli','Oud','Almíscar','Baunilha','Couro','Coco','Tuberosa','Incenso','Tabaco'];
+function corpoEv86(){const E=evita86(),P=POP86.filter(n=>!E.some(e=>norm(e)===norm(n))).slice(0,E.length?0:6);
+  return `${E.length?`<div class="eL86">${E.map((n,i)=>`<button type="button" data-evx86="${i}" aria-label="${L40(['Tirar','Remove','Quitar'])} ${esc(nota44(n))}"><span translate="no">${esc(nota44(n))}</span>${ic86('x')}</button>`).join('')}</div>`:''}
+  <div class="pk86 ep86"><input type="text" data-evi86 autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="done" placeholder="${L40(['Digite uma nota','Type a note','Escribe una nota'])}" aria-label="${L40(['Digite uma nota que você evita','Type a note you avoid','Escribe una nota que evitas'])}"><div></div></div>
+  ${P.length?`<div class="eP86"><small>${L40(['As mais evitadas','Often avoided','Las más evitadas'])}</small>${P.map(n=>`<button type="button" data-evp86="${esc(n)}"><span translate="no">${esc(nota44(n))}</span></button>`).join('')}</div>`:''}`}
+const aviso86=()=>L40(['Este aviso é só sobre o cheiro. Se você tem alergia, leia o rótulo.','This is only about the smell. If you have an allergy, read the label.','Este aviso es solo sobre el olor. Si tienes alergia, lee la etiqueta.']);
+function evito86(){if(readOnly)return '';sincEv86();return `<section id="ev86s"><h2>${L40(['Notas que eu evito','Notes I avoid','Notas que evito'])}</h2><p>${L40(['A ficha avisa quando o perfume tem uma delas.','The perfume page warns you when it has one of them.','La ficha te avisa cuando el perfume tiene una de ellas.'])}</p><div data-ev86>${corpoEv86()}</div><p class="fine">${aviso86()}</p></section>`}
+const liga86=()=>readOnly?'':`<div class="el86"><button type="button" data-eva86>${evita86().length?L40(['Mudar notas que evito','Change notes I avoid','Cambiar notas que evito']):L40(['Evita alguma nota?','Do you avoid any note?','¿Evitas alguna nota?'])}</button></div>`;
+function pintaEv86(foco){document.querySelectorAll('[data-ev86]').forEach(b=>{b.innerHTML=corpoEv86();if(foco&&b.contains(document.activeElement)===false&&foco===b){const i=b.querySelector('input');if(i)i.focus({preventScroll:true})}});
+  // ficha aberta: marca as notas de novo, sem fechar nem rolar
+  document.querySelectorAll('#panel [data-n86]').forEach(e=>e.classList.toggle('ev86n',evita86().some(x=>bate86(e.dataset.n86,x))));
+  document.querySelectorAll('#panel [data-av86]').forEach(b=>{b.innerHTML=av86({topo:b.dataset.av86})})}
+function mudaEv86(v,box){poe86(v.slice(0,20),1);envia86();pintaEv86(box)}
+function poeNota86(n,box){n=String(n||'').trim().replace(/[<>,]/g,'').slice(0,40);if(!n)return;const E=evita86();if(E.some(e=>norm(e)===norm(n)))return pintaEv86(box);if(E.length>=20){toast(L40(['Dá para guardar até 20 notas.','You can save up to 20 notes.','Puedes guardar hasta 20 notas.']));return}mudaEv86([...E,n],box)}
+function sugEv86(i){const v=norm(i.value).trim(),b=i.nextElementSibling;if(!v){b.innerHTML='';return}
+  if(!DSC){b.innerHTML=`<p>${L40(['Abrindo a lista de notas…','Opening the note list…','Abriendo la lista de notas…'])}</p>`;dscLoad().then(()=>{if(i.isConnected&&norm(i.value).trim())sugEv86(i)}).catch(()=>{b.innerHTML=''});return}
+  const S=new Map();for(const n of DSC.N){const t=norm(nota44(n));if(!S.has(t)&&(' '+t).includes(' '+v))S.set(t,n)}
+  const L=[...S].sort((a,c)=>(c[0]===v)-(a[0]===v)||c[0].startsWith(v)-a[0].startsWith(v)||DSC.N.indexOf(a[1])-DSC.N.indexOf(c[1])).slice(0,5);
+  b.innerHTML=L.length?L.map(([,n])=>`<button type="button" data-evp86="${esc(n)}"><span translate="no">${esc(nota44(n))}</span></button>`).join(''):`<p>${L40(['Nenhuma nota com esse nome.','No note with that name.','Ninguna nota con ese nombre.'])}</p>`}
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-evi86]')){e.stopPropagation();sugEv86(e.target)}},true);
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i.matches&&i.matches('[data-evi86]')){e.preventDefault();const b=i.nextElementSibling.querySelector('button');if(b)b.click()}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s),box=q('[data-ev86]');
+  const x=q('[data-evx86]');if(x){mudaEv86(evita86().filter((n,i)=>i!==+x.dataset.evx86));return}
+  const p=q('[data-evp86]');if(p){poeNota86(p.dataset.evp86,box);return}
+  const a=q('[data-eva86]');if(a){const d=a.parentNode;d.innerHTML=`<div class="ec86"><b>${L40(['Notas que eu evito','Notes I avoid','Notas que evito'])}</b><div data-ev86>${corpoEv86()}</div><small>${aviso86()}</small></div>`;if(!DSC)dscLoad().catch(()=>{})}});
+
+// ---------- 2. dia discreto e para dormir: a frase embaixo da ocasião ----------
+const rot86=t=>tr(t).replace(/^[^\p{L}]+/u,'').split(' / ')[0];
+function frase86(D){if(occ!=='discreto'&&occ!=='dormir')return '';const pv=D.map(p=>p?projV(p):null).filter(v=>v!=null),alto=pv.length&&Math.min(...pv)>.45;
+  const t=alto?L40(['Você não tem um realmente leve. Estes são os mais suaves.','You don’t own a truly soft one. These are your quietest.','No tienes uno realmente suave. Estos son los más discretos.'])
+    :occ==='discreto'?L40(['Ficam perto da pele. Onde perfume é proibido, não use nenhum.','They stay close to the skin. Where perfume is banned, wear none.','Se quedan cerca de la piel. Donde el perfume está prohibido, no uses ninguno.'])
+    :L40(['Leves e macios, para usar em casa.','Soft and quiet, for home.','Suaves y ligeros, para usar en casa.']);
+  return `<p class="oc86">${t}</p>`}
+const DORME86=/lavanda|lavender|camomila|chamomile|almiscar|\bmusk|sandalo|sandalwood|baunilha|vanilla|\bcha\b|\btea\b|iris|algodao|cotton|leite|milk/;
+const sono86=p=>Math.min(1.5,notas86(p).filter(n=>DORME86.test(norm(n))).length*.5);
+
+// ---------- 5. como foi na minha pele ----------
+const HOR86=[2,4,6,8,10],hr86=h=>h===2?'1–2 h':h===10?'10 h +':h+' h';
+const pulo86=()=>{try{return JSON.parse(localStorage.getItem('mc_pele')||'{}')||{}}catch(e){return {}}};
+let PEL86=null; // o uso que está sendo respondido agora continua na tela até a pessoa sair
+function pend86(){const h=hojeISO(),d=new Date(h+'T12:00');d.setDate(d.getDate()-3);const de=isoD(d),S=pulo86();let m=null;
+  for(const p of items.values()){if(p.situacao!=='Ativo')continue;for(const u of p.usos||[]){const k=u.slice(0,10);if(k<de||k>=h||(p.pele||{})[k]||S[p.id+k])continue;if(!m||u>m.u)m={id:p.id,k,u}}}return m}
+function soma86(p){const V=Object.values(p.pele||{}),H=V.map(x=>+x.h).filter(Boolean),g=V.filter(x=>x.e===1).length;if(!V.length)return '';
+  const m=H.length?Math.round(H.reduce((a,b)=>a+b,0)/H.length):0,L=[];
+  if(m)L.push(`<b>${L40([`Dura cerca de ${m} horas em você`,`Lasts about ${m} hours on you`,`Dura unas ${m} horas en ti`])}</b>`);
+  L.push(`<span>${g?g+' '+L40([g>1?'elogios':'elogio',g>1?'compliments':'compliment',g>1?'elogios':'elogio'])+' · ':''}${V.length} ${L40([V.length>1?'usos anotados':'uso anotado',V.length>1?'wears noted':'wear noted',V.length>1?'usos anotados':'uso anotado'])}</span>`);
+  const f=Object.entries(p.pele||{}).sort((a,b)=>b[0].localeCompare(a[0])).map(x=>x[1].f).find(Boolean);
+  if(p.formato!=='Frasco'&&f)L.push(`<span>${f==='s'?L40(['Vale o frasco para você','Worth a full bottle to you','Vale el frasco para ti']):L40(['Não vale o frasco para você','Not worth a full bottle to you','No vale el frasco para ti'])}</span>`);
+  return `<div class="ps86">${L.join('')}</div>`}
+function form86(p,k){const r=(p.pele||{})[k]||{},a=`data-id="${esc(p.id)}" data-k="${k}"`,bt=(c,v,t,on)=>`<button type="button" data-pel86="${c}" data-v="${v}" ${a} aria-pressed="${on}"${on?' class="on"':''}>${t}</button>`;
+  return `<div class="pf86"><p>${L40(['Quantas horas durou na sua pele?','How many hours did it last on you?','¿Cuántas horas duró en tu piel?'])}</p><div class="h86">${HOR86.map(h=>bt('h',h,hr86(h),r.h===h)).join('')}</div>
+  <p>${L40(['Alguém elogiou?','Did anyone compliment it?','¿Alguien lo elogió?'])}</p><div class="s86">${bt('e',1,L40(['Sim','Yes','Sí']),r.e===1)}${bt('e',0,L40(['Não','No','No']),r.e===0)}</div>
+  ${p.formato==='Frasco'?'':`<p>${L40(['Vale comprar o frasco?','Is it worth a full bottle?','¿Vale comprar el frasco?'])}</p><div class="s86">${bt('f','s',L40(['Sim','Yes','Sí']),r.f==='s')}${bt('f','n',L40(['Não','No','No']),r.f==='n')}</div>`}</div>`}
+const quandoP86=k=>{const o=new Date(hojeISO()+'T12:00');o.setDate(o.getDate()-1);return k===isoD(o)?L40(['ontem','yesterday','ayer']):k===hojeISO()?L40(['hoje','today','hoy']):L40(['em ','on ','el '])+dia86(k)};
+function pergunta86(){if(readOnly||!loaded)return '';let m=PEL86&&items.get(PEL86.id)&&(items.get(PEL86.id).usos||[]).some(u=>u.slice(0,10)===PEL86.k)?PEL86:pend86();if(!m)return '';const p=items.get(m.id),ja=(p.pele||{})[m.k];
+  return `<section class="dsec pl86" style="--i:0"><div class="dhd"><h3>${L40(['Como foi na sua pele?','How was it on your skin?','¿Cómo fue en tu piel?'])}</h3></div><div class="k86"><div class="t86">${photo(p)}<span><b><bdi>${esc(p.nome)}</bdi></b><small>${L40(['Você usou','You wore it','Lo usaste'])} ${quandoP86(m.k)}</small></span></div>${form86(p,m.k)}<button type="button" class="b22${ja?' p':''}" data-pulo86="${esc(m.id)}" data-k="${m.k}">${ja?L40(['Pronto','Done','Listo']):L40(['Não quero responder','Skip this one','No quiero responder'])}</button></div></section>`}
+function pele86(p){const k=lastUse(p),s=soma86(p);if(!k&&!s)return '';const falta=!readOnly&&k&&!(p.pele||{})[k.slice(0,10)]||(PELF86&&PELF86===p.id+(k||'').slice(0,10));
+  return `<div data-pele86="${esc(p.id)}"><div class="sec2">${L40(['Na sua pele','On your skin','En tu piel'])}</div><div class="k86">${s}${falta&&!readOnly?`<small class="q86">${L40(['Seu uso de ','Your wear on ','Tu uso del '])}${dia86(k)}</small>${form86(p,k.slice(0,10))}`:''}</div></div>`}
+let PELF86='';
+document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.target.closest(s),b=q('[data-pel86]');
+  if(b){const p=items.get(b.dataset.id),k=b.dataset.k,c=b.dataset.pel86;if(!p||!col||readOnly){toast('Sem internet. Tente de novo quando ela voltar.');return}
+    const v=c==='f'?b.dataset.v:+b.dataset.v,P={...(p.pele||{})},r={...(P[k]||{})};if(r[c]===v)delete r[c];else r[c]=v;if(Object.keys(r).length)P[k]=r;else delete P[k];
+    const ks=Object.keys(P).sort();while(ks.length>200)delete P[ks.shift()];
+    const naFicha=!!q('[data-pele86]');if(naFicha)PELF86=p.id+k;else PEL86={id:p.id,k};
+    b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b&&r[c]===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    const ok=await save({...p,pele:P},true),n=items.get(p.id);if(!ok)toast('Não salvou. Confira a internet.');
+    if(naFicha){const bx=$('[data-pele86]');if(bx&&bx.dataset.pele86===p.id)bx.outerHTML=pele86(n)}else pintaPl86();return}
+  const s=q('[data-pulo86]');if(s){const p=items.get(s.dataset.pulo86);if(!(p&&(p.pele||{})[s.dataset.k])){const S=pulo86();S[s.dataset.pulo86+s.dataset.k]=1;const K=Object.keys(S);while(K.length>40)delete S[K.shift()];try{localStorage.setItem('mc_pele',JSON.stringify(S))}catch(x){}}PEL86=null;pintaPl86()}});
+function pintaPl86(){const o=$('#view .pl86');if(!o)return;const h=pergunta86();if(h)o.outerHTML=h;else o.remove()}
+
+// ---------- 3. provar antes (decant da nossa loja) e 6. parecido que custa menos. Preço sempre com loja e data; passou de 30 dias, não aparece ----------
+const ARQ86={};const arq86=n=>ARQ86[n]||(ARQ86[n]=fetch(n+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete ARQ86[n];throw e}));
+const novo86=em=>Date.now()-Date.parse(em+'T12:00')<30*864e5;
+const tem86=id=>[...items.values()].some(p=>p.situacao==='Ativo'&&+p.ledId===+id);
+function provar86(j,id){const x=j&&j.P[id];if(!x||!novo86(j.em))return '';
+  return `<div class="sec">${L40(['Provar antes de comprar','Try it before you buy','Probar antes de comprar'])}</div><div class="k86"><div class="pv86"><span><b>${L40([`Amostra de ${x[2]} ml (decant)`,`${x[2]} ml sample (decant)`,`Muestra de ${x[2]} ml (decant)`])}</b><small>${L40(['Um pouco do perfume original','A little of the original perfume','Un poco del perfume original'])}</small></span><b>${usd(x[1])}</b></div><a class="b22" target="_blank" rel="noopener" href="https://orlandonichefragrances.com/products/${esc(x[0])}?utm_source=scentavie&utm_medium=app">${L40(['Ver a amostra','See the sample','Ver la muestra'])} ${ic86('fora')}</a><small>${L40([`Na Orlando Niche Fragrances, loja do criador do Scentavie. Preço de ${dia86(j.em)}; confira na loja.`,`At Orlando Niche Fragrances, owned by Scentavie’s creator. Price as of ${dia86(j.em)}; check the shop.`,`En Orlando Niche Fragrances, tienda del creador de Scentavie. Precio del ${dia86(j.em)}; confírmalo en la tienda.`])}</small></div>`}
+let IDF86=null;
+function parecidos86(j,d,id,ref){const A=new Map(d[1].map((a,i)=>[a,d[15][i]||0])),N=new Set([...d[2],...d[3],...d[4],...d[5]]),nm=i=>norm(DSC.N[i]);
+  if(!IDF86){const c=new Map(),T=Object.values(j.P);T.forEach(r=>r[7].forEach(n=>c.set(nm(n),(c.get(nm(n))||0)+1)));IDF86=n=>Math.log(1+T.length/(1+(c.get(n)||0)))}
+  const M=new Set([...N].map(nm)),S=M=>{let s=0;for(const n of M)s+=IDF86(n);return s},sA=Math.sqrt([...A.values()].reduce((s,x)=>s+x*x,0))||1,sM=S(M);
+  const E=evita86(),R=[];for(const k in j.P){const r=j.P[k];if(+k===+id||!(r[3]<ref.p*.75)||(ref.ml&&!(r[3]/r[4]<ref.p/ref.ml*.7)))continue;
+    let dot=0,n2=0;r[5].forEach((a,i)=>{const v=r[6][i]||0;n2+=v*v;dot+=v*(A.get(a)||0)});const ac=dot/(sA*(Math.sqrt(n2)||1));if(ac<.7)continue;
+    const Q=new Map(r[7].map(n=>[nm(n),n])),c=[...Q].filter(([n])=>M.has(n)).sort((x,y)=>IDF86(y[0])-IDF86(x[0]));if(c.length<3)continue;
+    if(E.length&&r[7].some(n=>E.some(e=>bate86(DSC.N[n],e))))continue;
+    const no=c.reduce((s,x)=>s+IDF86(x[0]),0)/Math.sqrt(sM*S(new Set(Q.keys())));const sc=.5*ac+.5*no;if(sc<.56)continue;R.push({k,r,sc,c:c.slice(0,4).map(x=>x[1])})}
+  const B=new Map();return R.sort((a,b)=>b.sc-a.sc).filter(x=>{const n=(B.get(x.r[1])||0)+1;B.set(x.r[1],n);return n<3}).slice(0,3)}
+function ref86(j,w,id){const L=w&&w.mon&&(w.mon.links||[]).filter(l=>l.preco&&l.url&&!l.tester).sort((a,b)=>(b.estoque===true)-(a.estoque===true)||+a.preco-+b.preco)[0];
+  if(L)return {p:+L.preco,ml:+L.ml||+w.ml||0,t:MNAME(L.loja)};if(w&&+w.preco>0)return {p:+w.preco,ml:+w.ml||0,t:L40(['o preço que você anotou','the price you noted','el precio que anotaste'])};const x=j.P[id];return x?{p:x[3],ml:x[4],t:j.loja}:null}
+function bolso86(j,d,id,w){if(!j||!d||!novo86(j.em))return '';const ref=ref86(j,w,id);if(!ref||ref.p<50)return '';const R=parecidos86(j,d,id,ref);if(!R.length)return '';
+  return `<div class="sec">${L40(['Cheiro parecido, mais barato','Similar scent, lower price','Olor parecido, más barato'])}</div><div class="k86 bo86"><small>${L40(['Comparado com','Compared with','Comparado con'])} ${usd(ref.p)}${ref.ml?` (${ref.ml} ml)`:''}, ${esc(ref.t)}</small>${R.map(({k,r,c})=>`<div class="bi86"><button type="button" data-sm="${k}" data-smn="${esc(r[0])}" data-smb="${esc(j.B[r[1]])}"><b><bdi>${esc(r[0])}</bdi></b><small><bdi>${esc(j.B[r[1]])}</bdi> · ${r[4]} ml</small><small>${L40(['Em comum','In common','En común'])}: ${esc(c.map(i=>nome86(DSC.N[i])).join(', '))}</small></button><a class="b22" target="_blank" rel="noopener" href="https://fragflex.com/products/${esc(r[2])}"><b>${usd(r[3])}</b><small>${L40(['Ver na loja','See at store','Ver en tienda'])}</small></a></div>`).join('')}<small>${L40([`Parecidos pelas notas, não são cópias. Preços da ${esc(j.loja)} em ${dia86(j.em)}; confira na loja.`,`Similar by notes, not copies. ${esc(j.loja)} prices as of ${dia86(j.em)}; check the store.`,`Parecidos por las notas, no son copias. Precios de ${esc(j.loja)} del ${dia86(j.em)}; confírmalos en la tienda.`])}</small></div>`}
+async function extra86(id,d){const bx=$('#dsX');if(!bx)return;const w=WISH.get('w_'+id);if(w&&w.cheirei){const c=$('#dsC');if(c)c.innerHTML=`<p class="ch86">${ic86('foto')}<span>${ondeC86(w)}</span></p>`}
+  if(!(id>0)||tem86(id))return;const [a,b]=await Promise.all([arq86('provar').catch(()=>null),d?arq86('bolso').catch(()=>null):null]);if(!bx.isConnected)return;bx.innerHTML=provar86(a,id)+bolso86(b,d,id,w)}
+
+// ---------- 4. cheirei e gostei: guarda foto, loja e data na hora; o nome fica para depois ----------
+const ondeC86=w=>{const c=w.cheirei||{};return `<span>${L40(['Você cheirou em ','You smelled it on ','Lo oliste el '])}${dia86(c.em).replace(/ /g,'&nbsp;')}</span>${c.loja?`<br><span>${L40(['Loja','Store','Tienda'])}: <bdi>${esc(c.loja)}</bdi></span>`:''}`};
+const btC86=()=>readOnly?'':`<button type="button" class="b22 cb86" data-ch86>${ic86('foto')}<span>${L40(['Cheirei e gostei','Smelled it, liked it','Lo olí y me gustó'])}<small>${L40(['Guarde a foto para não esquecer','Save a photo so you don’t forget','Guarda la foto para no olvidarlo'])}</small></span></button>`;
+let CF86=null;
+function cheirei86(){CF86=null;let l='';try{const j=JSON.parse(localStorage.getItem('mc_loja86')||'null');if(j&&j.d===hojeISO())l=j.l}catch(e){}
+  openSheet(`<div class="ph-head"><h2>${L40(['Cheirei e gostei','Smelled it, liked it','Lo olí y me gustó'])}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div><form id="cf86" class="cf86"><label class="ft86"><input type="file" accept="image/*" capture="environment" id="cfF86"><span id="cfP86">${ic86('foto')}<b>${L40(['Tirar foto do frasco','Take a photo of the bottle','Tomar foto del frasco'])}</b></span></label>
+  <label><span>${L40(['Nome, se você souber','Name, if you know it','Nombre, si lo sabes'])}</span><input id="cfN86" maxlength="90" autocomplete="off" autocorrect="off"></label><label><span>${L40(['Loja','Store','Tienda'])}</span><input id="cfL86" maxlength="60" autocomplete="off" value="${esc(l)}"></label>
+  <button type="submit" class="b22 p">${L40(['Guardar nos Desejos','Save to Wishlist','Guardar en Deseos'])}</button><small>${L40(['Basta a foto ou o nome. O resto você completa depois.','A photo or a name is enough. Finish the rest later.','Basta la foto o el nombre. Completa lo demás después.'])}</small></form>`)}
+function sem86(){return L40(['Falta o nome','Name missing','Falta el nombre'])}
+async function grava86(b,f){const nome=$('#cfN86').value.trim(),loja=$('#cfL86').value.trim();if(!CF86&&!nome){toast(L40(['Tire uma foto ou escreva o nome.','Take a photo or type the name.','Toma una foto o escribe el nombre.']));return}
+  if(readOnly||!col){toast('Sem internet. Tente de novo quando ela voltar.');return}b.disabled=true;const t0=b.textContent;b.textContent=tr('Salvando…');
+  try{const lid=-(1e9+Date.now()%1e9),w={tipo:'desejo',lid,nome:nome||sem86(),marca:'',prio:'m',preco:'',ml:'',obs:'',criado:new Date().toISOString(),cheirei:{loja,em:hojeISO()},semNome:1,...(nome?{dica:nome}:{}),fotoAuto:'sem',rating:null,votos:0,mon:{ativo:false,links:[]}};
+    if(CF86&&assets){const r=await prazo22(assets.upload(await shrink(CF86)),40);w.fotoAsset=r.id;w.fotoFull=true}
+    await wsalva('w_'+lid,w);try{localStorage.setItem('mc_loja86',JSON.stringify({d:hojeISO(),l:loja}))}catch(e){}CF86=null;if(!f.isConnected)return;closeSheet();if(view==='desejos')render();else location.hash='#desejos';radarDot();
+    toast(L40(['Guardado nos Desejos','Saved to Wishlist','Guardado en Deseos']))}
+  catch(x){toast(L40(['Não salvou. Confira a internet e tente de novo.','Not saved. Check your connection and try again.','No se guardó. Revisa tu conexión e inténtalo de nuevo.']));if(b.isConnected){b.disabled=false;b.textContent=t0}}}
+document.addEventListener('submit',e=>{if(e.target.id!=='cf86')return;e.preventDefault();const b=e.target.querySelector('[type=submit]');if(!b.disabled)grava86(b,e.target)});
+document.addEventListener('change',e=>{if(e.target.id!=='cfF86')return;const f=e.target.files[0];if(!f)return;CF86=f;$('#toast').classList.remove('on');const u=URL.createObjectURL(f),s=$('#cfP86');s.innerHTML=`<img alt="" src="${u}"><b>${L40(['Trocar a foto','Change photo','Cambiar la foto'])}</b>`;s.querySelector('img').onload=()=>URL.revokeObjectURL(u)});
+function cartC86(w){return `<section class="rdk k73"><button type="button" class="rdr" data-wopen="${esc(w.lid)}">${photo(w,'')}<div class="rdt"><b translate="no">${esc(w.dica||sem86())}</b><small translate="no">${ondeC86(w)}</small></div></button><button type="button" class="b22" data-wopen="${esc(w.lid)}">${L40(['Dizer qual é','Add the name','Decir cuál es'])}</button></section>`}
+function cheirou86(k){const w=WISH.get(k);if(!w)return;
+  openSheet(`<div class="ph-head"><h2>${L40(['Qual perfume é?','Which perfume is it?','¿Qué perfume es?'])}</h2><button class="x" data-a="close" aria-label="Fechar">×</button></div><div class="cq86">${w.fotoAsset?photo(w):''}<p>${ondeC86(w)}</p><div class="pk86"><input type="text" id="cqN86" data-k="${esc(k)}" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(w.dica||'')}" placeholder="${L40(['Digite o nome','Type the name','Escribe el nombre'])}" aria-label="${L40(['Nome do perfume','Perfume name','Nombre del perfume'])}"><div></div></div>${readOnly?'':`<button type="button" class="b22" data-cx86="${esc(k)}">${L40(['Tirar dos Desejos','Remove from Wishlist','Quitar de Deseos'])}</button>`}</div>`);
+  if(w.dica)busca86($('#cqN86'))}
+let CT86=null;
+async function busca86(i){const v=i.value.trim(),b=i.nextElementSibling;if(v.length<2){b.innerHTML='';return}
+  if(!LED){b.innerHTML='<p>Abrindo a lista de perfumes…</p>';try{await ledTop()}catch(e){b.innerHTML='<p>Não consegui abrir a base agora.</p>';return}if(!i.isConnected||i.value.trim()!==v)return}
+  const pinta=R=>{b.innerHTML=R.slice(0,6).map(x=>`<button type="button" data-cp86="${x[0]}"><bdi>${esc(x[1])}</bdi><small><bdi>${esc(LED.B[x[2]])}</bdi>${x[3]?' · '+x[3]:''}</small></button>`).join('')+`<button type="button" data-cu86>${R.length?L40(['Não é nenhum destes','None of these','Ninguno de estos']):L40(['Não achei na lista','Not in the list','No está en la lista'])}<small>${L40(['Guardar só como','Save it just as','Guardar solo como'])} “<bdi>${esc(v)}</bdi>”</small></button>`};
+  let R=ledSearch(v);pinta(R);if(R.length<3&&LTOP){try{await ledLoad()}catch(e){return}if(i.isConnected&&i.value.trim()===v)pinta(ledSearch(v))}}
+document.addEventListener('input',e=>{if(e.target.id!=='cqN86')return;SUJO69=false;clearTimeout(CT86);CT86=setTimeout(()=>busca86(e.target),180)});
+async function nomeia86(k,id,nome){const w=wcopia(k);if(!w||!col||readOnly){toast('Sem internet. Tente de novo quando ela voltar.');return}delete w.semNome;delete w.dica;
+  try{if(id==null){w.nome=nome;await wsalva(k,w);if(DSC)delete DSC.P[w.lid];if(view==='desejos')render();dscSheet(w.lid,nome,'');return}
+    const r=LED.I.find(x=>x[0]===id),k2='w_'+id,velho=wcopia(k2);let d=null;try{d=(await ledShard(id))[id]}catch(e){}
+    const n=velho?{...velho,cheirei:w.cheirei,...(velho.fotoAsset||!w.fotoAsset?{}:{fotoAsset:w.fotoAsset,fotoFull:w.fotoFull})}:{...w,lid:id,nome:r[1],marca:LED.B[r[2]],ano:r[3]||'',genero:d?d[12]:'',rating:d?d[13]:null,votos:d?d[14]:0,fonte:'Base de perfumes (Kaggle)',mon:{ativo:true,lojas:MSTO.map(x=>x[0]),estoque:true,queda:true,alvo:''}};if(!n.fotoAsset)delete n.fotoAuto;
+    const ok=velho?true:radarGate(k2,n,false);await wsalva(k2,n);const velha=WISH.get(k);WISH.delete(k);try{await fila63(k,()=>col.doc(k).delete())}catch(e){WISH.set(k,velha)}
+    if(view==='desejos')render();await dscSheet(id,r[1],LED.B[r[2]]);if(!velho){if(ok)radarUm(k2);toast(ok?L40(['Nome salvo. Radar de preço ligado','Name saved. Price radar is on','Nombre guardado. Radar de precio activado']):L40(['Nome salvo','Name saved','Nombre guardado']))}}
+  catch(x){toast('Não salvou. Confira a internet.')}}
+document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.target.closest(s);if(q('[data-ch86]')){cheirei86();return}
+  const c=q('[data-cp86]'),u=q('[data-cu86]');if(c||u){const i=$('#cqN86');if(!i)return;const nome=i.value.trim();i.nextElementSibling.querySelectorAll('button').forEach(b=>b.disabled=true);nomeia86(i.dataset.k,c?+c.dataset.cp86:null,nome);return}
+  const x=q('[data-cx86]');if(x){const k=x.dataset.cx86;closeSheet();tira63(k)}});
+
 function renderTools(){
   $('#view').innerHTML=`<div class="tools t76">
   ${extras22()}
   <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':PERFIL.admin||PERFIL.assina?'':planoAtual()!=='gratis'?(PERFIL.ate?L40(['Liberado para você até ','Yours until ','Liberado para ti hasta '])+dia74(PERFIL.ate):L40(['Liberado para você','Unlocked for you','Liberado para ti'])):VENDA_ABERTA?'':L40(['Testador: o app é grátis nesta fase','Tester: the app is free for now','Tester: la app es gratis en esta fase'])}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&PERFIL.assina&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'&&(PERFIL.admin||PERFIL.assina)?linhaAte41():''}${L40(['Radar:','Radar:','Radar:'])} ${radarUsados('')}${PERFIL.admin?' · '+L40(['ilimitado','unlimited','ilimitado']):(radarUsados('')>radarLim()?L40(['; o plano inclui ','; plan includes ','; el plan incluye ']):' '+L40(['de','of','de'])+' ')+radarLim()+' perfumes'}</small></div><span class="plbt"><button type="button" class="btnl${planoAtual()==='pro'?' cl76':''}" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${PERFIL.assina&&!PERFIL.avulso&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<form id="nom62" class="cid22"><label for="nomI62">${L40(['Seu nome (opcional)','Your name (optional)','Tu nombre (opcional)'])}</label><div><input id="nomI62" maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}"><button type="submit">Salvar</button></div></form>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: liberar plano e uso</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}</section>
-  <section class="aj76"><h2>${L40(['Ajustes','Settings','Ajustes'])}</h2><label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${window.quiz62?quiz62():''}${clima22()}</section>
+  <section class="aj76"><h2>${L40(['Ajustes','Settings','Ajustes'])}</h2><label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${evito86()}${window.quiz62?quiz62():''}${clima22()}</section>
   <section class="ls76"><h2>${L40(['Mais','More','Más'])}</h2><button type="button" class="ln76" data-guia22><span><b>Colocar na tela de início</b><small>${L40(['Passo a passo, para iPhone e Android','Step by step, for iPhone and Android','Paso a paso, para iPhone y Android'])}</small></span><i aria-hidden="true"></i></button><button type="button" class="ln76" data-instalar${window.__dip?'':' hidden'}><span><b>${L40(['Instalar o app','Install the app','Instalar la app'])}</b></span><i aria-hidden="true"></i></button><button type="button" class="ln76 bx76" data-a="csv"><span><b>${L40(['Baixar minha coleção','Download my collection','Descargar mi colección'])}</b><small>${L40(['Arquivo que abre no Excel, com os Desejos','A file that opens in Excel, wishlist included','Archivo que se abre en Excel, con los Deseos'])}</small></span><i aria-hidden="true"></i></button><button type="button" class="ln76 cp76" data-a="json"><span><b>${L40(['Copiar tudo em JSON','Copy everything as JSON','Copiar todo en JSON'])}</b><small>${L40(['Cópia de segurança dos dados, sem as fotos','Backup of your data, without photos','Copia de seguridad de los datos, sin las fotos'])}</small></span><i aria-hidden="true"></i></button><p id="bk" role="status"></p></section>
   <section class="ls76"><h2>${L40(['Falar com a gente','Contact us','Contáctanos'])}</h2><a class="ln76" href="${esc(pede78())}"><span><b>${L40(['Pedir um perfume que falta','Ask for a missing perfume','Pedir un perfume que falta'])}</b><small>${L40(['Diga o nome e a marca','Tell us the name and brand','Dinos el nombre y la marca'])}</small></span><i aria-hidden="true"></i></a><a class="ln76" href="${esc(carta78(L40(['Ajuda ou sugestão','Help or suggestion','Ayuda o sugerencia'])))}"><span><b>${L40(['Pedir ajuda ou dar uma ideia','Get help or share an idea','Pedir ayuda o dar una idea'])}</b><small translate="no">contato@scentavie.com</small></span><i aria-hidden="true"></i></a></section>
   <section class="ls76"><h2>${L40(['Sair ou excluir','Sign out or delete','Salir o eliminar'])}</h2><button type="button" class="ln76" data-sair><span><b>Sair da conta</b></span><i aria-hidden="true"></i></button><button type="button" class="ln76" data-todos58><span><b>${L40(['Sair de todos os aparelhos','Sign out on all devices','Cerrar sesión en todos los dispositivos'])}</b></span><i aria-hidden="true"></i></button>${PERFIL.admin?'':`<button type="button" class="ln76 ex76" data-excluir><span><b>Excluir minha conta</b><small>${L40(['Apaga a conta e todos os dados','Deletes the account and all data','Borra la cuenta y todos los datos'])}</small></span><i aria-hidden="true"></i></button>`}</section>
