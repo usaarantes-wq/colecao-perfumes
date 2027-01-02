@@ -1015,6 +1015,8 @@ html[data-cl]:not(.lp45) body #panel .mvolta:not(#z#z#z){padding:6px 14px;font-s
 html[data-cl]:not(.lp45) body #panel .mver:not(#z#z#z){display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 html[data-cl]:not(.lp45) body #panel .rkch button:not(#z#z#z){min-height:44px;font-size:15px}
 html[data-cl]:not(.lp45) body :is(#fBtn,#vMode):not(#z#z#z):not([aria-expanded=true]):not(.on){background:#fff!important;border:1px solid var(--tb)!important;color:var(--ik)!important}
+html[data-cl]:not(.lp45) body :is(#panel .uhb>button,#view .c68 .us):not(#z#z#z):not(.on):not(.pz){border-color:transparent!important}
+html[data-cl]:not(.lp45) body #panel .cx52 :is(span,b):not(#z#z#z#z){color:var(--ik)!important;opacity:1!important}html[data-cl]:not(.lp45) body #panel .cx52>div:not(#z#z#z#z){background:#fff!important;border:1px solid var(--ln)!important;opacity:1!important}
 /* campos */
 html[data-cl]:not(.lp45) body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea):not(#z#z#z){background-color:#fff!important;border-radius:12px!important}
 html[data-cl]:not(.lp45) body #panel :is(#wPreco,#wMl,#mAl):not(#z#z#z){min-height:46px;font-size:16px;width:132px}
@@ -1034,7 +1036,7 @@ html[data-cl]:not(.lp45) body #panel :is(.fbd,.bdg .b5):not(#z#z#z){background:#
 html[data-cl]:not(.lp45) body #panel .fbd small:not(#z#z#z){display:inline!important;color:var(--mt)!important}
 /* sem foto: a mesma letra e o mesmo fundo em toda tela; com foto, fundo branco */
 html[data-cl]:not(.lp45) body :is(.ph:not(.pimg),.dthumb:not(:has(img))):not(:has(img)):not(#z#z#z){background:#e9efdc!important;color:var(--ac)!important;font-family:var(--se)!important;font-weight:500!important}
-html[data-cl]:not(.lp45) body #view .co68 .ph:not(:has(img)):not(#z#z#z#z){background:#fff!important}
+html[data-cl]:not(.lp45) body #view .co68 .ph:not(:has(img)):not(#z#z#z#z){background-color:#fff!important}
 /* notas do perfume: o triângulo lilás sai */
 html[data-cl]:not(.lp45) body #panel .cr>svg:not(#z#z#z){display:none}
 html[data-cl]:not(.lp45) body #panel .cr:not(#z#z#z){display:block}
