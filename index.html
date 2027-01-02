@@ -13,6 +13,11 @@
 <meta name="apple-mobile-web-app-title" content="Scentavie">
 <meta name="application-name" content="Scentavie">
 <script>if(/\.github\.io$/.test(location.hostname))location.replace('https://scentavie.com/'+location.search+location.hash)</script>
+<script>// claro ou escuro: quem usa escolhe, e a escolha fica guardada neste aparelho. Roda antes da tela, para não piscar
+window.escuro91=()=>{try{return localStorage.getItem('mc_aspecto')==='escuro'}catch(e){return window.esc91||false}};
+window.pinta91=()=>{const r=document.documentElement,n=escuro91();if(n)r.dataset.noite='ouro';else delete r.dataset.noite;if(window.tema91)tema91();document.querySelectorAll('[data-as91]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.as91==='escuro')===n));const b=document.getElementById('asp91');if(b)b.setAttribute('aria-pressed',n)};
+window.escolhe91=n=>{window.esc91=n;try{localStorage.setItem('mc_aspecto',n?'escuro':'claro')}catch(e){}pinta91()};
+pinta91();addEventListener('storage',e=>{if(e.key==='mc_aspecto')pinta91()});addEventListener('pageshow',pinta91);</script>
 <style>
 :root{color-scheme:dark;--bg:#181b44;--bg2:#20245a;--card:#262b66;--bg3:#30367a;--ink:#f4f5ff;--mut:#b3b8e0;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);
 --gold:#ff6b8b;--gold2:#ffd166;--acc:#ff6b8b;--accInk:#fff;--soft:rgba(255,107,139,.14);--ok:#5be0a0;--warn:#ffb36b;--sh:0 2px 10px rgba(5,6,25,.35);--star:#ffd166;
@@ -1277,7 +1282,7 @@ html[data-cl] body #plx .plr:not(.cur){border-color:#cfd3c2}#plx .plren{text-ali
 .pz51 button:disabled{opacity:.5}
 .ca51{margin-bottom:34px}
 </style>
-<link rel="stylesheet" href="herbario.css?v=33">
+<link rel="stylesheet" href="herbario.css?v=34"><link rel="stylesheet" href="noite.css?v=34">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -1464,7 +1469,7 @@ const bt=s54.querySelector('[data-ver54]'),inst=T('Install now','Instalar ahora'
 if(bt){if(and)addEventListener('beforeinstallprompt',()=>{if(bt.isConnected)bt.textContent=inst});
  addEventListener('appinstalled',()=>{if(s54.isConnected)s54.querySelector('.z-t').textContent=T('Installed. Close this page and open Scentavie from the icon.','Instalada. Cierra esta página y abre Scentavie desde el ícono.','Instalado. Feche esta página e abra o Scentavie pelo ícone.')});
  bt.onclick=async()=>{const d=window.__dip;if(d){window.__dip=null;bt.textContent=T('See it with pictures','Ver con dibujos','Ver com desenhos');try{await d.prompt()}catch(e){}return}if(window.guia22)window.guia22('lp')}}}
-lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+L+'-'+e.dataset.tela+'.webp?v=4'});
+lp.querySelectorAll('[data-tela]').forEach(e=>{e.src='lp/'+(escuro91()?'n-':'')+L+'-'+e.dataset.tela+'.webp?v=5'});
 lp.querySelectorAll('[data-lpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lpl===L));
 lp.addEventListener('click',e=>{const b=e.target.closest('[data-entrar],[data-lpl]');if(!b)return;
   if(b.dataset.lpl){try{localStorage.setItem('mc_lang',b.dataset.lpl)}catch(x){}location.reload();return}
@@ -2626,7 +2631,7 @@ button.st46{border:0;background:none;padding:0;font:inherit;color:inherit;cursor
 .ic54c{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 6px 10px 12px;color:#1c1c1e}.ic54c img{width:44px;height:44px;border-radius:11px;flex:none}.ic54c div{flex:1;min-width:0}.ic54c b{display:block;font-size:16px;line-height:1.25}.ic54c div button{border:0;background:none;padding:0;min-height:44px;margin:-4px 0 -8px;font:inherit;font-size:15.5px;font-weight:600;color:#0F2A20;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.ic54c .ic54x{flex:none;width:44px;height:44px;border:0;background:none;color:#5f5f66;font-size:17px;cursor:pointer}
 </style>
 <div id="rol"><header>
-  <div class="top"><h1 id="hi">Scentavie</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><a href="#mais" class="hav" id="hav" aria-label="Sua conta"></a></div>
+  <div class="top"><h1 id="hi">Scentavie</h1><button id="snap" type="button" class="snapb" hidden>Por foto</button><button id="add" type="button">+ Perfume</button><button type="button" id="asp91" aria-pressed="false" aria-label="Aparência escura"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z"/></svg></button><a href="#mais" class="hav" id="hav" aria-label="Sua conta"></a></div>
   <input type="file" id="cam" accept="image/*" hidden>
   <div class="stats" id="stats">Carregando sua coleção…</div>
   <div class="cbar" id="cbar"></div>
@@ -4414,7 +4419,7 @@ function topo22(){const e=$('#hi'),d=new Date(),h=d.getHours(),at=[...items.valu
   const sub=view==='inicio'?dia:view==='colecao'&&at?at+(at>1?' perfumes':' perfume'):'';
   if(e)e.innerHTML=(TIT22[view]||sauda)+(sub?`<small>${sub}</small>`:'');
   b.toggle('pouco',false);b.toggle('adm',!!PERFIL.admin);
-  const a=$('#hav');if(a){a.textContent=(nome||PERFIL.email||'?').trim().charAt(0).toUpperCase();a.classList.toggle('on',view==='mais')}}
+  const q=$('#asp91');if(q){q.setAttribute('aria-label',L40(['Aparência escura','Dark look','Apariencia oscura']));q.setAttribute('aria-pressed',escuro91())}const a=$('#hav');if(a){a.textContent=(nome||PERFIL.email||'?').trim().charAt(0).toUpperCase();a.classList.toggle('on',view==='mais')}}
 function welcomeHTML(){return `<div class="w22"><div class="welh"><img src="logo-login.svg" alt="Scentavie"></div>
   <h2>Qual perfume você tem em casa?</h2>
   <button type="button" class="b22 i" data-a="new" data-foco>Digite o nome</button>
@@ -4890,11 +4895,15 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest&&e.targe
   const c=q('[data-cp86]'),u=q('[data-cu86]');if(c||u){const i=$('#cqN86');if(!i)return;const nome=i.value.trim();i.nextElementSibling.querySelectorAll('button').forEach(b=>b.disabled=true);nomeia86(i.dataset.k,c?+c.dataset.cp86:null,nome);return}
   const x=q('[data-cx86]');if(x){const k=x.dataset.cx86;closeSheet();tira63(k)}});
 
+// aparência: clara ou escura, quem usa escolhe
+function asp91(){const n=escuro91();return `<div class="as91"><b id="as91t">${L40(['Aparência','Appearance','Apariencia'])}</b><div class="se87" role="group" aria-labelledby="as91t">${[['claro',L40(['Clara','Light','Clara'])],['escuro',L40(['Escura','Dark','Oscura'])]].map(([k,x])=>`<button type="button" data-as91="${k}" aria-pressed="${(k==='escuro')===n}"><i class="am91 ${k}" aria-hidden="true"></i>${x}</button>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const g=x=>e.target.closest&&e.target.closest(x),b=g('[data-as91]');if(b){escolhe91(b.dataset.as91==='escuro');return}if(g('#asp91'))escolhe91(!escuro91())});
+
 function renderTools(){
   $('#view').innerHTML=`<div class="tools t76">
   ${extras22()}
   <section><h2>Conta</h2><p>Entrou como <b>${esc(PERFIL.email)}</b>.</p><div class="plq"><div><b>${PERFIL.planoErro?'Não consegui conferir seu plano agora':'Plano '+PLANOS[planoAtual()][0]}</b><small>${PERFIL.planoErro?'Tentando de novo sozinho.':PERFIL.admin||PERFIL.assina?'':planoAtual()!=='gratis'?(PERFIL.ate?L40(['Liberado para você até ','Yours until ','Liberado para ti hasta '])+dia74(PERFIL.ate):L40(['Liberado para você','Unlocked for you','Liberado para ti'])):VENDA_ABERTA?'':L40(['Testador: o app é grátis nesta fase','Tester: the app is free for now','Tester: la app es gratis en esta fase'])}</small><small${PERFIL.planoErro?' hidden':''}>${PERFIL.admin?'Administrador · ':''}${PERFIL.cancela&&PERFIL.assina&&!PERFIL.admin&&planoAtual()!=='gratis'?'<b class="plcx">Cancelada</b> · ':''}${PERFIL.ate&&planoAtual()!=='gratis'&&(PERFIL.admin||PERFIL.assina)?linhaAte41():''}${L40(['Radar:','Radar:','Radar:'])} ${radarUsados('')}${PERFIL.admin?' · '+L40(['ilimitado','unlimited','ilimitado']):(radarUsados('')>radarLim()?L40(['; o plano inclui ','; plan includes ','; el plan incluye ']):' '+L40(['de','of','de'])+' ')+radarLim()+' perfumes'}</small></div><span class="plbt"><button type="button" class="btnl${planoAtual()==='pro'?' cl76':''}" data-planos${PERFIL.planoErro?' hidden':''}>Ver planos</button>${PERFIL.assina&&!PERFIL.avulso&&!PERFIL.admin?(PERFIL.cancela?'<button type="button" class="btnl" data-reativar="1">Reativar assinatura</button>':'<button type="button" class="btnl plcan" data-cancelar="1">Cancelar assinatura</button>'):''}</span></div>${cpSlot()}<form id="nom62" class="cid22"><label for="nomI62">${L40(['Seu nome (opcional)','Your name (optional)','Tu nombre (opcional)'])}</label><div><input id="nomI62" maxlength="40" autocomplete="given-name" value="${esc(PERFIL.nome)}"><button type="submit">Salvar</button></div></form>${PERFIL.admin?'<button type="button" class="btnl" data-admin style="margin-bottom:8px">⚙️ Admin: liberar plano e uso</button>':''}${localStorage.getItem('mc_err')?'<p class="fine">Último erro: '+esc(localStorage.getItem('mc_err'))+'</p>':''}</section>
-  <section class="aj76"><h2>${L40(['Ajustes','Settings','Ajustes'])}</h2><label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${evito86()}${window.quiz62?quiz62():''}${clima22()}</section>
+  <section class="aj76"><h2>${L40(['Ajustes','Settings','Ajustes'])}</h2><label class="lgq"><span>🌐 Idioma</span><select onchange="setLang(this.value)">${[['en','English'],['es','Español'],['pt','Português']].map(([v,n])=>`<option value="${v}"${(window.LANG||'en')===v?' selected':''}>${n}</option>`).join('')}</select></label>${asp91()}${evito86()}${window.quiz62?quiz62():''}${clima22()}</section>
   <section class="ls76"><h2>${L40(['Mais','More','Más'])}</h2><button type="button" class="ln76" data-guia22><span><b>Colocar na tela de início</b><small>${L40(['Passo a passo, para iPhone e Android','Step by step, for iPhone and Android','Paso a paso, para iPhone y Android'])}</small></span><i aria-hidden="true"></i></button><button type="button" class="ln76" data-instalar${window.__dip?'':' hidden'}><span><b>${L40(['Instalar o app','Install the app','Instalar la app'])}</b></span><i aria-hidden="true"></i></button><button type="button" class="ln76 bx76" data-a="csv"><span><b>${L40(['Baixar minha coleção','Download my collection','Descargar mi colección'])}</b><small>${L40(['Arquivo que abre no Excel, com os Desejos','A file that opens in Excel, wishlist included','Archivo que se abre en Excel, con los Deseos'])}</small></span><i aria-hidden="true"></i></button><button type="button" class="ln76 cp76" data-a="json"><span><b>${L40(['Copiar tudo em JSON','Copy everything as JSON','Copiar todo en JSON'])}</b><small>${L40(['Cópia de segurança dos dados, sem as fotos','Backup of your data, without photos','Copia de seguridad de los datos, sin las fotos'])}</small></span><i aria-hidden="true"></i></button><p id="bk" role="status"></p></section>
   <section class="ls76"><h2>${L40(['Falar com a gente','Contact us','Contáctanos'])}</h2><a class="ln76" href="${esc(pede78())}"><span><b>${L40(['Pedir um perfume que falta','Ask for a missing perfume','Pedir un perfume que falta'])}</b><small>${L40(['Diga o nome e a marca','Tell us the name and brand','Dinos el nombre y la marca'])}</small></span><i aria-hidden="true"></i></a><a class="ln76" href="${esc(carta78(L40(['Ajuda ou sugestão','Help or suggestion','Ayuda o sugerencia'])))}"><span><b>${L40(['Pedir ajuda ou dar uma ideia','Get help or share an idea','Pedir ayuda o dar una idea'])}</b><small translate="no">contato@scentavie.com</small></span><i aria-hidden="true"></i></a></section>
   <section class="ls76"><h2>${L40(['Sair ou excluir','Sign out or delete','Salir o eliminar'])}</h2><button type="button" class="ln76" data-sair><span><b>Sair da conta</b></span><i aria-hidden="true"></i></button><button type="button" class="ln76" data-todos58><span><b>${L40(['Sair de todos os aparelhos','Sign out on all devices','Cerrar sesión en todos los dispositivos'])}</b></span><i aria-hidden="true"></i></button>${PERFIL.admin?'':`<button type="button" class="ln76 ex76" data-excluir><span><b>Excluir minha conta</b><small>${L40(['Apaga a conta e todos os dados','Deletes the account and all data','Borra la cuenta y todos los datos'])}</small></span><i aria-hidden="true"></i></button>`}</section>
@@ -5616,7 +5625,7 @@ addEventListener('toggle',e=>{const d=e.target;if(fora()||calmo.matches||!d.open
 const R=document.documentElement,calmo=matchMedia('(prefers-reduced-motion:reduce)'),EO='cubic-bezier(.23,1,.32,1)',$=s=>document.querySelector(s),ok=()=>R.dataset.cl&&!R.classList.contains('lp45');
 const an=(e,k,d,o)=>{try{return e&&e.animate(k,{duration:d,easing:EO,...o})}catch(x){}};
 // cor da barra do iPhone igual à do cabeçalho
-const tema=()=>{const m=$('meta[name=theme-color]');if(m)m.content=ok()?getComputedStyle(R).getPropertyValue('--pg').trim():'#34322d'};
+const tema=()=>{const m=$('meta[name=theme-color]');if(m)m.content=ok()?getComputedStyle(R).getPropertyValue(R.dataset.noite?'--N-pg':'--pg').trim():'#34322d'};window.tema91=tema;
 new MutationObserver(tema).observe(R,{attributes:true,attributeFilter:['data-cl']});tema();
 const ORD=['inicio','colecao','desejos','descobrir','mais'];let vista=location.hash.slice(1)||'inicio';
 const frasco=()=>an($('.h22 .im img')||$('.h22 .im .dmono'),[{opacity:0,transform:'translateY(26px) scale(.94)'},{opacity:1,transform:'none'}],300,{delay:40,fill:'backwards'});

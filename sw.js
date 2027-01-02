@@ -1,13 +1,13 @@
 // Scentavie, uso sem internet (Pacote 46). Regra: com internet, a página SEMPRE vem da rede; a cópia só aparece quando a rede não responde.
 // Para desligar de vez: publicar sw_desliga.js no lugar deste arquivo.
-const APP='app90',FOTOS='fotos46',MAXF=800,RAIZ=new URL('./',self.location).href;
-const FIXOS=['supabase.js','logo-login.svg','favicon.svg','icon-180.png','icon-192.png','manifest.webmanifest','herbario.css','bv/grand-soir.webp','fonts/libre-caslon-text-latin-400-normal.woff2','fonts/instrument-sans-latin-wght-normal.woff2','fonts/familjen.woff2','fonts/karla.woff2','fonts/lora.woff2','fonts/lorai.woff2','fonts/plexmono-400.woff2','fonts/plexmono-500.woff2'];
+const APP='app91',FOTOS='fotos46',MAXF=800,RAIZ=new URL('./',self.location).href;
+const FIXOS=['supabase.js','logo-login.svg','favicon.svg','icon-180.png','icon-192.png','manifest.webmanifest','herbario.css','noite.css','bv/grand-soir.webp','fonts/libre-caslon-text-latin-400-normal.woff2','fonts/instrument-sans-latin-wght-normal.woff2','fonts/familjen.woff2','fonts/karla.woff2','fonts/lora.woff2','fonts/lorai.woff2','fonts/plexmono-400.woff2','fonts/plexmono-500.woff2'];
 const tipoOk=(u,r)=>{const t=r.headers.get('content-type')||'';return r.ok&&!r.redirected&&!(/\.(js|svg|png|webp|webmanifest|css|woff2)$/.test(new URL(u).pathname)&&/html/.test(t))}; // o servidor devolve o app no lugar de arquivo que falta
 // guarda a página só depois de guardar o supa.js que ela pede: nunca mistura duas versões
-async function guarda(r){const h=await r.clone().text();if(!r.ok||!h.includes('id="rol"'))return;const m=h.match(/supa\.js\?v=[0-9a-f]+/),e=h.match(/herbario\.css\?v=\d+/);if(!m)return;const c=await caches.open(APP),u=new URL(m[0],RAIZ).href,U=[u,...(e?[new URL(e[0],RAIZ).href]:[])];
+async function guarda(r){const h=await r.clone().text();if(!r.ok||!h.includes('id="rol"'))return;const m=h.match(/supa\.js\?v=[0-9a-f]+/),e=h.match(/herbario\.css\?v=\d+/),f=h.match(/noite\.css\?v=\d+/);if(!m)return;const c=await caches.open(APP),u=new URL(m[0],RAIZ).href,U=[u,...(e?[new URL(e[0],RAIZ).href]:[]),...(f?[new URL(f[0],RAIZ).href]:[])];
   for(const x of U)if(!await c.match(x)){const s=await fetch(x);if(!tipoOk(x,s))return;await c.put(x,s)}
   await c.put(RAIZ,new Response(h,{headers:{'content-type':'text/html; charset=utf-8'}}));
-  for(const k of await c.keys())if(/supa\.js|herbario\.css\?v=/.test(k.url)&&!U.includes(k.url))await c.delete(k)}
+  for(const k of await c.keys())if(/supa\.js|(?:herbario|noite)\.css\?v=/.test(k.url)&&!U.includes(k.url))await c.delete(k)}
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(APP);await guarda(await fetch(RAIZ,{cache:'no-cache'}));
   await Promise.all(FIXOS.map(async f=>{try{const u=new URL(f,RAIZ).href,r=await fetch(u);if(tipoOk(u,r))await c.put(u,r)}catch(x){}}));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==APP&&k!==FOTOS)await caches.delete(k);await self.clients.claim()})()));
