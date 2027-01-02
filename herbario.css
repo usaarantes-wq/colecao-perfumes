@@ -1795,3 +1795,10 @@ html[data-cl][data-pn87=noite]:not(.lp45) body header:not(#z#z#z#z#z#z#z#z#z){ba
 html[data-cl]:not(.lp45) body .ju87.nova i:not(#z#z#z#z#z#z#z#z#z){animation:ju87 .5s cubic-bezier(.23,1,.32,1) backwards}html[data-cl]:not(.lp45) body .ju87.nova i+i:not(#z#z#z#z#z#z#z#z#z){--jx:34px}@keyframes ju87{from{transform:translateX(var(--jx,-34px));opacity:0}}
 @media (prefers-reduced-motion:reduce){.ju87.nova i{animation:none!important}}
 @media (prefers-reduced-motion:reduce){html[data-cl]:not(.lp45) body *:not(#z#z#z#z#z#z#z#z#z){transition-duration:.01ms!important}}
+
+/* inglês: frases mais compridas cabem na mesma linha */
+html[lang=en][data-cl]:not(.lp45) body header h1#hi:has(em):not(#z#z#z#z#z#z#z#z#z){font-size:27px!important}
+html[lang=en][data-cl]:not(.lp45) body header h1#hi em:not(#z#z#z#z#z#z#z#z#z){font-size:inherit!important}
+html[lang=en][data-cl]:not(.lp45) body #view .dhd h3:not(#z#z#z#z#z#z#z#z#z){font-size:22px!important;white-space:nowrap}
+html[lang=en][data-cl]:not(.lp45) body #view .g68 .in87 .us:not(#z#z#z#z#z#z#z#z#z){font-size:14.5px!important;gap:6px!important;padding:0 6px!important;white-space:nowrap}
+@media (max-width:380px){html[lang=en][data-cl]:not(.lp45) body #view .dhd h3:not(#z#z#z#z#z#z#z#z#z){font-size:19px!important}html[data-cl]:not(.lp45) body #view .nt87:not(#z#z#z#z#z#z#z#z#z){font-size:11.5px!important}}
