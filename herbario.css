@@ -1846,4 +1846,9 @@ html:not(.lp45) body #lg#lg button[type=submit]:not(.sec):not(#z#z#z#z)::after{c
 #lp#lp#lp .z-mk::before{content:"";width:34px;height:36px;background:url(logo-login.svg) center top/46px auto no-repeat;filter:grayscale(1) brightness(1.06)}
 html:not(.lp45) body #lg#lg button{border-radius:4px!important}
 html:not(.lp45) body #lg#lg button.sec{border-color:#7d8591!important}
+html body #gui22 header:not(#z#z#z#z#z#z#z#z#z#z){background:none!important;padding:0 0 4px!important;margin:0!important}
+html body #gui22 :is(header h2,header p,.gseg button,.gl p.on,.gr.on):not(#z#z#z#z#z#z#z#z#z#z){color:#1d2127!important}html body #gui22 header p:not(#z#z#z#z#z#z#z#z#z#z){color:#4b535e!important}
+html body #gui22 :is(.gseg,.gseg button,li,.gn>b,.gav):not(#z#z#z#z#z#z#z#z#z#z){border-radius:4px!important}
+html body #gui22 :is(.gr.on,.gl p.on,.on2,.gi img):not(#z#z#z#z#z#z#z#z#z#z){outline-color:#cfa349!important}
+html body #gui22 header img:not(#z#z#z#z#z#z#z#z#z#z){border-radius:8px!important}html body #gui22 footer:not(#z#z#z#z#z#z#z#z#z#z){background:#e6e9ed!important}
 #lg#lg .lgk input{accent-color:#a87a1f}
